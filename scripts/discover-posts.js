@@ -1,7 +1,7 @@
 'use strict';
 // Search metadata is temporary. Publish only editorial labels and canonical links.
 const fs=require('node:fs'),path=require('node:path');
-const topics=require('../docs/experience-data'),links=require('../docs/notebook');
+const topics=require('./source-topics'),links=require('../docs/notebook');
 const target=path.join(__dirname,'../docs/data/posts.json');
 const pattern=/步骤|教程|方法|清单|技巧|过程|复盘|心得|经验|经历|实战|入门|零基础|实操|实例|避坑|练习|攻略|\d+步/;
 const ads=/加群|私聊|推广|付费|带货|抽奖|代写|代做|网盘|代投|求助|求推荐|招聘广告|破解版|优惠券|返利|接单|急求|代练|培训班|智商税|副业|日赚|变现|带你赚|折扣|测评|好物|种草|加微|团购|招生|加盟/;
@@ -28,6 +28,7 @@ function rank(rows,seen=[]){
   const text=r.title+' '+hint;
   const keys=Object.keys(topics).filter(k=>topics[k].match.test(text));
   const topic=r.topic?keys.find(k=>k===r.topic):keys[0];
+  if(/处方|用药|确诊|治疗|减肥药|跟单|荐股|稳赚|保本|诉讼代理|保证胜诉|法律意见/.test(text))continue;
   if(!topic||(!official&&!pattern.test(r.title)))continue;
   if(!official&&!Object.values(topics).some(x=>x.match.test(r.title)))continue;
   const points=1+Number(/\d+|清单|实例|步骤|实战/.test(r.title))+Number(/复盘|心得|经验|经历|教程|攻略/.test(r.title))+Number(official)+Number(topics[topic].match.test(r.title));

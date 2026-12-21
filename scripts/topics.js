@@ -12,7 +12,18 @@ const intro=[
  'Prepare a résumé, plan a meeting or study for an exam.|改简历、做笔记、准备考试和会议。',
  'Pack a bag, split chores or organize your photos.|旅行打包、分家务、选礼物、整理照片。',
  'Choose a Chinese recipe and adjust servings.|选一道家常菜，查看食材、用量和步骤。',
- 'Test an idea and plan your next release.|从想法验证、用户访谈到发布复盘。'
+ 'Test an idea and plan your next release.|从想法验证、用户访谈到发布复盘。',
+ "Organize clauses and cases with source references and open questions.|整理合同和案例，保留原文位置，把待确认的问题单列。",
+ "Practice growth rates, indexes and group comparisons on sample data.|用模拟数据练习增长率、价格指数和分组比较。",
+ "Assign owners, review decisions and spot project blockers.|安排分工、复盘决策，提前发现项目卡点。",
+ "Explore dialogue, narrative voice and poetic imagery.|从人物对白到诗歌意象，边读边练。",
+ "Practice listening, speaking, reading and writing with retests.|听说读写分开练，记录错因并复测。",
+ "Find language-specific examples for debugging, testing and profiling.|按语言找示例，练习调试、测试和性能分析。",
+ "Study line, color and composition with everyday objects.|用身边的小物件练习线条、色彩和构图。",
+ "Try framing, portraits, night scenes and photo selection.|从手机构图到人像、夜景和选片。",
+ "Organize care handoffs, walks, supplies and everyday observations.|记录猫狗日常，安排交接、散步和用品清单。",
+ "Organize workout logs, game statistics and group sessions.|整理运动记录、比赛统计和约球安排。",
+ "Plan stops, transfers and alternatives for rainy days.|排行程、算时间，准备雨天和交通备选方案。"
 ];
 function publish({page,T,L,lang,site,esc,items}){
  const base=site+lang+'/';
@@ -22,6 +33,11 @@ function publish({page,T,L,lang,site,esc,items}){
  const invitation=go(base+'join/','Join the first 100 →|加入首批 100 人试用 →');
  const from=(topic)=>'<a class="button primary" href="'+site+'?lang='+lang+'&amp;topic='+topic+'#browse">'+T('Filter and compare →|筛选和对比 →')+'</a>';
  for(const [group,[slug,g]] of Atlas.topics.entries()){
+  const originals=require('../docs/data/posts.json').filter(r=>r.topic===slug).map(r=>{
+   const source=require('../docs/notebook').clean({...r,mode:Atlas.space({group})});
+   if(!source||source.url!==r.url)throw Error('Invalid topic source');
+   return '<li><a target="_blank" rel="noopener noreferrer nofollow" href="'+esc(source.url)+'">'+T(r.label)+' ↗</a> · '+source.site+'</li>';
+  }).join('');
   const subset=rows.filter(x=>x.group===group);
   const links=subset.map(x=>{
    const url=x.atlas?site+'?lang='+lang+'&amp;skill='+x.id:base+(x.manual?'methods/':'skills/')+x.id+'/';
@@ -30,6 +46,7 @@ function publish({page,T,L,lang,site,esc,items}){
   page(l=>l+'/topics/'+slug+'/',L(g)+L(' · Skills and guides|技能与指南'),L(intro[group])+' '+L('Browse sources and related tasks.|查找可用方法和来源。'),
   `<div class="methodView"><a class="link" href="${base}join/">← ${T('All topics|全部分类')}</a>
   <h1>${T(g)}</h1><p>${T(intro[group])}</p><div class="actions">${from(slug)}${group===5?go(base+'anime/','Anime studio|动漫工具箱'):group===8?go(base+'methods/scale-recipe/','Scale recipes|换算食材'):invitation}</div>
+  ${originals?'<section class="reading"><h2>'+T('Original sources|参考原文')+'</h2><ul>'+originals+'</ul></section>':''}
   <section class="reading"><h2>${subset.length} ${T('entries|个条目')}</h2><ul class="topicList">${links}</ul></section></div>`,{'@type':'CollectionPage'});
  }
  page(l=>l+'/anime/',L('Anime storyboard, character planner and episode tracker|动漫工具箱 · 四格漫画、分镜、角色设定和追番进度'),L('Outline an original character, plan four panels, time shots or track episodes. No sign-in.|做原创人设，写四格漫画，按秒排分镜，记录追番进度。免登录，本机处理。'),

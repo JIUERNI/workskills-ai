@@ -30,7 +30,7 @@ module.exports=({page,L,T,lang,site,esc})=>{
  `<div class="practicePage" id="hub"><section id="practiceStart"><div class="practiceIntro"><div><h1>${T('Pass on a useful trick|把你的拿手活，教给下一位')}</h1><p>${T('Pick an example or make a skill in your own words.|先试一张三步练习卡，或者写下你自己的做法。')}</p><a class="button primary" href="#builder">${T('Start writing ↓|写我的经验 ↓')}</a></div><img width="250" height="156" src="/workskills-ai/studio/companion.svg" alt=""></div>
  <div class="sampleGrid">${Object.entries(exercises).map(([id,x])=>tile(id,x)).join('')}</div></section>
  <details class="reading" id="references"><summary>${T('Explore original sources|查看参考资料')} · ${posts.length} ${T('links across both spaces|条（两区合计）')}</summary><h2>${T('Further reading|值得一读')}</h2><p>${T('We check links for concrete, useful steps. Some sources require sign-in.|只选有具体做法的资料，点击回原站。部分来源需登录。')}</p>
- ${Object.entries(exercises).filter(([id])=>posts.some(p=>p.topic===id)).map(([id,x])=>`<div class="postLine" data-kind="${x.mode}"><b>${T(x.title)}</b>${links(id,x.mode)}</div>`).join('')}</details>
+ ${Object.entries(require('./source-topics')).filter(([id])=>posts.some(p=>p.topic===id)).map(([id,x])=>`<div class="postLine" data-kind="${x.mode}"><b>${T(x.title)}</b>${links(id,x.mode)}</div>`).join('')}</details>
  ${editor}</div>`,{'@type':'WebApplication',applicationCategory:'ProductivityApplication'},assets);
  for(const [id,x] of Object.entries(exercises)){
   const next=x.next.startsWith('?')?site+x.next+'&amp;lang='+lang:base+x.next;

@@ -261,7 +261,7 @@ html[data-theme=night] body.libraryPage #modes button{background:transparent!imp
 #panel .tune fieldset button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:white!important}
 #panel .tune fieldset button[aria-pressed=true]::before{width:.78em;height:.43em;border:solid currentColor;border-width:0 0 2px 2px;border-radius:0;opacity:1;transform:translateY(-.1em) rotate(-45deg)}
 #panel .tune button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
-#panel .tune fieldset button:hover{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+@media(hover:hover){#panel .tune fieldset button:hover{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}}
 #panel .tune .actions{position:sticky;bottom:-26px;z-index:1;background:white;padding:12px 0;border-top:1px solid var(--line)}
 #panel .tune .formatHint{margin:-6px 0 12px;color:var(--muted);font-size:.88rem}
 #panel .tune .subTasks legend{font-size:.94rem;font-weight:650}
@@ -357,8 +357,8 @@ html[data-theme=night] [data-mode=life] .briefStats .featured{background:#105448
 #toast .undo{padding:4px 9px;margin-left:6px;color:#382583}
 .tune .learnChoice{display:block}
 @media(max-width:500px){
- #panel .tune :is(.formatOptions,.subTasks fieldset) div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- #panel .tune :is(.formatOptions,.subTasks fieldset) button{padding:8px;justify-content:flex-start;text-align:left;overflow-wrap:anywhere;line-height:1.35}
+ #panel .tune :is(.formatOptions,.multi) div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #panel .tune :is(.formatOptions,.multi) button{padding:8px;justify-content:flex-start;text-align:left;overflow-wrap:anywhere;line-height:1.35}
 }
 html[data-theme=paper] #panel .tune .actions{background:#fffcf4}
 .tune .restoreHidden{margin-top:8px;font-size:.88rem}

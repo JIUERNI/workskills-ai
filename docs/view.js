@@ -41,7 +41,7 @@ const customIcons=new Map(Object.entries({
  'po-confirmation-check':4,'quote-audit':2,'stock-gap':0,'quote-math':2,'supplier-quote-request':8,
  'reply-deadline':6,'click-target':7,'pdf-review':4,'draft-response':8,'slides':7
 }));
-const icons=[0,4,8,7,10,10,8,3,1,7];
+const icons=[0,4,8,7,10,10,8,3,1,7,4,1,6,4,8,10,10,10,11,5,3];
 function tag(p,name,text='',cls=''){
   const n=document.createElement(name);n.textContent=text;n.className=cls;p.append(n);return n;
 }

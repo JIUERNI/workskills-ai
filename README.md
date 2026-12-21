@@ -1,6 +1,14 @@
 # WorkSkills AI
 
-[**办公**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**生活**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=life) · [**Download WorkSkills AI Skill · 下载技能包**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.9.0/workskills-ai.zip)
+[**办公**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**生活**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=life) · [**Download WorkSkills AI Skill · 下载技能包**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.10.0/workskills-ai.zip)
+
+### 按专业和兴趣查找
+
+[法务资料](https://jiuerni.github.io/workskills-ai/zh/topics/law/) · [经济分析](https://jiuerni.github.io/workskills-ai/zh/topics/economics/) · [管理协作](https://jiuerni.github.io/workskills-ai/zh/topics/management/) · [文学写作](https://jiuerni.github.io/workskills-ai/zh/topics/literature/) · [语言学习](https://jiuerni.github.io/workskills-ai/zh/topics/languages/) · [编程实践](https://jiuerni.github.io/workskills-ai/zh/topics/coding/)
+
+[美术创作](https://jiuerni.github.io/workskills-ai/zh/topics/art/) · [摄影修图](https://jiuerni.github.io/workskills-ai/zh/topics/photography/) · [宠物日常](https://jiuerni.github.io/workskills-ai/zh/topics/pets/) · [运动健身](https://jiuerni.github.io/workskills-ai/zh/topics/sports/) · [旅行规划](https://jiuerni.github.io/workskills-ai/zh/topics/travel/)
+
+自制方法卡可以直接阅读或下载 SKILL.md。第三方技能只索引原始文件，使用前请检查其权限与依赖。法务和经济示例用于材料整理与练习。宠物和运动主题聚焦日常记录，不提供诊疗建议。
 
 ### 你能把一段项目经历，写成一句让人看懂的简历吗？
 
@@ -33,7 +41,7 @@ Run these commands from the extracted folder. The last example requires your own
 
 找首批 **100 位试用者**。用一分钟[写四格漫画](https://jiuerni.github.io/workskills-ai/zh/anime/)、[算追番进度](https://jiuerni.github.io/workskills-ai/zh/anime/?mode=3)或[核算库存](https://jiuerni.github.io/workskills-ai/zh/workbench/?job=stock-gap)。工具免登录。[告诉我们哪里卡住了](https://jiuerni.github.io/workskills-ai/zh/join/#feedback)，或者[提一个还搜不到的需求](https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md)。
 
-Search 1,039 agent skill references, plus 120 Chinese recipes and 12 work and life guides. [Plan a comic](https://jiuerni.github.io/workskills-ai/en/anime/) or [try a task](https://jiuerni.github.io/workskills-ai/en/join/) and tell us what you were missing. No account needed to try. Feedback is public on GitHub.
+Search 1,085 agent skill references, plus 233 Chinese recipes and 155 work and life guides. [Plan a comic](https://jiuerni.github.io/workskills-ai/en/anime/) or [try a task](https://jiuerni.github.io/workskills-ai/en/join/) and tell us what you were missing. No account needed to try. Feedback is public on GitHub.
 
 [**Find a method**](https://jiuerni.github.io/workskills-ai/en/workbench/) · [**中文工作台**](https://jiuerni.github.io/workskills-ai/zh/workbench/) · [**Community**](https://jiuerni.github.io/workskills-ai/en/community/) · [**工作与生活社区**](https://jiuerni.github.io/workskills-ai/zh/community/)
 
@@ -45,7 +53,7 @@ Try one thing now. [Scale a recipe](https://jiuerni.github.io/workskills-ai/en/m
 
 1. Follow a three-step guide or save its Markdown card.
 2. Copy the worked prompt to an assistant and adapt the example.
-3. [Download 12 bilingual SKILL.md folders](https://github.com/JIUERNI/workskills-ai/releases/download/v0.5.0/everyday-skills.zip) for agents that support the format. Review the contents and follow your agent's installation instructions. Platform-specific installation has not been tested across all agents.
+3. [Download 155 bilingual SKILL.md folders](https://github.com/JIUERNI/workskills-ai/releases/download/v0.10.0/everyday-skills.zip) for agents that support the format. Review the contents and follow your agent's installation instructions. Platform-specific installation has not been tested across all agents.
 
 [Share your own approach](https://jiuerni.github.io/workskills-ai/en/community/#publish) as a local draft or public GitHub issue. Posts titled `[Share] ...` from the latest 100 open issues and PRs appear with the author's GitHub handle, comments and likes. Submit only material you can make public. The community feed is separate from reviewed listings.
 
@@ -63,7 +71,7 @@ The homepage passes your task to the workbench through a one-use session storage
 
 ### Tested skills and directory
 
-[**Browse 1,039 skills**](https://jiuerni.github.io/workskills-ai/?lang=en#browse) · [中文技能榜](https://jiuerni.github.io/workskills-ai/?lang=zh&sort=activity#browse) · [Model comparisons](https://jiuerni.github.io/workskills-ai/en/results/) · [中文评测数据库](https://jiuerni.github.io/workskills-ai/zh/results/)
+[**Browse 1,085 skills**](https://jiuerni.github.io/workskills-ai/?lang=en#browse) · [中文技能榜](https://jiuerni.github.io/workskills-ai/?lang=zh&sort=activity#browse) · [Model comparisons](https://jiuerni.github.io/workskills-ai/en/results/) · [中文评测数据库](https://jiuerni.github.io/workskills-ai/zh/results/)
 
 Can you fill an order for 34 units if 9 of your 42 are reserved? [Change the numbers in your browser](https://jiuerni.github.io/workskills-ai/en/skills/stock-gap/#try) or [compare three models](https://jiuerni.github.io/workskills-ai/en/results/?job=stock-gap). No sign-in or API key. Inputs stay on your device.
 
@@ -133,9 +141,9 @@ Issues are public. Use synthetic examples only. 公开讨论请勿上传真实�
 
 ## Discovery
 
-The [expanded index](docs/data/atlas.json) is a separate, pinned v0.6.0 collection. It adds 939 individually indexed SKILL.md files from 14 public GitHub repositories with MIT or Apache-2.0 project labels. We read Markdown as data, check front matter, require a description of at least 42 characters, 800 characters of instructions, two headings and four structural markers such as list items or fences. We exclude duplicate IDs, repeated normalized bodies, selected risky patterns and mismatched entries. The index holds IDs, local Chinese labels, paths, file checks and repository snapshots. English headings are derived from IDs. Data values, repository licenses and stars are snapshots. The secondary collection does not use the daily scanner’s per-repository cap. The daily scan reserves these IDs.
+The [expanded index](docs/data/atlas.json) is a separate, pinned collection. It adds 976 individually indexed SKILL.md files from 14 public GitHub repositories with MIT or Apache-2.0 project labels. We read Markdown as data, check front matter, require a description of at least 42 characters, 800 characters of instructions, two headings and four structural markers such as list items or fences. We exclude duplicate IDs, repeated normalized bodies, selected risky patterns and mismatched entries. The index holds IDs, local Chinese labels, paths, file checks and repository snapshots. English headings are derived from IDs. Data values, repository licenses and stars are snapshots. The secondary collection does not use the daily scanner’s per-repository cap. The daily scan reserves these IDs.
 
-[HowToCook](https://github.com/Anduin2017/HowToCook) provides 120 separately linked guides with quantities and instructions. They and the 12 first-party methods are counted separately from the agent directory. See [all categories](https://jiuerni.github.io/workskills-ai/en/join/). For new sources, verify the document and license before updating the index. We have not run the new skills. Quality checks cover the documentation and link targets only.
+[HowToCook](https://github.com/Anduin2017/HowToCook) provides 233 separately linked guides with quantities and instructions. They and the 155 first-party methods are counted separately from the agent directory. See [all categories](https://jiuerni.github.io/workskills-ai/en/join/). For new sources, verify the document and license before updating the index. We have not run the new skills. Quality checks cover the documentation and link targets only.
 
 - Run `python scripts/check-atlas.py` to compare pinned source files to the index. Fetches public archives and recipe files, without extracting executable files. To use cached archives pass a folder containing `OWNER_REPO.tgz` as the first argument.
 - Run `node scripts/offline.js <output-directory>` for the searchable HTML and CSV. The offline edition includes the agent directory only.
@@ -147,7 +155,8 @@ The [scanner](scripts/refresh.js) fetches GitHub repository, tree and SKILL.md m
 
 每天由维护者的本地 Codex 定时任务发起扫描，运行依赖设备在线、网络和 GitHub 登录状态。页面显示最近成功更新的日期。静态网站不包含 GitHub 令牌。
 
-- Search popular agent-skills repositories, rotate a recently updated skills topic and include selected sources. Sample up to 20 repositories for deeper checks, at most 48 files per run. The repository count shows discovery coverage, not the number tested.
+- Search two GitHub topic feeds and rotate five of fourteen specialist searches. Inspect up to 40 repository trees and 128 documents. Round-robin sampling reserves up to half the checks for professional, everyday, sourcing and support skills. Each repository gets at most eight checks. Unused slots go back to the general queue.
+- Run `node scripts/refresh.js --preview` for a read-only candidate report. Inspect the pinned source before adding bilingual notes and an original, checkable trial. The site build requires both. The [experience queue](scripts/source-topics.js) combines practice topics and subject searches. It keeps editorial review, URL validation, duplicate checks and daily limits.
 - Scan active public non-forks with at least 300 stars and 15 forks, at least 30 days old, pushed to in the last 180 days. Require a recognized repository license from the scanner allowlist. These heuristics favor established projects and can miss newer skills.
 - Require a supported task family, well-formed name and description, substantial instructions and headings. Reject selected suspicious patterns. Score structure, examples, description depth and adoption. Require 78/100. This is a discovery filter, not a safety review.
 - Deduplicate by skill name, preserve editorial entries, cap automatic listings at 12 per upstream repository and 144 in total. Retain prior finds for up to 30 days between checks. Exclusions use lowercase owner/repository or owner/repository/skill strings in [exclude.json](scripts/exclude.json). If a source has an issue, report its public link in GitHub Issues.

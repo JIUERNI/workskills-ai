@@ -83,7 +83,7 @@ function setupDiscovery(){
   const body=openPanel(t('Take WorkSkills with you|把技能库带进你的 AI 助手'));
   tag(body,'p',t('Search and compare skills, find guides and check model scores offline. Requires Node.js 18 or later.|以后直接问助手“有哪些技能能帮我改简历？”就行。离线查询需要 Node.js 18 或更高版本。'));
   const actions=tag(body,'div','','actions');
-  link(actions,'Download Skill ↓|下载 Skill 压缩包 ↓','https://github.com/JIUERNI/workskills-ai/releases/download/v0.9.0/workskills-ai.zip','button primary');
+  link(actions,'Download Skill ↓|下载 Skill 压缩包 ↓','https://github.com/JIUERNI/workskills-ai/releases/download/v0.10.0/workskills-ai.zip','button primary');
   link(actions,'View source ↗|查看源文件 ↗','https://github.com/JIUERNI/workskills-ai/tree/main/skills/workskills-ai','button');
   tag(body,'h3',t('Install the folder|安装方法'));
   tag(body,'p',t('Unzip the workskills-ai folder into your agent’s skills directory. For Codex use ~/.codex/skills/. Start a new session.|解压后，把整个 workskills-ai 文件夹放进助手的技能目录。Codex 用户放到 ~/.codex/skills/，然后新开会话。'));

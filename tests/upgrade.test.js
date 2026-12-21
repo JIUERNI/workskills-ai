@@ -13,7 +13,7 @@ test('snapshot is bounded, pinned and distinct from editorial entries',()=>{
     assert.match(s.sha,/^[a-f\d]{40}$/);
     assert.match(s.repo,/^[\w.-]+\/[\w.-]+$/);
     assert(s.score>=78&&s.score<=100&&s.stars>=300&&s.auto);
-    assert(s.group>=0&&s.group<5);
+    assert(Number.isInteger(s.group)&&require('../docs/atlas').topics[s.group]);
     assert(['title','input','desc','limit','needs','prompt'].every(k=>s[k].split('|').length===2));
     assert(report.skills.filter(x=>x.repo===s.repo).length<=12);
     assert(!/[<>\r\n]/.test(s.prompt+s.title));

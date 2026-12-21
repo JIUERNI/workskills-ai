@@ -3,13 +3,13 @@
   "since": "2026-12-15",
   "repos": {
     "AgriciDaniel/claude-obsidian": {
-      "stars": 17267,
+      "stars": 17269,
       "activity": 3,
       "release": "v3.1.1",
-      "releaseDownloads": 53
+      "releaseDownloads": 56
     },
     "Anduin2017/HowToCook": {
-      "stars": 104972,
+      "stars": 104973,
       "activity": 2,
       "release": "1.6.0",
       "releaseDownloads": null
@@ -18,13 +18,13 @@
       "stars": 17019,
       "activity": 4,
       "release": "sound-studio-v0.1.0",
-      "releaseDownloads": 276
+      "releaseDownloads": 286
     },
     "Dodaios/ste80-humanizer": {
-      "stars": 1431,
+      "stars": 1432,
       "activity": 1,
       "release": "v4.2.0",
-      "releaseDownloads": 8
+      "releaseDownloads": 9
     },
     "GanyuanRan/Aegis": {
       "stars": 1470,
@@ -41,32 +41,32 @@
     "JIUERNI/workskills-ai": {
       "stars": 0,
       "activity": 0,
-      "release": "v0.6.0",
-      "releaseDownloads": 0
+      "release": "v0.9.0",
+      "releaseDownloads": 4
     },
     "JimLiu/baoyu-skills": {
-      "stars": 28596,
+      "stars": 28600,
       "activity": 1,
       "release": "v2.5.2",
       "releaseDownloads": null
     },
     "JuneYaooo/rea-video": {
-      "stars": 20812,
+      "stars": 20841,
       "activity": 4,
       "release": "v0.1.0",
       "releaseDownloads": null
     },
     "K-Dense-AI/scientific-agent-skills": {
-      "stars": 61207,
+      "stars": 61222,
       "activity": 15,
       "release": "v2.72.0",
       "releaseDownloads": null
     },
     "KKKKhazix/khazix-skills": {
-      "stars": 24393,
+      "stars": 24401,
       "activity": 6,
       "release": "v1.4.3",
-      "releaseDownloads": 850
+      "releaseDownloads": 860
     },
     "TencentCloudBase/CloudBase-AI-Toolkit": {
       "stars": 1179,
@@ -75,25 +75,25 @@
       "releaseDownloads": 16
     },
     "Vincentwei1021/video-shotcraft": {
-      "stars": 28219,
+      "stars": 28235,
       "activity": 10,
       "release": "showcase-media",
-      "releaseDownloads": 21304
+      "releaseDownloads": 21404
     },
     "addyosmani/agent-skills": {
-      "stars": 126037,
+      "stars": 126050,
       "activity": 30,
       "release": "0.6.20",
       "releaseDownloads": null
     },
     "alibaba/open-code-review": {
-      "stars": 59745,
-      "activity": 67,
+      "stars": 59750,
+      "activity": 68,
       "release": "v1.14.17",
-      "releaseDownloads": 250
+      "releaseDownloads": 359
     },
     "alirezarezvani/claude-skills": {
-      "stars": 31512,
+      "stars": 31514,
       "activity": 11,
       "release": "v2.14.20",
       "releaseDownloads": null
@@ -105,70 +105,70 @@
       "releaseDownloads": null
     },
     "anthropics/claude-plugins-official": {
-      "stars": 50342,
+      "stars": 50348,
       "activity": 32,
       "release": null,
       "releaseDownloads": null
     },
     "anthropics/knowledge-work-plugins": {
-      "stars": 38511,
+      "stars": 38515,
       "activity": 9,
       "release": null,
       "releaseDownloads": null
     },
     "blader/humanizer": {
-      "stars": 83155,
+      "stars": 83190,
       "activity": 8,
       "release": "v5.0.2",
       "releaseDownloads": null
     },
     "cathrynlavery/diagram-design": {
-      "stars": 83363,
+      "stars": 83375,
       "activity": 24,
       "release": null,
       "releaseDownloads": null
     },
     "coreyhaines31/marketingskills": {
-      "stars": 67553,
+      "stars": 67574,
       "activity": 33,
       "release": "v2.14.64",
       "releaseDownloads": null
     },
     "emilkowalski/skills": {
-      "stars": 67121,
+      "stars": 67133,
       "activity": 8,
       "release": null,
       "releaseDownloads": null
     },
     "everyinfra/seo-skills": {
-      "stars": 1904,
+      "stars": 1908,
       "activity": 1,
       "release": "v0.48.5",
       "releaseDownloads": null
     },
     "expo/skills": {
-      "stars": 4432,
+      "stars": 4433,
       "activity": 3,
       "release": null,
       "releaseDownloads": null
     },
     "gamedev-skills/awesome-gamedev-agent-skills": {
-      "stars": 17020,
+      "stars": 17041,
       "activity": 19,
       "release": "v3.1.0",
-      "releaseDownloads": 159
+      "releaseDownloads": 168
     },
     "github/awesome-copilot": {
-      "stars": 42312,
-      "activity": 208,
+      "stars": 42318,
+      "activity": 209,
       "release": null,
       "releaseDownloads": null
     },
     "googleworkspace/cli": {
-      "stars": 32852,
+      "stars": 32854,
       "activity": 10,
       "release": "v0.22.5",
-      "releaseDownloads": 3945709
+      "releaseDownloads": 3947572
     },
     "jeremylongshore/tons-of-skills-marketplace": {
       "stars": 3004,
@@ -189,49 +189,55 @@
       "releaseDownloads": null
     },
     "nextlevelbuilder/ui-ux-pro-max-skill": {
-      "stars": 166360,
+      "stars": 166388,
       "activity": 40,
       "release": "v2.15.0",
       "releaseDownloads": null
     },
     "obra/superpowers": {
-      "stars": 341647,
+      "stars": 341710,
       "activity": 24,
       "release": "v7.1.0",
       "releaseDownloads": null
     },
     "openai/skills": {
-      "stars": 30640,
+      "stars": 30648,
       "activity": 4,
       "release": null,
       "releaseDownloads": null
     },
     "pbakaus/impeccable": {
-      "stars": 129138,
-      "activity": 115,
+      "stars": 129179,
+      "activity": 117,
       "release": "engine-v0.1.55",
-      "releaseDownloads": 152
+      "releaseDownloads": 208
     },
     "phuryn/pm-skills": {
-      "stars": 28884,
+      "stars": 28885,
       "activity": 0,
       "release": "v2.3.0",
       "releaseDownloads": null
     },
+    "rampstackco/claude-skills": {
+      "stars": 1201,
+      "activity": 0,
+      "release": "v1.2.0",
+      "releaseDownloads": null
+    },
     "sickn33/agentic-awesome-skills": {
-      "stars": 53319,
-      "activity": 227,
+      "stars": 53381,
+      "activity": 234,
       "release": "v22.9.0",
       "releaseDownloads": null
     },
     "vuejs-ai/skills": {
-      "stars": 3479,
+      "stars": 3481,
       "activity": 0,
       "release": null,
       "releaseDownloads": null
     },
     "wshobson/agents": {
-      "stars": 44002,
+      "stars": 44004,
       "activity": 19,
       "release": null,
       "releaseDownloads": null
@@ -496,6 +502,42 @@
       "updated": "2026-02-24",
       "checked": "2026-12-21"
     },
+    "capacity-plan": {
+      "source": "anthropics/knowledge-work-plugins/operations/skills/capacity-plan/SKILL.md",
+      "downloads": null,
+      "updated": "2026-03-13",
+      "checked": "2026-12-21"
+    },
+    "contract-review": {
+      "source": "anthropics/knowledge-work-plugins/small-business/skills/contract-review/SKILL.md",
+      "downloads": null,
+      "updated": "2026-12-17",
+      "checked": "2026-12-21"
+    },
+    "inventory-planner": {
+      "source": "anthropics/knowledge-work-plugins/small-business/skills/inventory-planner/SKILL.md",
+      "downloads": null,
+      "updated": "2026-12-17",
+      "checked": "2026-12-21"
+    },
+    "sprint-planning": {
+      "source": "anthropics/knowledge-work-plugins/product-management/skills/sprint-planning/SKILL.md",
+      "downloads": null,
+      "updated": "2026-03-13",
+      "checked": "2026-12-21"
+    },
+    "stakeholder-update": {
+      "source": "anthropics/knowledge-work-plugins/product-management/skills/stakeholder-update/SKILL.md",
+      "downloads": null,
+      "updated": "2026-03-13",
+      "checked": "2026-12-21"
+    },
+    "vendor-review": {
+      "source": "anthropics/knowledge-work-plugins/operations/skills/vendor-review/SKILL.md",
+      "downloads": null,
+      "updated": "2026-03-13",
+      "checked": "2026-12-21"
+    },
     "humanizer": {
       "source": "blader/humanizer/SKILL.md",
       "downloads": null,
@@ -740,6 +782,24 @@
       "source": "pbakaus/impeccable/.gemini/skills/impeccable/SKILL.md",
       "downloads": null,
       "updated": "2026-12-14",
+      "checked": "2026-12-21"
+    },
+    "art-direction": {
+      "source": "rampstackco/claude-skills/dist/codex/.agents/skills/art-direction/SKILL.md",
+      "downloads": null,
+      "updated": "2026-09-15",
+      "checked": "2026-12-21"
+    },
+    "okr-design": {
+      "source": "rampstackco/claude-skills/dist/codex/.agents/skills/okr-design/SKILL.md",
+      "downloads": null,
+      "updated": "2026-09-15",
+      "checked": "2026-12-21"
+    },
+    "vendor-evaluation": {
+      "source": "rampstackco/claude-skills/dist/codex/.agents/skills/vendor-evaluation/SKILL.md",
+      "downloads": null,
+      "updated": "2026-09-15",
       "checked": "2026-12-21"
     },
     "nitrosend-email-platform-migration": {

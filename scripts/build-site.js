@@ -29,7 +29,7 @@ const base=l=>l+'/';
 const detail=(l,s)=>base(l)+'skills/'+s.id+'/';
 const bench=l=>base(l)+'order-check-benchmark/';
 const src=s=>'https://github.com/'+s.repo+'/blob/'+s.sha+'/'+s.path;
-const groups=['Trade and sourcing|采购外贸','Data and documents|数据文档','Customer support|客户服务','Marketing and sales|营销销售','Design and development|设计开发'];
+const groups=require('../docs/atlas').topics.map(([,name],i)=>items.some(x=>x.group===i)?name:null);
 const template=fs.readFileSync(path.resolve(__dirname,'../templates/home.html'),'utf8');
 const canonical=u=>'<link rel="canonical" href="'+site+u+'">';
 const alternates=fn=>[...languages,'x-default'].map(lang=>'<link rel="alternate" hreflang="'+(lang==='zh'?'zh-Hans':lang)+'" href="'+site+fn(lang==='x-default'?'en':lang)+'">').join('\n');
@@ -56,7 +56,7 @@ function related(s){
 for(const s of items){
  if(!/^[a-z0-9-]{1,64}$/.test(s.id)||!/^[-.\w]+\/[-.\w]+$/.test(s.repo)||!/^[-.\w/]+SKILL\.md$|^SKILL\.md$/.test(s.path)||!/^[a-f\d]{40}$/.test(s.sha))throw Error('Unsafe entry '+s.id);
 }
-const listed=items.filter(s=>examples[s.repo+'/'+s.id]);
+const listed=items.filter(s=>groups[s.group]&&examples[s.repo+'/'+s.id]&&(!s.auto||require('./notes.json')[s.repo+'/'+s.id]));
 if(listed.length!==items.length)throw Error('Add an original bilingual trial to scripts/acceptance.json for each new listing before publication.');
 for(const lang of languages){
  const zh=lang==='zh', L=x=>x.split('|')[+zh]||x.split('|')[0], T=x=>esc(L(x));
@@ -104,8 +104,8 @@ ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</sp
  <h1>${T('What are you working on?|从手头的工作开始')}</h1>
  <p class="introtext">${T('Pick a skill for a sample prompt, a way to check the answer and the original instructions.|点开一个技能，就能看到怎么问、怎样检查答案，以及作者的使用说明。')}</p>
  <div class="actions">${action(L('Try the purchase order challenge →|试试采购核对挑战 →'),site+bench(lang),'button primary')}${action(L('Browse benchmarks →|查评测数据库 →'),site+results(lang))}${share}</div>
- <div class="actions">${groups.map((g,i)=>action(L(g),'#g'+i)).join('')}</div>
- ${groups.map((g,i)=>'<div class="collection" id="g'+i+'"><h2>'+T(g)+'</h2><div class="toc">'+items.filter(s=>s.group===i).map(row).join('')+'</div></div>').join('')}`,
+ <div class="actions">${groups.map((g,i)=>g?action(L(g),'#g'+i):'').join('')}</div>
+ ${groups.map((g,i)=>!g?'':'<div class="collection" id="g'+i+'"><h2>'+T(g)+'</h2><div class="toc">'+items.filter(s=>s.group===i).map(row).join('')+'</div></div>').join('')}`,
  {'@type':'CollectionPage',mainEntity:{'@type':'ItemList',itemListElement:items.map((s,i)=>({'@type':'ListItem',position:i+1,url:site+detail(lang,s),name:L(s.title)}))}});
  for(const s of items){
   const own=s===items[0],local=s.repo==='JIUERNI/workskills-ai',info=ranking.get(s,signals,db),trial=examples[s.repo+'/'+s.id],task=trial[zh?2:0],criterion=trial[zh?3:1];

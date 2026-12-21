@@ -1,5 +1,35 @@
 [
   {
+    "topic": "languages",
+    "url": "https://zhuanlan.zhihu.com/p/1936799384563089924",
+    "date": "2026-12-22",
+    "label": "Review reading errors by type|按错题类型练习阅读定位"
+  },
+  {
+    "topic": "pets",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph9c7ee918c/ios",
+    "date": "2026-12-22",
+    "label": "Name a pet in Photos|给相册里的猫狗命名"
+  },
+  {
+    "topic": "travel",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iphcfb5f5bc6/27/ios/27",
+    "date": "2026-12-22",
+    "label": "Save maps before travel|出发前保存离线地图"
+  },
+  {
+    "topic": "sports",
+    "url": "https://support.apple.com/zh-cn/guide/watch/apd1f24d4d35/27/watchos/27",
+    "date": "2026-12-22",
+    "label": "Read running splits|对照分段距离和配速"
+  },
+  {
+    "topic": "photography",
+    "url": "https://tieba.baidu.com/p/3418388333",
+    "date": "2026-12-22",
+    "label": "Frame a subject with thirds|用三分线安排画面主体"
+  },
+  {
     "topic": "slides",
     "url": "https://support.apple.com/zh-cn/119885",
     "date": "2026-12-22",

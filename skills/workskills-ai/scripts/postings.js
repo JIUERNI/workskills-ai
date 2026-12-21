@@ -18,7 +18,7 @@ function build(rows){
 }
 function candidates(rows,index,phrase){
  const words=parts(phrase);
- if(!words.length||words.some(w=>w.length===1)||/アニメ|漫画|动漫|二次元|日漫|漫剧|国漫|番剧|anime|manga|comic|donghua/i.test(phrase))return rows;
+ if(rank.subjectFor(phrase)!==undefined||!words.length||words.some(w=>w.length===1)||/アニメ|漫画|动漫|二次元|日漫|漫剧|国漫|番剧|anime|manga|comic|donghua/i.test(phrase))return rows;
  const ids=new Set();
  for(const key of keys(phrase))if(Object.hasOwn(index,key))for(const i of index[key])ids.add(i);
  // Shortcuts such as inventory calculations also match free-form intent rules.

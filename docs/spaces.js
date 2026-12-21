@@ -194,6 +194,34 @@ const starters={
   ['Cakes|蛋糕',8,/蛋糕/]
  ],
 };
+starters.work.push(
+ ["Python|Python",15,"python-design-patterns python-type-safety"],
+ ["Java|Java",15,"java-development java-debugging"],
+ ["Rust|Rust",15,"rust-async-patterns"],
+ ["Kotlin|Kotlin",15,"kotlin-springboot"],
+ ["JavaScript|JavaScript",15,"javascript-testing-patterns"],
+ ["TypeScript|TypeScript",15,"typescript-advanced-types"],
+ ["Go concurrency|Go 并发",15,"go-concurrency-patterns"],
+ ["C# async|C# 异步",15,"csharp-async"],
+ ["Spring Boot|Spring Boot",15,"spring-boot-testing java-springboot"],
+ ["Node.js|Node.js",15,"nodejs-backend-patterns"],
+ ["FastAPI|FastAPI",15,"fastapi-templates"],
+ ["Python tests|Python 测试",15,"python-testing-patterns"],
+ ["Packaging|Python 打包",15,"python-packaging"],
+ ["Git branches|Git 分支",15,"git-advanced-workflows git-worktree-manager"],
+ ["GitHub Actions|自动构建",15,"github-actions-templates"],
+ ["Docker|Docker",15,"docker-development"],
+ ["Bash|Bash",15,"bash-defensive-patterns"],
+ [".NET|.NET",15,"dotnet-best-practices"],
+ ["Python speed|Python 性能",15,"python-performance-optimization"]
+);
+// Preserve the positions of older saved shortcuts. Append new ones in publication order.
+const guideTasks=typeof module!=='undefined'?require('./studio/methods'):Methods;
+for(const m of guideTasks){
+ if(!Number.isInteger(m.category))continue;
+ const list=starters[m.group==='工作'?'work':'life'];
+ if(!list.some(([,group,ids])=>group===m.category&&ids===m.id))list.push([m.title,m.category,m.id]);
+}
 function indexTasks(items){
  const byId=new Map(items.map(item=>[item.id,item]));
  for(const item of items)item.taskNames=[];
@@ -207,8 +235,8 @@ function indexTasks(items){
 if(typeof module!=='undefined')module.exports={starters,indexTasks};
 function createSpaces(){
  const topics={
-  work:[0,1,2,3,4,6,9],
-  life:[5,7,8]
+  work:[0,1,2,3,4,6,9,10,11,12,13,14,15],
+  life:[5,7,8,16,17,18,19,20]
  };
  const pinLimit=10;
  const key='workskills:home-v1';

@@ -41,6 +41,18 @@ function restriction(item,q){
   if(item.id==='transcribe'&&/不要密钥|免密钥|无需密钥|no api key/.test(q))return 'Requires an API key|需要 API 密钥';
   return '';
 }
+// Only standalone subject requests get a category boost. Specific tasks still use keyword ranking.
+const subjects=new Map([
+ ['法 法律 法务 法务资料 法学 law legal',10],['经 经济 经济学 经济分析 economics',11],
+ ['管 管理 管理学 管理协作 management',12],['文 文学 文学写作 literature',13],
+ ['语言 语言学习 外语 语言学 languages language',14],['程序 编程 程序设计 编程实践 coding programming',15],
+ ['艺术 美术 美术创作 绘画 art',16],['摄影 拍照 摄影修图 photography',17],
+ ['宠物 宠物日常 pets pet',18],['运动 健身 体育 运动健身 sports sport fitness',19],['旅行 旅游 旅行规划 travel',20]
+].flatMap(([names,n])=>names.split(' ').map(name=>[name,n])));
+function subjectFor(q){
+ const key=q.trim().toLowerCase();
+ return subjects.get(key)??subjects.get(key.replace(/^(?:我想学|想学|学习|我想找|学)(?=.{2,})/,'').replace(/(?:相关)?技能$/,''));
+}
 function rankSkills(items,query,group=-1,own=false,semantic=null){
   const q=query.normalize('NFKC').toLowerCase().trim();
   if(/^[-.\w]+\/[-.\w]+$/.test(q)&&items.some(x=>x.repo.toLowerCase()===q)){
@@ -48,7 +60,7 @@ function rankSkills(items,query,group=-1,own=false,semantic=null){
       .map(item=>({item,score:100,matched:[],warning:'',similarity:0}));
   }
   const words=new Set(q.match(/[a-z0-9]+/g)||[]);
-  const hits=[];
+  const hits=[],subject=subjectFor(q);
   const anime=/动漫|二次元|番剧|日漫|漫画|漫剧|国漫|アニメ|\b(?:anime|manga|comics?|donghua)\b/i.test(q);
   for(const item of items){
     const design=group===4&&item.group===5;
@@ -61,6 +73,7 @@ function rankSkills(items,query,group=-1,own=false,semantic=null){
     let score=matched.reduce((n,k)=>n+Math.min(5,k.length),0)+(intent?12:0);
     if(anime&&['baoyu-comic','visual-novel','video-animatic','video-beat-board'].includes(item.id))score+=item.id==='baoyu-comic'?24:12;
     if(item.atlas&&q&&q.includes(item.title.split('|')[1]))score+=12;
+    if(subject===item.group&&subject!==undefined){score+=32;if(!matched.includes(q))matched.unshift(q)}
     if(q&&item.taskNames?.includes(q)){
       score+=50;
       if(!matched.includes(q))matched.unshift(q);
@@ -88,4 +101,4 @@ function planFor(items,query,group,ours,scores=[]){
   }
   return steps;
 }
-if(typeof module!=='undefined')module.exports=Object.assign(rankSkills,{splitTasks,restriction,planFor,intents});
+if(typeof module!=='undefined')module.exports=Object.assign(rankSkills,{splitTasks,restriction,planFor,intents,subjectFor});

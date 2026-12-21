@@ -27,6 +27,9 @@ function run(args){
   const guide=x.manual?site+'methods/'+x.id+'/':x.atlas?root+'?lang='+lang+'&skill='+x.id:site+'skills/'+x.id+'/';
   const pair=planner.options(data,x.id,mb,prefer)[0];
   const output={id:x.id,name:t(x.title),kind:x.kind,description:t(x.desc),input:t(x.input||topic[2]),needs:t(x.needs)||t('Check requirements at source|请核实源文件中的依赖与权限'),prompt:t(x.prompt||topic[3]),guide,source:x.src,steps:method?.steps.map(t)};
+  const refs=require('../references/posts.json').filter(post=>post.topic===topic[0]);
+  if(refs.length)output.references=refs.map(post=>({label:t(post.label),url:post.url}));
+  if(x.manual)output.skill=root+'portable/'+x.id+'/SKILL.md';
   if(data.results.some(r=>r.job===x.id)){
    output.check=site+'workbench/?job='+x.id;
    output.model=pair?{name:pair.model,MB:Math.ceil(pair.ref.size/1e6),raw:pair.raw,assisted:pair.correct,total:pair.total,recommended:pair.recommended,synthetic:true,through:data.through}:null;

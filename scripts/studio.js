@@ -3,9 +3,10 @@ const fs=require('fs'),path=require('path'),methods=require('../docs/studio/meth
 const team=require('../docs/studio/team.json'),{report}=require('../eval/team');
 const gh='https://github.com/JIUERNI/workskills-ai';
 const topics={工作:'Work',居家:'Home',学习:'Learning',旅行:'Travel',兴趣:'Hobbies',生活:'Life'};
-const bundle=gh+'/releases/download/v0.5.0/everyday-skills.zip';
+const bundle=gh+'/releases/download/v0.10.0/everyday-skills.zip';
 const art={'pack-light':3,'weekly-menu':9,'scale-recipe':1,'move-boxes':0,'chore-turns':5,'read-recall':4,'language-practice':8,'photo-sort':10,'gift-ideas':11,'meeting-actions':8,handoff:4,'project-retro':6,'delivery-followup':3,'sample-check':1,'customer-start':4,'complaint-reply':8,'support-escalate':6,'faq-card':4,'support-followup':8,'day-trip':3,'closet-sort':0,'shopping-list':9,'party-plan':11,'music-practice':8,'travel-journal':4,'plant-log':5,'movie-night':10};
-const svg=id=>'<svg aria-hidden="true" width="42" height="42"><use href="/workskills-ai/studio/icons.svg#i'+art[id]+'"/></svg>';
+const methodIcons=new Map(methods.map(m=>[m.id,([0,4,8,7,10,10,8,3,1,7,4,1,6,4,8,10,10,10,11,5,3])[m.category]]));
+const svg=id=>'<svg aria-hidden="true" width="42" height="42"><use href="/workskills-ai/studio/icons.svg#i'+(art[id]??methodIcons.get(id)??4)+'"/></svg>';
 function assets(db,write){
  const sizes=[675710816,386404992,1117320736];
  const files=require('../eval/models.json').map((m,i)=>({...m,size:sizes[i]}));
@@ -39,14 +40,14 @@ function pages({page,T,L,lang,action,share,site,esc}){
  for(const m of methods){
   const simple=['scale-recipe','pack-light','chore-turns'].includes(m.id);
   const title=L(m.title),prompt=L(m.example)+'\n'+m.steps.map((s,i)=>(i+1)+'. '+L(s)).join('\n')+'\n'+L('Ask me for missing details. Leave all external actions to me.|缺少信息先问我，涉及外部操作请留给我确认。');
-  page(l=>method(l,m.id),title+L(' · Steps and prompt|的做法和通用提示词'),L(m.desc)+' '+L(m.example),
+  page(l=>method(l,m.id),title+L(' · Steps and prompt|的做法和通用提示词'),L(m.desc)+(m.category>=10?'':' '+L(m.example)),
   `<div class="methodView"><a class="link" href="../../workbench/">← ${T('All tasks|换个任务')}</a>
   <h1>${svg(m.id)}${T(({'pack-light':'Packing list|行李清单','chore-turns':'Split chores|分家务','scale-recipe':'Scale a recipe|算食材用量'})[m.id]||m.title)}</h1>
   ${simple?`<section class="reading" id="practice" data-method="${m.id}"><h2>${T(m.id==='pack-light'?'Tick what you packed|带了就打勾':'Edit numbers to recalculate|改数字，自动算')}</h2><div id="mini"></div><a class="link" href="../../join/?task=${m.id==='pack-light'?'travel':m.id==='scale-recipe'?'food':'other'}#feedback">${T('Rate this tool →|反馈 →')}</a></section>`:''}
   <div class="grid2"><section class="panel"><h2>${T('Steps|怎么做')}</h2><ol class="manual">${m.steps.map(s=>'<li>'+T(s)+'</li>').join('')}</ol>
   <h3>${T('A situation to try|举个例子')}</h3><p>${T(m.example)}</p></section>
   <section class="taskbox"><h2>${T('Ask AI|让 AI 帮忙')}</h2><p class="portable" id="prompt">${esc(prompt)}</p>
-  <div class="actions"><button data-copy="prompt">${T('Copy prompt|复制提示词')}</button>${action(L('Markdown ↓|下载方法卡 ↓'),'/workskills-ai/methods/'+lang+'/'+m.id+'.md','button dl')}</div></section></div>
+  <div class="actions"><button data-copy="prompt">${T('Copy prompt|复制提示词')}</button>${action(L('Markdown ↓|下载方法卡 ↓'),'/workskills-ai/methods/'+lang+'/'+m.id+'.md','button dl')}${action('SKILL.md ↓','/workskills-ai/portable/'+m.id+'/SKILL.md','button dl')}</div></section></div>
   <div class="actions">${share}${action(L('Share yours|分享方法'),site+community(lang)+'#publish','link')}${action(L('Download agent pack ↓|下载技能包 ↓'),bundle,'link')}</div></div>`,
   {'@type':'WebPage'},scripts(simple?['studio/practice']:[]));
  }

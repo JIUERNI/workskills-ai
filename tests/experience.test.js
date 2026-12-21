@@ -83,5 +83,11 @@ test('every exercise has both linked poster files and feedback works on new topi
   }
  }
  assert.equal(posts.length,new Set(posts.map(x=>x.url)).size);
- assert(posts.every(p=>Object.hasOwn(exercises,p.topic)&&p.label?.split('|').length===2&&!p.url.includes('?')));
+ const topics=require('../scripts/source-topics');
+ for(const post of posts.filter(p=>!Object.hasOwn(exercises,p.topic))){
+  for(const lang of ['en','zh']){
+   for(const path of ['experience','topics/'+post.topic])assert(fs.readFileSync('docs/'+lang+'/'+path+'/index.html','utf8').includes(post.url),post.url);
+  }
+ }
+ assert(posts.every(p=>Object.hasOwn(topics,p.topic)&&p.label?.split('|').length===2&&!p.url.includes('?')));
 });

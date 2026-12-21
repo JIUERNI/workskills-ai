@@ -10,7 +10,18 @@ const Atlas=(()=>{
  ['career','Work & study|职场学习','Goal, time available and a sample|目标、可用时间和例子','Make a short checklist with an example of completion.|列一个短清单，说明怎样算完成。'],
  ['home','Everyday|生活兴趣','What you have and what you need|现有物品和需求','Give a practical checklist and what to prepare first.|列出准备清单和操作顺序。'],
  ['food','Cooking|做饭','Servings and ingredients|人数和食材','List ingredients by serving and preserve the recipe units.|按人数列出食材，保留原单位。'],
- ['product','Product|产品运营','User problem and constraints|用户问题和限制','List assumptions, a small trial and success criteria.|列出假设、试验方法和成功条件。']
+ ['product','Product|产品运营','User problem and constraints|用户问题和限制','List assumptions, a small trial and success criteria.|列出假设、试验方法和成功条件。'],
+ ["law","Legal documents|法务资料","A sample and your goal|任务样例和目标","Organize clauses and cases with source references and open questions.|整理合同和案例，保留原文位置，把待确认的问题单列。"],
+ ["economics","Economics|经济分析","A sample and your goal|任务样例和目标","Practice growth rates, indexes and group comparisons on sample data.|用模拟数据练习增长率、价格指数和分组比较。"],
+ ["management","Management|管理协作","A sample and your goal|任务样例和目标","Assign owners, review decisions and spot project blockers.|安排分工、复盘决策，提前发现项目卡点。"],
+ ["literature","Literature|文学写作","A sample and your goal|任务样例和目标","Explore dialogue, narrative voice and poetic imagery.|从人物对白到诗歌意象，边读边练。"],
+ ["languages","Languages|语言学习","A sample and your goal|任务样例和目标","Practice listening, speaking, reading and writing with retests.|听说读写分开练，记录错因并复测。"],
+ ["coding","Programming|编程实践","A sample and your goal|任务样例和目标","Find language-specific examples for debugging, testing and profiling.|按语言找示例，练习调试、测试和性能分析。"],
+ ["art","Visual art|美术创作","A sample and your goal|任务样例和目标","Study line, color and composition with everyday objects.|用身边的小物件练习线条、色彩和构图。"],
+ ["photography","Photography|摄影修图","A sample and your goal|任务样例和目标","Try framing, portraits, night scenes and photo selection.|从手机构图到人像、夜景和选片。"],
+ ["pets","Pets|宠物日常","A sample and your goal|任务样例和目标","Organize care handoffs, walks, supplies and everyday observations.|记录猫狗日常，安排交接、散步和用品清单。"],
+ ["sports","Sports|运动健身","A sample and your goal|任务样例和目标","Organize workout logs, game statistics and group sessions.|整理运动记录、比赛统计和约球安排。"],
+ ["travel","Travel|旅行规划","A sample and your goal|任务样例和目标","Plan stops, transfers and alternatives for rainy days.|排行程、算时间，准备雨天和交通备选方案。"]
  ];
  const anime=/动漫|二次元|日漫|番剧|追番|新番|动画|漫画|国漫|分镜|画漫|漫剧|番表|アニメ|アニメーション|\b(?:anime|manga|storyboards?|comics?|manhwa|donghua)\b/i;
  const additions={
@@ -44,6 +55,7 @@ const Atlas=(()=>{
  };
  const recipeLabels={'semi-finished':'Quick meals|快手菜 速食',aquatic:'Seafood|海鲜 水产',breakfast:'Breakfast|早饭 早餐',condiment:'Sauces|酱料 调料',dessert:'Dessert|甜品 烘焙 甜点',drink:'Drinks|饮品 饮料',meat_dish:'Meat|肉菜 荤菜',soup:'Soup|汤粥 煲汤',staple:'Staples|主食 面食',vegetable_dish:'Vegetables|蔬菜 素菜'};
  function classify(id,z,repo){
+  if(/^(python|java|javascript|typescript|kotlin|go-concurrency|rust|nodejs|csharp|dotnet|spring-boot|fastapi|git|github-actions|docker|bash)-/.test(id))return 15;
   if(/营销配图|营销视频|产品宣传片|PPT视觉素材|演示视频|视频演示|网页滚动动画/.test(z))return /营销|宣传/.test(z)?3:/网页/.test(z)?4:1;
   if(/采购|供应商|投标/.test(z))return 0;
   if(/客服|客户服务|客户体验|客户成功/.test(z))return 2;
@@ -95,7 +107,7 @@ const Atlas=(()=>{
    prompt:m.example,limit:'Use with your own data.|请自行核对结果。'}));
  }
  function url(s){return 'https://github.com/'+s.repo+'/blob/'+s.sha+'/'+s.path.split('/').map(encodeURIComponent).join('/')}
- const space=x=>[5,7,8].includes(x.group)?'life':'work';
+ const space=x=>[5,7,8,16,17,18,19,20].includes(x.group)?'life':'work';
  return {expand,manuals,anime,topics,url,space};
 })();
 if(typeof module!=='undefined')module.exports=Atlas;

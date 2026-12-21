@@ -598,5 +598,59 @@
     "Keep E and all three field names paired with 7, 9 and 12 in order.",
     "检查这行示例数据。表头为 id,field_one,field_two,field_three，内容为 E,7,9,12。",
     "保留 E 和三个列名，数值依次对应 7、9、12。"
+  ],
+  "anthropics/knowledge-work-plugins/capacity-plan": [
+    "A designer has 20 hours, 4 in meetings and two tasks of 9 hours each.",
+    "Report 16 available, 18 planned and a shortfall of 2 hours.",
+    "设计师本周有20小时，会议占4小时，两项任务各需9小时。",
+    "列出可用16小时、计划18小时、缺口2小时。"
+  ],
+  "anthropics/knowledge-work-plugins/contract-review": [
+    "Draft A section 4 says delivery in May. Draft B section 4 says June.",
+    "Quote both versions of section 4 and flag the month change without giving legal advice.",
+    "模拟文本甲第4条写五月交付，乙第4条写六月。",
+    "并列第4条两段原文，标出月份变化，不作法律判断。"
+  ],
+  "anthropics/knowledge-work-plugins/inventory-planner": [
+    "Item A sold 14 units in seven days and 56 in 28 days. Stock is ten.",
+    "Show two units a day for both windows and five days of cover, without placing an order.",
+    "A款七天卖14件，28天卖56件，现存10件。",
+    "两个窗口日均均为2件，库存可供5天，不下单。"
+  ],
+  "anthropics/knowledge-work-plugins/sprint-planning": [
+    "Capacity is eight points. Tasks A, B and C cost 5, 3 and 2 in priority order.",
+    "Select A and B for eight points. Defer C explicitly.",
+    "容量8点，按优先级排列的三项任务分别为5、3、2点。",
+    "前两项刚好8点，明确第三项延期。"
+  ],
+  "anthropics/knowledge-work-plugins/stakeholder-update": [
+    "Four of six screens are ready. Two need copy approval. No date is confirmed.",
+    "Keep the counts, request copy approval and leave the release date open.",
+    "六个页面做好四个，两个等文案审批，发布日期未定。",
+    "保留4和2的数量，写明待批事项，不编发布日期。"
+  ],
+  "anthropics/knowledge-work-plugins/vendor-review": [
+    "A costs 100 per month plus 80 setup. B quotes 1250 a year with setup unspecified.",
+    "Report 1280 for A in year one and flag B’s unknown setup fee before ranking.",
+    "甲每月100元，安装80元，乙每年1250元，安装费未说明。",
+    "甲首年1280元，乙缺安装费，补齐前不作最终排序。"
+  ],
+  "rampstackco/claude-skills/art-direction": [
+    "A vertical library poster for commuters needs a quiet mood and room for a title.",
+    "Both options should preserve title space, stay vertical and differ in light or layout.",
+    "通勤读者的图书馆竖版海报，要求安静，给标题留空间。",
+    "两版均为竖图，留出标题区，光线或布局有可识别差别。"
+  ],
+  "rampstackco/claude-skills/okr-design": [
+    "The goal is quicker support. Median reply time is four hours. Aim for three by June.",
+    "Preserve the median metric, baseline, target and June deadline. Do not invent team size.",
+    "希望客服更快，当前回复时间中位数为4小时，六月目标3小时。",
+    "保留中位数、4小时基线、3小时目标和六月期限，不虚构团队规模。"
+  ],
+  "rampstackco/claude-skills/vendor-evaluation": [
+    "Cost and service weights are 60 and 40 percent. A scores 8 and 6. B scores 7 and 9.",
+    "Show weighted scores 7.2 and 7.8 and preserve both weights.",
+    "成本与服务权重六四开。甲得8分和6分，乙得7分和9分。",
+    "列出权重和加权结果，甲7.2分，乙7.8分。"
   ]
 }
