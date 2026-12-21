@@ -23,7 +23,7 @@
       "input": "Page or component|页面或组件",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Pick three places where the page feels crowded. Suggest specific changes to spacing and type, and show one before-and-after example. Ask first before opening files, contacting services or making changes.|这页哪里显得挤？挑三处说说该怎么调字号和间距，再给个修改前后的例子。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -44,7 +44,7 @@
       "input": "Page or component|页面或组件",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Walk through this page using only the keyboard. Flag any lost focus or unreadable text and tell me how to reproduce each issue. Ask first before opening files, contacting services or making changes.|只用键盘走一遍这页，看看哪里会卡住、哪里看不清。告诉我怎么重现。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -65,7 +65,7 @@
       "input": "API requirements|接口需求",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Sketch a request and a response for the most common use case. What should callers receive if a required field is missing? Ask first before opening files, contacting services or making changes.|拿最常见的操作写一组请求和响应。少填一个必填项时，调用方会看到什么？打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -86,7 +86,7 @@
       "input": "Page and reproduction steps|页面与复现步骤",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Reproduce the issue in Chrome. Note the steps, relevant errors and failed requests. Redact personal details. Ask first before opening files, contacting services or making changes.|在 Chrome 里重现这个问题，记下操作步骤、相关报错和失败的请求，隐去私人信息。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -107,7 +107,7 @@
       "input": "Code diff|代码差异",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Check the proposed changes for regressions. For each likely problem, name the file and suggest a small test. Ask first before opening files, contacting services or making changes.|帮我看看这次改动会不会影响原来的功能。指出相关文件，再给一个能验证问题的小测试。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -128,7 +128,7 @@
       "input": "Process or system outline|流程或系统描述",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Draw the shortest path from request to result. Show who owns each step and what happens when it fails. Ask first before opening files, contacting services or making changes.|画出从收到请求到交付结果的流程，标清每一步谁负责、出错后往哪走。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -149,7 +149,7 @@
       "input": "Draft|原文",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Keep my tone and facts. Cut filler, replace vague claims with specifics from my draft and show me the revised text. Ask first before opening files, contacting services or making changes.|照着我平时说话的语气改一遍。删掉套话，尽量用原文里的具体细节，别添新事实。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -170,7 +170,7 @@
       "input": "Existing copy|已有文案",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Tighten this draft without changing the meaning. Show the revised copy first and flag any claims that need a source. Ask first before opening files, contacting services or making changes.|帮我把这段话写得更短、更清楚。先给改稿，再标出需要补出处的说法。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -191,7 +191,7 @@
       "input": "Product and audience|产品信息与受众",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Give me three headline options and a matching button label for each. Use only benefits the product can demonstrate. Ask first before opening files, contacting services or making changes.|给首页写三个标题，各配一句按钮文案。只写产品现在就能做到的事。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -212,7 +212,7 @@
       "input": "Interviews and feedback|访谈与反馈",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Group these anonymized notes by recurring problem. Give one quote for each and separate guesses from what people said. Ask first before opening files, contacting services or making changes.|把脱敏后的访谈按常见问题归类，每类附一句原话。把你的推测另列出来。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -233,7 +233,7 @@
       "input": "Audience and triggers|受众和触发条件",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Draft a welcome email and one follow-up. Explain who should receive each and when to stop. Leave both as drafts. Ask first before opening files, contacting services or making changes.|写一封欢迎邮件和一封后续提醒，说清楚发给谁、什么时候该停。只写草稿，别发送。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -254,7 +254,7 @@
       "input": "Interaction brief|交互需求",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Which transition would make the next step clearer? Suggest timing and a reduced-motion alternative. Ask first before opening files, contacting services or making changes.|哪一处加过渡能让人看清下一步？给出时长，也说说关掉动效时怎么呈现。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -275,7 +275,7 @@
       "input": "Mobile UI|移动端界面",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Sketch one Expo screen transition, including how it should respond when the user swipes back halfway. Ask first before opening files, contacting services or making changes.|给这个 Expo 页面设计切换动画。用户滑到一半又退回去时，画面怎么接上？打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -296,7 +296,7 @@
       "input": "Web interaction|网页交互",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Review dragging, release and cancellation on touch screens. Flag gestures that interfere with scrolling. Ask first before opening files, contacting services or making changes.|看看手指拖动、松开和中途取消时页面怎么响应，找出容易和滚动冲突的地方。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -317,7 +317,7 @@
       "input": "UI components|界面组件",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Review the empty, loading and error states of this component. Suggest one precise fix for each. Ask first before opening files, contacting services or making changes.|分别看看没数据、加载中和出错时这个组件长什么样，每种情况给一个改法。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -338,7 +338,7 @@
       "input": "Research question|研究问题",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Turn my question into a study plan. Define who to include, what to measure and which result would change the decision. Ask first before opening files, contacting services or making changes.|把这个问题写成一份研究计划。找谁、看什么、什么结果会让我们改变决定？打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -359,7 +359,7 @@
       "input": "Redacted data|脱敏数据",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Summarize the columns, missing entries and unusual values in this sample. Leave the source data unchanged. Ask first before opening files, contacting services or making changes.|帮我看看样本里每列是什么、哪些值缺了、哪些数字反常。保留原始数据。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -380,7 +380,7 @@
       "input": "Document brief|文档素材",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Explain this workflow in plain English, then add a Mermaid diagram using the same step names. Ask first before opening files, contacting services or making changes.|用容易懂的话讲清这段流程，再画一张 Mermaid 图。图里和正文的步骤名称要一致。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -401,7 +401,7 @@
       "input": "Market scope and sources|市场定义与来源",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Compare the market estimates in my sources. List dates, units and assumptions, and explain where the figures diverge. Ask first before opening files, contacting services or making changes.|把资料里的市场规模估算放在一起比。列出年份、单位和假设，解释几个数字为什么对不上。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -422,7 +422,7 @@
       "input": "Diff or PR|变更或 PR",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Show which files and model would be involved before starting the review. Report likely regressions with a way to check each one. Ask first before opening files, contacting services or making changes.|先告诉我会检查哪些文件、用哪个模型。评审时列出可能受影响的功能和验证办法。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -443,7 +443,7 @@
       "input": "Diff or PR|变更或 PR",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Outline the review scope, then flag risky changes in the selected diff. Cite the lines behind each finding. Ask first before opening files, contacting services or making changes.|先划清这次评审的范围，再看选中的改动。每个问题都标上对应行号。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -464,7 +464,7 @@
       "input": "Contact export|联系人导出表",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Draft a migration checklist for Nitrosend. Show how to verify that unsubscribed contacts stay excluded. Do not import anything. Ask first before opening files, contacting services or making changes.|写份迁移到 Nitrosend 的清单。怎么确认已退订的人不会再收到邮件？先别导入数据。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -485,7 +485,7 @@
       "input": "Store data|店铺数据",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Using sample orders, propose two audience segments. Explain who must be left out because of consent settings. Send nothing. Ask first before opening files, contacting services or making changes.|用示例订单分出两组顾客，写清哪些人没同意收邮件、需要排除。不要发送。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -506,7 +506,7 @@
       "input": "System inventory|系统清单",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Choose three alerts that would change what the team does. Name an owner and a first check for each. Ask first before opening files, contacting services or making changes.|挑三个收到后确实需要处理的告警。每个告警由谁跟进、先查什么？打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -527,7 +527,7 @@
       "input": "Site files|网站文件",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Check the preview title, image and icon for this page. Flag broken paths and suggest corrected tags. Ask first before opening files, contacting services or making changes.|看看这页分享出去的标题、配图和图标是否正常。找出失效路径，给出改好的标签。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -548,7 +548,7 @@
       "input": "App routes|应用路由",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Map this page to App Router files. Show what loads on the server and what visitors see while waiting. Ask first before opening files, contacting services or making changes.|把页面对应到 App Router 文件，说明哪些数据在服务端加载、等待时访客看到什么。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -569,7 +569,7 @@
       "input": "React project|React 项目",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Plan a staged React upgrade. Start with the most likely compatibility issue and give a rollback point for each step. Ask first before opening files, contacting services or making changes.|把 React 升级拆成几步。从最可能不兼容的地方说起，每一步都留个能退回去的版本。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -590,7 +590,7 @@
       "input": "Mobile requirements|移动应用需求",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Map the main screens and describe what happens if the connection drops halfway through an edit. Ask first before opening files, contacting services or making changes.|画出几个主要页面之间怎么跳转。用户编辑到一半断网了，内容怎么保存，恢复后怎么同步？打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -611,7 +611,7 @@
       "input": "State requirements|状态流转需求",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Classify these values as local UI state, shared state or server data. Explain where to keep each one. Ask first before opening files, contacting services or making changes.|把这些数据分成页面自己用的、多个组件共用的和服务器返回的，分别说说放在哪里合适。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -632,7 +632,7 @@
       "input": "Markdown file|Markdown 文档",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Make a Word copy of this Markdown. Check that headings and Mermaid diagrams survive the export. Keep the original. Ask first before opening files, contacting services or making changes.|把这份 Markdown 另存为 Word，看看标题层级和 Mermaid 图有没有丢。保留原稿。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -653,7 +653,7 @@
       "input": "Component details|组件信息",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Document the public methods, inputs and outputs of this component. Include a short example and one error case. Ask first before opening files, contacting services or making changes.|整理这个组件对外提供的方法、参数和返回值，附一个调用示例和一种常见报错。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -674,7 +674,7 @@
       "input": "Design brief|界面需求",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Sketch the main screen and one empty state for Penpot. Tell me what would change before editing the project. Ask first before opening files, contacting services or making changes.|先画出 Penpot 主页面和没有数据时的样子。修改项目之前，告诉我准备动哪些地方。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -695,7 +695,7 @@
       "input": "Data access layer|数据访问层",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Plan .NET integration tests for the Oracle to PostgreSQL move. Include examples for dates, decimals and nulls. Ask first before opening files, contacting services or making changes.|设计一组从 Oracle 迁到 PostgreSQL 的 .NET 集成测试。日期、小数和空值各举一个例子。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -716,7 +716,7 @@
       "input": "System requirements|系统需求",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Draft the steps from an Exa query to a cited answer. Explain how to handle duplicate or conflicting sources. Ask first before opening files, contacting services or making changes.|从向 Exa 提问到给出带出处的回答，列出每一步。来源重复或互相矛盾时怎么处理？打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -737,7 +737,7 @@
       "input": "Cash flow assumptions|现金流假设",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Lay out an Excel template using fictional numbers. Separate assumptions from calculations and flag formulas to review. Ask first before opening files, contacting services or making changes.|用虚构数字搭一份 Excel 示例，假设和计算分开放，把需要人工核对的公式标出来。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -758,7 +758,7 @@
       "input": "Model assumptions|模型假设",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Sketch the workbook tabs with sample inputs. Trace one change in the assumptions through to the output. Ask first before opening files, contacting services or making changes.|用模拟数据列出工作簿需要哪些表。改动一个假设，带我看它怎么影响结果。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -779,7 +779,7 @@
       "input": "Budget and actuals|预算和实际金额",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Compare the sample budget with actuals by line. Highlight the three largest differences and reconcile the total. Ask first before opening files, contacting services or making changes.|把样例里的预算和实际支出逐项对照，找出差得最多的三项，再核一遍总数。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -800,7 +800,7 @@
       "input": "Project code|项目代码",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Compare this project with its CloudBase setup instructions. Point to files that need attention before deployment. Ask first before opening files, contacting services or making changes.|按 CloudBase 的配置说明检查这个项目，列出部署前要复核的文件。先别部署。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -821,7 +821,7 @@
       "input": "Page requirements|页面需求",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Lay out the first screen for a small phone. Make the main action obvious and explain what can move below the fold. Ask first before opening files, contacting services or making changes.|按小屏手机排一下首页。用户最常做的操作放哪里？哪些内容可以往下挪？打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -842,7 +842,7 @@
       "input": "Site or keywords|网站或关键词",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Review this page for one target query. Check the title, canonical URL and crawlability, then prioritize the fixes. Ask first before opening files, contacting services or making changes.|围绕这个搜索词，检查网页标题、规范网址和抓取条件。按影响大小列出先改哪几处。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -863,7 +863,7 @@
       "input": "Review comments|评审意见",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Check each review comment against the code. Mark which ones hold up and give a reason for each. Ask first before opening files, contacting services or making changes.|对着代码逐条看评审意见，哪些确实有问题、哪些还缺证据？每条说清理由。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -884,7 +884,7 @@
       "input": "Architecture context|架构背景",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Write a short decision record. Include the problem, options, trade-offs and a reason to revisit the choice. Ask first before opening files, contacting services or making changes.|把这次技术选择记下来。要解决什么、考虑过哪些办法、各有什么代价、什么时候值得重看？打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -905,7 +905,7 @@
       "input": "Changeset|代码变更",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Prepare a reviewer brief with the change, relevant files, tests already run and questions still open. Ask first before opening files, contacting services or making changes.|给下一位评审写份简短说明。改了什么、该看哪些文件、测过什么、还拿不准什么？打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     },
     {
@@ -926,7 +926,7 @@
       "input": "English draft|英文原稿",
       "needs": "See upstream setup and permissions.|依赖与权限以原项目为准。",
       "limit": "Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。",
-      "prompt": "Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。",
+      "prompt": "Rewrite this in plain English. Keep all commands, parameter names and technical caveats intact. Ask first before opening files, contacting services or making changes.|把这段英文改得简洁易懂。命令、参数名和使用限制都要保留。打开文件、调用外部服务或动手修改前，请先问我。",
       "checked": "2026-12-21"
     }
   ],

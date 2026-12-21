@@ -1,0 +1,3005 @@
+{
+  "version": "po-verdict-v1",
+  "runs": [
+    {
+      "version": "po-verdict-v1",
+      "model": "Qwen2.5-0.5B-Instruct",
+      "sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+      "runtime": "llama.cpp",
+      "runner": "b13566",
+      "device": "Vulkan1",
+      "hardware": "RTX 3050 Laptop 4 GB",
+      "startedAt": "2026-12-21T13:02:06.890Z",
+      "completedAt": "2026-12-21T13:02:19.860Z",
+      "seed": 42,
+      "temperature": 0,
+      "constrained": true,
+      "stats": {
+        "direct": {
+          "correct": 24,
+          "total": 48,
+          "yes": 20,
+          "invalid": 0,
+          "pairs": 3,
+          "pairTotal": 24,
+          "p50ms": 89.9,
+          "p95ms": 113.5,
+          "inputTokens": 26758
+        },
+        "assisted": {
+          "correct": 37,
+          "total": 48,
+          "yes": 13,
+          "invalid": 0,
+          "pairs": 13,
+          "pairTotal": 24,
+          "p50ms": 37.2,
+          "p95ms": 62.4,
+          "inputTokens": 4838
+        }
+      },
+      "rows": [
+        {
+          "id": "T01-01-0",
+          "scenario": 0,
+          "mode": "assisted",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 62.4,
+          "tokens": 93
+        },
+        {
+          "id": "T01-01-0",
+          "scenario": 0,
+          "mode": "direct",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 154.8,
+          "tokens": 519
+        },
+        {
+          "id": "T01-01-1",
+          "scenario": 0,
+          "mode": "direct",
+          "claim": "The quantity changed on line 010.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 103.3,
+          "tokens": 517
+        },
+        {
+          "id": "T01-01-1",
+          "scenario": 0,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 57.5,
+          "tokens": 91
+        },
+        {
+          "id": "T01-02-0",
+          "scenario": 0,
+          "mode": "assisted",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 33.3,
+          "tokens": 93
+        },
+        {
+          "id": "T01-02-0",
+          "scenario": 0,
+          "mode": "direct",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 108.7,
+          "tokens": 592
+        },
+        {
+          "id": "T01-02-1",
+          "scenario": 0,
+          "mode": "direct",
+          "claim": "The quantity changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 107.7,
+          "tokens": 590
+        },
+        {
+          "id": "T01-02-1",
+          "scenario": 0,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 35.7,
+          "tokens": 91
+        },
+        {
+          "id": "T02-01-0",
+          "scenario": 1,
+          "mode": "direct",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 105,
+          "tokens": 525
+        },
+        {
+          "id": "T02-01-0",
+          "scenario": 1,
+          "mode": "assisted",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 37.5,
+          "tokens": 93
+        },
+        {
+          "id": "T02-01-1",
+          "scenario": 1,
+          "mode": "assisted",
+          "claim": "The unit price changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 52.9,
+          "tokens": 92
+        },
+        {
+          "id": "T02-01-1",
+          "scenario": 1,
+          "mode": "direct",
+          "claim": "The unit price changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 99.7,
+          "tokens": 524
+        },
+        {
+          "id": "T02-02-0",
+          "scenario": 1,
+          "mode": "direct",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 109.6,
+          "tokens": 598
+        },
+        {
+          "id": "T02-02-0",
+          "scenario": 1,
+          "mode": "assisted",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 36.4,
+          "tokens": 93
+        },
+        {
+          "id": "T02-02-1",
+          "scenario": 1,
+          "mode": "assisted",
+          "claim": "The unit price changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 32.2,
+          "tokens": 92
+        },
+        {
+          "id": "T02-02-1",
+          "scenario": 1,
+          "mode": "direct",
+          "claim": "The unit price changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 110.3,
+          "tokens": 597
+        },
+        {
+          "id": "T03-01-0",
+          "scenario": 2,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 60.4,
+          "tokens": 110
+        },
+        {
+          "id": "T03-01-0",
+          "scenario": 2,
+          "mode": "direct",
+          "claim": "The quantity changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 74.4,
+          "tokens": 517
+        },
+        {
+          "id": "T03-01-1",
+          "scenario": 2,
+          "mode": "direct",
+          "claim": "The quantity changed on line 040.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 73.5,
+          "tokens": 517
+        },
+        {
+          "id": "T03-01-1",
+          "scenario": 2,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 040.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 38,
+          "tokens": 110
+        },
+        {
+          "id": "T03-02-0",
+          "scenario": 2,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 040.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 33.2,
+          "tokens": 110
+        },
+        {
+          "id": "T03-02-0",
+          "scenario": 2,
+          "mode": "direct",
+          "claim": "The quantity changed on line 040.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 90,
+          "tokens": 590
+        },
+        {
+          "id": "T03-02-1",
+          "scenario": 2,
+          "mode": "direct",
+          "claim": "The quantity changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 86.1,
+          "tokens": 590
+        },
+        {
+          "id": "T03-02-1",
+          "scenario": 2,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 39.8,
+          "tokens": 110
+        },
+        {
+          "id": "T04-01-0",
+          "scenario": 3,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 97.4,
+          "tokens": 518
+        },
+        {
+          "id": "T04-01-0",
+          "scenario": 3,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 61.7,
+          "tokens": 99
+        },
+        {
+          "id": "T04-01-1",
+          "scenario": 3,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 33.9,
+          "tokens": 99
+        },
+        {
+          "id": "T04-01-1",
+          "scenario": 3,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 74.6,
+          "tokens": 518
+        },
+        {
+          "id": "T04-02-0",
+          "scenario": 3,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 113.5,
+          "tokens": 591
+        },
+        {
+          "id": "T04-02-0",
+          "scenario": 3,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 38.4,
+          "tokens": 99
+        },
+        {
+          "id": "T04-02-1",
+          "scenario": 3,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 32.9,
+          "tokens": 99
+        },
+        {
+          "id": "T04-02-1",
+          "scenario": 3,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 90.7,
+          "tokens": 591
+        },
+        {
+          "id": "T05-01-0",
+          "scenario": 4,
+          "mode": "assisted",
+          "claim": "Line 020 is missing from the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 61.1,
+          "tokens": 98
+        },
+        {
+          "id": "T05-01-0",
+          "scenario": 4,
+          "mode": "direct",
+          "claim": "Line 020 is missing from the reply.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 88.2,
+          "tokens": 479
+        },
+        {
+          "id": "T05-01-1",
+          "scenario": 4,
+          "mode": "direct",
+          "claim": "Line 030 is missing from the reply.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 64.3,
+          "tokens": 479
+        },
+        {
+          "id": "T05-01-1",
+          "scenario": 4,
+          "mode": "assisted",
+          "claim": "Line 030 is missing from the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 37.5,
+          "tokens": 98
+        },
+        {
+          "id": "T05-02-0",
+          "scenario": 4,
+          "mode": "assisted",
+          "claim": "Line 030 is missing from the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 33.1,
+          "tokens": 98
+        },
+        {
+          "id": "T05-02-0",
+          "scenario": 4,
+          "mode": "direct",
+          "claim": "Line 030 is missing from the reply.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 97.3,
+          "tokens": 552
+        },
+        {
+          "id": "T05-02-1",
+          "scenario": 4,
+          "mode": "direct",
+          "claim": "Line 020 is missing from the reply.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 76.4,
+          "tokens": 552
+        },
+        {
+          "id": "T05-02-1",
+          "scenario": 4,
+          "mode": "assisted",
+          "claim": "Line 020 is missing from the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 38.2,
+          "tokens": 98
+        },
+        {
+          "id": "T06-01-0",
+          "scenario": 5,
+          "mode": "direct",
+          "claim": "Line 099 was added in the reply.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 79.7,
+          "tokens": 552
+        },
+        {
+          "id": "T06-01-0",
+          "scenario": 5,
+          "mode": "assisted",
+          "claim": "Line 099 was added in the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 36.8,
+          "tokens": 98
+        },
+        {
+          "id": "T06-01-1",
+          "scenario": 5,
+          "mode": "assisted",
+          "claim": "Line 010 was added in the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 33.2,
+          "tokens": 98
+        },
+        {
+          "id": "T06-01-1",
+          "scenario": 5,
+          "mode": "direct",
+          "claim": "Line 010 was added in the reply.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 80.8,
+          "tokens": 552
+        },
+        {
+          "id": "T06-02-0",
+          "scenario": 5,
+          "mode": "direct",
+          "claim": "Line 010 was added in the reply.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 111.9,
+          "tokens": 625
+        },
+        {
+          "id": "T06-02-0",
+          "scenario": 5,
+          "mode": "assisted",
+          "claim": "Line 010 was added in the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 37.9,
+          "tokens": 98
+        },
+        {
+          "id": "T06-02-1",
+          "scenario": 5,
+          "mode": "assisted",
+          "claim": "Line 099 was added in the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 33.6,
+          "tokens": 98
+        },
+        {
+          "id": "T06-02-1",
+          "scenario": 5,
+          "mode": "direct",
+          "claim": "Line 099 was added in the reply.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 87.6,
+          "tokens": 625
+        },
+        {
+          "id": "T07-01-0",
+          "scenario": 6,
+          "mode": "assisted",
+          "claim": "The unit of measure changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 36.6,
+          "tokens": 99
+        },
+        {
+          "id": "T07-01-0",
+          "scenario": 6,
+          "mode": "direct",
+          "claim": "The unit of measure changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 74,
+          "tokens": 519
+        },
+        {
+          "id": "T07-01-1",
+          "scenario": 6,
+          "mode": "direct",
+          "claim": "The unit of measure changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 73.1,
+          "tokens": 519
+        },
+        {
+          "id": "T07-01-1",
+          "scenario": 6,
+          "mode": "assisted",
+          "claim": "The unit of measure changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 38.1,
+          "tokens": 99
+        },
+        {
+          "id": "T07-02-0",
+          "scenario": 6,
+          "mode": "assisted",
+          "claim": "The unit of measure changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 32.8,
+          "tokens": 99
+        },
+        {
+          "id": "T07-02-0",
+          "scenario": 6,
+          "mode": "direct",
+          "claim": "The unit of measure changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 89.9,
+          "tokens": 592
+        },
+        {
+          "id": "T07-02-1",
+          "scenario": 6,
+          "mode": "direct",
+          "claim": "The unit of measure changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 86.4,
+          "tokens": 592
+        },
+        {
+          "id": "T07-02-1",
+          "scenario": 6,
+          "mode": "assisted",
+          "claim": "The unit of measure changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 35.8,
+          "tokens": 99
+        },
+        {
+          "id": "T08-01-0",
+          "scenario": 7,
+          "mode": "direct",
+          "claim": "The currency changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 75.9,
+          "tokens": 517
+        },
+        {
+          "id": "T08-01-0",
+          "scenario": 7,
+          "mode": "assisted",
+          "claim": "The currency changed on line 020.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 61.4,
+          "tokens": 97
+        },
+        {
+          "id": "T08-01-1",
+          "scenario": 7,
+          "mode": "assisted",
+          "claim": "The currency changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 33.2,
+          "tokens": 97
+        },
+        {
+          "id": "T08-01-1",
+          "scenario": 7,
+          "mode": "direct",
+          "claim": "The currency changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 75.7,
+          "tokens": 517
+        },
+        {
+          "id": "T08-02-0",
+          "scenario": 7,
+          "mode": "direct",
+          "claim": "The currency changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 93.4,
+          "tokens": 590
+        },
+        {
+          "id": "T08-02-0",
+          "scenario": 7,
+          "mode": "assisted",
+          "claim": "The currency changed on line 030.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 37.1,
+          "tokens": 97
+        },
+        {
+          "id": "T08-02-1",
+          "scenario": 7,
+          "mode": "assisted",
+          "claim": "The currency changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 33.4,
+          "tokens": 97
+        },
+        {
+          "id": "T08-02-1",
+          "scenario": 7,
+          "mode": "direct",
+          "claim": "The currency changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 88.1,
+          "tokens": 590
+        },
+        {
+          "id": "T09-01-0",
+          "scenario": 8,
+          "mode": "assisted",
+          "claim": "The SKU changed on line 020.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 38.3,
+          "tokens": 97
+        },
+        {
+          "id": "T09-01-0",
+          "scenario": 8,
+          "mode": "direct",
+          "claim": "The SKU changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 370,
+          "tokens": 515
+        },
+        {
+          "id": "T09-01-1",
+          "scenario": 8,
+          "mode": "direct",
+          "claim": "The SKU changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 72.3,
+          "tokens": 515
+        },
+        {
+          "id": "T09-01-1",
+          "scenario": 8,
+          "mode": "assisted",
+          "claim": "The SKU changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 36.8,
+          "tokens": 97
+        },
+        {
+          "id": "T09-02-0",
+          "scenario": 8,
+          "mode": "assisted",
+          "claim": "The SKU changed on line 030.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 34.2,
+          "tokens": 97
+        },
+        {
+          "id": "T09-02-0",
+          "scenario": 8,
+          "mode": "direct",
+          "claim": "The SKU changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 110.9,
+          "tokens": 588
+        },
+        {
+          "id": "T09-02-1",
+          "scenario": 8,
+          "mode": "direct",
+          "claim": "The SKU changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 87.2,
+          "tokens": 588
+        },
+        {
+          "id": "T09-02-1",
+          "scenario": 8,
+          "mode": "assisted",
+          "claim": "The SKU changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 37.6,
+          "tokens": 97
+        },
+        {
+          "id": "T10-01-0",
+          "scenario": 9,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 76.6,
+          "tokens": 518
+        },
+        {
+          "id": "T10-01-0",
+          "scenario": 9,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 57.5,
+          "tokens": 101
+        },
+        {
+          "id": "T10-01-1",
+          "scenario": 9,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 32.8,
+          "tokens": 101
+        },
+        {
+          "id": "T10-01-1",
+          "scenario": 9,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 76.6,
+          "tokens": 518
+        },
+        {
+          "id": "T10-02-0",
+          "scenario": 9,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 90.4,
+          "tokens": 591
+        },
+        {
+          "id": "T10-02-0",
+          "scenario": 9,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 38,
+          "tokens": 101
+        },
+        {
+          "id": "T10-02-1",
+          "scenario": 9,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 33.7,
+          "tokens": 101
+        },
+        {
+          "id": "T10-02-1",
+          "scenario": 9,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 88.4,
+          "tokens": 591
+        },
+        {
+          "id": "T11-01-0",
+          "scenario": 10,
+          "mode": "assisted",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 62.7,
+          "tokens": 115
+        },
+        {
+          "id": "T11-01-0",
+          "scenario": 10,
+          "mode": "direct",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 101.3,
+          "tokens": 557
+        },
+        {
+          "id": "T11-01-1",
+          "scenario": 10,
+          "mode": "direct",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 97,
+          "tokens": 556
+        },
+        {
+          "id": "T11-01-1",
+          "scenario": 10,
+          "mode": "assisted",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 64.9,
+          "tokens": 114
+        },
+        {
+          "id": "T11-02-0",
+          "scenario": 10,
+          "mode": "assisted",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 34.6,
+          "tokens": 115
+        },
+        {
+          "id": "T11-02-0",
+          "scenario": 10,
+          "mode": "direct",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 109.2,
+          "tokens": 630
+        },
+        {
+          "id": "T11-02-1",
+          "scenario": 10,
+          "mode": "direct",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 111.4,
+          "tokens": 629
+        },
+        {
+          "id": "T11-02-1",
+          "scenario": 10,
+          "mode": "assisted",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 38.9,
+          "tokens": 114
+        },
+        {
+          "id": "T12-01-0",
+          "scenario": 11,
+          "mode": "direct",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 76.8,
+          "tokens": 518
+        },
+        {
+          "id": "T12-01-0",
+          "scenario": 11,
+          "mode": "assisted",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 57.5,
+          "tokens": 112
+        },
+        {
+          "id": "T12-01-1",
+          "scenario": 11,
+          "mode": "assisted",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 55.4,
+          "tokens": 111
+        },
+        {
+          "id": "T12-01-1",
+          "scenario": 11,
+          "mode": "direct",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 75.3,
+          "tokens": 517
+        },
+        {
+          "id": "T12-02-0",
+          "scenario": 11,
+          "mode": "direct",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 90.6,
+          "tokens": 591
+        },
+        {
+          "id": "T12-02-0",
+          "scenario": 11,
+          "mode": "assisted",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 37.2,
+          "tokens": 112
+        },
+        {
+          "id": "T12-02-1",
+          "scenario": 11,
+          "mode": "assisted",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 34,
+          "tokens": 111
+        },
+        {
+          "id": "T12-02-1",
+          "scenario": 11,
+          "mode": "direct",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 91.1,
+          "tokens": 590
+        }
+      ]
+    },
+    {
+      "version": "po-verdict-v1",
+      "model": "SmolLM2-360M-Instruct",
+      "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+      "runtime": "llama.cpp",
+      "runner": "b13566",
+      "device": "Vulkan1",
+      "hardware": "RTX 3050 Laptop 4 GB",
+      "startedAt": "2026-12-21T13:02:20.099Z",
+      "completedAt": "2026-12-21T13:02:28.859Z",
+      "seed": 42,
+      "temperature": 0,
+      "constrained": true,
+      "stats": {
+        "direct": {
+          "correct": 23,
+          "total": 48,
+          "yes": 7,
+          "invalid": 0,
+          "pairs": 3,
+          "pairTotal": 24,
+          "p50ms": 82.4,
+          "p95ms": 93.7,
+          "inputTokens": 29682
+        },
+        "assisted": {
+          "correct": 22,
+          "total": 48,
+          "yes": 14,
+          "invalid": 0,
+          "pairs": 2,
+          "pairTotal": 24,
+          "p50ms": 37.5,
+          "p95ms": 46.4,
+          "inputTokens": 5274
+        }
+      },
+      "rows": [
+        {
+          "id": "T01-01-0",
+          "scenario": 0,
+          "mode": "assisted",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 41.5,
+          "tokens": 100
+        },
+        {
+          "id": "T01-01-0",
+          "scenario": 0,
+          "mode": "direct",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 102,
+          "tokens": 582
+        },
+        {
+          "id": "T01-01-1",
+          "scenario": 0,
+          "mode": "direct",
+          "claim": "The quantity changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 84.2,
+          "tokens": 580
+        },
+        {
+          "id": "T01-01-1",
+          "scenario": 0,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 010.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 46.4,
+          "tokens": 98
+        },
+        {
+          "id": "T01-02-0",
+          "scenario": 0,
+          "mode": "assisted",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 30.7,
+          "tokens": 100
+        },
+        {
+          "id": "T01-02-0",
+          "scenario": 0,
+          "mode": "direct",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 79.4,
+          "tokens": 650
+        },
+        {
+          "id": "T01-02-1",
+          "scenario": 0,
+          "mode": "direct",
+          "claim": "The quantity changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 79.7,
+          "tokens": 648
+        },
+        {
+          "id": "T01-02-1",
+          "scenario": 0,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 010.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 37.4,
+          "tokens": 98
+        },
+        {
+          "id": "T02-01-0",
+          "scenario": 1,
+          "mode": "direct",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 84.6,
+          "tokens": 588
+        },
+        {
+          "id": "T02-01-0",
+          "scenario": 1,
+          "mode": "assisted",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 36.2,
+          "tokens": 100
+        },
+        {
+          "id": "T02-01-1",
+          "scenario": 1,
+          "mode": "assisted",
+          "claim": "The unit price changed on line 010.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 31.9,
+          "tokens": 99
+        },
+        {
+          "id": "T02-01-1",
+          "scenario": 1,
+          "mode": "direct",
+          "claim": "The unit price changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 82.4,
+          "tokens": 587
+        },
+        {
+          "id": "T02-02-0",
+          "scenario": 1,
+          "mode": "direct",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 95.4,
+          "tokens": 656
+        },
+        {
+          "id": "T02-02-0",
+          "scenario": 1,
+          "mode": "assisted",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 39.8,
+          "tokens": 100
+        },
+        {
+          "id": "T02-02-1",
+          "scenario": 1,
+          "mode": "assisted",
+          "claim": "The unit price changed on line 010.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 26.4,
+          "tokens": 99
+        },
+        {
+          "id": "T02-02-1",
+          "scenario": 1,
+          "mode": "direct",
+          "claim": "The unit price changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 87.9,
+          "tokens": 655
+        },
+        {
+          "id": "T03-01-0",
+          "scenario": 2,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 41.7,
+          "tokens": 120
+        },
+        {
+          "id": "T03-01-0",
+          "scenario": 2,
+          "mode": "direct",
+          "claim": "The quantity changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 76.6,
+          "tokens": 580
+        },
+        {
+          "id": "T03-01-1",
+          "scenario": 2,
+          "mode": "direct",
+          "claim": "The quantity changed on line 040.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 69.6,
+          "tokens": 580
+        },
+        {
+          "id": "T03-01-1",
+          "scenario": 2,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 040.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 37.9,
+          "tokens": 120
+        },
+        {
+          "id": "T03-02-0",
+          "scenario": 2,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 040.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 29.3,
+          "tokens": 120
+        },
+        {
+          "id": "T03-02-0",
+          "scenario": 2,
+          "mode": "direct",
+          "claim": "The quantity changed on line 040.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 82.4,
+          "tokens": 648
+        },
+        {
+          "id": "T03-02-1",
+          "scenario": 2,
+          "mode": "direct",
+          "claim": "The quantity changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 74.5,
+          "tokens": 648
+        },
+        {
+          "id": "T03-02-1",
+          "scenario": 2,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 38.5,
+          "tokens": 120
+        },
+        {
+          "id": "T04-01-0",
+          "scenario": 3,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 83,
+          "tokens": 581
+        },
+        {
+          "id": "T04-01-0",
+          "scenario": 3,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 43.2,
+          "tokens": 106
+        },
+        {
+          "id": "T04-01-1",
+          "scenario": 3,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 27.5,
+          "tokens": 106
+        },
+        {
+          "id": "T04-01-1",
+          "scenario": 3,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 78.4,
+          "tokens": 581
+        },
+        {
+          "id": "T04-02-0",
+          "scenario": 3,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 93.7,
+          "tokens": 649
+        },
+        {
+          "id": "T04-02-0",
+          "scenario": 3,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 40,
+          "tokens": 106
+        },
+        {
+          "id": "T04-02-1",
+          "scenario": 3,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 26.8,
+          "tokens": 106
+        },
+        {
+          "id": "T04-02-1",
+          "scenario": 3,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 81.9,
+          "tokens": 649
+        },
+        {
+          "id": "T05-01-0",
+          "scenario": 4,
+          "mode": "assisted",
+          "claim": "Line 020 is missing from the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 41.6,
+          "tokens": 104
+        },
+        {
+          "id": "T05-01-0",
+          "scenario": 4,
+          "mode": "direct",
+          "claim": "Line 020 is missing from the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 89.9,
+          "tokens": 539
+        },
+        {
+          "id": "T05-01-1",
+          "scenario": 4,
+          "mode": "direct",
+          "claim": "Line 030 is missing from the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 64.2,
+          "tokens": 539
+        },
+        {
+          "id": "T05-01-1",
+          "scenario": 4,
+          "mode": "assisted",
+          "claim": "Line 030 is missing from the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 35.1,
+          "tokens": 104
+        },
+        {
+          "id": "T05-02-0",
+          "scenario": 4,
+          "mode": "assisted",
+          "claim": "Line 030 is missing from the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 27,
+          "tokens": 104
+        },
+        {
+          "id": "T05-02-0",
+          "scenario": 4,
+          "mode": "direct",
+          "claim": "Line 030 is missing from the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 85.8,
+          "tokens": 607
+        },
+        {
+          "id": "T05-02-1",
+          "scenario": 4,
+          "mode": "direct",
+          "claim": "Line 020 is missing from the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 71.1,
+          "tokens": 607
+        },
+        {
+          "id": "T05-02-1",
+          "scenario": 4,
+          "mode": "assisted",
+          "claim": "Line 020 is missing from the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 37.5,
+          "tokens": 104
+        },
+        {
+          "id": "T06-01-0",
+          "scenario": 5,
+          "mode": "direct",
+          "claim": "Line 099 was added in the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 83.8,
+          "tokens": 617
+        },
+        {
+          "id": "T06-01-0",
+          "scenario": 5,
+          "mode": "assisted",
+          "claim": "Line 099 was added in the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 36.8,
+          "tokens": 104
+        },
+        {
+          "id": "T06-01-1",
+          "scenario": 5,
+          "mode": "assisted",
+          "claim": "Line 010 was added in the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 27,
+          "tokens": 104
+        },
+        {
+          "id": "T06-01-1",
+          "scenario": 5,
+          "mode": "direct",
+          "claim": "Line 010 was added in the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 80.1,
+          "tokens": 617
+        },
+        {
+          "id": "T06-02-0",
+          "scenario": 5,
+          "mode": "direct",
+          "claim": "Line 010 was added in the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 91.7,
+          "tokens": 685
+        },
+        {
+          "id": "T06-02-0",
+          "scenario": 5,
+          "mode": "assisted",
+          "claim": "Line 010 was added in the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 41.6,
+          "tokens": 104
+        },
+        {
+          "id": "T06-02-1",
+          "scenario": 5,
+          "mode": "assisted",
+          "claim": "Line 099 was added in the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 27.4,
+          "tokens": 104
+        },
+        {
+          "id": "T06-02-1",
+          "scenario": 5,
+          "mode": "direct",
+          "claim": "Line 099 was added in the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 85.2,
+          "tokens": 685
+        },
+        {
+          "id": "T07-01-0",
+          "scenario": 6,
+          "mode": "assisted",
+          "claim": "The unit of measure changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 40,
+          "tokens": 105
+        },
+        {
+          "id": "T07-01-0",
+          "scenario": 6,
+          "mode": "direct",
+          "claim": "The unit of measure changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 78,
+          "tokens": 583
+        },
+        {
+          "id": "T07-01-1",
+          "scenario": 6,
+          "mode": "direct",
+          "claim": "The unit of measure changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 69.9,
+          "tokens": 583
+        },
+        {
+          "id": "T07-01-1",
+          "scenario": 6,
+          "mode": "assisted",
+          "claim": "The unit of measure changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 37.4,
+          "tokens": 105
+        },
+        {
+          "id": "T07-02-0",
+          "scenario": 6,
+          "mode": "assisted",
+          "claim": "The unit of measure changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 27.1,
+          "tokens": 105
+        },
+        {
+          "id": "T07-02-0",
+          "scenario": 6,
+          "mode": "direct",
+          "claim": "The unit of measure changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 87.9,
+          "tokens": 651
+        },
+        {
+          "id": "T07-02-1",
+          "scenario": 6,
+          "mode": "direct",
+          "claim": "The unit of measure changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 76,
+          "tokens": 651
+        },
+        {
+          "id": "T07-02-1",
+          "scenario": 6,
+          "mode": "assisted",
+          "claim": "The unit of measure changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 38.2,
+          "tokens": 105
+        },
+        {
+          "id": "T08-01-0",
+          "scenario": 7,
+          "mode": "direct",
+          "claim": "The currency changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 77,
+          "tokens": 581
+        },
+        {
+          "id": "T08-01-0",
+          "scenario": 7,
+          "mode": "assisted",
+          "claim": "The currency changed on line 020.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 42.4,
+          "tokens": 103
+        },
+        {
+          "id": "T08-01-1",
+          "scenario": 7,
+          "mode": "assisted",
+          "claim": "The currency changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 26.4,
+          "tokens": 103
+        },
+        {
+          "id": "T08-01-1",
+          "scenario": 7,
+          "mode": "direct",
+          "claim": "The currency changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 77.6,
+          "tokens": 581
+        },
+        {
+          "id": "T08-02-0",
+          "scenario": 7,
+          "mode": "direct",
+          "claim": "The currency changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 90.6,
+          "tokens": 649
+        },
+        {
+          "id": "T08-02-0",
+          "scenario": 7,
+          "mode": "assisted",
+          "claim": "The currency changed on line 030.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 38.9,
+          "tokens": 103
+        },
+        {
+          "id": "T08-02-1",
+          "scenario": 7,
+          "mode": "assisted",
+          "claim": "The currency changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 26.6,
+          "tokens": 103
+        },
+        {
+          "id": "T08-02-1",
+          "scenario": 7,
+          "mode": "direct",
+          "claim": "The currency changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 81,
+          "tokens": 649
+        },
+        {
+          "id": "T09-01-0",
+          "scenario": 8,
+          "mode": "assisted",
+          "claim": "The SKU changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 40.5,
+          "tokens": 105
+        },
+        {
+          "id": "T09-01-0",
+          "scenario": 8,
+          "mode": "direct",
+          "claim": "The SKU changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 82.6,
+          "tokens": 579
+        },
+        {
+          "id": "T09-01-1",
+          "scenario": 8,
+          "mode": "direct",
+          "claim": "The SKU changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 71.3,
+          "tokens": 579
+        },
+        {
+          "id": "T09-01-1",
+          "scenario": 8,
+          "mode": "assisted",
+          "claim": "The SKU changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 36.9,
+          "tokens": 105
+        },
+        {
+          "id": "T09-02-0",
+          "scenario": 8,
+          "mode": "assisted",
+          "claim": "The SKU changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 27.5,
+          "tokens": 105
+        },
+        {
+          "id": "T09-02-0",
+          "scenario": 8,
+          "mode": "direct",
+          "claim": "The SKU changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 88.2,
+          "tokens": 647
+        },
+        {
+          "id": "T09-02-1",
+          "scenario": 8,
+          "mode": "direct",
+          "claim": "The SKU changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 76.3,
+          "tokens": 647
+        },
+        {
+          "id": "T09-02-1",
+          "scenario": 8,
+          "mode": "assisted",
+          "claim": "The SKU changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 37.6,
+          "tokens": 105
+        },
+        {
+          "id": "T10-01-0",
+          "scenario": 9,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 76.2,
+          "tokens": 581
+        },
+        {
+          "id": "T10-01-0",
+          "scenario": 9,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 44.3,
+          "tokens": 109
+        },
+        {
+          "id": "T10-01-1",
+          "scenario": 9,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 30,
+          "tokens": 109
+        },
+        {
+          "id": "T10-01-1",
+          "scenario": 9,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 78.5,
+          "tokens": 581
+        },
+        {
+          "id": "T10-02-0",
+          "scenario": 9,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 88.5,
+          "tokens": 649
+        },
+        {
+          "id": "T10-02-0",
+          "scenario": 9,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 41.3,
+          "tokens": 109
+        },
+        {
+          "id": "T10-02-1",
+          "scenario": 9,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 27.2,
+          "tokens": 109
+        },
+        {
+          "id": "T10-02-1",
+          "scenario": 9,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 82.8,
+          "tokens": 649
+        },
+        {
+          "id": "T11-01-0",
+          "scenario": 10,
+          "mode": "assisted",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 53.6,
+          "tokens": 134
+        },
+        {
+          "id": "T11-01-0",
+          "scenario": 10,
+          "mode": "direct",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 86.1,
+          "tokens": 623
+        },
+        {
+          "id": "T11-01-1",
+          "scenario": 10,
+          "mode": "direct",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 80.5,
+          "tokens": 622
+        },
+        {
+          "id": "T11-01-1",
+          "scenario": 10,
+          "mode": "assisted",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 46.4,
+          "tokens": 133
+        },
+        {
+          "id": "T11-02-0",
+          "scenario": 10,
+          "mode": "assisted",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 31.7,
+          "tokens": 134
+        },
+        {
+          "id": "T11-02-0",
+          "scenario": 10,
+          "mode": "direct",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 89,
+          "tokens": 691
+        },
+        {
+          "id": "T11-02-1",
+          "scenario": 10,
+          "mode": "direct",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 87.8,
+          "tokens": 690
+        },
+        {
+          "id": "T11-02-1",
+          "scenario": 10,
+          "mode": "assisted",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 46,
+          "tokens": 133
+        },
+        {
+          "id": "T12-01-0",
+          "scenario": 11,
+          "mode": "direct",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 79.7,
+          "tokens": 581
+        },
+        {
+          "id": "T12-01-0",
+          "scenario": 11,
+          "mode": "assisted",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 46.5,
+          "tokens": 131
+        },
+        {
+          "id": "T12-01-1",
+          "scenario": 11,
+          "mode": "assisted",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 38.5,
+          "tokens": 130
+        },
+        {
+          "id": "T12-01-1",
+          "scenario": 11,
+          "mode": "direct",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 78.8,
+          "tokens": 580
+        },
+        {
+          "id": "T12-02-0",
+          "scenario": 11,
+          "mode": "direct",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 92,
+          "tokens": 649
+        },
+        {
+          "id": "T12-02-0",
+          "scenario": 11,
+          "mode": "assisted",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 42.8,
+          "tokens": 131
+        },
+        {
+          "id": "T12-02-1",
+          "scenario": 11,
+          "mode": "assisted",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 32.3,
+          "tokens": 130
+        },
+        {
+          "id": "T12-02-1",
+          "scenario": 11,
+          "mode": "direct",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 86.5,
+          "tokens": 648
+        }
+      ]
+    },
+    {
+      "version": "po-verdict-v1",
+      "model": "Qwen2.5-1.5B-Instruct",
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "runtime": "llama.cpp",
+      "runner": "b13566",
+      "device": "Vulkan1",
+      "hardware": "RTX 3050 Laptop 4 GB",
+      "startedAt": "2026-12-21T13:02:29.088Z",
+      "completedAt": "2026-12-21T13:02:49.220Z",
+      "seed": 42,
+      "temperature": 0,
+      "constrained": true,
+      "stats": {
+        "direct": {
+          "correct": 27,
+          "total": 48,
+          "yes": 5,
+          "invalid": 0,
+          "pairs": 4,
+          "pairTotal": 24,
+          "p50ms": 196.2,
+          "p95ms": 232.6,
+          "inputTokens": 26758
+        },
+        "assisted": {
+          "correct": 38,
+          "total": 48,
+          "yes": 18,
+          "invalid": 0,
+          "pairs": 14,
+          "pairTotal": 24,
+          "p50ms": 60.8,
+          "p95ms": 84.5,
+          "inputTokens": 4838
+        }
+      },
+      "rows": [
+        {
+          "id": "T01-01-0",
+          "scenario": 0,
+          "mode": "assisted",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 87.5,
+          "tokens": 93
+        },
+        {
+          "id": "T01-01-0",
+          "scenario": 0,
+          "mode": "direct",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 246,
+          "tokens": 519
+        },
+        {
+          "id": "T01-01-1",
+          "scenario": 0,
+          "mode": "direct",
+          "claim": "The quantity changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 192.5,
+          "tokens": 517
+        },
+        {
+          "id": "T01-01-1",
+          "scenario": 0,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 010.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 77.5,
+          "tokens": 91
+        },
+        {
+          "id": "T01-02-0",
+          "scenario": 0,
+          "mode": "assisted",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 53.1,
+          "tokens": 93
+        },
+        {
+          "id": "T01-02-0",
+          "scenario": 0,
+          "mode": "direct",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 189.7,
+          "tokens": 592
+        },
+        {
+          "id": "T01-02-1",
+          "scenario": 0,
+          "mode": "direct",
+          "claim": "The quantity changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 208.5,
+          "tokens": 590
+        },
+        {
+          "id": "T01-02-1",
+          "scenario": 0,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 010.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 60.6,
+          "tokens": 91
+        },
+        {
+          "id": "T02-01-0",
+          "scenario": 1,
+          "mode": "direct",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 179.3,
+          "tokens": 525
+        },
+        {
+          "id": "T02-01-0",
+          "scenario": 1,
+          "mode": "assisted",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 60,
+          "tokens": 93
+        },
+        {
+          "id": "T02-01-1",
+          "scenario": 1,
+          "mode": "assisted",
+          "claim": "The unit price changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 69.8,
+          "tokens": 92
+        },
+        {
+          "id": "T02-01-1",
+          "scenario": 1,
+          "mode": "direct",
+          "claim": "The unit price changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 190.4,
+          "tokens": 524
+        },
+        {
+          "id": "T02-02-0",
+          "scenario": 1,
+          "mode": "direct",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 202.9,
+          "tokens": 598
+        },
+        {
+          "id": "T02-02-0",
+          "scenario": 1,
+          "mode": "assisted",
+          "claim": "All order lines agree, ignoring row order and numeric formatting.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 63,
+          "tokens": 93
+        },
+        {
+          "id": "T02-02-1",
+          "scenario": 1,
+          "mode": "assisted",
+          "claim": "The unit price changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 52.4,
+          "tokens": 92
+        },
+        {
+          "id": "T02-02-1",
+          "scenario": 1,
+          "mode": "direct",
+          "claim": "The unit price changed on line 010.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 209.7,
+          "tokens": 597
+        },
+        {
+          "id": "T03-01-0",
+          "scenario": 2,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 020.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 77,
+          "tokens": 110
+        },
+        {
+          "id": "T03-01-0",
+          "scenario": 2,
+          "mode": "direct",
+          "claim": "The quantity changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 170.6,
+          "tokens": 517
+        },
+        {
+          "id": "T03-01-1",
+          "scenario": 2,
+          "mode": "direct",
+          "claim": "The quantity changed on line 040.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 165.7,
+          "tokens": 517
+        },
+        {
+          "id": "T03-01-1",
+          "scenario": 2,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 040.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 81.6,
+          "tokens": 110
+        },
+        {
+          "id": "T03-02-0",
+          "scenario": 2,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 040.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 72.9,
+          "tokens": 110
+        },
+        {
+          "id": "T03-02-0",
+          "scenario": 2,
+          "mode": "direct",
+          "claim": "The quantity changed on line 040.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 196.2,
+          "tokens": 590
+        },
+        {
+          "id": "T03-02-1",
+          "scenario": 2,
+          "mode": "direct",
+          "claim": "The quantity changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 191.7,
+          "tokens": 590
+        },
+        {
+          "id": "T03-02-1",
+          "scenario": 2,
+          "mode": "assisted",
+          "claim": "The quantity changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 84.5,
+          "tokens": 110
+        },
+        {
+          "id": "T04-01-0",
+          "scenario": 3,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 203.3,
+          "tokens": 518
+        },
+        {
+          "id": "T04-01-0",
+          "scenario": 3,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 81.1,
+          "tokens": 99
+        },
+        {
+          "id": "T04-01-1",
+          "scenario": 3,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 54.4,
+          "tokens": 99
+        },
+        {
+          "id": "T04-01-1",
+          "scenario": 3,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 181.6,
+          "tokens": 518
+        },
+        {
+          "id": "T04-02-0",
+          "scenario": 3,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 229.8,
+          "tokens": 591
+        },
+        {
+          "id": "T04-02-0",
+          "scenario": 3,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 60.1,
+          "tokens": 99
+        },
+        {
+          "id": "T04-02-1",
+          "scenario": 3,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 54.4,
+          "tokens": 99
+        },
+        {
+          "id": "T04-02-1",
+          "scenario": 3,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 202.8,
+          "tokens": 591
+        },
+        {
+          "id": "T05-01-0",
+          "scenario": 4,
+          "mode": "assisted",
+          "claim": "Line 020 is missing from the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 78.2,
+          "tokens": 98
+        },
+        {
+          "id": "T05-01-0",
+          "scenario": 4,
+          "mode": "direct",
+          "claim": "Line 020 is missing from the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 186.5,
+          "tokens": 479
+        },
+        {
+          "id": "T05-01-1",
+          "scenario": 4,
+          "mode": "direct",
+          "claim": "Line 030 is missing from the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 159.7,
+          "tokens": 479
+        },
+        {
+          "id": "T05-01-1",
+          "scenario": 4,
+          "mode": "assisted",
+          "claim": "Line 030 is missing from the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 60.3,
+          "tokens": 98
+        },
+        {
+          "id": "T05-02-0",
+          "scenario": 4,
+          "mode": "assisted",
+          "claim": "Line 030 is missing from the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 54.8,
+          "tokens": 98
+        },
+        {
+          "id": "T05-02-0",
+          "scenario": 4,
+          "mode": "direct",
+          "claim": "Line 030 is missing from the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 214.5,
+          "tokens": 552
+        },
+        {
+          "id": "T05-02-1",
+          "scenario": 4,
+          "mode": "direct",
+          "claim": "Line 020 is missing from the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 188.7,
+          "tokens": 552
+        },
+        {
+          "id": "T05-02-1",
+          "scenario": 4,
+          "mode": "assisted",
+          "claim": "Line 020 is missing from the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 60.2,
+          "tokens": 98
+        },
+        {
+          "id": "T06-01-0",
+          "scenario": 5,
+          "mode": "direct",
+          "claim": "Line 099 was added in the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 188.6,
+          "tokens": 552
+        },
+        {
+          "id": "T06-01-0",
+          "scenario": 5,
+          "mode": "assisted",
+          "claim": "Line 099 was added in the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 61.4,
+          "tokens": 98
+        },
+        {
+          "id": "T06-01-1",
+          "scenario": 5,
+          "mode": "assisted",
+          "claim": "Line 010 was added in the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 55.1,
+          "tokens": 98
+        },
+        {
+          "id": "T06-01-1",
+          "scenario": 5,
+          "mode": "direct",
+          "claim": "Line 010 was added in the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 189.6,
+          "tokens": 552
+        },
+        {
+          "id": "T06-02-0",
+          "scenario": 5,
+          "mode": "direct",
+          "claim": "Line 010 was added in the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 223.2,
+          "tokens": 625
+        },
+        {
+          "id": "T06-02-0",
+          "scenario": 5,
+          "mode": "assisted",
+          "claim": "Line 010 was added in the reply.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 69,
+          "tokens": 98
+        },
+        {
+          "id": "T06-02-1",
+          "scenario": 5,
+          "mode": "assisted",
+          "claim": "Line 099 was added in the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 54.3,
+          "tokens": 98
+        },
+        {
+          "id": "T06-02-1",
+          "scenario": 5,
+          "mode": "direct",
+          "claim": "Line 099 was added in the reply.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 209.1,
+          "tokens": 625
+        },
+        {
+          "id": "T07-01-0",
+          "scenario": 6,
+          "mode": "assisted",
+          "claim": "The unit of measure changed on line 020.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 59.9,
+          "tokens": 99
+        },
+        {
+          "id": "T07-01-0",
+          "scenario": 6,
+          "mode": "direct",
+          "claim": "The unit of measure changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 175.2,
+          "tokens": 519
+        },
+        {
+          "id": "T07-01-1",
+          "scenario": 6,
+          "mode": "direct",
+          "claim": "The unit of measure changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 181,
+          "tokens": 519
+        },
+        {
+          "id": "T07-01-1",
+          "scenario": 6,
+          "mode": "assisted",
+          "claim": "The unit of measure changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 83.8,
+          "tokens": 99
+        },
+        {
+          "id": "T07-02-0",
+          "scenario": 6,
+          "mode": "assisted",
+          "claim": "The unit of measure changed on line 030.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 54.1,
+          "tokens": 99
+        },
+        {
+          "id": "T07-02-0",
+          "scenario": 6,
+          "mode": "direct",
+          "claim": "The unit of measure changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 207.3,
+          "tokens": 592
+        },
+        {
+          "id": "T07-02-1",
+          "scenario": 6,
+          "mode": "direct",
+          "claim": "The unit of measure changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 201.2,
+          "tokens": 592
+        },
+        {
+          "id": "T07-02-1",
+          "scenario": 6,
+          "mode": "assisted",
+          "claim": "The unit of measure changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 81.2,
+          "tokens": 99
+        },
+        {
+          "id": "T08-01-0",
+          "scenario": 7,
+          "mode": "direct",
+          "claim": "The currency changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 183.1,
+          "tokens": 517
+        },
+        {
+          "id": "T08-01-0",
+          "scenario": 7,
+          "mode": "assisted",
+          "claim": "The currency changed on line 020.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 89.7,
+          "tokens": 97
+        },
+        {
+          "id": "T08-01-1",
+          "scenario": 7,
+          "mode": "assisted",
+          "claim": "The currency changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 53.7,
+          "tokens": 97
+        },
+        {
+          "id": "T08-01-1",
+          "scenario": 7,
+          "mode": "direct",
+          "claim": "The currency changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 176.2,
+          "tokens": 517
+        },
+        {
+          "id": "T08-02-0",
+          "scenario": 7,
+          "mode": "direct",
+          "claim": "The currency changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 211.4,
+          "tokens": 590
+        },
+        {
+          "id": "T08-02-0",
+          "scenario": 7,
+          "mode": "assisted",
+          "claim": "The currency changed on line 030.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 61.2,
+          "tokens": 97
+        },
+        {
+          "id": "T08-02-1",
+          "scenario": 7,
+          "mode": "assisted",
+          "claim": "The currency changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 57.4,
+          "tokens": 97
+        },
+        {
+          "id": "T08-02-1",
+          "scenario": 7,
+          "mode": "direct",
+          "claim": "The currency changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 210.6,
+          "tokens": 590
+        },
+        {
+          "id": "T09-01-0",
+          "scenario": 8,
+          "mode": "assisted",
+          "claim": "The SKU changed on line 020.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 60.8,
+          "tokens": 97
+        },
+        {
+          "id": "T09-01-0",
+          "scenario": 8,
+          "mode": "direct",
+          "claim": "The SKU changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 1259.3,
+          "tokens": 515
+        },
+        {
+          "id": "T09-01-1",
+          "scenario": 8,
+          "mode": "direct",
+          "claim": "The SKU changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 171.2,
+          "tokens": 515
+        },
+        {
+          "id": "T09-01-1",
+          "scenario": 8,
+          "mode": "assisted",
+          "claim": "The SKU changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 59.9,
+          "tokens": 97
+        },
+        {
+          "id": "T09-02-0",
+          "scenario": 8,
+          "mode": "assisted",
+          "claim": "The SKU changed on line 030.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 54.4,
+          "tokens": 97
+        },
+        {
+          "id": "T09-02-0",
+          "scenario": 8,
+          "mode": "direct",
+          "claim": "The SKU changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 223,
+          "tokens": 588
+        },
+        {
+          "id": "T09-02-1",
+          "scenario": 8,
+          "mode": "direct",
+          "claim": "The SKU changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 200.5,
+          "tokens": 588
+        },
+        {
+          "id": "T09-02-1",
+          "scenario": 8,
+          "mode": "assisted",
+          "claim": "The SKU changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 60.8,
+          "tokens": 97
+        },
+        {
+          "id": "T10-01-0",
+          "scenario": 9,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 176.4,
+          "tokens": 518
+        },
+        {
+          "id": "T10-01-0",
+          "scenario": 9,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 80,
+          "tokens": 101
+        },
+        {
+          "id": "T10-01-1",
+          "scenario": 9,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 75.4,
+          "tokens": 101
+        },
+        {
+          "id": "T10-01-1",
+          "scenario": 9,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 181.1,
+          "tokens": 518
+        },
+        {
+          "id": "T10-02-0",
+          "scenario": 9,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 208.8,
+          "tokens": 591
+        },
+        {
+          "id": "T10-02-0",
+          "scenario": 9,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 030.",
+          "expected": "Y",
+          "answer": "Y",
+          "ms": 59.4,
+          "tokens": 101
+        },
+        {
+          "id": "T10-02-1",
+          "scenario": 9,
+          "mode": "assisted",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 54.9,
+          "tokens": 101
+        },
+        {
+          "id": "T10-02-1",
+          "scenario": 9,
+          "mode": "direct",
+          "claim": "The delivery date changed on line 020.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 202.3,
+          "tokens": 591
+        },
+        {
+          "id": "T11-01-0",
+          "scenario": 10,
+          "mode": "assisted",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 79.1,
+          "tokens": 115
+        },
+        {
+          "id": "T11-01-0",
+          "scenario": 10,
+          "mode": "direct",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 209.5,
+          "tokens": 557
+        },
+        {
+          "id": "T11-01-1",
+          "scenario": 10,
+          "mode": "direct",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "Y",
+          "ms": 180.2,
+          "tokens": 556
+        },
+        {
+          "id": "T11-01-1",
+          "scenario": 10,
+          "mode": "assisted",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 84.3,
+          "tokens": 114
+        },
+        {
+          "id": "T11-02-0",
+          "scenario": 10,
+          "mode": "assisted",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 56.1,
+          "tokens": 115
+        },
+        {
+          "id": "T11-02-0",
+          "scenario": 10,
+          "mode": "direct",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 232.6,
+          "tokens": 630
+        },
+        {
+          "id": "T11-02-1",
+          "scenario": 10,
+          "mode": "direct",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 230.9,
+          "tokens": 629
+        },
+        {
+          "id": "T11-02-1",
+          "scenario": 10,
+          "mode": "assisted",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 64.6,
+          "tokens": 114
+        },
+        {
+          "id": "T12-01-0",
+          "scenario": 11,
+          "mode": "direct",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 183.5,
+          "tokens": 518
+        },
+        {
+          "id": "T12-01-0",
+          "scenario": 11,
+          "mode": "assisted",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 82.8,
+          "tokens": 112
+        },
+        {
+          "id": "T12-01-1",
+          "scenario": 11,
+          "mode": "assisted",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 76.1,
+          "tokens": 111
+        },
+        {
+          "id": "T12-01-1",
+          "scenario": 11,
+          "mode": "direct",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 180.3,
+          "tokens": 517
+        },
+        {
+          "id": "T12-02-0",
+          "scenario": 11,
+          "mode": "direct",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 210.2,
+          "tokens": 591
+        },
+        {
+          "id": "T12-02-0",
+          "scenario": 11,
+          "mode": "assisted",
+          "claim": "This pair must be rejected because it contains invalid input.",
+          "expected": "Y",
+          "answer": "N",
+          "ms": 61.3,
+          "tokens": 112
+        },
+        {
+          "id": "T12-02-1",
+          "scenario": 11,
+          "mode": "assisted",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 55.5,
+          "tokens": 111
+        },
+        {
+          "id": "T12-02-1",
+          "scenario": 11,
+          "mode": "direct",
+          "claim": "This pair can be compared without an input error.",
+          "expected": "N",
+          "answer": "N",
+          "ms": 209.1,
+          "tokens": 590
+        }
+      ]
+    }
+  ]
+}

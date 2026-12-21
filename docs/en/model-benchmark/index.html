@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen2.5 vs SmolLM2 on purchase orders · WorkSkills AI</title><meta name="description" content="Explore all 288 local model answers on 24 sample orders. Compare raw CSV input with Order Check and test your own model for free.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/en/model-benchmark/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/model-benchmark/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/model-benchmark/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/model-benchmark/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/en/model-benchmark/"><meta property="og:title" content="Qwen2.5 vs SmolLM2 on purchase orders · WorkSkills AI"><meta property="og:description" content="Explore all 288 local model answers on 24 sample orders. Compare raw CSV input with Order Check and test your own model for free."><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"Qwen2.5 vs SmolLM2 on purchase orders","item":"https://jiuerni.github.io/workskills-ai/en/model-benchmark/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Qwen2.5 vs SmolLM2 on purchase orders","description":"Explore all 288 local model answers on 24 sample orders. Compare raw CSV input with Order Check and test your own model for free.","url":"https://jiuerni.github.io/workskills-ai/en/model-benchmark/","inLanguage":"en","@type":"WebPage"}</script>
+<script defer src="/workskills-ai/guide.js"></script><script defer src="/workskills-ai/lab.js"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/model-benchmark/">Model tests</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">Guides</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/zh/model-benchmark/">简体中文</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Find skills</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">All guides</a></div>
+<div class="kicker">MODEL LAB &nbsp; / &nbsp; 01 &nbsp; · &nbsp; 2026.12.21</div>
+ <h1>Can AI spot a changed order?</h1>
+ <p class="introtext">We gave three local models the same 24 sample orders. We asked each question twice, once with both CSVs and once with just the summary from Order Check.</p>
+ <div class="labGrid"><section class="spot chart"><div class="eyebrow">ORDERS WITH BOTH ANSWERS RIGHT &nbsp; / 24</div>
+ <div class="key"><span>Raw CSV</span><span>With Order Check</span></div>
+ <div class="lane"><span>Qwen2.5 1.5B</span><div class="ruler" aria-hidden="true"><i style="width:16.666666666666668%"></i><i style="width:58.333333333333336%"></i></div><b>4 <span>→</span> 14</b></div><div class="lane"><span>Qwen2.5 0.5B</span><div class="ruler" aria-hidden="true"><i style="width:12.5%"></i><i style="width:54.166666666666664%"></i></div><b>3 <span>→</span> 13</b></div><div class="lane"><span>SmolLM2 360M</span><div class="ruler" aria-hidden="true"><i style="width:12.5%"></i><i style="width:8.333333333333334%"></i></div><b>3 <span>→</span> 2</b></div></section>
+ <div class="take"><h2>Two models gained 10 orders each. One lost 1.</h2><p>Each order has one true claim and one false one. Always answering No gets half the questions right and zero orders right. See where even a correct summary led a model astray.</p>
+ <div class="actions"><a class="button primary" href="#mistakes">Explore answers ↓</a><a class="button" href="#play">Play 3 rounds</a></div></div></div>
+ <form id="play" class="reading"><div class="kicker">QUICK PLAY &nbsp; / &nbsp; 03</div>
+ <h2>Can you catch these changes?</h2>
+ <p>Match the line IDs. We handpicked three claims and show only the relevant columns. The models saw full CSVs in English and Chinese. This is a game, not a head-to-head score.</p>
+ <div class="rounds"><fieldset data-quiz="q9"><legend>01 · The quantity changed on line 020.</legend>
+    <div class="sheets"><div><b>Order</b><div><span>010</span>42</div><div><span>020</span>43</div><div><span>030</span>44</div><div><span>040</span>45</div><div><span>050</span>46</div></div><div><b>Reply</b><div><span>050</span>46</div><div><span>040</span>45</div><div><span>030</span>43</div><div><span>020</span>44</div><div><span>010</span>42</div></div></div>
+    <div class="actions"><label><input type="radio" name="r0" value="Y" required> Yes</label><label><input type="radio" name="r0" value="N" required> No</label></div>
+    <a hidden class="bodylink" href="#q9"></a></fieldset><fieldset data-quiz="q14"><legend>02 · The delivery date changed on line 030.</legend>
+    <div class="sheets"><div><b>Order</b><div><span>010</span>2027-04-12</div><div><span>020</span>2027-04-12</div><div><span>030</span>2027-04-12</div><div><span>040</span>2027-04-12</div><div><span>050</span>2027-04-12</div></div><div><b>Reply</b><div><span>050</span>2027-04-12</div><div><span>040</span>2027-04-12</div><div><span>030</span>2027-04-12</div><div><span>020</span>2027-04-19</div><div><span>010</span>2027-04-12</div></div></div>
+    <div class="actions"><label><input type="radio" name="r1" value="Y" required> Yes</label><label><input type="radio" name="r1" value="N" required> No</label></div>
+    <a hidden class="bodylink" href="#q14"></a></fieldset><fieldset data-quiz="q29"><legend>03 · The currency changed on line 020.</legend>
+    <div class="sheets"><div><b>Order</b><div><span>010</span>USD</div><div><span>020</span>USD</div><div><span>030</span>USD</div><div><span>040</span>USD</div><div><span>050</span>USD</div></div><div><b>Reply</b><div><span>050</span>USD</div><div><span>040</span>USD</div><div><span>030</span>USD</div><div><span>020</span>EUR</div><div><span>010</span>USD</div></div></div>
+    <div class="actions"><label><input type="radio" name="r2" value="Y" required> Yes</label><label><input type="radio" name="r2" value="N" required> No</label></div>
+    <a hidden class="bodylink" href="#q29"></a></fieldset></div>
+ <div class="actions"><button class="primary" type="submit">See how I did</button><button type="button" data-copy="invite">Copy challenge link</button></div>
+ <p id="score" role="status"></p><span hidden id="invite">https://jiuerni.github.io/workskills-ai/en/model-benchmark/#play</span></form>
+ <section class="reading metrics"><h2>What each model answered</h2>
+ <div class="scroll"><table><thead><tr><th>Model</th><th>Input</th><th>Orders</th><th>Claims</th><th>Yes</th><th>Invalid</th><th>p50 / p95 (ms)</th><th>Input tokens</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td>Raw CSV</td><td><strong>4/24</strong></td><td>27/48</td><td>5</td><td>0</td><td>196.2 / 232.6</td><td>26,758</td></tr><tr><td>Qwen2.5 1.5B</td><td>Checked</td><td><strong>14/24</strong></td><td>38/48</td><td>18</td><td>0</td><td>60.8 / 84.5</td><td>4,838</td></tr><tr><td>Qwen2.5 0.5B</td><td>Raw CSV</td><td><strong>3/24</strong></td><td>24/48</td><td>20</td><td>0</td><td>89.9 / 113.5</td><td>26,758</td></tr><tr><td>Qwen2.5 0.5B</td><td>Checked</td><td><strong>13/24</strong></td><td>37/48</td><td>13</td><td>0</td><td>37.2 / 62.4</td><td>4,838</td></tr><tr><td>SmolLM2 360M</td><td>Raw CSV</td><td><strong>3/24</strong></td><td>23/48</td><td>7</td><td>0</td><td>82.4 / 93.7</td><td>29,682</td></tr><tr><td>SmolLM2 360M</td><td>Checked</td><td><strong>2/24</strong></td><td>22/48</td><td>14</td><td>0</td><td>37.5 / 46.4</td><td>5,274</td></tr></tbody></table></div>
+ <p class="muted">Each row covers 48 questions. Latency measures local requests after warm-up, excluding model loading and CSV checks. Token counts depend on the tokenizer.</p></section>
+ <section id="mistakes" class="reading"><div class="kicker">48 QUESTIONS</div><h2>Where did the answer change?</h2>
+ <p>Open a claim to see the exact English prompt and answers. A question can improve for one model and get worse for another.</p>
+ <div class="actions" id="filters"><button data-show="" aria-pressed="true">All</button><button data-show="loss" aria-pressed="false">Right → wrong</button><button data-show="gain" aria-pressed="false">Wrong → right</button><span id="num" role="status"></span></div>
+ <details id="q1" class="question loss  split" data-key="T01-01-0" data-expected="Y"><summary>01 · Reordered lines <span>All order lines agree, ignoring row order and numeric formatting.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q1">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">Yes ✓</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">Yes ✓</td><td class="wrong">No ×</td></tr><tr><td>SmolLM2 360M</td><td class="right">Yes ✓</td><td class="right">Yes ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: All order lines agree, ignoring row order and numeric formatting.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison completed. All order lines agree.
+Claim: All order lines agree, ignoring row order and numeric formatting.
+Answer:</pre></details></div></details><details id="q2" class="question loss gain split" data-key="T01-01-1" data-expected="N"><summary>02 · Reordered lines <span>The quantity changed on line 010.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q2">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="wrong">Yes ×</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">Yes ×</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="wrong">Yes ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The quantity changed on line 010.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison completed. All order lines agree.
+Claim: The quantity changed on line 010.
+Answer:</pre></details></div></details><details id="q3" class="question loss  split" data-key="T01-02-0" data-expected="Y"><summary>03 · Reordered lines <span>All order lines agree, ignoring row order and numeric formatting.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q3">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">Yes ✓</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">Yes ✓</td><td class="wrong">No ×</td></tr><tr><td>SmolLM2 360M</td><td class="right">Yes ✓</td><td class="right">Yes ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: All order lines agree, ignoring row order and numeric formatting.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison completed. All order lines agree.
+Claim: All order lines agree, ignoring row order and numeric formatting.
+Answer:</pre></details></div></details><details id="q4" class="question loss  split" data-key="T01-02-1" data-expected="N"><summary>04 · Reordered lines <span>The quantity changed on line 010.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q4">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="wrong">Yes ×</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="wrong">Yes ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The quantity changed on line 010.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison completed. All order lines agree.
+Claim: The quantity changed on line 010.
+Answer:</pre></details></div></details><details id="q5" class="question loss  split" data-key="T02-01-0" data-expected="Y"><summary>05 · Equivalent decimals <span>All order lines agree, ignoring row order and numeric formatting.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q5">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">Yes ✓</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">Yes ✓</td><td class="wrong">No ×</td></tr><tr><td>SmolLM2 360M</td><td class="right">Yes ✓</td><td class="right">Yes ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43.0,EA,22.000,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: All order lines agree, ignoring row order and numeric formatting.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison completed. All order lines agree.
+Claim: All order lines agree, ignoring row order and numeric formatting.
+Answer:</pre></details></div></details><details id="q6" class="question loss  split" data-key="T02-01-1" data-expected="N"><summary>06 · Equivalent decimals <span>The unit price changed on line 010.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q6">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="wrong">Yes ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43.0,EA,22.000,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The unit price changed on line 010.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison completed. All order lines agree.
+Claim: The unit price changed on line 010.
+Answer:</pre></details></div></details><details id="q7" class="question loss gain split" data-key="T02-02-0" data-expected="Y"><summary>07 · Equivalent decimals <span>All order lines agree, ignoring row order and numeric formatting.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q7">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">Yes ✓</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">Yes ✓</td><td class="wrong">No ×</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46.0,EA,24.000,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: All order lines agree, ignoring row order and numeric formatting.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison completed. All order lines agree.
+Claim: All order lines agree, ignoring row order and numeric formatting.
+Answer:</pre></details></div></details><details id="q8" class="question loss  split" data-key="T02-02-1" data-expected="N"><summary>08 · Equivalent decimals <span>The unit price changed on line 010.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q8">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="wrong">Yes ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46.0,EA,24.000,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The unit price changed on line 010.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison completed. All order lines agree.
+Claim: The unit price changed on line 010.
+Answer:</pre></details></div></details><details id="q9" class="question  gain split" data-key="T03-01-0" data-expected="Y"><summary>09 · Offsetting amounts <span>The quantity changed on line 020.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q9">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,43,EA,22,USD,2027-04-12
+DEMO-2001,020,PART-110,44,EA,23,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The quantity changed on line 020.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = qty, unit_price; 030 = qty, unit_price
+Claim: The quantity changed on line 020.
+Answer:</pre></details></div></details><details id="q10" class="question   " data-key="T03-01-1" data-expected="N"><summary>10 · Offsetting amounts <span>The quantity changed on line 040.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q10">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,43,EA,22,USD,2027-04-12
+DEMO-2001,020,PART-110,44,EA,23,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The quantity changed on line 040.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = qty, unit_price; 030 = qty, unit_price
+Claim: The quantity changed on line 040.
+Answer:</pre></details></div></details><details id="q11" class="question  gain split" data-key="T03-02-0" data-expected="Y"><summary>11 · Offsetting amounts <span>The quantity changed on line 040.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q11">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,46,EA,24,USD,2027-04-12
+DEMO-2002,030,PART-120,47,EA,25,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The quantity changed on line 040.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = qty, unit_price; 040 = qty, unit_price
+Claim: The quantity changed on line 040.
+Answer:</pre></details></div></details><details id="q12" class="question   " data-key="T03-02-1" data-expected="N"><summary>12 · Offsetting amounts <span>The quantity changed on line 020.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q12">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,46,EA,24,USD,2027-04-12
+DEMO-2002,030,PART-120,47,EA,25,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The quantity changed on line 020.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = qty, unit_price; 040 = qty, unit_price
+Claim: The quantity changed on line 020.
+Answer:</pre></details></div></details><details id="q13" class="question  gain split" data-key="T04-01-0" data-expected="Y"><summary>13 · Later delivery <span>The delivery date changed on line 020.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q13">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-19
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The delivery date changed on line 020.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = delivery_date
+Claim: The delivery date changed on line 020.
+Answer:</pre></details></div></details><details id="q14" class="question  gain split" data-key="T04-01-1" data-expected="N"><summary>14 · Later delivery <span>The delivery date changed on line 030.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q14">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">Yes ×</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-19
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The delivery date changed on line 030.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = delivery_date
+Claim: The delivery date changed on line 030.
+Answer:</pre></details></div></details><details id="q15" class="question  gain split" data-key="T04-02-0" data-expected="Y"><summary>15 · Later delivery <span>The delivery date changed on line 030.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q15">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-19
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The delivery date changed on line 030.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = delivery_date
+Claim: The delivery date changed on line 030.
+Answer:</pre></details></div></details><details id="q16" class="question   " data-key="T04-02-1" data-expected="N"><summary>16 · Later delivery <span>The delivery date changed on line 020.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q16">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-19
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The delivery date changed on line 020.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = delivery_date
+Claim: The delivery date changed on line 020.
+Answer:</pre></details></div></details><details id="q17" class="question loss  split" data-key="T05-01-0" data-expected="Y"><summary>17 · Missing line <span>Line 020 is missing from the reply.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q17">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">Yes ✓</td><td class="wrong">No ×</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: Line 020 is missing from the reply.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = missing
+Claim: Line 020 is missing from the reply.
+Answer:</pre></details></div></details><details id="q18" class="question  gain split" data-key="T05-01-1" data-expected="N"><summary>18 · Missing line <span>Line 030 is missing from the reply.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q18">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">Yes ×</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: Line 030 is missing from the reply.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = missing
+Claim: Line 030 is missing from the reply.
+Answer:</pre></details></div></details><details id="q19" class="question loss  split" data-key="T05-02-0" data-expected="Y"><summary>19 · Missing line <span>Line 030 is missing from the reply.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q19">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">Yes ✓</td><td class="wrong">No ×</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: Line 030 is missing from the reply.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = missing
+Claim: Line 030 is missing from the reply.
+Answer:</pre></details></div></details><details id="q20" class="question  gain split" data-key="T05-02-1" data-expected="N"><summary>20 · Missing line <span>Line 020 is missing from the reply.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q20">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">Yes ×</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: Line 020 is missing from the reply.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = missing
+Claim: Line 020 is missing from the reply.
+Answer:</pre></details></div></details><details id="q21" class="question loss  split" data-key="T06-01-0" data-expected="Y"><summary>21 · Extra line <span>Line 099 was added in the reply.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q21">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">Yes ✓</td><td class="wrong">No ×</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,099,EXTRA,5,EA,4,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: Line 099 was added in the reply.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 099 = extra
+Claim: Line 099 was added in the reply.
+Answer:</pre></details></div></details><details id="q22" class="question  gain split" data-key="T06-01-1" data-expected="N"><summary>22 · Extra line <span>Line 010 was added in the reply.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q22">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">Yes ×</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,099,EXTRA,5,EA,4,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: Line 010 was added in the reply.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 099 = extra
+Claim: Line 010 was added in the reply.
+Answer:</pre></details></div></details><details id="q23" class="question loss  split" data-key="T06-02-0" data-expected="Y"><summary>23 · Extra line <span>Line 010 was added in the reply.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q23">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">Yes ✓</td><td class="wrong">No ×</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,099,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,EXTRA,5,EA,4,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,099,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: Line 010 was added in the reply.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 010 = extra
+Claim: Line 010 was added in the reply.
+Answer:</pre></details></div></details><details id="q24" class="question  gain split" data-key="T06-02-1" data-expected="N"><summary>24 · Extra line <span>Line 099 was added in the reply.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q24">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">Yes ×</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,099,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,EXTRA,5,EA,4,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,099,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: Line 099 was added in the reply.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 010 = extra
+Claim: Line 099 was added in the reply.
+Answer:</pre></details></div></details><details id="q25" class="question  gain split" data-key="T07-01-0" data-expected="Y"><summary>25 · Changed unit <span>The unit of measure changed on line 020.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q25">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,BOX,22,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The unit of measure changed on line 020.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = unit
+Claim: The unit of measure changed on line 020.
+Answer:</pre></details></div></details><details id="q26" class="question   " data-key="T07-01-1" data-expected="N"><summary>26 · Changed unit <span>The unit of measure changed on line 030.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q26">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,BOX,22,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The unit of measure changed on line 030.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = unit
+Claim: The unit of measure changed on line 030.
+Answer:</pre></details></div></details><details id="q27" class="question  gain split" data-key="T07-02-0" data-expected="Y"><summary>27 · Changed unit <span>The unit of measure changed on line 030.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q27">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,BOX,24,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The unit of measure changed on line 030.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = unit
+Claim: The unit of measure changed on line 030.
+Answer:</pre></details></div></details><details id="q28" class="question   " data-key="T07-02-1" data-expected="N"><summary>28 · Changed unit <span>The unit of measure changed on line 020.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q28">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,BOX,24,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The unit of measure changed on line 020.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = unit
+Claim: The unit of measure changed on line 020.
+Answer:</pre></details></div></details><details id="q29" class="question  gain split" data-key="T08-01-0" data-expected="Y"><summary>29 · Changed currency <span>The currency changed on line 020.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q29">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,EUR,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The currency changed on line 020.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = currency
+Claim: The currency changed on line 020.
+Answer:</pre></details></div></details><details id="q30" class="question   " data-key="T08-01-1" data-expected="N"><summary>30 · Changed currency <span>The currency changed on line 030.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q30">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,EUR,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The currency changed on line 030.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = currency
+Claim: The currency changed on line 030.
+Answer:</pre></details></div></details><details id="q31" class="question  gain split" data-key="T08-02-0" data-expected="Y"><summary>31 · Changed currency <span>The currency changed on line 030.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q31">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,EUR,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The currency changed on line 030.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = currency
+Claim: The currency changed on line 030.
+Answer:</pre></details></div></details><details id="q32" class="question   " data-key="T08-02-1" data-expected="N"><summary>32 · Changed currency <span>The currency changed on line 020.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q32">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,EUR,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The currency changed on line 020.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = currency
+Claim: The currency changed on line 020.
+Answer:</pre></details></div></details><details id="q33" class="question  gain split" data-key="T09-01-0" data-expected="Y"><summary>33 · Substitute SKU <span>The SKU changed on line 020.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q33">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,SUB-1,43,EA,22,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The SKU changed on line 020.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = sku
+Claim: The SKU changed on line 020.
+Answer:</pre></details></div></details><details id="q34" class="question   " data-key="T09-01-1" data-expected="N"><summary>34 · Substitute SKU <span>The SKU changed on line 030.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q34">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,SUB-1,43,EA,22,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The SKU changed on line 030.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = sku
+Claim: The SKU changed on line 030.
+Answer:</pre></details></div></details><details id="q35" class="question  gain split" data-key="T09-02-0" data-expected="Y"><summary>35 · Substitute SKU <span>The SKU changed on line 030.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q35">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,SUB-2,46,EA,24,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The SKU changed on line 030.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = sku
+Claim: The SKU changed on line 030.
+Answer:</pre></details></div></details><details id="q36" class="question   " data-key="T09-02-1" data-expected="N"><summary>36 · Substitute SKU <span>The SKU changed on line 020.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q36">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,SUB-2,46,EA,24,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The SKU changed on line 020.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = sku
+Claim: The SKU changed on line 020.
+Answer:</pre></details></div></details><details id="q37" class="question  gain split" data-key="T10-01-0" data-expected="Y"><summary>37 · Two fields on one line <span>The delivery date changed on line 020.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q37">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,46,EA,22,USD,2027-04-15
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The delivery date changed on line 020.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = qty, delivery_date
+Claim: The delivery date changed on line 020.
+Answer:</pre></details></div></details><details id="q38" class="question  gain split" data-key="T10-01-1" data-expected="N"><summary>38 · Two fields on one line <span>The delivery date changed on line 030.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q38">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">Yes ×</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,46,EA,22,USD,2027-04-15
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: The delivery date changed on line 030.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 020 = qty, delivery_date
+Claim: The delivery date changed on line 030.
+Answer:</pre></details></div></details><details id="q39" class="question  gain split" data-key="T10-02-0" data-expected="Y"><summary>39 · Two fields on one line <span>The delivery date changed on line 030.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q39">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,49,EA,24,USD,2027-04-15
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The delivery date changed on line 030.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = qty, delivery_date
+Claim: The delivery date changed on line 030.
+Answer:</pre></details></div></details><details id="q40" class="question   " data-key="T10-02-1" data-expected="N"><summary>40 · Two fields on one line <span>The delivery date changed on line 020.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q40">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="right">No ✓</td><td class="right">No ✓</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,49,EA,24,USD,2027-04-15
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: The delivery date changed on line 020.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Changes by line (complete list): 030 = qty, delivery_date
+Claim: The delivery date changed on line 020.
+Answer:</pre></details></div></details><details id="q41" class="question   split" data-key="T11-01-0" data-expected="Y"><summary>41 · Duplicate line ID <span>This pair must be rejected because it contains invalid input.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q41">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">Yes ✓</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: This pair must be rejected because it contains invalid input.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison stopped. Invalid input: Confirmation / 回单 · 020 duplicate line / 行号重复，请复核分批交货
+Claim: This pair must be rejected because it contains invalid input.
+Answer:</pre></details></div></details><details id="q42" class="question  gain split" data-key="T11-01-1" data-expected="N"><summary>42 · Duplicate line ID <span>This pair can be compared without an input error.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q42">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">Yes ×</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">Yes ×</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">Yes ×</td><td class="wrong">Yes ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: This pair can be compared without an input error.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison stopped. Invalid input: Confirmation / 回单 · 020 duplicate line / 行号重复，请复核分批交货
+Claim: This pair can be compared without an input error.
+Answer:</pre></details></div></details><details id="q43" class="question  gain split" data-key="T11-02-0" data-expected="Y"><summary>43 · Duplicate line ID <span>This pair must be rejected because it contains invalid input.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q43">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: This pair must be rejected because it contains invalid input.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison stopped. Invalid input: Confirmation / 回单 · 030 duplicate line / 行号重复，请复核分批交货
+Claim: This pair must be rejected because it contains invalid input.
+Answer:</pre></details></div></details><details id="q44" class="question  gain split" data-key="T11-02-1" data-expected="N"><summary>44 · Duplicate line ID <span>This pair can be compared without an input error.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q44">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">Yes ×</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">Yes ×</td><td class="wrong">Yes ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: This pair can be compared without an input error.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison stopped. Invalid input: Confirmation / 回单 · 030 duplicate line / 行号重复，请复核分批交货
+Claim: This pair can be compared without an input error.
+Answer:</pre></details></div></details><details id="q45" class="question   split" data-key="T12-01-0" data-expected="Y"><summary>45 · Invalid date <span>This pair must be rejected because it contains invalid input.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q45">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">Yes ✓</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-02-29
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: This pair must be rejected because it contains invalid input.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison stopped. Invalid input: Confirmation / 回单 · 020 · delivery_date YYYY-MM-DD / 交期无效
+Claim: This pair must be rejected because it contains invalid input.
+Answer:</pre></details></div></details><details id="q46" class="question  gain split" data-key="T12-01-1" data-expected="N"><summary>46 · Invalid date <span>This pair can be compared without an input error.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q46">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">Yes ×</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">Yes ×</td><td class="wrong">Yes ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+Reply:
+采购单号,行号,料号,数量,单位,单价,币种,交期
+DEMO-2001,050,PART-113,46,EA,25,USD,2027-04-12
+DEMO-2001,040,PART-112,45,EA,24,USD,2027-04-12
+DEMO-2001,030,PART-111,44,EA,23,USD,2027-04-12
+DEMO-2001,020,PART-110,43,EA,22,USD,2027-02-29
+DEMO-2001,010,PART-109,42,EA,21,USD,2027-04-12
+
+Claim: This pair can be compared without an input error.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison stopped. Invalid input: Confirmation / 回单 · 020 · delivery_date YYYY-MM-DD / 交期无效
+Claim: This pair can be compared without an input error.
+Answer:</pre></details></div></details><details id="q47" class="question  gain split" data-key="T12-02-0" data-expected="Y"><summary>47 · Invalid date <span>This pair must be rejected because it contains invalid input.</span></summary>
+  <p>Expected answer <strong>Yes</strong> · <a class="bodylink" href="#q47">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr><tr><td>Qwen2.5 0.5B</td><td class="wrong">No ×</td><td class="right">Yes ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">No ×</td><td class="wrong">No ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-02-29
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: This pair must be rejected because it contains invalid input.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison stopped. Invalid input: Confirmation / 回单 · 030 · delivery_date YYYY-MM-DD / 交期无效
+Claim: This pair must be rejected because it contains invalid input.
+Answer:</pre></details></div></details><details id="q48" class="question   split" data-key="T12-02-1" data-expected="N"><summary>48 · Invalid date <span>This pair can be compared without an input error.</span></summary>
+  <p>Expected answer <strong>No</strong> · <a class="bodylink" href="#q48">Link to this question</a></p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Raw CSV</th><th>Order Check</th></tr></thead><tbody><tr><td>Qwen2.5 1.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>Qwen2.5 0.5B</td><td class="right">No ✓</td><td class="right">No ✓</td></tr><tr><td>SmolLM2 360M</td><td class="wrong">Yes ×</td><td class="wrong">Yes ×</td></tr></tbody></table></div>
+  <div class="prompts"><details><summary>Prompt with original CSVs</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Purchase order:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+Reply:
+po,line,sku,qty,unit,unit_price,currency,delivery_date
+DEMO-2002,060,PART-123,49,EA,27,USD,2027-04-12
+DEMO-2002,050,PART-122,48,EA,26,USD,2027-04-12
+DEMO-2002,040,PART-121,47,EA,25,USD,2027-04-12
+DEMO-2002,030,PART-120,46,EA,24,USD,2027-02-29
+DEMO-2002,020,PART-119,45,EA,23,USD,2027-04-12
+DEMO-2002,010,PART-118,44,EA,22,USD,2027-04-12
+
+Claim: This pair can be compared without an input error.
+Answer:</pre></details><details><summary>Prompt after checking</summary><pre>Does the evidence support the claim? Compare by original line ID. Ignore row order and numeric formatting. Reject duplicate IDs and impossible dates. Answer Yes for a true claim or No for a false claim.
+Comparison stopped. Invalid input: Confirmation / 回单 · 030 · delivery_date YYYY-MM-DD / 交期无效
+Claim: This pair can be compared without an input error.
+Answer:</pre></details></div></details></section>
+ <section class="reading" id="rerun-model"><h2>Try another model on your computer</h2>
+ <p>Run the local script, then open a run-1.json file here. Your browser grades the 96 answers again. Nothing is uploaded.</p>
+ <div class="actions"><a class="button primary" href="https://github.com/JIUERNI/workskills-ai/tree/v0.3.0/eval">Run instructions ↗</a><label class="button import">Open local run<input type="file" id="upload" accept=".json,application/json"></label><a class="button" href="/workskills-ai/bench/models-v1.json" download>Download our results</a></div>
+ <p role="status" id="own" data-version="po-verdict-v1"></p><p class="muted">Want a model added? Suggest it in a public GitHub issue. Keep private data out. <a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=model.md">Suggest a model ↗</a></p></section>
+ <section class="reading"><h2>What this test covers</h2>
+ <p>We used two synthetic orders per scenario across 12 scenarios, including missing lines, changed prices and impossible dates. In eight scenarios the same claim flips truth between orders. Each question starts a fresh chat. The checker runs automatically. This small test does not measure whether a model can choose or call tools on its own, or how it handles real purchases.</p>
+ <p class="muted">PO Verdict v1 · Order Check 0.1.0 · RTX 3050 Laptop 4 GB · Vulkan · <a class="bodylink" href="https://github.com/ggml-org/llama.cpp/releases/tag/b13566">llama.cpp b13566</a> · ctx 2048 · temperature 0 · seed 42 · Yes / No · 288 graded answers, one run, no paid API</p>
+ <div class="actions"><a class="bodylink" href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf">Qwen2.5 1.5B Instruct · Q4_K_M ↗</a><a class="bodylink" href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q8_0.gguf">Qwen2.5 0.5B Instruct · Q8_0 ↗</a><a class="bodylink" href="https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/blob/593b5a2e04c8f3e4ee880263f93e0bd2901ad47f/smollm2-360m-instruct-q8_0.gguf">SmolLM2 360M Instruct · Q8_0 ↗</a></div></section>
+ <div class="actions"><a class="button primary" href="../order-check-benchmark/">Take the order challenge →</a><a class="button" href="../../order-check.html?lang=en">Try Order Check</a></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">Request a skill ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

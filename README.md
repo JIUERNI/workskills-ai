@@ -1,5 +1,21 @@
 # WorkSkills AI
 
+**Can a small model tell what a supplier changed?** [Try three questions](https://jiuerni.github.io/workskills-ai/en/model-benchmark/#play) · [你也来答三题](https://jiuerni.github.io/workskills-ai/zh/model-benchmark/#play)
+
+We ran three GGUF models locally on 24 synthetic order pairs. Each order has one true and one false claim. Here is how many orders each model got completely right.
+
+| Model | Read both CSVs | Read Order Check output |
+| --- | ---: | ---: |
+| Qwen2.5 1.5B Instruct Q4_K_M | 4/24 | 14/24 |
+| Qwen2.5 0.5B Instruct Q8_0 | 3/24 | 13/24 |
+| SmolLM2 360M Instruct Q8_0 | 3/24 | 2/24 |
+
+两款 Qwen 各多答对 10 张，SmolLM2 少答对 1 张。我们用脚本先核对两份 CSV，再把差异交给模型判断。每张订单两问都答对才算过关。这组小样本只测读表和理解核对结果，无法说明模型能否自行选择工具。
+
+[Explore all 288 answers](https://jiuerni.github.io/workskills-ai/en/model-benchmark/) · [看中文报告和错题](https://jiuerni.github.io/workskills-ai/zh/model-benchmark/) · [Run a local model / 本地评测](eval/) · [Download the kit](https://github.com/JIUERNI/workskills-ai/releases/download/v0.3.0/po-verdict-v1.zip) · [Nominate the next model](https://github.com/JIUERNI/workskills-ai/issues/new?template=model.md)
+
+## Skill library
+
 **Two purchase orders show the same total. Can you spot all three changes?** [Take the 30-second challenge](https://jiuerni.github.io/workskills-ai/en/order-check-benchmark/) · [挑战采购核对](https://jiuerni.github.io/workskills-ai/zh/order-check-benchmark/)
 
 [English skill guides](https://jiuerni.github.io/workskills-ai/en/) · [中文技能指南](https://jiuerni.github.io/workskills-ai/zh/) · [Reproducible test suite](docs/bench/suite.js) · [Contribute a synthetic test case](https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md)

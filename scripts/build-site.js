@@ -8,6 +8,8 @@ const scores=suite.grade(suite.predict(checker));
 const items=[...curated,...feed.skills];
 const site='https://jiuerni.github.io/workskills-ai/',gh='https://github.com/JIUERNI/workskills-ai';
 const urls=new Set();
+const lab=require('./render-lab');
+const models=l=>base(l)+'model-benchmark/';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const action=(text,href,cls='button')=>'<a class="'+cls+'" href="'+esc(href)+'">'+esc(text)+'</a>';
 const languages=['en','zh'];
@@ -61,46 +63,48 @@ for(const lang of languages){
 ${canonical(url)}
 ${alternates(addr)}
 ${social(url,full,description)}
-<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css">
 ${jsonLD({'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))})}
 ${jsonLD({name:title,description,url:site+url,inLanguage:zh?'zh-Hans':'en',...schema})}
 <script defer src="/workskills-ai/guide.js"></script>${scripts}</head>
 <body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="${home}"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+${action(L('Model tests|模型实测'),site+models(lang),'bodylink')}
 ${action(L('Guides|技能指南'),site+base(lang),'bodylink')}
 ${action(zh?'English':'简体中文',site+other)}</nav></div></header>
 <main class="wrap guide">
-<div class="crumb">${action(L('Find skills|匹配技能'),home,'bodylink')} / ${action(L('All guides|全部指南'),site+base(lang),'bodylink')}</div>
+<div class="crumb">${action(L('Find skills|找技能'),home,'bodylink')} / ${action(L('All guides|全部指南'),site+base(lang),'bodylink')}</div>
 ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span>${action(L('Request a skill ↗|提需求 ↗'),gh+'/issues/new?template=request.md','bodylink')}${action('GitHub ↗',gh,'bodylink')}</footer></body></html>`);
  };
+ page(models,L('Qwen2.5 vs SmolLM2 on purchase orders|Qwen2.5 和 SmolLM2 采购订单核对实测'),L('Explore all 288 local model answers on 24 sample orders. Compare raw CSV input with Order Check and test your own model for free.|三个模型读同样的 24 张模拟订单，先核对再回答能少犯多少错？逐题查看 288 次回答，也可以用自己的模型试试。'),lab.report(zh),{'@type':'WebPage'},'<script defer src="/workskills-ai/lab.js"></script>');
  page(base,L('Agent skills by task and test case|按工作任务查找 AI 技能与验收案例'),L('Choose a practical task, copy a sample prompt and evaluate an agent skill against a concrete acceptance criterion.|按采购、营销、客服、文档与开发任务查找技能，复制调用示例，按具体验收条件检查结果。'),
  `<div class="kicker">WORKSKILLS AI &nbsp; / &nbsp; ${items.length} SKILLS</div>
- <h1>${T('Choose a task. Test the result.|找一个工作场景，试一试效果。')}</h1>
- <p class="introtext">${T('Each guide has a sample task, a checkable outcome and a link to the exact source version.|每篇指南都有一道模拟试题、验收标准和固定版本的原始说明。')}</p>
- <div class="actions">${action(L('Try the purchase order challenge →|试试采购核对挑战 →'),site+bench(lang),'button primary')}${share}</div>
+ <h1>${T('What are you working on?|从手头的工作开始')}</h1>
+ <p class="introtext">${T('Pick a skill for a sample prompt, a way to check the answer and the original instructions.|点开一个技能，就能看到怎么问、怎样检查答案，以及作者的使用说明。')}</p>
+ <div class="actions">${action(L('Try the purchase order challenge →|试试采购核对挑战 →'),site+bench(lang),'button primary')}${action(L('Compare 3 models →|看三个模型的成绩 →'),site+models(lang))}${share}</div>
  <div class="actions">${groups.map((g,i)=>action(L(g),'#g'+i)).join('')}</div>
  ${groups.map((g,i)=>'<div class="collection" id="g'+i+'"><h2>'+T(g)+'</h2><div class="toc">'+items.filter(s=>s.group===i).map(row).join('')+'</div></div>').join('')}`,
  {'@type':'CollectionPage',mainEntity:{'@type':'ItemList',itemListElement:items.map((s,i)=>({'@type':'ListItem',position:i+1,url:site+detail(lang,s),name:L(s.title)}))}});
  for(const s of items){
   const own=s===items[0],trial=examples[s.repo+'/'+s.id],task=trial[zh?2:0],criterion=trial[zh?3:1];
   if(trial.length!==4||trial.some(x=>typeof x!=='string'||x.length<8))throw Error('Missing example '+s.id);
-  const title=L(s.title)+L(' — example and test|技能使用示例与验收方法');
-  const prompt=(zh?'使用 '+s.id+'。':'Use '+s.id+'. ')+task+(zh?' 缺少资料时先列出所需输入，不要猜测或向外部发送数据。':' Ask for missing inputs before proceeding. Do not invent facts or send data externally.');
+  const title=L(s.title)+L(' — example and test|的用法和示例');
+  const prompt=(zh?'请用 '+s.id+' 帮我处理这件事。':'Use '+s.id+'. ')+task+(zh?' 如果还缺资料，先问我。不要猜，也不要把数据发出去。':' Ask for missing inputs before proceeding. Do not invent facts or send data externally.');
   page(l=>detail(l,s),title,L(s.desc)+' '+task,
   `<div class="kicker">${T(groups[s.group])} &nbsp; / &nbsp; ${own?'WORKSKILLS AI':T('THIRD-PARTY SKILL|第三方技能')}</div>
   <h1>${T(s.title)}</h1><p class="introtext">${T(s.desc)}</p>
-  <div class="actions">${own?action(L('Try Order Check →|在线试用 →'),site+'order-check.html?lang='+lang,'button primary'):action(L('Read the pinned guide ↗|查看原始说明 ↗'),src(s),'button primary')}${action(L('All skills|所有技能'),site+base(lang))}${share}</div>
+  <div class="actions">${own?action(L('Try Order Check →|在线试用 →'),site+'order-check.html?lang='+lang,'button primary'):action(L('Read the original guide ↗|看作者的说明 ↗'),src(s),'button primary')}${action(L('All skills|所有技能'),site+base(lang))}${share}</div>
   <div class="grid2"><div class="stack">
-  <div class="taskbox"><div class="kicker">${T('PRACTICE TASK|模拟任务')}</div><h2>${T('Try this example|用这道题试一试')}</h2>
-  <p>${esc(task)}</p><h3>${T('What to check|验收标准')}</h3><p>${esc(criterion)}</p></div>
-  <div class="panel"><h2>${T('Sample prompt|调用示例')}</h2><p class="copytext" id="prompt">${esc(prompt)}</p>
+  <div class="taskbox"><div class="kicker">${T('TRY IT   /   01|练习   /   01')}</div><h2>${T('Try this example|试试这个例子')}</h2>
+  <p>${esc(task)}</p><h3>${T('What to check|怎么判断做对了')}</h3><p>${esc(criterion)}</p></div>
+  <div class="panel"><h2>${T('Sample prompt|可以这样问')}</h2><p class="copytext" id="prompt">${esc(prompt)}</p>
   <button data-copy="prompt" class="primary">${T('Copy prompt|复制指令')}</button>
-  <p class="muted">${T('Use in an agent with this skill installed. Use synthetic inputs for your first test.|在已安装该技能的智能体中使用，初次测试请用模拟数据。')}</p></div>
+  <p class="muted">${T('Use in an agent with this skill installed. Use synthetic inputs for your first test.|装好这个技能后，把上面这段话发给你的 AI 助手。第一次试用时，建议用虚构数据。')}</p></div>
   </div><div class="stack"><div class="panel">
-  <h2>${T('Before you start|使用前检查')}</h2>
+  <h2>${T('Before you start|开始前要准备什么')}</h2>
   <dl>${[['Input|输入',s.input],['Setup|运行条件',s.needs],['Limits|限制',s.limit]].map(([k,v])=>'<dt>'+T(k)+'</dt><dd>'+T(v)+'</dd>').join('')}
   <dt>${T('Project and revision|项目与版本')}</dt><dd>${action(s.repo,'https://github.com/'+s.repo,'bodylink')} · ${action(s.sha.slice(0,8),src(s),'bodylink')}</dd></dl></div>
-  <div class="panel"><h2>${T('Evidence|验证记录')}</h2>
-  ${own?'<p>'+T('Order Check v0.1.0 passed '+scores.passed+' of 240 synthetic cases on changed fields and invalid input. Only the CSV checker was tested.|Order Check v0.1.0 的 CSV 核对脚本通过了 '+scores.passed+'/240 个合成用例，范围为字段变化和异常输入。')+'</p>'+action(L('Reproduce the test →|复现测试 →'),site+bench(lang),'link'):'<p>'+T('Example designed by WorkSkills AI. We have not tested this third-party skill. Check its permissions and license at the source.|示例由 WorkSkills AI 设计。本站未实测该第三方技能，请在原项目核对权限和许可。')+'</p>'}
+  <div class="panel"><h2>${T('Test notes|我们测过吗？')}</h2>
+  ${own?'<p>'+T('Order Check v0.1.0 passed '+scores.passed+' of 240 synthetic cases on changed fields and invalid input. Only the CSV checker was tested.|我们用 240 对模拟订单检查了 Order Check v0.1.0。脚本在 '+scores.passed+' 对中正确找出了变动或识别了错误输入。')+'</p>'+action(L('Run the test →|自己跑一次 →'),site+bench(lang),'link')+'<br>'+action(L('Compare 3 models →|三个模型读订单，谁更准？ →'),site+models(lang),'link'):'<p>'+T('Example designed by WorkSkills AI. We have not tested this third-party skill. Check its permissions and license at the source.|这道练习是我们设计的。我们还没实际运行过这个技能，安装前请到原项目确认所需权限和使用许可。')+'</p>'}
   <div class="actions">${action(L('Report a test result ↗|反馈试用结果 ↗'),feedback(s.id,s.sha))}</div><p class="muted">${T('Public GitHub issue. Use fictional data only.|反馈会在 GitHub 公开，请只用虚构数据。')}</p></div></div></div>
   <h2>${T('Related tasks|相关任务')}</h2><div class="related">${related(s).map(row).join('')}</div>`,
   {'@type':'WebPage',about:{'@type':'SoftwareSourceCode',name:s.id,codeRepository:'https://github.com/'+s.repo,url:src(s)}});
@@ -114,7 +118,7 @@ ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</sp
  <form class="taskbox" id="challenge"><div class="scroll"><table><thead><tr><th>${T('Line|行号')}</th><th>${T('Original order|原采购单')}</th><th>${T('Supplier reply|供应商回单')}</th></tr></thead><tbody>
  ${table.map(([id,a,b])=>'<tr><td><label><input name="line" type="checkbox" value="'+id+'"> '+id+'</label></td><td>'+a+'</td><td>'+b+'</td></tr>').join('')}</tbody></table></div>
  <button type="submit">${T('Check my answer|核对答案')}</button><p class="answer" role="status" id="answer" hidden></p></form>
- <div class="actions">${action(L('Try the offline checker →|试用核对工具 →'),site+'order-check.html?lang='+lang,'button primary')}${share}${action(L('Contribute a tricky case ↗|贡献一条容易漏检的案例 ↗'),feedback('po-bench','suite-v1'))}</div>
+ <div class="actions">${action(L('Try the offline checker →|试用核对工具 →'),site+'order-check.html?lang='+lang,'button primary')}${share}${action(L('Model scores →|看看模型答得如何 →'),site+models(lang))}${action(L('Contribute a tricky case ↗|贡献一条容易漏检的案例 ↗'),feedback('po-bench','suite-v1'))}</div>
  <section class="reading" id="suite"><div class="label">${T('REPRODUCIBLE TEST|可复现实测')}</div><h2>${T('Test a checker on 240 synthetic order pairs|用 240 对模拟订单测试核对工具')}</h2>
  <p>${T('We tested the Order Check 0.1.0 CSV engine on 12 scenarios with 20 variants each. Expected changes come from the mutations used to generate each pair. This measures exact field detection and rejection of two invalid formats. It does not measure OCR, email quality or performance on customer data.|我们用 12 类场景、每类 20 个变体测试了 Order Check 0.1.0 的 CSV 核对脚本。预期结果由出题规则独立生成。只评估变化字段识别和两类异常输入的拒绝处理，不评价 OCR、邮件质量或真实客户数据上的表现。')}</p>
  <p class="score" role="status" id="result">Order Check 0.1.0 · ${scores.passed} / 240 ${T('exact matches|题完全正确')}</p>
@@ -134,8 +138,8 @@ ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</sp
 }
 const homeTitle='WorkSkills AI · Agent skills directory and practical tests | AI 技能库与实测';
 const homeDesc='Compare bilingual agent skills with worked examples, test criteria and a free purchase order benchmark. 查找中英文技能、试用案例与采购核对测试集。';
-const home=template.replace(/<title>.*?<\/title>/,'<title>'+homeTitle+'</title>\n'+canonical('')+'\n'+social('',homeTitle,homeDesc)+'\n'+jsonLD({'@type':'WebSite',url:site,name:'WorkSkills AI',inLanguage:['en','zh-Hans']})+'\n<link rel="stylesheet" href="guide.css">')
-.replace('<section id="browse">','<div class="shelf flex"><a id="benchLink" href="zh/order-check-benchmark/" data-i="Same total, three changes. Test your eye →|小计相同，三处变化。试试你能找出几处 →">采购核对挑战 · Purchase order challenge</a><a id="guideLink" href="zh/" data-i="Browse all guides ↗|浏览全部技能指南 ↗">技能指南 · Skill guides</a></div><section id="browse">')
+const home=template.replace('<!-- lab-preview -->',lab.preview()).replace(/<title>.*?<\/title>/,'<title>'+homeTitle+'</title>\n'+canonical('')+'\n'+social('',homeTitle,homeDesc)+'\n'+jsonLD({'@type':'WebSite',url:site,name:'WorkSkills AI',inLanguage:['en','zh-Hans']})+'\n<link rel="stylesheet" href="guide.css">')
+.replace('<section id="browse">','<div class="shelf flex"><a id="benchLink" href="zh/order-check-benchmark/" data-i="30-second challenge · Spot three changes →|30 秒挑战 · 总额没变，哪三处改了？ →">采购核对挑战 · Purchase order challenge</a><a id="guideLink" href="zh/" data-i="All skill guides ↗|全部技能指南 ↗">技能指南 · Skill guides</a></div><section id="browse">')
 .replace('</main>','<details class="directory"><summary data-i="Browse static guides|按名称浏览所有指南">Skill guides · 技能指南</summary><p>'+action('English','en/')+' '+action('简体中文','zh/')+' '+action('PO Bench','en/order-check-benchmark/')+'</p><ul>'+items.map(s=>'<li>'+languages.map((l,i)=>action(s.title.split('|')[i],detail(l,s),'bodylink')).join(' · ')+'</li>').join('')+'</ul></details></main>');
 html('',home);
 const map='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'  <url><loc>'+site+u+'</loc></url>').join('\n')+'\n</urlset>';

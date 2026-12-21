@@ -90,7 +90,12 @@ function inspect(repo,sha,file,raw){
     input:note?note[4]+'|'+note[3]:'Check the pinned guide for input formats.|格式请查阅固定版本的原始说明。',
     needs:'See upstream setup and permissions.|依赖与权限以原项目为准。',
     limit:'Automatically indexed, not run or audited.|自动收录，未经运行测试或安全审计。',
-    prompt:'Explain the required inputs and steps for my task. Ask before accessing files, calling services or making changes.|请说明完成我这项任务所需的输入和步骤，访问文件、调用服务或执行更改前先询问我。'};
+    prompt:promptFor(note)};
+}
+function promptFor(note){
+ const en=note?.[5]||'Tell me what you need to get started.';
+ const zh=note?.[6]||'先告诉我还需要准备什么。';
+ return en+' Ask first before opening files, contacting services or making changes.|'+zh+'打开文件、调用外部服务或动手修改前，请先问我。';
 }
 function merge(items){
   const ids=new Set(curated.map(x=>x.id)),seen=new Map(),results=[];
@@ -151,4 +156,4 @@ async function refresh(){
   console.log({date,topic,scanned:repos.size,inspected:selected.length,qualified:fresh.length,listed:skills.length,requests:requests.length});
 }
 if(require.main===module)refresh().catch(e=>{console.error('Refresh failed:',e.message.slice(0,220));process.exitCode=1});
-module.exports={validRepo,inspect,candidatePath,merge,classify};
+module.exports={validRepo,inspect,candidatePath,merge,classify,promptFor};

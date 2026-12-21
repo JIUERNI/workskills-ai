@@ -6,7 +6,7 @@ const domain='https://jiuerni.github.io/workskills-ai/';
 const locations=[...fs.readFileSync('docs/sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 test('sitemap, unique titles, descriptions, canonical addresses, JSON-LD and cross-links',()=>{
  const titles=new Set(),descriptions=new Set();
- assert.equal(locations.length,5+2*items.length);
+ assert.equal(locations.length,7+2*items.length);
  assert.equal(new Set(locations).size,locations.length);
  for(const url of locations){
   assert(url.startsWith(domain));
@@ -39,7 +39,7 @@ test('every visible skill has two direct static guides and its original pinned s
   const html=fs.readFileSync('docs/'+l+'/skills/'+item.id+'/index.html','utf8');
   assert(html.includes(item.sha+'/'+item.path));
   assert(html.includes('id="prompt"'));
-  assert(html.includes(l==='zh'?'验收标准':'What to check'));
+  assert(html.includes(l==='zh'?'怎么判断做对了':'What to check'));
  }
 });
 test('PO benchmark grades the released checker and rejects omissions, duplicates and extras',()=>{

@@ -4,307 +4,395 @@
     "Review an existing interface and improve typography, layout and interactions.",
     "检查网页视觉层级，优化排版、布局和交互。",
     "页面或组件",
-    "Page or component"
+    "Page or component",
+    "Pick three places where the page feels crowded. Suggest specific changes to spacing and type, and show one before-and-after example.",
+    "这页哪里显得挤？挑三处说说该怎么调字号和间距，再给个修改前后的例子。"
   ],
   "addyosmani/agent-skills/accessibility-engineering": [
     "无障碍审查",
     "Review keyboard navigation, contrast and other accessibility issues.",
     "排查键盘导航、对比度与其他无障碍问题。",
     "页面或组件",
-    "Page or component"
+    "Page or component",
+    "Walk through this page using only the keyboard. Flag any lost focus or unreadable text and tell me how to reproduce each issue.",
+    "只用键盘走一遍这页，看看哪里会卡住、哪里看不清。告诉我怎么重现。"
   ],
   "addyosmani/agent-skills/api-and-interface-design": [
     "接口设计",
     "Plan API boundaries, request types and contracts.",
     "规划 API、模块边界、请求类型和接口契约。",
     "接口需求",
-    "API requirements"
+    "API requirements",
+    "Sketch a request and a response for the most common use case. What should callers receive if a required field is missing?",
+    "拿最常见的操作写一组请求和响应。少填一个必填项时，调用方会看到什么？"
   ],
   "addyosmani/agent-skills/browser-testing-with-devtools": [
     "浏览器实测",
     "Use Chrome DevTools MCP to inspect a page, errors and network requests.",
     "通过 Chrome DevTools MCP 检查页面、报错和网络请求。",
     "页面与复现步骤",
-    "Page and reproduction steps"
+    "Page and reproduction steps",
+    "Reproduce the issue in Chrome. Note the steps, relevant errors and failed requests. Redact personal details.",
+    "在 Chrome 里重现这个问题，记下操作步骤、相关报错和失败的请求，隐去私人信息。"
   ],
   "addyosmani/agent-skills/code-review-and-quality": [
     "合并前代码评审",
     "Review a change for quality and maintenance risks before merging.",
     "在合并前检查代码改动与维护风险。",
     "代码差异",
-    "Code diff"
+    "Code diff",
+    "Check the proposed changes for regressions. For each likely problem, name the file and suggest a small test.",
+    "帮我看看这次改动会不会影响原来的功能。指出相关文件，再给一个能验证问题的小测试。"
   ],
   "cathrynlavery/diagram-design/diagram-design": [
     "流程图与架构图",
     "Draw system architecture, process steps, timelines or sequences.",
     "把系统关系和业务步骤画成架构图、流程图或时间线。",
     "流程或系统描述",
-    "Process or system outline"
+    "Process or system outline",
+    "Draw the shortest path from request to result. Show who owns each step and what happens when it fails.",
+    "画出从收到请求到交付结果的流程，标清每一步谁负责、出错后往哪走。"
   ],
   "blader/humanizer/humanizer": [
     "自然表达润色",
     "Make stiff prose sound natural while keeping its meaning and voice.",
     "保留原意和个人语气，减少机械重复的表达。",
     "原文",
-    "Draft"
+    "Draft",
+    "Keep my tone and facts. Cut filler, replace vague claims with specifics from my draft and show me the revised text.",
+    "照着我平时说话的语气改一遍。删掉套话，尽量用原文里的具体细节，别添新事实。"
   ],
   "coreyhaines31/marketingskills/copy-editing": [
     "文案精修",
     "Tighten a draft, proofread and remove redundant lines.",
     "校对已有文案，删减重复内容并改善表达。",
     "已有文案",
-    "Existing copy"
+    "Existing copy",
+    "Tighten this draft without changing the meaning. Show the revised copy first and flag any claims that need a source.",
+    "帮我把这段话写得更短、更清楚。先给改稿，再标出需要补出处的说法。"
   ],
   "coreyhaines31/marketingskills/copywriting": [
     "落地页文案",
     "Draft headlines and product copy for home, pricing and landing pages.",
     "为首页、定价页和落地页拟定标题与产品介绍。",
     "产品信息与受众",
-    "Product and audience"
+    "Product and audience",
+    "Give me three headline options and a matching button label for each. Use only benefits the product can demonstrate.",
+    "给首页写三个标题，各配一句按钮文案。只写产品现在就能做到的事。"
   ],
   "coreyhaines31/marketingskills/customer-research": [
     "用户访谈分析",
     "Synthesize interview notes, survey answers and customer reviews.",
     "归纳访谈、问卷与评价，区分证据和待验证假设。",
     "访谈与反馈",
-    "Interviews and feedback"
+    "Interviews and feedback",
+    "Group these anonymized notes by recurring problem. Give one quote for each and separate guesses from what people said.",
+    "把脱敏后的访谈按常见问题归类，每类附一句原话。把你的推测另列出来。"
   ],
   "coreyhaines31/marketingskills/emails": [
     "邮件序列设计",
     "Plan welcome, onboarding and win-back email sequences.",
     "设计欢迎、使用引导与用户召回系列邮件。",
     "受众和触发条件",
-    "Audience and triggers"
+    "Audience and triggers",
+    "Draft a welcome email and one follow-up. Explain who should receive each and when to stop. Leave both as drafts.",
+    "写一封欢迎邮件和一封后续提醒，说清楚发给谁、什么时候该停。只写草稿，别发送。"
   ],
   "jeremylongshore/tons-of-skills-marketplace/exa-reference-architecture": [
     "Exa 检索系统设计",
     "Plan retrieval, source handling and citation boundaries in Exa.",
     "规划 Exa 的检索、来源处理与引用边界。",
     "系统需求",
-    "System requirements"
+    "System requirements",
+    "Draft the steps from an Exa query to a cited answer. Explain how to handle duplicate or conflicting sources.",
+    "从向 Exa 提问到给出带出处的回答，列出每一步。来源重复或互相矛盾时怎么处理？"
   ],
   "jeremylongshore/tons-of-skills-marketplace/excel-dcf-modeler": [
     "现金流折现表",
     "Structure a discounted cash flow workbook in Excel.",
     "用 Excel 组织现金流折现模型，输入与结果需人工核对。",
     "现金流假设",
-    "Cash flow assumptions"
+    "Cash flow assumptions",
+    "Lay out an Excel template using fictional numbers. Separate assumptions from calculations and flag formulas to review.",
+    "用虚构数字搭一份 Excel 示例，假设和计算分开放，把需要人工核对的公式标出来。"
   ],
   "jeremylongshore/tons-of-skills-marketplace/excel-lbo-modeler": [
     "杠杆收购工作簿",
     "Organize a leveraged buyout workbook around an assumptions sheet.",
     "围绕假设表整理 Excel 杠杆收购工作簿。",
     "模型假设",
-    "Model assumptions"
+    "Model assumptions",
+    "Sketch the workbook tabs with sample inputs. Trace one change in the assumptions through to the output.",
+    "用模拟数据列出工作簿需要哪些表。改动一个假设，带我看它怎么影响结果。"
   ],
   "jeremylongshore/tons-of-skills-marketplace/excel-variance-analyzer": [
     "预算差异分析",
     "Compare actual figures with the budget in Excel and explain variances.",
     "对比预算与实际数据，按项目拆解差异。",
     "预算和实际金额",
-    "Budget and actuals"
+    "Budget and actuals",
+    "Compare the sample budget with actuals by line. Highlight the three largest differences and reconcile the total.",
+    "把样例里的预算和实际支出逐项对照，找出差得最多的三项，再核一遍总数。"
   ],
   "TencentCloudBase/CloudBase-AI-Toolkit/cloudbase-code-review": [
     "CloudBase 项目检查",
     "Review CloudBase application code against platform conventions.",
     "检查 CloudBase 应用代码和平台约定。",
     "项目代码",
-    "Project code"
+    "Project code",
+    "Compare this project with its CloudBase setup instructions. Point to files that need attention before deployment.",
+    "按 CloudBase 的配置说明检查这个项目，列出部署前要复核的文件。先别部署。"
   ],
   "TencentCloudBase/CloudBase-AI-Toolkit/ui-design": [
     "小程序界面设计",
     "Outline visual hierarchy and layout for web or mini program interfaces.",
     "为网页或小程序规划界面层级、布局和设计规范。",
     "页面需求",
-    "Page requirements"
+    "Page requirements",
+    "Lay out the first screen for a small phone. Make the main action obvious and explain what can move below the fold.",
+    "按小屏手机排一下首页。用户最常做的操作放哪里？哪些内容可以往下挪？"
   ],
   "everyinfra/seo-skills/seo-suite": [
     "网站搜索优化",
     "Analyze search intent, crawlability, index coverage and on-page metadata.",
     "检查搜索意图、页面抓取、收录和站内元数据。",
     "网站或关键词",
-    "Site or keywords"
+    "Site or keywords",
+    "Review this page for one target query. Check the title, canonical URL and crawlability, then prioritize the fixes.",
+    "围绕这个搜索词，检查网页标题、规范网址和抓取条件。按影响大小列出先改哪几处。"
   ],
   "GanyuanRan/Aegis/receiving-code-review": [
     "评审反馈复核",
     "Evaluate review comments before applying proposed changes.",
     "逐条核实评审意见，再决定如何修改。",
     "评审意见",
-    "Review comments"
+    "Review comments",
+    "Check each review comment against the code. Mark which ones hold up and give a reason for each.",
+    "对着代码逐条看评审意见，哪些确实有问题、哪些还缺证据？每条说清理由。"
   ],
   "GanyuanRan/Aegis/recording-architecture-decisions": [
     "架构决策记录",
     "Document a technical decision, its context and alternatives.",
     "记录技术决策的背景、候选方案和取舍。",
     "架构背景",
-    "Architecture context"
+    "Architecture context",
+    "Write a short decision record. Include the problem, options, trade-offs and a reason to revisit the choice.",
+    "把这次技术选择记下来。要解决什么、考虑过哪些办法、各有什么代价、什么时候值得重看？"
   ],
   "GanyuanRan/Aegis/requesting-code-review": [
     "准备独立评审",
     "Scope a code review request before merging a change.",
     "在合并前准备独立代码评审的范围与依据。",
     "代码变更",
-    "Changeset"
+    "Changeset",
+    "Prepare a reviewer brief with the change, relevant files, tests already run and questions still open.",
+    "给下一位评审写份简短说明。改了什么、该看哪些文件、测过什么、还拿不准什么？"
   ],
   "Dodaios/ste80-humanizer/ste80-humanizer": [
     "简明技术英语",
     "Simplify technical English and clarify a robotic draft.",
     "简化技术英语，改善生硬难读的表述。",
     "英文原稿",
-    "English draft"
+    "English draft",
+    "Rewrite this in plain English. Keep all commands, parameter names and technical caveats intact.",
+    "把这段英文改得简洁易懂。命令、参数名和使用限制都要保留。"
   ],
   "emilkowalski/skills/animate": [
     "交互动效",
     "Plan motion, duration and easing for an interaction.",
     "设计界面动效的目的、时长和缓动方式。",
     "交互需求",
-    "Interaction brief"
+    "Interaction brief",
+    "Which transition would make the next step clearer? Suggest timing and a reduced-motion alternative.",
+    "哪一处加过渡能让人看清下一步？给出时长，也说说关掉动效时怎么呈现。"
   ],
   "emilkowalski/skills/animate-expo": [
     "Expo 动效",
     "Plan React Native motion and transitions in Expo.",
     "为 Expo 应用设计 React Native 动画与过渡。",
     "移动端界面",
-    "Mobile UI"
+    "Mobile UI",
+    "Sketch one Expo screen transition, including how it should respond when the user swipes back halfway.",
+    "给这个 Expo 页面设计切换动画。用户滑到一半又退回去时，画面怎么接上？"
   ],
   "emilkowalski/skills/apple-design": [
     "手势交互设计",
     "Review gesture feedback and spring motion for a web UI.",
     "检查网页手势反馈和弹簧动效。",
     "网页交互",
-    "Web interaction"
+    "Web interaction",
+    "Review dragging, release and cancellation on touch screens. Flag gestures that interfere with scrolling.",
+    "看看手指拖动、松开和中途取消时页面怎么响应，找出容易和滚动冲突的地方。"
   ],
   "emilkowalski/skills/emil-design-eng": [
     "组件细节打磨",
     "Improve the feel of components and transitions.",
     "改善组件反馈、过渡与界面细节。",
     "界面组件",
-    "UI components"
+    "UI components",
+    "Review the empty, loading and error states of this component. Suggest one precise fix for each.",
+    "分别看看没数据、加载中和出错时这个组件长什么样，每种情况给一个改法。"
   ],
   "K-Dense-AI/scientific-agent-skills/experimental-design": [
     "研究方案设计",
     "Plan a study before collecting data.",
     "在收集数据前规划研究方案。",
     "研究问题",
-    "Research question"
+    "Research question",
+    "Turn my question into a study plan. Define who to include, what to measure and which result would change the decision.",
+    "把这个问题写成一份研究计划。找谁、看什么、什么结果会让我们改变决定？"
   ],
   "K-Dense-AI/scientific-agent-skills/exploratory-data-analysis": [
     "探索性数据分析",
     "Profile supported scientific datasets in a local environment.",
     "在本地分析支持的数据文件，概览字段和数据分布。",
     "脱敏数据",
-    "Redacted data"
+    "Redacted data",
+    "Summarize the columns, missing entries and unusual values in this sample. Leave the source data unchanged.",
+    "帮我看看样本里每列是什么、哪些值缺了、哪些数字反常。保留原始数据。"
   ],
   "K-Dense-AI/scientific-agent-skills/markdown-mermaid-writing": [
     "技术图文写作",
     "Combine Markdown documentation with Mermaid diagrams.",
     "用 Markdown 和 Mermaid 编写带流程图和时间线的技术文档。",
     "文档素材",
-    "Document brief"
+    "Document brief",
+    "Explain this workflow in plain English, then add a Mermaid diagram using the same step names.",
+    "用容易懂的话讲清这段流程，再画一张 Mermaid 图。图里和正文的步骤名称要一致。"
   ],
   "K-Dense-AI/scientific-agent-skills/market-research-reports": [
     "市场调研报告",
     "Organize sources, estimates and assumptions for a market study.",
     "整合来源、规模估算和关键假设，撰写市场研究报告。",
     "市场定义与来源",
-    "Market scope and sources"
+    "Market scope and sources",
+    "Compare the market estimates in my sources. List dates, units and assumptions, and explain where the figures diverge.",
+    "把资料里的市场规模估算放在一起比。列出年份、单位和假设，解释几个数字为什么对不上。"
   ],
   "alibaba/open-code-review/open-code-review": [
     "代码变更审查",
     "Review diffs with the project CLI and a separately configured model.",
     "用原项目命令行和独立配置的模型检查代码变更。",
     "变更或 PR",
-    "Diff or PR"
+    "Diff or PR",
+    "Show which files and model would be involved before starting the review. Report likely regressions with a way to check each one.",
+    "先告诉我会检查哪些文件、用哪个模型。评审时列出可能受影响的功能和验证办法。"
   ],
   "alibaba/open-code-review/open-code-review-delegate": [
     "委托代码评审",
     "Have the agent review changes selected by the project CLI.",
     "用原项目工具选择改动，交给当前智能体评审。",
     "变更或 PR",
-    "Diff or PR"
+    "Diff or PR",
+    "Outline the review scope, then flag risky changes in the selected diff. Cite the lines behind each finding.",
+    "先划清这次评审的范围，再看选中的改动。每个问题都标上对应行号。"
   ],
   "sickn33/agentic-awesome-skills/nitrosend-email-platform-migration": [
     "邮件平台迁移",
     "Plan a move to Nitrosend while preserving opt-outs.",
     "迁移至 Nitrosend 时保留退订记录。",
     "联系人导出表",
-    "Contact export"
+    "Contact export",
+    "Draft a migration checklist for Nitrosend. Show how to verify that unsubscribed contacts stay excluded. Do not import anything.",
+    "写份迁移到 Nitrosend 的清单。怎么确认已退订的人不会再收到邮件？先别导入数据。"
   ],
   "sickn33/agentic-awesome-skills/nitrosend-shopify-email-marketing": [
     "Shopify 邮件营销",
     "Plan store email segments using customer consent and order activity.",
     "根据用户许可与订单活动规划店铺邮件分组。",
     "店铺数据",
-    "Store data"
+    "Store data",
+    "Using sample orders, propose two audience segments. Explain who must be left out because of consent settings. Send nothing.",
+    "用示例订单分出两组顾客，写清哪些人没同意收邮件、需要排除。不要发送。"
   ],
   "sickn33/agentic-awesome-skills/observability-cloud-planning": [
     "云监控规划",
     "Outline monitoring scope, alert ownership and operating limits.",
     "规划云监控范围、告警负责人和运行限制。",
     "系统清单",
-    "System inventory"
+    "System inventory",
+    "Choose three alerts that would change what the team does. Name an owner and a first check for each.",
+    "挑三个收到后确实需要处理的告警。每个告警由谁跟进、先查什么？"
   ],
   "sickn33/agentic-awesome-skills/og-social-card-audit": [
     "分享卡片检查",
     "Review social previews, image paths and site icons.",
     "核对社交分享预览、图片路径与网站图标。",
     "网站文件",
-    "Site files"
+    "Site files",
+    "Check the preview title, image and icon for this page. Flag broken paths and suggest corrected tags.",
+    "看看这页分享出去的标题、配图和图标是否正常。找出失效路径，给出改好的标签。"
   ],
   "wshobson/agents/nextjs-app-router-patterns": [
     "Next.js 路由设计",
     "Plan server components, streaming and data loading in App Router.",
     "规划 App Router 的服务端组件、流式渲染和数据加载。",
     "应用路由",
-    "App routes"
+    "App routes",
+    "Map this page to App Router files. Show what loads on the server and what visitors see while waiting.",
+    "把页面对应到 App Router 文件，说明哪些数据在服务端加载、等待时访客看到什么。"
   ],
   "wshobson/agents/react-modernization": [
     "React 升级",
     "Plan React upgrades and migrate class components to Hooks.",
     "规划 React 升级和类组件迁移。",
     "React 项目",
-    "React project"
+    "React project",
+    "Plan a staged React upgrade. Start with the most likely compatibility issue and give a rollback point for each step.",
+    "把 React 升级拆成几步。从最可能不兼容的地方说起，每一步都留个能退回去的版本。"
   ],
   "wshobson/agents/react-native-architecture": [
     "移动应用架构",
     "Plan navigation and offline synchronization in React Native.",
     "规划 React Native 应用导航与离线同步。",
     "移动应用需求",
-    "Mobile requirements"
+    "Mobile requirements",
+    "Map the main screens and describe what happens if the connection drops halfway through an edit.",
+    "画出几个主要页面之间怎么跳转。用户编辑到一半断网了，内容怎么保存，恢复后怎么同步？"
   ],
   "wshobson/agents/react-state-management": [
     "React 状态管理",
     "Compare approaches to global and server-side state in React.",
     "选择 React 全局状态和服务端状态的管理方式。",
     "状态流转需求",
-    "State requirements"
+    "State requirements",
+    "Classify these values as local UI state, shared state or server data. Explain where to keep each one.",
+    "把这些数据分成页面自己用的、多个组件共用的和服务器返回的，分别说说放在哪里合适。"
   ],
   "github/awesome-copilot/markdown-to-word-mermaid": [
     "图文转 Word",
     "Export Markdown with Mermaid diagrams as a Word document.",
     "将带 Mermaid 图表的 Markdown 导出为 Word 文档。",
     "Markdown 文档",
-    "Markdown file"
+    "Markdown file",
+    "Make a Word copy of this Markdown. Check that headings and Mermaid diagrams survive the export. Keep the original.",
+    "把这份 Markdown 另存为 Word，看看标题层级和 Mermaid 图有没有丢。保留原稿。"
   ],
   "github/awesome-copilot/oo-component-documentation": [
     "组件文档",
     "Document object-oriented components with a shared template.",
     "用统一模板整理面向对象组件文档。",
     "组件信息",
-    "Component details"
+    "Component details",
+    "Document the public methods, inputs and outputs of this component. Include a short example and one error case.",
+    "整理这个组件对外提供的方法、参数和返回值，附一个调用示例和一种常见报错。"
   ],
   "github/awesome-copilot/penpot-uiux-design": [
     "Penpot 原型",
     "Plan a screen or interface in Penpot through MCP.",
     "通过 MCP 在 Penpot 中规划界面原型。",
     "界面需求",
-    "Design brief"
+    "Design brief",
+    "Sketch the main screen and one empty state for Penpot. Tell me what would change before editing the project.",
+    "先画出 Penpot 主页面和没有数据时的样子。修改项目之前，告诉我准备动哪些地方。"
   ],
   "github/awesome-copilot/planning-oracle-to-postgres-migration-integration-testing": [
     "数据库迁移测试",
     "Plan .NET integration checks for a move from Oracle to PostgreSQL.",
     "规划 Oracle 迁移至 PostgreSQL 的 .NET 集成测试。",
     "数据访问层",
-    "Data access layer"
+    "Data access layer",
+    "Plan .NET integration tests for the Oracle to PostgreSQL move. Include examples for dates, decimals and nulls.",
+    "设计一组从 Oracle 迁到 PostgreSQL 的 .NET 集成测试。日期、小数和空值各举一个例子。"
   ]
 }

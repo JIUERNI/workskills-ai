@@ -1,36 +1,37 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>报价表审查技能使用示例与验收方法 · WorkSkills AI</title><meta name="description" content="核对报价表行金额与合计，排查隐藏内容和内部成本字段。 一行报价为 12 件、每件 8.50 美元，合计却是 96 美元，另有隐藏成本列。">
+<title>报价表审查的用法和示例 · WorkSkills AI</title><meta name="description" content="发报价前，算一遍每行金额和总价，看看有没有忘删的内部成本。 一行报价为 12 件、每件 8.50 美元，合计却是 96 美元，另有隐藏成本列。">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/skills/quote-audit/">
 <link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/skills/quote-audit/">
 <link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/skills/quote-audit/">
 <link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/skills/quote-audit/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/skills/quote-audit/"><meta property="og:title" content="报价表审查技能使用示例与验收方法 · WorkSkills AI"><meta property="og:description" content="核对报价表行金额与合计，排查隐藏内容和内部成本字段。 一行报价为 12 件、每件 8.50 美元，合计却是 96 美元，另有隐藏成本列。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"报价表审查技能使用示例与验收方法","item":"https://jiuerni.github.io/workskills-ai/zh/skills/quote-audit/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","name":"报价表审查技能使用示例与验收方法","description":"核对报价表行金额与合计，排查隐藏内容和内部成本字段。 一行报价为 12 件、每件 8.50 美元，合计却是 96 美元，另有隐藏成本列。","url":"https://jiuerni.github.io/workskills-ai/zh/skills/quote-audit/","inLanguage":"zh-Hans","@type":"WebPage","about":{"@type":"SoftwareSourceCode","name":"quote-audit","codeRepository":"https://github.com/jordan-partstrade/trade-agent-skills","url":"https://github.com/jordan-partstrade/trade-agent-skills/blob/90219fa69f60c1866e1f873ee986cd579f203960/skills/quote-audit/SKILL.md"}}</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/skills/quote-audit/"><meta property="og:title" content="报价表审查的用法和示例 · WorkSkills AI"><meta property="og:description" content="发报价前，算一遍每行金额和总价，看看有没有忘删的内部成本。 一行报价为 12 件、每件 8.50 美元，合计却是 96 美元，另有隐藏成本列。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"报价表审查的用法和示例","item":"https://jiuerni.github.io/workskills-ai/zh/skills/quote-audit/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"报价表审查的用法和示例","description":"发报价前，算一遍每行金额和总价，看看有没有忘删的内部成本。 一行报价为 12 件、每件 8.50 美元，合计却是 96 美元，另有隐藏成本列。","url":"https://jiuerni.github.io/workskills-ai/zh/skills/quote-audit/","inLanguage":"zh-Hans","@type":"WebPage","about":{"@type":"SoftwareSourceCode","name":"quote-audit","codeRepository":"https://github.com/jordan-partstrade/trade-agent-skills","url":"https://github.com/jordan-partstrade/trade-agent-skills/blob/90219fa69f60c1866e1f873ee986cd579f203960/skills/quote-audit/SKILL.md"}}</script>
 <script defer src="/workskills-ai/guide.js"></script></head>
 <body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/model-benchmark/">模型实测</a>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">技能指南</a>
 <a class="button" href="https://jiuerni.github.io/workskills-ai/en/skills/quote-audit/">English</a></nav></div></header>
 <main class="wrap guide">
-<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">匹配技能</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">全部指南</a></div>
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">找技能</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">全部指南</a></div>
 <div class="kicker">采购外贸 &nbsp; / &nbsp; 第三方技能</div>
-  <h1>报价表审查</h1><p class="introtext">核对报价表行金额与合计，排查隐藏内容和内部成本字段。</p>
-  <div class="actions"><a class="button primary" href="https://github.com/jordan-partstrade/trade-agent-skills/blob/90219fa69f60c1866e1f873ee986cd579f203960/skills/quote-audit/SKILL.md">查看原始说明 ↗</a><a class="button" href="https://jiuerni.github.io/workskills-ai/zh/">所有技能</a><button data-copy="url">复制本页链接</button></div>
+  <h1>报价表审查</h1><p class="introtext">发报价前，算一遍每行金额和总价，看看有没有忘删的内部成本。</p>
+  <div class="actions"><a class="button primary" href="https://github.com/jordan-partstrade/trade-agent-skills/blob/90219fa69f60c1866e1f873ee986cd579f203960/skills/quote-audit/SKILL.md">看作者的说明 ↗</a><a class="button" href="https://jiuerni.github.io/workskills-ai/zh/">所有技能</a><button data-copy="url">复制本页链接</button></div>
   <div class="grid2"><div class="stack">
-  <div class="taskbox"><div class="kicker">模拟任务</div><h2>用这道题试一试</h2>
-  <p>一行报价为 12 件、每件 8.50 美元，合计却是 96 美元，另有隐藏成本列。</p><h3>验收标准</h3><p>指出正确金额为 102 美元，差额 6 美元，标明隐藏字段并保留原表。</p></div>
-  <div class="panel"><h2>调用示例</h2><p class="copytext" id="prompt">使用 quote-audit。一行报价为 12 件、每件 8.50 美元，合计却是 96 美元，另有隐藏成本列。 缺少资料时先列出所需输入，不要猜测或向外部发送数据。</p>
+  <div class="taskbox"><div class="kicker">练习   /   01</div><h2>试试这个例子</h2>
+  <p>一行报价为 12 件、每件 8.50 美元，合计却是 96 美元，另有隐藏成本列。</p><h3>怎么判断做对了</h3><p>指出正确金额为 102 美元，差额 6 美元，标明隐藏字段并保留原表。</p></div>
+  <div class="panel"><h2>可以这样问</h2><p class="copytext" id="prompt">请用 quote-audit 帮我处理这件事。一行报价为 12 件、每件 8.50 美元，合计却是 96 美元，另有隐藏成本列。 如果还缺资料，先问我。不要猜，也不要把数据发出去。</p>
   <button data-copy="prompt" class="primary">复制指令</button>
-  <p class="muted">在已安装该技能的智能体中使用，初次测试请用模拟数据。</p></div>
+  <p class="muted">装好这个技能后，把上面这段话发给你的 AI 助手。第一次试用时，建议用虚构数据。</p></div>
   </div><div class="stack"><div class="panel">
-  <h2>使用前检查</h2>
+  <h2>开始前要准备什么</h2>
   <dl><dt>输入</dt><dd>Excel 报价单和列映射</dd><dt>运行条件</dt><dd>Python 和原项目脚本</dd><dt>限制</dt><dd>需确认各列含义</dd>
   <dt>项目与版本</dt><dd><a class="bodylink" href="https://github.com/jordan-partstrade/trade-agent-skills">jordan-partstrade/trade-agent-skills</a> · <a class="bodylink" href="https://github.com/jordan-partstrade/trade-agent-skills/blob/90219fa69f60c1866e1f873ee986cd579f203960/skills/quote-audit/SKILL.md">90219fa6</a></dd></dl></div>
-  <div class="panel"><h2>验证记录</h2>
-  <p>示例由 WorkSkills AI 设计。本站未实测该第三方技能，请在原项目核对权限和许可。</p>
+  <div class="panel"><h2>我们测过吗？</h2>
+  <p>这道练习是我们设计的。我们还没实际运行过这个技能，安装前请到原项目确认所需权限和使用许可。</p>
   <div class="actions"><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md&amp;title=%5BTrial%5D%20quote-audit%20%40%2090219fa6">反馈试用结果 ↗</a></div><p class="muted">反馈会在 GitHub 公开，请只用虚构数据。</p></div></div></div>
-  <h2>相关任务</h2><div class="related"><a href="https://jiuerni.github.io/workskills-ai/zh/skills/invoice-builder/"><b>外贸单证 ↗</b><p>根据已确认的交易数据生成商业发票、形式发票或装箱单。</p></a><a href="https://jiuerni.github.io/workskills-ai/zh/skills/supplier-quote-request/"><b>供应商询价比价 ↗</b><p>起草询价单，按相同条件比较供应商报价，标出缺项。</p></a><a href="https://jiuerni.github.io/workskills-ai/zh/skills/landed-cost/"><b>到门成本比较 ↗</b><p>将多份报价换到同一币种，比较到门总成本，单列未报价费用。</p></a></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>
+  <h2>相关任务</h2><div class="related"><a href="https://jiuerni.github.io/workskills-ai/zh/skills/invoice-builder/"><b>外贸单证 ↗</b><p>根据已确认的交易数据生成商业发票、形式发票或装箱单。</p></a><a href="https://jiuerni.github.io/workskills-ai/zh/skills/supplier-quote-request/"><b>供应商询价比价 ↗</b><p>先写好询价单，再把几家供应商的报价放在一起比，看看谁漏报了什么。</p></a><a href="https://jiuerni.github.io/workskills-ai/zh/skills/landed-cost/"><b>到门成本比较 ↗</b><p>将多份报价换到同一币种，比较到门总成本，单列未报价费用。</p></a></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

@@ -7,6 +7,13 @@ const chosen=new Set(),t=s=>s.split('|')[zh?1:0]??s;
 const groups=['Trade & sourcing|采购外贸','Data & docs|数据文档','Support|客户服务','Marketing|营销销售','Design & dev|设计开发'];
 const demo=()=>'order-check.html?lang='+(zh?'zh':'en');
 const panel=el('panel');
+const customIcons={
+ 'po-confirmation-check':'M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 14l3 3 5-6',
+ 'quote-audit':'M5 3h14v18l-3-2-4 2-4-2-3 2z M9 8h6M9 12h6M9 16h2',
+ 'supplier-quote-request':'M3 7h18l-5-5M21 17H3l5 5M3 7v4M21 17v-4',
+ 'pdf-review':'M13 3H5v18h14V9l-6-6v6h6M9 13h6M9 17h4',
+ 'draft-response':'M9 5 2 12l7 7v-4c6 0 10 1 13 5-1-8-4-11-13-11z'
+};
 const icons=[
 'M4 4h16v16H4z M8 9h8M8 14l2 2 5-5',
 'M3 21h18M6 17V9M12 17V3M18 17v-5',
@@ -23,7 +30,7 @@ function link(p,s,href,cls='button'){
 }
 function source(item){return 'https://github.com/'+item.repo+'/blob/'+item.sha+'/'+item.path}
 function guideURL(item){return (zh?'zh/':'en/')+'skills/'+item.id+'/'}
-function author(item){return item.repo==='JIUERNI/order-check'?t('In-house · JIUERNI|自研 · JIUERNI'):item.repo.split('/')[0]}
+function author(item){return item.repo==='JIUERNI/order-check'?t('WorkSkills AI|WorkSkills AI'):item.repo.split('/')[0]}
 function openPanel(title){
   el('heading').textContent=title;
   const body=el('detail');body.replaceChildren();
@@ -37,20 +44,20 @@ function show(item){
   for(const [name,key] of [['Use for|适用需求','desc'],['Input|所需输入','input'],['Requirements|使用条件','needs'],['Limits|限制','limit']]){
     tag(body,'h3',t(name));tag(body,'p',t(item[key]));
   }
-  tag(body,'div',t(own?'First-party tool. Open the sample in your browser or use the installed skill.|自研工具。可直接试用网页版，也可通过已安装的 Skill 调用。':'Third-party listing based on the linked documentation. Review the source, license and permissions before installation. We have not run this skill.|第三方条目依据原作者的说明整理，本站未运行该技能。安装前请查阅源码、许可和权限要求。'),'warning');
+  tag(body,'div',t(own?'First-party tool. Open the sample in your browser or use the installed skill.|我们做的订单核对工具。你可以直接在网页上试用，或装好技能后交给 AI 助手。':'Third-party listing based on the linked documentation. Review the source, license and permissions before installation. We have not run this skill.|我们按作者的说明整理了这份介绍，还没运行过这个技能。安装前请查看源码、许可和所需权限。'),'warning');
   if(item.auto)tag(body,'p',metadata(item),'meta');
   const actions=tag(body,'div','','actions');
-  link(actions,'Test case & guide ↗|独立指南与试题 ↗',guideURL(item));
+  link(actions,'Worked example ↗|看完整示例 ↗',guideURL(item));
   if(own){
     link(actions,'Try in browser ↗|在线试用 ↗',demo(),'button primary');
     link(actions,'Download skill|下载 Skill','https://github.com/JIUERNI/order-check/releases/latest/download/po-confirmation-check.zip');
   }
   link(actions,'Source guide ↗|原始说明 ↗',source(item));
   link(actions,'Project ↗|项目仓库 ↗','https://github.com/'+item.repo);
-  tag(body,'h3',t('Prompt for an agent with this skill installed|复制到已安装该 Skill 的智能体'));
+  tag(body,'h3',t('Prompt for an agent with this skill installed|装好技能后，可以这样问'));
   const text=tag(body,'textarea');text.setAttribute('aria-label',t('Prompt|调用指令'));text.readOnly=true;
-  text.value=(el('q').value.trim()?t('Task — |任务 — ')+el('q').value.trim()+'\n':'')+t('Use the skill |请使用技能 ')+item.id+t('. |。')+t(item.prompt);
-  const btn=button(body,'Copy prompt|复制调用指令',async()=>{
+  text.value=(el('q').value.trim()?t('I need help with this task. |我想做这件事。')+el('q').value.trim()+'\n':'')+t('Use |请用 ')+item.id+t('. |。')+t(item.prompt);
+  const btn=button(body,'Copy prompt|复制提示词',async()=>{
     try{await navigator.clipboard.writeText(text.value);btn.textContent=t('Copied ✓|已复制 ✓')}
     catch{text.focus();text.select();btn.textContent=t('Select and copy manually|已选中，请手动复制')}
   },'primary');
@@ -79,13 +86,13 @@ function draw(){
   el('compare').textContent=t('Compare|对比')+' ('+chosen.size+'/3)';
   el('compare').disabled=!chosen.size;
   el('compare').className=chosen.size?'primary':'';
-  el('count').textContent=hits.length+t(scores.length?' skills · AI + task rules| 个技能 · AI 语义与任务匹配':' skills · Local task matching| 个技能 · 本地任务匹配');
+  el('count').textContent=hits.length+t(scores.length?' skills · AI matching| 个技能 · 语义匹配':' skills| 个技能');
   [...el('tabs').children].forEach((btn,i)=>{btn.className=i-1===group?'on':'';btn.setAttribute('aria-pressed',i-1===group)});
   for(const {item,matched,warning,similarity} of hits){
     const selected=chosen.has(item);
     const card=tag(el('cards'),'article','','g'+item.group+(selected?' selected':''));
     const row=tag(card,'div','','flex'),icon=tag(row,'span','','icon');
-    icon.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+icons[item.group]+'"/></svg>';
+    icon.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+(customIcons[item.id]||icons[item.group])+'"/></svg>';
     const choose=button(row,selected?'✓ Selected|✓ 已选择':'+ Compare|＋ 对比',()=>{
       if(selected)chosen.delete(item);
       else if(chosen.size<3)chosen.add(item);
@@ -103,14 +110,14 @@ function draw(){
     if(similarity>=.53)tag(card,'div',t('AI semantic match|AI 语义相关'),'hit');
     if(matched.length)tag(card,'div',t('Matched · |命中 · ')+matched.slice(0,4).join(' / '),'hit');
     const foot=tag(card,'div','','foot');
-    button(foot,'Quick view →|快速查看 →',()=>show(item),'link');
-    link(foot,'Test case|验收试题',guideURL(item),'link');
+    button(foot,'Quick view|用法速览',()=>show(item),'link');
+    link(foot,'Example →|看示例 →',guideURL(item),'link');
     if(item===catalog[0])link(foot,'Try now ↗|在线试用 ↗',demo(),'button primary');
     else link(foot,'Source ↗|查看来源 ↗',source(item),'button');
   }
   if(!hits.length){
     const box=tag(el('cards'),'div','','empty');
-    tag(box,'h3',t('No matches yet|暂时没有匹配的 Skill'));
+    tag(box,'h3',t('No matches yet|还没找到合适的技能'));
     tag(box,'p',t('Try a shorter task name or request a skill below.|试试更短的任务名称，或在下方提交需求。'));
     button(box,'Reset filters|重置筛选',()=>search(''));
   }
@@ -121,10 +128,10 @@ function language(){
   document.documentElement.lang=zh?'zh-CN':'en';
   document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t(n.dataset.i));
   el('lang').textContent=t('中文|EN');
-  el('try').href=demo();
+  for(const id of ['labNav','lab'])el(id).href=(zh?'zh/':'en/')+'model-benchmark/'+(id==='labNav'?'#play':'');
   if(el('guideLink'))el('guideLink').href=zh?'zh/':'en/';
   if(el('benchLink'))el('benchLink').href=(zh?'zh/':'en/')+'order-check-benchmark/';
-  el('q').placeholder=t('Compare quotes|比如，帮我比较供应商报价');
+  el('q').placeholder=t('Compare quotes|比如，比较两份报价');
   el('q').setAttribute('aria-label',el('q').placeholder);
   el('examples').replaceChildren();tag(el('examples'),'span',t('Try|试试'));
   for(const q of ['Check a PO|核对采购单','Check data then build a dashboard|检查数据，再做看板','Draft a reply|回复客户投诉']){
@@ -143,16 +150,16 @@ el('lang').onclick=()=>{zh=!zh;language()};
 let report=null,failed=false,requests=[],live=false;
 let worker=null,ready=false,loading='',semanticError=false,timer,job=0,requested='',vectors=[];
 function metadata(item){
-  return t('Auto · repo ★ |自动收录 · 仓库 ★ ')+item.stars.toLocaleString()+' · '+item.license;
+  return t('GitHub ★ |GitHub ★ ')+item.stars.toLocaleString()+' · '+item.license;
 }
 function info(){
-  el('ai').textContent=t(worker?'Disable AI matching|关闭 AI 匹配':'✦ Enable AI matching|✦ 启用 AI 语义匹配');
+  el('ai').textContent=t(worker?'Disable AI matching|关闭 AI 匹配':'✦ Match by meaning|✦ 按意思找');
   el('aiInfo').textContent=semanticError?t('Model unavailable. Local rules are active. Retry to reconnect.|模型加载失败，已回退本地规则，可重试。'):
     ready?t('Multilingual model ready · Local inference|多语言模型已就绪 · 浏览器本地推理'):
-    worker?loading:t('Optional · First download ≈ 140 MB from Hugging Face & jsDelivr|可选 · 首次从 Hugging Face 和 jsDelivr 下载约 140 MB');
+    worker?loading:t('Local search · Optional model download ≈ 140 MB|搜索在本机完成，开启后首次下载约 140 MB');
   el('sync').replaceChildren();
   if(report){
-    tag(el('sync'),'span',t('GitHub scan · |GitHub 扫描 · ')+report.date+' · '+report.scanned+t(' repositories · | 个仓库 · ')+report.skills.length+t(' auto-listed| 项自动收录'));
+    tag(el('sync'),'span',t('Updated |更新于 ')+report.date);
     link(el('sync'),'Selection criteria ↗|收录标准 ↗','https://github.com/JIUERNI/workskills-ai#discovery','link');
   }else el('sync').textContent=t(failed?'Discovery unavailable · curated list only|自动目录暂不可用，当前仅显示精选技能':'Loading the GitHub directory…|正在加载 GitHub 目录…');
 }
@@ -160,7 +167,7 @@ function renderPlan(steps){
   const box=el('plan');box.replaceChildren();box.hidden=!steps.some(s=>s.item);
   if(box.hidden)return;
   const title=tag(box,'div','','flex');
-  tag(title,'h3',t(steps.length>1?'Suggested workflow|建议工作步骤':'Suggested skill|建议技能'));
+  tag(title,'h3',t(steps.length>1?'Suggested workflow|可以分这几步做':'Try this skill|可以先试试这个'));
   if(steps.filter(s=>s.item).length>1)button(title,'Compare steps|对比这些技能',()=>{
     chosen.clear();for(const s of steps)if(s.item)chosen.add(s.item);draw();compare();
   },'link');
@@ -178,7 +185,7 @@ function renderPlan(steps){
 }
 function board(){
   const box=el('board');box.replaceChildren();
-  if(!requests.length)tag(box,'div',t(live||report?'No open requests yet. Submit a task to start the list.|还没有公开的待解决需求，欢迎提交第一条。':'No request data available yet.|暂时无法读取需求数据。'),'noItems');
+  if(!requests.length)tag(box,'div',t(live||report?'No open requests yet. What takes up your time?|还没有人提需求。哪件事最占你的时间？':'No request data available yet.|暂时无法读取需求数据。'),'noItems');
   for(const [i,row] of requests.entries()){
     const a=link(box,'','https://github.com/JIUERNI/workskills-ai/issues/'+row.number,'request');
     tag(a,'b',String(i+1).padStart(2,'0'));tag(a,'span',row.title);
