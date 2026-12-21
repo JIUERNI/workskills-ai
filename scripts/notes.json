@@ -1,0 +1,310 @@
+{
+  "pbakaus/impeccable/impeccable": [
+    "界面打磨",
+    "Review an existing interface and improve typography, layout and interactions.",
+    "检查网页视觉层级，优化排版、布局和交互。",
+    "页面或组件",
+    "Page or component"
+  ],
+  "addyosmani/agent-skills/accessibility-engineering": [
+    "无障碍审查",
+    "Review keyboard navigation, contrast and other accessibility issues.",
+    "排查键盘导航、对比度与其他无障碍问题。",
+    "页面或组件",
+    "Page or component"
+  ],
+  "addyosmani/agent-skills/api-and-interface-design": [
+    "接口设计",
+    "Plan API boundaries, request types and contracts.",
+    "规划 API、模块边界、请求类型和接口契约。",
+    "接口需求",
+    "API requirements"
+  ],
+  "addyosmani/agent-skills/browser-testing-with-devtools": [
+    "浏览器实测",
+    "Use Chrome DevTools MCP to inspect a page, errors and network requests.",
+    "通过 Chrome DevTools MCP 检查页面、报错和网络请求。",
+    "页面与复现步骤",
+    "Page and reproduction steps"
+  ],
+  "addyosmani/agent-skills/code-review-and-quality": [
+    "合并前代码评审",
+    "Review a change for quality and maintenance risks before merging.",
+    "在合并前检查代码改动与维护风险。",
+    "代码差异",
+    "Code diff"
+  ],
+  "cathrynlavery/diagram-design/diagram-design": [
+    "流程图与架构图",
+    "Draw system architecture, process steps, timelines or sequences.",
+    "把系统关系和业务步骤画成架构图、流程图或时间线。",
+    "流程或系统描述",
+    "Process or system outline"
+  ],
+  "blader/humanizer/humanizer": [
+    "自然表达润色",
+    "Make stiff prose sound natural while keeping its meaning and voice.",
+    "保留原意和个人语气，减少机械重复的表达。",
+    "原文",
+    "Draft"
+  ],
+  "coreyhaines31/marketingskills/copy-editing": [
+    "文案精修",
+    "Tighten a draft, proofread and remove redundant lines.",
+    "校对已有文案，删减重复内容并改善表达。",
+    "已有文案",
+    "Existing copy"
+  ],
+  "coreyhaines31/marketingskills/copywriting": [
+    "落地页文案",
+    "Draft headlines and product copy for home, pricing and landing pages.",
+    "为首页、定价页和落地页拟定标题与产品介绍。",
+    "产品信息与受众",
+    "Product and audience"
+  ],
+  "coreyhaines31/marketingskills/customer-research": [
+    "用户访谈分析",
+    "Synthesize interview notes, survey answers and customer reviews.",
+    "归纳访谈、问卷与评价，区分证据和待验证假设。",
+    "访谈与反馈",
+    "Interviews and feedback"
+  ],
+  "coreyhaines31/marketingskills/emails": [
+    "邮件序列设计",
+    "Plan welcome, onboarding and win-back email sequences.",
+    "设计欢迎、使用引导与用户召回系列邮件。",
+    "受众和触发条件",
+    "Audience and triggers"
+  ],
+  "jeremylongshore/tons-of-skills-marketplace/exa-reference-architecture": [
+    "Exa 检索系统设计",
+    "Plan retrieval, source handling and citation boundaries in Exa.",
+    "规划 Exa 的检索、来源处理与引用边界。",
+    "系统需求",
+    "System requirements"
+  ],
+  "jeremylongshore/tons-of-skills-marketplace/excel-dcf-modeler": [
+    "现金流折现表",
+    "Structure a discounted cash flow workbook in Excel.",
+    "用 Excel 组织现金流折现模型，输入与结果需人工核对。",
+    "现金流假设",
+    "Cash flow assumptions"
+  ],
+  "jeremylongshore/tons-of-skills-marketplace/excel-lbo-modeler": [
+    "杠杆收购工作簿",
+    "Organize a leveraged buyout workbook around an assumptions sheet.",
+    "围绕假设表整理 Excel 杠杆收购工作簿。",
+    "模型假设",
+    "Model assumptions"
+  ],
+  "jeremylongshore/tons-of-skills-marketplace/excel-variance-analyzer": [
+    "预算差异分析",
+    "Compare actual figures with the budget in Excel and explain variances.",
+    "对比预算与实际数据，按项目拆解差异。",
+    "预算和实际金额",
+    "Budget and actuals"
+  ],
+  "TencentCloudBase/CloudBase-AI-Toolkit/cloudbase-code-review": [
+    "CloudBase 项目检查",
+    "Review CloudBase application code against platform conventions.",
+    "检查 CloudBase 应用代码和平台约定。",
+    "项目代码",
+    "Project code"
+  ],
+  "TencentCloudBase/CloudBase-AI-Toolkit/ui-design": [
+    "小程序界面设计",
+    "Outline visual hierarchy and layout for web or mini program interfaces.",
+    "为网页或小程序规划界面层级、布局和设计规范。",
+    "页面需求",
+    "Page requirements"
+  ],
+  "everyinfra/seo-skills/seo-suite": [
+    "网站搜索优化",
+    "Analyze search intent, crawlability, index coverage and on-page metadata.",
+    "检查搜索意图、页面抓取、收录和站内元数据。",
+    "网站或关键词",
+    "Site or keywords"
+  ],
+  "GanyuanRan/Aegis/receiving-code-review": [
+    "评审反馈复核",
+    "Evaluate review comments before applying proposed changes.",
+    "逐条核实评审意见，再决定如何修改。",
+    "评审意见",
+    "Review comments"
+  ],
+  "GanyuanRan/Aegis/recording-architecture-decisions": [
+    "架构决策记录",
+    "Document a technical decision, its context and alternatives.",
+    "记录技术决策的背景、候选方案和取舍。",
+    "架构背景",
+    "Architecture context"
+  ],
+  "GanyuanRan/Aegis/requesting-code-review": [
+    "准备独立评审",
+    "Scope a code review request before merging a change.",
+    "在合并前准备独立代码评审的范围与依据。",
+    "代码变更",
+    "Changeset"
+  ],
+  "Dodaios/ste80-humanizer/ste80-humanizer": [
+    "简明技术英语",
+    "Simplify technical English and clarify a robotic draft.",
+    "简化技术英语，改善生硬难读的表述。",
+    "英文原稿",
+    "English draft"
+  ],
+  "emilkowalski/skills/animate": [
+    "交互动效",
+    "Plan motion, duration and easing for an interaction.",
+    "设计界面动效的目的、时长和缓动方式。",
+    "交互需求",
+    "Interaction brief"
+  ],
+  "emilkowalski/skills/animate-expo": [
+    "Expo 动效",
+    "Plan React Native motion and transitions in Expo.",
+    "为 Expo 应用设计 React Native 动画与过渡。",
+    "移动端界面",
+    "Mobile UI"
+  ],
+  "emilkowalski/skills/apple-design": [
+    "手势交互设计",
+    "Review gesture feedback and spring motion for a web UI.",
+    "检查网页手势反馈和弹簧动效。",
+    "网页交互",
+    "Web interaction"
+  ],
+  "emilkowalski/skills/emil-design-eng": [
+    "组件细节打磨",
+    "Improve the feel of components and transitions.",
+    "改善组件反馈、过渡与界面细节。",
+    "界面组件",
+    "UI components"
+  ],
+  "K-Dense-AI/scientific-agent-skills/experimental-design": [
+    "研究方案设计",
+    "Plan a study before collecting data.",
+    "在收集数据前规划研究方案。",
+    "研究问题",
+    "Research question"
+  ],
+  "K-Dense-AI/scientific-agent-skills/exploratory-data-analysis": [
+    "探索性数据分析",
+    "Profile supported scientific datasets in a local environment.",
+    "在本地分析支持的数据文件，概览字段和数据分布。",
+    "脱敏数据",
+    "Redacted data"
+  ],
+  "K-Dense-AI/scientific-agent-skills/markdown-mermaid-writing": [
+    "技术图文写作",
+    "Combine Markdown documentation with Mermaid diagrams.",
+    "用 Markdown 和 Mermaid 编写带流程图和时间线的技术文档。",
+    "文档素材",
+    "Document brief"
+  ],
+  "K-Dense-AI/scientific-agent-skills/market-research-reports": [
+    "市场调研报告",
+    "Organize sources, estimates and assumptions for a market study.",
+    "整合来源、规模估算和关键假设，撰写市场研究报告。",
+    "市场定义与来源",
+    "Market scope and sources"
+  ],
+  "alibaba/open-code-review/open-code-review": [
+    "代码变更审查",
+    "Review diffs with the project CLI and a separately configured model.",
+    "用原项目命令行和独立配置的模型检查代码变更。",
+    "变更或 PR",
+    "Diff or PR"
+  ],
+  "alibaba/open-code-review/open-code-review-delegate": [
+    "委托代码评审",
+    "Have the agent review changes selected by the project CLI.",
+    "用原项目工具选择改动，交给当前智能体评审。",
+    "变更或 PR",
+    "Diff or PR"
+  ],
+  "sickn33/agentic-awesome-skills/nitrosend-email-platform-migration": [
+    "邮件平台迁移",
+    "Plan a move to Nitrosend while preserving opt-outs.",
+    "迁移至 Nitrosend 时保留退订记录。",
+    "联系人导出表",
+    "Contact export"
+  ],
+  "sickn33/agentic-awesome-skills/nitrosend-shopify-email-marketing": [
+    "Shopify 邮件营销",
+    "Plan store email segments using customer consent and order activity.",
+    "根据用户许可与订单活动规划店铺邮件分组。",
+    "店铺数据",
+    "Store data"
+  ],
+  "sickn33/agentic-awesome-skills/observability-cloud-planning": [
+    "云监控规划",
+    "Outline monitoring scope, alert ownership and operating limits.",
+    "规划云监控范围、告警负责人和运行限制。",
+    "系统清单",
+    "System inventory"
+  ],
+  "sickn33/agentic-awesome-skills/og-social-card-audit": [
+    "分享卡片检查",
+    "Review social previews, image paths and site icons.",
+    "核对社交分享预览、图片路径与网站图标。",
+    "网站文件",
+    "Site files"
+  ],
+  "wshobson/agents/nextjs-app-router-patterns": [
+    "Next.js 路由设计",
+    "Plan server components, streaming and data loading in App Router.",
+    "规划 App Router 的服务端组件、流式渲染和数据加载。",
+    "应用路由",
+    "App routes"
+  ],
+  "wshobson/agents/react-modernization": [
+    "React 升级",
+    "Plan React upgrades and migrate class components to Hooks.",
+    "规划 React 升级和类组件迁移。",
+    "React 项目",
+    "React project"
+  ],
+  "wshobson/agents/react-native-architecture": [
+    "移动应用架构",
+    "Plan navigation and offline synchronization in React Native.",
+    "规划 React Native 应用导航与离线同步。",
+    "移动应用需求",
+    "Mobile requirements"
+  ],
+  "wshobson/agents/react-state-management": [
+    "React 状态管理",
+    "Compare approaches to global and server-side state in React.",
+    "选择 React 全局状态和服务端状态的管理方式。",
+    "状态流转需求",
+    "State requirements"
+  ],
+  "github/awesome-copilot/markdown-to-word-mermaid": [
+    "图文转 Word",
+    "Export Markdown with Mermaid diagrams as a Word document.",
+    "将带 Mermaid 图表的 Markdown 导出为 Word 文档。",
+    "Markdown 文档",
+    "Markdown file"
+  ],
+  "github/awesome-copilot/oo-component-documentation": [
+    "组件文档",
+    "Document object-oriented components with a shared template.",
+    "用统一模板整理面向对象组件文档。",
+    "组件信息",
+    "Component details"
+  ],
+  "github/awesome-copilot/penpot-uiux-design": [
+    "Penpot 原型",
+    "Plan a screen or interface in Penpot through MCP.",
+    "通过 MCP 在 Penpot 中规划界面原型。",
+    "界面需求",
+    "Design brief"
+  ],
+  "github/awesome-copilot/planning-oracle-to-postgres-migration-integration-testing": [
+    "数据库迁移测试",
+    "Plan .NET integration checks for a move from Oracle to PostgreSQL.",
+    "规划 Oracle 迁移至 PostgreSQL 的 .NET 集成测试。",
+    "数据访问层",
+    "Data access layer"
+  ]
+}

@@ -2,9 +2,9 @@
 
 [**打开中文技能库 →**](https://jiuerni.github.io/workskills-ai/?lang=zh) · [**Browse in English →**](https://jiuerni.github.io/workskills-ai/?lang=en) · [Order Check v0.1.0](https://github.com/JIUERNI/order-check/releases/tag/v0.1.0)
 
-Search for a task, compare up to three agent skills, then copy a prompt for your own agent. The directory lists the original author, inputs, dependencies and limitations. Keyword matching runs locally in your browser.
+Describe a task, compare up to three agent skills, and copy a prompt. Try “Check data then build a dashboard”. The directory searches locally and shows a suggested workflow, known requirements and input mismatches.
 
-用一句话描述任务，按关键词查找工具。选中最多三个 Skill，比较文件格式、运行条件和限制。第三方条目链接到固定版本的原始说明。调用指令供已安装对应 Skill 的智能体使用。
+试试“检查数据，再做看板”。网站会按步骤推荐技能，提示部分已知的文件格式和联网限制。最多可同时对比三个 Skill。第三方条目链接到固定版本的原始说明。调用指令供已安装对应 Skill 的智能体使用。
 
 [![WorkSkills AI directory](preview.png)](https://jiuerni.github.io/workskills-ai/?lang=zh)
 
@@ -25,10 +25,35 @@ Issues are public. Use synthetic examples only. 公开讨论请勿上传真实�
 ## Review
 
 1. **需求研究** · Compare new requests with existing skills, including input formats, missing features and data handling. Record the gap in the issue.
-2. **第三方收录** · Verify the author, original instructions and requirements. Pin the source to a commit in [catalog.js](docs/catalog.js). Listings describe the documented behavior. We have not run or certified third-party projects. Review permissions and licensing at the source before installing.
+2. **精选收录** · Check the original instructions and requirements. Pin editorial entries to a commit in [catalog.js](docs/catalog.js). Automated finds have a separate index. We have not run or certified third-party projects. Review permissions and licensing at the source before installing.
 3. **自研与验收** · For unmet needs, define a synthetic example, a failure case and acceptance criteria. Test in a separate product repository. Keep real customer files and private research out of the public repositories.
 4. **版本发布** · Publish tagged releases with a guide and test results. Update the pinned directory entry and browser demo, link the release in the request and collect feedback.
 
+## Discovery
+
+The [scanner](scripts/refresh.js) fetches GitHub repository, tree and SKILL.md metadata through the authenticated GitHub CLI. It never installs a skill. The [snapshot](docs/discovery.json) stores source paths, pinned commits, project statistics, task metadata and public issue titles. Descriptions use local templates or [editorial notes](scripts/notes.json). Repository stars and license labels refer to the upstream repository. Confirm individual skill terms at the linked version.
+
+每天由维护者的本地 Codex 定时任务发起扫描，运行依赖设备在线、网络和 GitHub 登录状态。页面显示最近成功更新的日期。静态网站不包含 GitHub 令牌。
+
+- Search popular agent-skills repositories, rotate a recently updated skills topic and include selected sources. Sample up to 20 repositories for deeper checks, at most 48 files per run. The repository count shows discovery coverage, not the number tested.
+- Scan active public non-forks with at least 300 stars and 15 forks, at least 30 days old, pushed to in the last 180 days. Require a recognized repository license from the scanner allowlist. These heuristics favor established projects and can miss newer skills.
+- Require a supported task family, well-formed name and description, substantial instructions and headings. Reject selected suspicious patterns. Score structure, examples, description depth and adoption. Require 78/100. This is a discovery filter, not a safety review.
+- Deduplicate by skill name, preserve editorial entries, cap at four per upstream repository and 64 automatic entries. Retain prior finds for up to 30 days between checks. Exclusions use lowercase owner/repository or owner/repository/skill strings in [exclude.json](scripts/exclude.json). If a source has an issue, report its public link in GitHub Issues.
+
+## Matching and demand
+
+The default ranker uses bilingual intent patterns and terms. The optional AI mode loads Transformers.js from jsDelivr and [multilingual MiniLM](https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2) from Hugging Face. The initial transfer is roughly 140 MB. A browser worker embeds the bilingual descriptions and task segments and adds cosine similarity to ranking. It does not send queries to a remote inference API. Network restrictions may prevent model loading. Basic matching remains available. Recommendations are suggestions and may miss steps or constraints.
+
+[需求榜](https://jiuerni.github.io/workskills-ai/?lang=zh#requests)读取最多 1,000 条公开的未关闭 GitHub 事项，排除 PR，保留标题以 [Request] 开头的需求。按 👍、评论数、编号降序展示前十。投票请在 GitHub 原帖点 👍。接口不可用时展示已保存的快照。搜索内容不计入需求榜，不会自动创建 Issue。
+
 ## Local preview
 
-Open `docs/index.html` in a browser. Run `node --test` with Node.js 18+ to check the catalog structure, search examples and filters. No package installation is required. The demo in `docs/order-check.html` mirrors the HTML asset in [Order Check v0.1.0](https://github.com/JIUERNI/order-check/releases/tag/v0.1.0).
+Serve the static directory with `python -m http.server 8080 --bind 127.0.0.1 --directory docs` and open http://127.0.0.1:8080. Direct file opening does not support the JSON feed or model worker in many browsers. Use Node.js 20+ and GitHub CLI for maintenance. No npm installation is required.
+
+```sh
+node scripts/refresh.js
+node --test
+git diff -- docs/discovery.json
+```
+
+Check for mismatched classifications, duplicates, unsupported claims and sensitive data before publishing the JSON. The demo in `docs/order-check.html` mirrors [Order Check v0.1.0](https://github.com/JIUERNI/order-check/releases/tag/v0.1.0).
