@@ -1,14 +1,7 @@
 'use strict';
 const tasks=['anime','stock','food','travel','other'];
 function countTesters(issues){
- const users=new Set();
- for(const row of issues){
-  const match=row.title?.match(/^\[Tried\] (anime|stock|food|travel|other|sheet|resume|comic|pack|meeting|retro|handoff|photos|reading|dinner|moving|chores|speaking|gift|chart|slides) · (worked|stuck)$/);
-  if(row.pull_request||!match||row.user?.type!=='User'||!Number.isSafeInteger(row.user.id)||!row.user.login||row.user.login.toLowerCase()==='jiuerni'||row.state_reason==='not_planned')continue;
-  if(!row.body?.includes('WS-TRIAL-1')||!row.body.includes(match[1]+' / '+match[2]))continue;
-  users.add(row.user.id);
- }
- return users.size;
+ return (typeof module!=='undefined'?require('../runs'):PairRuns).accounts(issues);
 }
 if(typeof module!=='undefined')module.exports=countTesters;
 else (()=>{
@@ -35,6 +28,7 @@ else (()=>{
   const pre=tasks.indexOf(new URL(location.href).searchParams.get('task'));
   areaSwitch($('trials'),(life,changed)=>{
    const area=life?'life':'work';
+   if($('joinPrice'))$('joinPrice').hidden=life;
    [...$('trials').children].forEach((a,i)=>a.hidden=(i===1)===life);
    for(const a of document.querySelectorAll('.toc a[data-area]'))a.hidden=a.dataset.area!==area;
    $('tried').replaceChildren(...options.filter((opt,i)=>i===4||(i===1)!==life));
@@ -44,16 +38,8 @@ else (()=>{
   $('tried').onchange=$('outcome').onchange=change;change();
   $('testerCount').textContent=t('Checking public feedback…','读取公开反馈中…');
   (async()=>{
-   const rows=[];
-   for(let page=1;page<=10;page++){
-    const res=await fetch('https://api.github.com/repos/'+repo+'/issues?state=all&per_page=100&page='+page,{credentials:'omit',signal:AbortSignal.timeout(8500)});
-    if(!res.ok)throw Error();
-    const items=await res.json();rows.push(...items);
-    if(items.length<100){
-     $('testerCount').textContent=countTesters(rows)+t(' / 100 · distinct GitHub accounts reporting a trial',' / 100 · 主动反馈的不同 GitHub 账号');return;
-    }
-   }
-   throw Error();
+   const rows=await PairRuns.issues();
+   $('testerCount').textContent=countTesters(rows)+t(' / 100 · distinct GitHub accounts reporting a trial',' / 100 · 主动反馈的不同 GitHub 账号');
   })().catch(async()=>{
    try{
     const res=await fetch('../../data/trials.json',{cache:'no-cache',signal:AbortSignal.timeout(5000)});

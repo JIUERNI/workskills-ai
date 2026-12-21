@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>整箱买还是按件买？采购比价计算器 · WorkSkills AI</title><meta name="description" content="免费比较两家供应商的整箱价与单件价，算上运费和多买的件数。免登录，报价只在浏览器中计算。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/price-check/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/price-check/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/price-check/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/price-check/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/price-check/"><meta property="og:title" content="整箱买还是按件买？采购比价计算器 · WorkSkills AI"><meta property="og:description" content="免费比较两家供应商的整箱价与单件价，算上运费和多买的件数。免登录，报价只在浏览器中计算。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"整箱买还是按件买？采购比价计算器","item":"https://jiuerni.github.io/workskills-ai/zh/price-check/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"整箱买还是按件买？采购比价计算器","description":"免费比较两家供应商的整箱价与单件价，算上运费和多买的件数。免登录，报价只在浏览器中计算。","url":"https://jiuerni.github.io/workskills-ai/zh/price-check/","inLanguage":"zh-Hans","@type":"WebApplication","applicationCategory":"BusinessApplication","operatingSystem":"Web"}</script>
+<script defer src="/workskills-ai/guide.js"></script><script defer src="/workskills-ai/atlas.js?v=14"></script><script defer src="/workskills-ai/workflows.js?v=14"></script><script defer src="/workskills-ai/pairing.js?v=14"></script><script defer src="/workskills-ai/runs.js?v=14"></script><link rel="stylesheet" href="/workskills-ai/runs.css?v=14"><script defer src="/workskills-ai/run-ui.js?v=14"></script><script defer src="/workskills-ai/price-check.js?v=14"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/results/">评测数据库</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">技能指南</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/en/price-check/">English</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">找技能</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">全部指南</a></div>
+<div class="runPage"><span class="label">免费 · 免登录 · 本机计算</span>
+ <h1>两家报价，哪家更省？</h1>
+ <p class="introtext">按整箱向上取整，再加整单运杂费。两家请用相同币种和含税口径。</p>
+ <div class="quiz"><b>试一道采购题 · 要买 25 件</b>
+ <p>A 每箱 12 件，整箱 120 元，运费 8 元。B 每件 11 元，运费 20 元。选哪家？</p>
+ <div class="actions"><button type="button" id="sample">看答案</button><button type="button" id="inviteQuiz">复制题目和链接</button></div></div>
+ <form id="prices" autocomplete="off" class="panel" method="dialog">
+ <div class="runLine"><label>需要多少件<input id="qty" type="number" required inputmode="decimal" min="1" max="1000000" step="1"></label><b>也可以直接填自己的报价</b></div>
+ <div class="offers"><fieldset><legend>供应商 A</legend>
+ <label>每箱件数（单件填 1）<input id="Apack" type="number" required inputmode="decimal" min="1" max="1000000" step="1"></label>
+ <label>每箱或单件报价<input id="Aprice" type="number" required inputmode="decimal" min="0.01" max="1000000" step="0.01"></label>
+ <label>整单运杂费（没有填 0）<input id="Afee" type="number" required inputmode="decimal" min="0" max="1000000" step="0.01"></label></fieldset><fieldset><legend>供应商 B</legend>
+ <label>每箱件数（单件填 1）<input id="Bpack" type="number" required inputmode="decimal" min="1" max="1000000" step="1"></label>
+ <label>每箱或单件报价<input id="Bprice" type="number" required inputmode="decimal" min="0.01" max="1000000" step="0.01"></label>
+ <label>整单运杂费（没有填 0）<input id="Bfee" type="number" required inputmode="decimal" min="0" max="1000000" step="0.01"></label></fieldset></div>
+ <div class="actions"><button class="primary" type="submit">算到手价 →</button><button type="reset">清空</button></div>
+ </form>
+ <div id="priceOutput" aria-live="polite"></div><div id="priceRecord"></div>
+ <p>报价只在当前页面计算。请另行确认起订量、折扣和未填的费用。</p>
+ <div class="actions"><a class="bodylink" href="../methods/quote-units/">搭配技能 · 报价单位</a><a class="bodylink" href="../runs/">组合实测与记录</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh&amp;mode=work&amp;kind=flows&amp;workflow=quote-shift#browse">用 n8n 批量核对报价</a></div>
+ <div class="runInvite"><b>首批 100 人试用</b><span id="audience" role="status"></span><button data-copy="url">复制邀请链接</button></div><p class="muted">核对自己的结果并保存后，可自愿在 GitHub 公开反馈。复制邀请链接不会带上你填的报价。</p></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

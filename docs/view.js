@@ -125,10 +125,11 @@ function daily(){
  el('suggestTask').textContent=t(entry.x.title);
  el('tryIt').textContent=t(offset?'Resume →|继续 →':'Try it →|试一试 →');
  el('continueTask').href=base+'experience/'+entry.id+'/';
- el('trialGoal').href=base+'join/?mode='+spaces.mode;
+ el('trialGoal').href=base+(spaces.life?'join/?mode='+spaces.mode:'price-check/');
 }
 el('shuffleTask').onclick=()=>{practiceOffset++;daily()};
-window.addEventListener('pageshow',()=>{if(el('tryDaily'))daily()});
+window.addEventListener('pageshow',()=>{if(el('tryDaily'))daily();RunUI.refresh()});
+window.addEventListener('storage',RunUI.refresh);
 function cardSummary(card,m,item){
  const box=tag(card,'div','','briefStats');
  const metricNames={stars:'Repo ★|仓库 ★',activity:'Repo · 7 days|仓库活跃 · 7 天',downloads:'Skill ZIP|技能下载',updated:'File updated|文件更新'};
@@ -387,14 +388,10 @@ function board(){
 }
 async function updateBoard(){
   try{
-    const issues=[];
-    for(let page=1;page<=10;page++){
-      const res=await fetch('https://api.github.com/repos/JIUERNI/workskills-ai/issues?state=open&per_page=100&page='+page,{credentials:'omit',signal:AbortSignal.timeout(8500)});
-      if(!res.ok)throw Error('API');
-      const rows=await res.json();issues.push(...rows);if(rows.length<100)break;
-    }
+    const issues=await PairRuns.issues();
+    RunUI.setPublic(PairRuns.published(issues));
     requests=rankRequests(issues);live=true;board();
-  }catch{board()}
+  }catch{RunUI.setPublic(false);board()}
 }
 async function loadCatalog(){
   try{

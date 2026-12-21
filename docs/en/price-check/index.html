@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box or single units? Compare supplier quotes · WorkSkills AI</title><meta name="description" content="Compare the total cost of buying full packs or individual items, including freight and surplus. Free, no login.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/en/price-check/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/price-check/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/price-check/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/price-check/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/en/price-check/"><meta property="og:title" content="Box or single units? Compare supplier quotes · WorkSkills AI"><meta property="og:description" content="Compare the total cost of buying full packs or individual items, including freight and surplus. Free, no login."><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"Box or single units? Compare supplier quotes","item":"https://jiuerni.github.io/workskills-ai/en/price-check/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Box or single units? Compare supplier quotes","description":"Compare the total cost of buying full packs or individual items, including freight and surplus. Free, no login.","url":"https://jiuerni.github.io/workskills-ai/en/price-check/","inLanguage":"en","@type":"WebApplication","applicationCategory":"BusinessApplication","operatingSystem":"Web"}</script>
+<script defer src="/workskills-ai/guide.js"></script><script defer src="/workskills-ai/atlas.js?v=14"></script><script defer src="/workskills-ai/workflows.js?v=14"></script><script defer src="/workskills-ai/pairing.js?v=14"></script><script defer src="/workskills-ai/runs.js?v=14"></script><link rel="stylesheet" href="/workskills-ai/runs.css?v=14"><script defer src="/workskills-ai/run-ui.js?v=14"></script><script defer src="/workskills-ai/price-check.js?v=14"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/results/">Test database</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">Guides</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/zh/price-check/">简体中文</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Find skills</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">All guides</a></div>
+<div class="runPage"><span class="label">Free · No login · Local calculation</span>
+ <h1>Which quote costs less?</h1>
+ <p class="introtext">Compare whole packs and individual items. Use the same currency and tax basis. Only full packs can be ordered.</p>
+ <div class="quiz"><b>Try this · You need 25 items</b>
+ <p>A charges 120 per box of 12 plus 8 shipping. B charges 11 per item plus 20 shipping. Which costs less?</p>
+ <div class="actions"><button type="button" id="sample">See the answer</button><button type="button" id="inviteQuiz">Copy challenge</button></div></div>
+ <form id="prices" autocomplete="off" class="panel" method="dialog">
+ <div class="runLine"><label>Items needed<input id="qty" type="number" required inputmode="decimal" min="1" max="1000000" step="1"></label><b>Use your own numbers</b></div>
+ <div class="offers"><fieldset><legend>Supplier A</legend>
+ <label>Items per pack · 1 if sold singly<input id="Apack" type="number" required inputmode="decimal" min="1" max="1000000" step="1"></label>
+ <label>Price per pack<input id="Aprice" type="number" required inputmode="decimal" min="0.01" max="1000000" step="0.01"></label>
+ <label>Total shipping &amp; fees · 0 if none<input id="Afee" type="number" required inputmode="decimal" min="0" max="1000000" step="0.01"></label></fieldset><fieldset><legend>Supplier B</legend>
+ <label>Items per pack · 1 if sold singly<input id="Bpack" type="number" required inputmode="decimal" min="1" max="1000000" step="1"></label>
+ <label>Price per pack<input id="Bprice" type="number" required inputmode="decimal" min="0.01" max="1000000" step="0.01"></label>
+ <label>Total shipping &amp; fees · 0 if none<input id="Bfee" type="number" required inputmode="decimal" min="0" max="1000000" step="0.01"></label></fieldset></div>
+ <div class="actions"><button class="primary" type="submit">Compare totals →</button><button type="reset">Clear</button></div>
+ </form>
+ <div id="priceOutput" aria-live="polite"></div><div id="priceRecord"></div>
+ <p>The quotes stay on this page. Ordering cost excludes any fees you leave out. Check minimum order quantities and discounts separately.</p>
+ <div class="actions"><a class="bodylink" href="../methods/quote-units/">Skill · Normalize quote units</a><a class="bodylink" href="../runs/">Performance &amp; history</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en&amp;mode=work&amp;kind=flows&amp;workflow=quote-shift#browse">Compare price lists in n8n</a></div>
+ <div class="runInvite"><b>First 100 testers</b><span id="audience" role="status"></span><button data-copy="url">Copy link</button></div><p class="muted">To take part, check your own result, save locally and choose whether to share a report. Copying this page link never includes your inputs.</p></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">Request a skill ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

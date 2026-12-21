@@ -1,0 +1,47 @@
+.runPage{max-width:850px;margin:26px auto 56px}
+.runPage h1{font-size:clamp(1.85rem,4vw,2.8rem);margin:10px 0 16px}
+.runPage :is(input,select),.runSection :is(input:not([type=checkbox]),select){display:block;box-sizing:border-box;max-width:100%;width:100%;min-width:0;font:inherit;font-weight:500;border:1px solid var(--line);padding:10px 11px;color:inherit;background:white;border-radius:10px;margin:5px 0}
+.runPage label,.runFields label{display:block;font-size:.9rem;font-weight:600;min-width:0}
+.runPage fieldset{min-width:0;border:1px solid var(--line);border-radius:15px;padding:18px;margin:10px 0}
+.runPage fieldset label+label{margin-top:10px}
+.runPage legend,.runLinks a,.runSection .bodylink,.runShare summary,.runInput summary{font-weight:650;color:var(--accent,var(--purple));cursor:pointer}
+.runPage legend{padding:0 6px}
+.runPage .offers,.runFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.runLine,.runInvite,.runLinks,.runTabs{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.runLine,.runInvite,.runLinks{justify-content:space-between}
+.runLine label{flex:1 1 150px}.runLine #agentRuns{max-width:220px}
+.runLine,.runInvite,.runEmpty,.runSection,.priceAnswer{border-radius:15px;background:var(--soft,#efedff);padding:16px;margin:15px 0}
+.runPage .quiz{border-left:4px solid var(--purple);padding:7px 18px;margin:20px 0 24px}
+.runPage .quiz p{margin:5px 0}
+.runPage .quiz .actions{margin-top:9px}
+.runPage .quiz button{font-size:.9rem;padding:8px 13px}
+.runLine{margin-top:0}.runLine button,.runRow button,.runInvite button,.runSection button{font-size:.9rem;padding:8px 12px}
+.priceAnswer{background:#e1f5ed;color:#115e46}.priceAnswer h2{margin:8px 0}.priceAnswer p{font-variant-numeric:tabular-nums}
+.runLinks{margin:-3px 0 16px;gap:6px;font-size:.85rem}.runLinks a:hover{text-decoration:underline}
+.runTabs [aria-pressed=true]{background:var(--purple);color:white;border-color:var(--purple)}
+.runMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.runMetrics>div{background:white;border:1px solid var(--line);padding:12px;border-radius:12px;overflow-wrap:anywhere;min-width:0}
+.runMetrics strong{font-size:1.1rem;display:block;margin:5px 0;font-variant-numeric:tabular-nums}
+.runSection{font-size:.9rem}
+.runSection small,.runBadge small,.runMetrics small,.runRow small{display:block;font-size:.8rem;color:var(--muted,#53526a);margin:4px 0}
+.runSection form{float:none}
+.runSection .runInput,.runRow,.runPage .reading details{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.runSection .runConfirm{display:block;margin:10px 0;font-size:.9rem}
+.runConfirm input{display:inline;width:auto;vertical-align:middle}
+.runSection .primary{background:var(--accent,var(--purple));color:white}
+.runSection p,.runShare p{margin:10px 0;line-height:1.5;font-size:.9rem}
+.runSection .runClock,.runShare{margin:12px 0}
+.runShare pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
+.runSection .bodylink{display:inline-block;margin:6px 0}
+.runRow .runShare{margin:8px 0}
+[data-theme=night] :is(.runMetrics>div,.runSection,.runLine,.priceAnswer,.runInvite,.runEmpty){background:#302c43;color:#fafaff}
+[data-theme=night] :is(.runSection,.runPage) :is(legend,summary,.bodylink,small){color:#d8d0ff}
+[data-theme=night] .runTabs button[aria-pressed=true]{background:#644ac7!important;color:white!important}
+@media(max-width:540px){
+ .runPage .offers{grid-template-columns:1fr;gap:0}.runPage fieldset{padding:12px}
+ .runMetrics{grid-template-columns:1fr;gap:5px}
+ .runMetrics>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:6px 10px;gap:6px}
+ .runMetrics strong{margin:0;font-size:1rem}
+ .runSection,.runLine,.runInvite{padding:12px}.runLinks{font-size:.79rem}
+ .runLine #agentRuns{max-width:none}
+}

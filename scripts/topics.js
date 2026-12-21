@@ -60,6 +60,7 @@ function publish({page,T,L,lang,site,esc,items}){
  page(l=>l+'/join/',L('First 100 testers · Try a free skill|首批 100 人试用 · 选一个任务免费体验'),L('Check stock against a new order and tell us how it went.|新订单能不能按时交货？试着核算一次库存，告诉我们哪里还需要改。'),
  `<div class="methodView labStart"><h1>${T('Try one task|选一件事试试')}</h1>
  <p>${T('No sign-in to try. We’re looking for our first 100 testers.|免登录，免费用。招募首批 100 位体验者。')}</p>
+ <div class="actions" id="joinPrice"><a class="button primary" href="../price-check/">${T('Compare two supplier quotes →|两家报价，算算哪家更省 →')}</a><a class="button" href="../runs/">${T('Combinations & results|组合实测与记录')}</a></div>
  <div class="actions" id="trials">${go(base+'anime/','Plan a comic|写四格漫画')}${go(base+'workbench/?job=stock-gap','Check stock|查库存')}${go(base+'methods/scale-recipe/','Scale a recipe|算食材')}${go(base+'methods/pack-light/','Pack a bag|行李清单')}</div><div class="actions">${go('https://github.com/JIUERNI/workskills-ai/releases/download/v0.6.0/workskills-offline.html','Download offline search ↓|离线技能库 ↓')}${go('https://github.com/JIUERNI/workskills-ai/releases/download/v0.6.0/workskills.csv','Download CSV ↓|下载表格 ↓')}</div>
  <a href="../experience/" class="button practiceLink">${T('Practice and make a skill →|试一张练习卡，做成自己的技能 →')}</a>
  <section class="reading" id="feedback"><h2>${T('How did it go?|用完觉得怎么样？')}</h2>
@@ -68,6 +69,6 @@ function publish({page,T,L,lang,site,esc,items}){
  <div class="actions"><a class="button primary" id="giveFeedback" target="_blank" rel="noreferrer">${T('Review on GitHub ↗|去 GitHub 确认 ↗')}</a><button id="shareTool">${T('Copy invite|复制邀请链接')}</button></div>
  <details class="directory"><summary>${T('Need this for a team?|想给团队定制？')}</summary><p>${T('Share a public example and your success criteria in a GitHub request. Leave out private data. No payment required.|在 GitHub 描述任务、公开样例和验收标准。请勿提交机密资料。暂不收费。')}</p>${go('https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md','Request a workflow ↗|提交需求 ↗')}</details>
  <p class="muted">${T('Feedback needs GitHub. Only submit public information. Your username and reply will be visible.|反馈需登录 GitHub，提交后账号和内容公开。请勿填写隐私信息。')}</p></section>
- <section class="reading"><h2>${T('All topics|全部分类')}</h2><div class="toc">${Atlas.topics.map(([slug,name],i)=>'<a data-area="'+Atlas.space({group:i})+'" href="../topics/'+slug+'/"><b>'+T(name)+' →</b><p>'+T(intro[i])+'</p></a>').join('')}</div></section></div>`,{'@type':'CollectionPage'},'<script defer src="/workskills-ai/studio/switch.js"></script>'+js);
+ <section class="reading"><h2>${T('All topics|全部分类')}</h2><div class="toc">${Atlas.topics.map(([slug,name],i)=>'<a data-area="'+Atlas.space({group:i})+'" href="../topics/'+slug+'/"><b>'+T(name)+' →</b><p>'+T(intro[i])+'</p></a>').join('')}</div></section></div>`,{'@type':'CollectionPage'},require('./run-pages').assets+'<script defer src="/workskills-ai/studio/switch.js"></script>'+js.replace('start.js','start.js?v=14'));
 }
 module.exports=publish;

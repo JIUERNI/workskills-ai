@@ -4,7 +4,15 @@
 
 [**找技能**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**浏览工作流**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work&kind=flows#browse) · [**下载离线 Skill**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.11.0/workskills-ai.zip)
 
-例如，收到供应商的新报价表，可以先[试算涨幅](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work&kind=flows&workflow=quote-shift#browse)，再查看核对步骤和原始模板。推荐在本地完成，外部模板需要另行检查权限和费用。
+### 要买 25 件，哪家更省？
+
+A 每箱 12 件，整箱 120 元，运费 8 元。B 每件 11 元，运费 20 元。
+
+[**免费比价，看看答案 →**](https://jiuerni.github.io/workskills-ai/zh/price-check/#example) · [查看组合实测](https://jiuerni.github.io/workskills-ai/zh/runs/) · [用你的报价算一次](https://jiuerni.github.io/workskills-ai/zh/price-check/)
+
+免登录，报价在浏览器内计算。实际使用后可以记录验收结果、耗时与工具费用。个人记录保存在本机，选择在 GitHub 提交反馈才会公开。首批 100 人试用按不同反馈账号统计。
+
+[Try the free supplier quote calculator](https://jiuerni.github.io/workskills-ai/en/price-check/) · [Compare reported success, time and costs](https://jiuerni.github.io/workskills-ai/en/runs/)
 
 Find AI skills and workflows for work. [Explore workflows](https://jiuerni.github.io/workskills-ai/?lang=en&mode=work&kind=flows#browse), choose your preferred assistant and check a sample result. Templates run separately and may require credentials or paid services.
 

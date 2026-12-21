@@ -11,7 +11,7 @@ function createWorkflows(){
   el('automatic').checked=el('ours').checked=false;
   const url=new URL(location.href);
   if(next==='all')url.searchParams.delete('kind');else url.searchParams.set('kind',next);
-  for(const p of ['workflow','skill','customize'])url.searchParams.delete(p);
+  for(const p of ['workflow','skill','customize','pair','agent'])url.searchParams.delete(p);
   if(reset)url.searchParams.delete('topic');
   url.searchParams.set('mode',spaces.mode);url.searchParams.set('lang',lang());url.hash='browse';
   history.replaceState(null,'',url);draw();jump();
@@ -22,6 +22,9 @@ function createWorkflows(){
   if(mode!==spaces.mode){mode=spaces.mode;filter=cost=agentFilter='';offset=0}
   if(agentFilter&&(!spaces.settings.agents.length||agentFilter!=='mine'&&!spaces.settings.agents.includes(agentFilter)))agentFilter='';
   const flows=active();
+  el('runPrice').hidden=spaces.life;
+  el('runPrice').href=RunUI.root()+'price-check/';
+  el('runBoard').href=RunUI.root()+'runs/'+(spaces.life?'?mode=life':'');
   for(const b of el('tabs').children){
    const n=Number(b.dataset.group);
    b.hidden=flows&&n>=0&&group!==n&&!Pairing.flows.some(f=>f.group===n);
@@ -71,6 +74,7 @@ function createWorkflows(){
    el('count').textContent=results.length+(zh?' 个':'');
    el('more').hidden=true;
    for(const result of results)card(list,result,q);
+   RunUI.refresh();
    if(!results.length){
     const empty=tag(list,'div','','empty');
     tag(empty,'h3',t('No matching workflows|没有符合条件的工作流'));
@@ -86,6 +90,7 @@ function createWorkflows(){
    tag(body,'small',t('Skill + Workflow|技能 + 工作流')+' · '+(r.agent?agentLabel(r.agent)+' + ':'')+f.platform+' · '+t(Pairing.costs[f.cost]));
    tag(body,'h3',t(f.title));
    tag(body,'p',t(r.skill.title)+' → '+t(f.output));
+   RunUI.badge(body,{flow:f.id,skill:r.skill.id});RunUI.refresh();
    const actions=tag(box,'div','','pairButtons');
    button(actions,'See steps|看组合步骤',()=>detail(r,q),'primary');
    if(results.length>1)button(actions,'Another|换一组',()=>{offset++;drawFlows(q,hits)},'link');
@@ -96,16 +101,17 @@ function createWorkflows(){
   const f=r.flow,card=tag(list,'article','','flowCard');
   const top=tag(card,'div','','flowMeta');
   tag(top,'b',f.platform);tag(top,'span',t(Pairing.costs[f.cost]));
-  const title=tag(card,'h3'),a=tag(title,'a',t(f.title));a.href=share(f);
+  const title=tag(card,'h3'),a=tag(title,'a',t(f.title));a.href=share(f,r);
   a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();detail(r,q)}};
   tag(card,'p',t(f.output));tag(card,'div',(r.agent?agentLabel(r.agent)+' · ':'')+t('Pair with |搭配 ')+t(r.skill.title),'pairedSkill');
+  RunUI.badge(card,{flow:f.id,skill:r.skill.id});
   const foot=tag(card,'div','','foot');
   tag(foot,'span',t(groups[f.group]));
   button(foot,'View steps →|看步骤 →',()=>detail(r,q),'link');
  }
- function share(f){
+ function share(f,state){
   const url=new URL(location.pathname,location.origin);
-  url.search=new URLSearchParams({lang:lang(),mode:Atlas.space(f),kind:'flows',workflow:f.id});url.hash='browse';return url.href;
+  url.search=new URLSearchParams({lang:lang(),mode:Atlas.space(f),kind:'flows',workflow:f.id});if(state){url.searchParams.set('pair',state.skill.id);url.searchParams.set('agent',state.agent||'')}url.hash='browse';return url.href;
  }
  function detail(r,q){
   const f=r.flow,body=openPanel(t(f.title));body.classList.add('flowDetail');
@@ -119,6 +125,7 @@ function createWorkflows(){
    s.value=current;s.onchange=()=>apply(s.value);
   }
   const state={...r};
+  const log=tag(body,'div');
   const plan=tag(body,'div');
   const tools=tag(body,'div','','actions');
   const agents=spaces.settings.agents;
@@ -126,7 +133,8 @@ function createWorkflows(){
   selector('Assistant|交给谁帮忙',[['',t('Any assistant|通用提示词')],...ordered.map(id=>[id,agentLabel(id)+(agents.includes(id)?' ★':'')])],r.agent||'',id=>{state.agent=id;render()});
   if(r.related.length>1)selector('Skill|搭配技能',r.related.map(x=>[x.id,t(x.title)]),r.skill.id,id=>{state.skill=r.related.find(x=>x.id===id);render()});
   function render(){
-   plan.replaceChildren();tools.replaceChildren();
+   plan.replaceChildren();tools.replaceChildren();log.replaceChildren();
+   RunUI.mount(log,{flow:f.id,skill:state.skill.id,agent:state.agent});
    const first=tag(plan,'section');
    tag(first,'h3',t('1 · Prepare with |① 准备材料 · ')+t(state.skill.title));
    tag(first,'p',t(f.input));link(first,'Open skill ↗|查看搭配技能 ↗',guideURL(state.skill),'link');
@@ -141,20 +149,24 @@ function createWorkflows(){
    const text=Pairing.prompt(state,q,zh);tag(d,'pre',text);
    const copy=async(b,s)=>{try{await navigator.clipboard.writeText(s);b.textContent=t('Copied|已复制')}catch{window.prompt(t('Copy manually|请手动复制'),s)}};
    const b=button(tools,state.agent?'Copy for '+agentLabel(state.agent)+'|复制给 '+agentLabel(state.agent):'Copy task|复制任务单',()=>copy(b,text),'primary');
-   const l=button(tools,'Copy link|复制链接',()=>copy(l,share(f)));
+   const l=button(tools,'Copy link|复制链接',()=>copy(l,share(f,state)));
    tag(plan,'small',t('A suggested handoff, not an integration. Templates are reviewed from public materials and have not been run here. Check permissions before import.|助手只负责帮你准备和复核，不会自动连接平台。外部模板经资料核对，未在本站运行。导入前请检查权限。'));
   }
   render();
   if(typeof flowTrial==='function')flowTrial(body,f.id);
   panel.addEventListener('close',()=>{
    body.classList.remove('flowDetail');
-   const u=new URL(location.href);u.searchParams.delete('workflow');history.replaceState(null,'',u)
+   const u=new URL(location.href);for(const k of ['workflow','pair','agent'])u.searchParams.delete(k);history.replaceState(null,'',u)
   },{once:true});
  }
  function openLinked(){
   if(!deep||opened||!spaces.own(deep))return;
   const r=Pairing.rank(spaces.pool(),'',{agents:spaces.settings.agents}).find(x=>x.flow.id===deep.id);
-  if(r){opened=true;detail(r,'')}
+  if(r){
+   r.skill=r.related.find(s=>s.id===param.get('pair'))||r.skill;
+   if(param.has('agent'))r.agent=Pairing.cleanAgents([param.get('agent')])[0]||'';
+   opened=true;detail(r,'')
+  }
  }
  return {draw:drawFlows,openLinked,active,kind:()=>kind,all:()=>changeKind('all')};
 }
