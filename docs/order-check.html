@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Order Check · 采购回单核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#122f38;font:15px "Segoe UI","Microsoft YaHei",sans-serif}main,header>div{max-width:1110px;margin:auto;padding:0 24px}
+header{background:white;border-bottom:1px solid #dae4e6}header>div,.row,.brand,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div,.row{justify-content:space-between}header>div{min-height:70px;padding-block:10px}.brand{font-size:21px;letter-spacing:-.6px;font-weight:750}.logo{background:#083e43;border-radius:10px;padding:6px;display:grid;gap:4px;width:34px;height:34px;place-content:center}.logo i{display:block;width:18px;height:4px;background:#7aead4;border-radius:2px;transform:skewX(-28deg)}.logo i:last-child{width:12px}
+button,.button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #ccd9dc;border-radius:9px;padding:9px 15px;background:white;color:inherit}button:hover,.button:hover{border-color:#048674;background:#ebfaf6}.primary{background:#087867;color:white;border-color:transparent}.primary:hover{background:#035d52}button:disabled{opacity:.45;cursor:default}
+small,.muted{color:#536e77;font-size:13px}.tag{color:#106957;background:#daf4ec;padding:5px 10px;border-radius:6px;font-weight:650;font-size:13px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,31px);letter-spacing:-.7px;margin:5px 0}h2{font-size:19px;letter-spacing:-.25px}main{margin:26px auto 45px}.hero{background:#0b333e;border-radius:16px;margin-top:19px;color:white;display:grid;grid-template-columns:repeat(3,1fr);padding:25px 10px;gap:0}.hero>div{padding:0 24px;border-right:1px solid #32525d;min-width:0}.hero>div:last-child{border:none}.hero span{color:#bad1d6;font-size:14px}.hero b{font-size:clamp(20px,3vw,34px);font-weight:600;display:block;letter-spacing:-.5px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.hero b em{font-size:15px;color:#91dfd3;font-style:normal;margin-right:9px}.hero>div:last-child b{color:#8cf0d7}
+article,details,#upload{background:white;border:1px solid #dae4e6;border-radius:15px;overflow:hidden;margin-top:17px}.inset,summary{padding:17px 22px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:15px}td,th{padding:14px 22px;border-top:1px solid #e2eaec}th{font-size:13px;font-weight:550;background:#f6f9f9;color:#526c75}td{font-variant-numeric:tabular-nums}td:last-child,th:last-child{text-align:right}td:nth-child(2),td:last-child{font-weight:650}td>div{min-height:28px;display:flex;align-items:center}td small{display:block;margin-top:3px}mark{border-radius:6px;background:#fff1dd;color:#994306;padding:4px 9px;display:inline-block;font-weight:600;font-size:13px}.new{color:#a04710;font-weight:650}.eq{color:#547079}.hint{padding:13px 22px;border-top:1px solid #dae4e6;line-height:1.6;font-size:13px;color:#536e77}.draft{border-top:1px solid #e2eaec;padding:18px 22px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.files{display:flex;gap:16px;flex-wrap:wrap;margin:15px 0}.files label{display:grid;gap:7px;font-weight:600;max-width:100%}input{max-width:100%}.error{color:#a33607;margin-top:8px}summary{cursor:pointer;font-weight:600}details p{padding:0 22px 16px;line-height:1.65}footer{text-align:center;margin-top:20px}#title{overflow-wrap:anywhere}#upload p{margin-top:10px}button:focus-visible,summary:focus-visible{outline:3px solid #21af9d} [hidden]{display:none!important}
+@media(max-width:730px){.hero{grid-template-columns:1fr;gap:14px}.hero>div{border:0;display:flex;justify-content:space-between;align-items:center;gap:8px}main,header>div{padding-inline:12px}.actions{gap:7px}td,th{padding:12px}header small{display:none}button{padding:8px 10px}}
+@media print{header,.actions,button,#upload,details,footer{display:none}main{max-width:none;padding:0}.hero{background:white;color:#123}.hero span,.hero b em,.hero>div:last-child b{color:#123}.hero b{font-size:20px}td,th{font-size:12px;padding:6px;white-space:normal;overflow-wrap:anywhere}.scroll,article{overflow:visible}tr{break-inside:avoid}body{background:white}}
+</style>
+<header><div><div class="brand"><span class="logo"><i></i><i></i><i></i></span>Order Check</div><div class="actions"><small data-t="Local processing · No uploads|浏览器本地核对 · 文件不上传"></small><button id="lang">English</button><button id="open" class="primary" data-t="Compare two files|核对自己的文件"></button></div></div></header>
+<main>
+<section id="upload" class="inset" hidden>
+<h2 data-t="Choose two UTF-8 CSV exports|选择两份 UTF-8 CSV 文件"></h2>
+<p class="muted" data-t="Use original PO line numbers and the same delivery milestone. See column guide below.|请保留原采购单行号，确认双方交期含义一致。列名要求见下方说明。"></p>
+<div class="files"><label><span data-t="1 · Purchase order|1 · 采购单"></span><input type="file" accept=".csv" id="a"></label><label><span data-t="2 · Supplier confirmation|2 · 供应商回单"></span><input type="file" accept=".csv" id="b"></label></div>
+<div class="actions"><button class="primary" id="run" data-t="Run check|开始核对"></button><button id="template" data-t="Download CSV template|下载 CSV 模板"></button><button id="reset" data-t="Clear and load example|清空并加载示例"></button></div>
+<p class="error" role="alert" id="error"></p></section>
+<div id="report">
+<div class="row"><div><span id="badge" class="tag"></span><h1 id="title"></h1></div><button onclick="window.print()" data-t="Print / Save PDF|打印或保存 PDF"></button></div>
+<div class="hero" id="totals"></div>
+<article><div class="row inset"><h2 data-t="Line review|逐行核对"></h2><div class="actions"><span id="count" class="muted"></span><button id="filter"></button></div></div>
+<div class="scroll"><table><thead><tr><th data-t="Line|行号"></th><th>SKU</th><th data-t="Field|核对项"></th><th data-t="Purchase order|采购单"></th><th data-t="Confirmation|供应商回单"></th><th data-t="Line Δ|行金额差"></th></tr></thead><tbody id="body"></tbody></table></div>
+<p class="hint" data-t="Line Δ = confirmation − PO, counted once per line. Amounts use quantity × unit price only. A dash means unavailable or incomparable. Review changes before approval.|行金额差按回单减原单计算，每行只计一次。小计仅计算数量 × 单价，不另计税费和运费。横线表示无法比较或缺值。差异须人工确认。"></p></article>
+<article id="letter"><div class="row inset"><h2 data-t="Supplier email · Draft|供应商询证邮件 · 草稿"></h2><button id="copy" data-t="Copy draft|复制草稿"></button></div><div id="draft" class="draft"></div></article></div>
+<details id="guide"><summary data-t="CSV columns & limits|CSV 列名与使用限制"></summary>
+<p data-t="Required columns in any order. One PO per file. Each line ID must be unique and identical across documents for the same item. Split deliveries require a manual check. Extra fields are ignored.|每份文件只放一张采购单，以下八列必填，顺序不限。用同一套唯一行号匹配，分批交货请人工核实。其他列不参与核对。"></p>
+<p>po, line, sku, qty, unit, unit_price, currency, delivery_date<br>采购单号，行号，料号，数量，单位，单价，币种，交期</p>
+<p data-t="Separate fields with English commas. Use YYYY-MM-DD, three-letter currencies, positive quantities and nonnegative unit prices with up to six decimal places. No thousands separators. Keep leading zeros. Same subtotal does not mean identical terms.|用半角逗号分隔，日期用 YYYY-MM-DD，币种用三位字母。数量为正，单价非负，最多六位小数，不含千分位。保留编号前导零。小计相同仍须核实明细。"></p></details>
+<footer class="muted" data-t="Order Check v0.1 · No data saved by this page|Order Check v0.1 · 页面不保存订单数据"></footer>
+</main>
+<script>
+'use strict';
+// Shared by the offline page and Node. Amounts use six decimals per factor.
+const OrderCheck = (() => {
+  const fields = {
+    po: ['po','po_number','po_no','purchase_order','采购单号','采购订单号','订单号'],
+    line: ['line','line_no','line_number','po_line','行号','订单行号'],
+    sku: ['sku','item','part_number','料号','物料编码','产品编码'],
+    qty: ['qty','quantity','数量'],
+    unit: ['unit','uom','单位','计量单位'],
+    unit_price: ['unit_price','price','单价'],
+    currency: ['currency','ccy','币种','货币'],
+    delivery_date: ['delivery_date','due_date','交货日期','交期']
+  };
+  function parse(text) {
+    if (text.includes('\ufffd') || text.includes('\0')) throw Error('Use UTF-8 CSV / 请另存为 UTF-8 CSV');
+    text = text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+    const rows = [];
+    let row = [], field = '', quoted = false, closed = false;
+    for (let i = 0; i <= text.length; i++) {
+      const ch = text[i] ?? '\n';
+      if (quoted) {
+        if (ch !== '"') field += ch;
+        else if (text[i+1] === '"') {field += '"'; i++;}
+        else {quoted = false; closed = true;}
+      } else if (ch === ',' || ch === '\n') {
+        row.push(field.trim());
+        field = ''; closed = false;
+        if (ch === '\n') {
+          if (row.length > 1 || row[0]) rows.push(row);
+          row = [];
+        }
+      } else if (ch === '"' && !field && !closed) quoted = true;
+      else if (closed || ch === '"') throw Error('Invalid CSV quoting / 引号格式错误');
+      else field += ch;
+    }
+    if (quoted) throw Error('Unclosed CSV quote / 引号未闭合');
+    return rows;
+  }
+  const scale = 1000000n;
+  function number(value, key, line) {
+    if (!/^\d{1,16}(\.\d{1,6})?$/.test(value)) throw Error(line+' · '+key+' invalid / 数值无效');
+    const [whole, frac=''] = value.split('.');
+    return BigInt(whole)*scale + BigInt(frac.padEnd(6,'0'));
+  }
+  function amount(n) {
+    const str = (n<0n ? -n : n).toString().padStart(13,'0');
+    return (n<0n?'-':'') + str.slice(0,-12)+'.'+str.slice(-12).replace(/0+$/,'').padEnd(2,'0');
+  }
+  function read(text, source) {
+    try {
+      const [headers,...records] = parse(text);
+      if (!records.length) throw Error('No line items / 没有明细');
+      const norm = headers.map(h=>h.toLowerCase().replace(/[\s.-]+/g,'_'));
+      const index = {};
+      for (const [k,aliases] of Object.entries(fields)) {
+        const hits = norm.flatMap((h,i)=>aliases.includes(h)?[i]:[]);
+        if (hits.length !== 1) throw Error(k+' missing or ambiguous / 缺少或重复列');
+        index[k] = hits[0];
+      }
+      const lines = new Map(), totals = new Map();
+      let po;
+      for (const [i,row] of records.entries()) {
+        if (row.length !== headers.length) throw Error('#'+(i+2)+' column count / 列数不符');
+        const item = {record:i+2};
+        for (const [k,col] of Object.entries(index)) {
+          const v = row[col];
+          if (!v || /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(v))
+            throw Error('#'+item.record+' · '+k+' empty or invalid / 为空或含控制符');
+          item[k] = v;
+        }
+        po ??= item.po;
+        if (po !== item.po) throw Error('Multiple PO numbers / 请一次核对一个订单');
+        const line = item.line;
+        if (lines.has(line)) throw Error(line+' duplicate line / 行号重复，请复核分批交货');
+        const date = item.delivery_date;
+        if (!/^\d{4}-\d\d-\d\d$/.test(date) || !Number.isFinite(Date.parse(date)) ||
+            new Date(date).toISOString().slice(0,10) !== date) throw Error(line+' · delivery_date YYYY-MM-DD / 交期无效');
+        item.currency = item.currency.toUpperCase();
+        if (!/^[A-Z]{3}$/.test(item.currency)) throw Error(line+' · currency / 币种须为三位字母');
+        const q = number(item.qty,'qty',line), p = number(item.unit_price,'unit_price',line);
+        if (q === 0n) throw Error(line+' · qty must be positive / 数量须大于零');
+        item.amount = amount(q*p);
+        totals.set(item.currency,(totals.get(item.currency) || 0n) + q*p);
+        lines.set(line,item);
+      }
+      return {po,lines,totals};
+    } catch (error) {throw Error(source+' · '+error.message);}
+  }
+  function compare(poText, confirmationText) {
+    const a = read(poText,'PO'), b = read(confirmationText,'Confirmation / 回单');
+    if (a.po !== b.po) throw Error('PO numbers differ / 两份文件的采购单号不同');
+    const rows = [];
+    for (const line of new Set([...a.lines.keys(),...b.lines.keys()])) {
+      const from = a.lines.get(line) || null, to = b.lines.get(line) || null;
+      const changes = [];
+      let delta = null;
+      if (!from || !to) changes.push(from ? 'missing' : 'extra');
+      else {
+        for (const k of ['sku','qty','unit','unit_price','currency','delivery_date']) {
+          const same = ['qty','unit_price'].includes(k)
+            ? number(from[k],k,line)===number(to[k],k,line) : from[k]===to[k];
+          if (!same) changes.push(k);
+        }
+        if (!changes.some(k=>['sku','unit','currency'].includes(k))) {
+          const value = r=>number(r.qty,'qty',line)*number(r.unit_price,'unit_price',line);
+          delta = amount(value(to)-value(from));
+        }
+      }
+      rows.push({line,from,to,changes,delta});
+    }
+    const totals = [...new Set([...a.totals.keys(),...b.totals.keys()])].map(currency=>{
+      const x = a.totals.get(currency), y = b.totals.get(currency);
+      return {currency,po:x===undefined?null:amount(x),confirmation:y===undefined?null:amount(y),
+              delta:x===undefined || y===undefined ? null : amount(y-x)};
+    });
+    return {po:a.po,totals,flagged:rows.filter(r=>r.changes.length).length,rows};
+  }
+  const labels = {
+    qty:['Quantity','数量'],unit_price:['Unit price','单价'],delivery_date:['Delivery date','交期'],
+    sku:['SKU','料号'],unit:['Unit','单位'],currency:['Currency','币种'],
+    extra:['Only in confirmation','仅回单有此行'],missing:['Missing in confirmation','回单缺行']
+  };
+  function draft(report,zh=false) {
+    if (!report.flagged) return '';
+    const body = report.rows.filter(r=>r.changes.length).map(r=>{
+      const name = (zh?'行 ':'Line ')+r.line+' ('+(r.from||r.to).sku+')';
+      const diff = r.changes.map(k=>labels[k][+zh]+(r.from&&r.to?' '+r.from[k]+' → '+r.to[k]:'')).join(zh?'，':', ');
+      return '• '+name+' — '+diff;
+    }).join('\n');
+    return zh ? '请核对采购单 '+report.po+' 的回单\n\n您好，以下为采购单与回单的差异（原单 → 回单）。\n\n'+body+
+      '\n\n请确认能否按原单执行。如需调整，请逐项说明原因并提供更新的回单，供我方审核。谢谢！'
+      : 'Clarification requested for '+report.po+'\n\nHello,\n\nCould you check these differences (PO → confirmation)?\n\n'+body+
+      '\n\nCan you meet the original terms? If changes are needed, please explain each one and send an updated confirmation for review.\n\nThank you.';
+  }
+  return {compare,draft,labels};
+})();
+if (typeof module !== 'undefined') {
+  module.exports = OrderCheck;
+  if (require.main === module) {
+    const fs = require('node:fs');
+    try {
+      const args = process.argv.slice(2);
+      if (args.length !== 2) throw Error('Usage: node check.js po.csv confirmation.csv');
+      const report = OrderCheck.compare(...args.map(p=>fs.readFileSync(p,'utf8')));
+      console.log(JSON.stringify({...report,draft_en:OrderCheck.draft(report),draft_zh:OrderCheck.draft(report,true)},null,2));
+    } catch (error) { console.error(error.message); process.exitCode = 2; }
+  }
+}
+
+const sample = ["po,line,sku,qty,unit,unit_price,currency,delivery_date\nPO-1048,10,AX-14,500,EA,32.00,USD,2027-03-12\nPO-1048,20,BX-28,200,EA,40.00,USD,2027-03-12\nPO-1048,30,CX-06,60,EA,80.00,USD,2027-03-12\n","采购单号,行号,料号,数量,单位,单价,币种,交期\nPO-1048,20,BX-28,200,EA,56,USD,2027-03-12\nPO-1048,30,CX-06,60,EA,80,USD,2027-03-19\nPO-1048,10,AX-14,400,EA,32,USD,2027-03-12\n"];
+const el=id=>document.getElementById(id);
+let zh = new URLSearchParams(location.search).get('lang') !== 'en', demo=true, only=false, version=0;
+let data=OrderCheck.compare(...sample);
+const t=(en,cn)=>zh?cn:en;
+function add(parent,tag,value,cls=''){
+  const n=document.createElement(tag); n.textContent=value; n.className=cls; parent.append(n); return n;
+}
+function money(v){return v===null?'—':v.replace(/\B(?=(\d{3})+\.)/g,',')}
+function signed(v){return v===null?'—':(v!=='0.00'&&!v.startsWith('-')?'+':'')+money(v)}
+function draw(){
+  document.documentElement.lang=zh?'zh':'en';
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(...n.dataset.t.split('|')));
+  el('lang').textContent=t('中文','English');
+  el('report').hidden=!data;
+  if(!data)return;
+  el('badge').textContent=demo?t('Synthetic example','模拟订单'):t('Local files','本地文件');
+  el('title').textContent=t('Confirmation review · ','采购回单核对 · ')+data.po;
+  const totals=el('totals'); totals.replaceChildren();
+  ['po','confirmation','delta'].forEach((key,i)=>{
+    const box=add(totals,'div','');
+    add(box,'span',[t('PO subtotal','原单小计'),t('Confirmed subtotal','回单小计'),t('Net change','小计差额')][i]);
+    data.totals.forEach(x=>{const b=add(box,'b','');add(b,'em',x.currency); b.append(i===2?signed(x[key]):money(x[key]))});
+  });
+  el('count').textContent=t(data.flagged+' of '+data.rows.length+' lines flagged',data.rows.length+' 行中有 '+data.flagged+' 行差异');
+  el('filter').textContent=only?t('Show all','显示全部'):t('Changes only','只看差异');
+  el('filter').disabled=!data.flagged;
+  const body=el('body');body.replaceChildren();
+  for(const r of data.rows){
+    if(only&&!r.changes.length)continue;
+    const tr=add(body,'tr','');add(tr,'td',r.line);add(tr,'td',(r.from||r.to).sku);
+    const fields=add(tr,'td',''),old=add(tr,'td',''),now=add(tr,'td','');
+    const keys=r.changes.length?r.changes:['same'];
+    for(const k of keys){
+      const field=add(fields,'div','');
+      add(field,k==='same'?'span':'mark',k==='same'?t('Match','一致'):OrderCheck.labels[k][+zh]);
+      function val(v){
+        if(!v)return '—';
+        if(k==='qty')return v.qty+' '+v.unit;
+        if(k==='unit_price')return v.currency+' '+v.unit_price;
+        return v[k]??(v.qty+' '+v.unit+' × '+v.currency+' '+v.unit_price);
+      }
+      add(old,'div',val(r.from));add(now,'div',val(r.to),k==='same'?'eq':'new');
+    }
+    const delta=add(tr,'td',r.delta===null?'—':r.from.currency+' '+signed(r.delta));
+    if(r.delta==='0.00')delta.className='eq';
+  }
+  el('letter').hidden=!data.flagged;
+  el('draft').textContent=OrderCheck.draft(data,zh);
+}
+el('lang').onclick=()=>{zh=!zh;draw()};
+el('filter').onclick=()=>{only=!only;draw()};
+el('open').onclick=()=>{el('upload').hidden=!el('upload').hidden; if(!data)el('upload').hidden=false};
+function clearReport(){version++;data=null;only=false;el('error').textContent='';draw()}
+el('a').onchange=el('b').onchange=clearReport;
+el('reset').onclick=()=>{clearReport();el('a').value=el('b').value='';data=OrderCheck.compare(...sample);demo=true;el('upload').hidden=true;draw()};
+el('run').onclick=async()=>{
+  clearReport();const current=version;
+  try{
+    const files=[el('a').files[0],el('b').files[0]];
+    if(files.some(f=>!f))throw Error(t('Choose both files.','请先选择两份文件。'));
+    const inputs=await Promise.all(files.map(f=>f.text()));
+    if(current!==version)return;
+    data=OrderCheck.compare(...inputs);demo=false;draw();el('upload').hidden=true;
+  }catch(e){if(current===version)el('error').textContent=e.message}
+};
+el('template').onclick=()=>{
+  const a=document.createElement('a');
+  const header=t(sample[0],sample[1]).split('\n')[0].trimEnd()+'\r\n';
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+header],{type:'text/csv'}));a.download='order-template.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(el('draft').textContent);el('copy').textContent=t('Copied','已复制')}
+  catch{const range=document.createRange();range.selectNodeContents(el('draft'));const s=getSelection();s.removeAllRanges();s.addRange(range);el('copy').textContent=t('Press Ctrl+C','请按 Ctrl+C')}
+  setTimeout(()=>el('copy').textContent=t('Copy draft','复制草稿'),2000);
+};
+draw();
+</script></html>

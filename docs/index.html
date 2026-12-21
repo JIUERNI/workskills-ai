@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find and compare agent skills by task, input and prerequisites. 按工作需求查找和比较 Skill，试用采购回单核对工具。">
+<meta name="referrer" content="no-referrer">
+<title>WorkSkills AI · Skill directory</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+<script src="catalog.js" defer></script><script src="match.js" defer></script><script src="view.js" defer></script>
+</head>
+<body>
+<header><div class="wrap flex"><a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a>
+<nav><a href="#browse" data-i="Directory|技能库"></a><a href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md" data-i="Request a skill|提需求"></a><a href="https://github.com/JIUERNI/workskills-ai" aria-label="GitHub">GitHub ↗</a><button id="lang">EN</button></nav></div></header>
+<main class="wrap">
+<section class="intro">
+<div class="lead"><div class="kicker"><span></span> WORKSKILLS AI &nbsp; / &nbsp; SKILL DIRECTORY</div>
+<h1 data-i="What is your task?|你想完成什么工作？"></h1>
+<p data-i="Describe a task. Compare inputs and requirements, then copy a prompt for your agent.|描述工作需求，比较输入和使用条件，复制适合你的调用指令。"></p>
+<div class="find"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="q" autocomplete="off" maxlength="220"><button id="go" class="primary" data-i="Find skills|匹配技能"></button></div>
+<div class="examples" id="examples"></div></div>
+<aside><div class="feature"><small data-i="OUR TOOL  /  v0.1.0|自研工具  /  v0.1.0"></small><span>↗</span></div><h2>Order Check</h2>
+<p data-i="Two identical totals. Three changes hidden in the lines.|两张单金额相同，明细却变了三处。"></p>
+<div class="numbers"><div><small data-i="ORDER|采购单"></small>$28,800</div><b>=</b><div><small data-i="REPLY|供应商回单"></small>$28,800</div></div>
+<a class="cta" id="try" href="order-check.html" data-i="Try the sample →|试用模拟订单 →"></a></aside>
+</section>
+<section id="browse"><div class="flex"><div id="tabs"></div><button id="compare" disabled></button></div>
+<div class="flex line"><div id="count" role="status"></div><label><input id="ours" type="checkbox"><span data-i="Our skills only|仅看自研"></span></label></div>
+<div id="cards"></div></section>
+<section class="suggest flex"><div><h2 data-i="Missing a skill?|没有找到合适的 Skill？"></h2><p data-i="Suggest a public project or describe a task using fake data. GitHub issues are public.|推荐已有项目，或用模拟数据描述需求。GitHub 讨论公开可见。"></p></div>
+<div class="actions"><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=submit.md" data-i="Suggest a skill ↗|推荐技能 ↗"></a><a class="button primary" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md" data-i="Request a skill ↗|提交需求 ↗"></a></div></section>
+</main>
+<footer class="wrap flex"><span>WorkSkills AI · JIUERNI</span><a href="https://github.com/JIUERNI/workskills-ai/issues" data-i="Public requests ↗|公开需求列表 ↗"></a><a href="https://github.com/JIUERNI/workskills-ai#review" data-i="How we review skills ↗|收录和发布流程 ↗"></a></footer>
+<dialog id="panel" aria-labelledby="heading"><form method="dialog"><button aria-label="Close / 关闭">×</button></form><h2 id="heading"></h2><div id="detail"></div></dialog><div id="toast" role="status"></div>
+<noscript>Enable JavaScript for local search. 请启用 JavaScript，或使用 <a href="https://github.com/JIUERNI/workskills-ai">GitHub</a>。</noscript>
+</body></html>
