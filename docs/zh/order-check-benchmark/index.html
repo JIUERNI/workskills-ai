@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>采购订单核对挑战与免费 CSV 测试集 · WorkSkills AI</title><meta name="description" content="两份采购单小计相同，能找出三处变化吗？在浏览器用 240 道可复现的合成试题检验你的订单核对工具。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/order-check-benchmark/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/order-check-benchmark/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/order-check-benchmark/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/order-check-benchmark/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/order-check-benchmark/"><meta property="og:title" content="采购订单核对挑战与免费 CSV 测试集 · WorkSkills AI"><meta property="og:description" content="两份采购单小计相同，能找出三处变化吗？在浏览器用 240 道可复现的合成试题检验你的订单核对工具。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"采购订单核对挑战与免费 CSV 测试集","item":"https://jiuerni.github.io/workskills-ai/zh/order-check-benchmark/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"采购订单核对挑战与免费 CSV 测试集","description":"两份采购单小计相同，能找出三处变化吗？在浏览器用 240 道可复现的合成试题检验你的订单核对工具。","url":"https://jiuerni.github.io/workskills-ai/zh/order-check-benchmark/","inLanguage":"zh-Hans","@type":"WebPage"}</script>
+<script defer src="/workskills-ai/guide.js"></script><script defer src="/workskills-ai/bench/check-v0.1.0.js"></script><script defer src="/workskills-ai/bench/suite.js"></script><script defer src="/workskills-ai/bench/run.js"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">技能指南</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/en/order-check-benchmark/">English</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">匹配技能</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">全部指南</a></div>
+<div class="kicker">WORKSKILLS AI &nbsp; / &nbsp; PO BENCH 1.0</div>
+ <h1>小计一样，哪里变了？</h1>
+ <p class="introtext">采购单和回单都是 29,300 美元。选出所有发生变化的行。日期按月/日显示，数据为模拟订单。</p>
+ <form class="taskbox" id="challenge"><div class="scroll"><table><thead><tr><th>行号</th><th>原采购单</th><th>供应商回单</th></tr></thead><tbody>
+ <tr><td><label><input name="line" type="checkbox" value="10"> 10</label></td><td>500 × $32</td><td>400 × $32</td></tr><tr><td><label><input name="line" type="checkbox" value="20"> 20</label></td><td>200 × $40</td><td>200 × $56</td></tr><tr><td><label><input name="line" type="checkbox" value="30"> 30</label></td><td>60 × $80 · 03/12</td><td>60 × $80 · 03/19</td></tr><tr><td><label><input name="line" type="checkbox" value="40"> 40</label></td><td>20 × $25</td><td>20 × $25</td></tr></tbody></table></div>
+ <button type="submit">核对答案</button><p class="answer" role="status" id="answer" hidden></p></form>
+ <div class="actions"><a class="button primary" href="https://jiuerni.github.io/workskills-ai/order-check.html?lang=zh">试用核对工具 →</a><button data-copy="url">复制本页链接</button><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md&amp;title=%5BTrial%5D%20po-bench%20%40%20suite-v1">贡献一条容易漏检的案例 ↗</a></div>
+ <section class="reading" id="suite"><div class="label">可复现实测</div><h2>用 240 对模拟订单测试核对工具</h2>
+ <p>我们用 12 类场景、每类 20 个变体测试了 Order Check 0.1.0 的 CSV 核对脚本。预期结果由出题规则独立生成。只评估变化字段识别和两类异常输入的拒绝处理，不评价 OCR、邮件质量或真实客户数据上的表现。</p>
+ <p class="score" role="status" id="result">Order Check 0.1.0 · 240 / 240 题完全正确</p>
+ <div class="actions"><button class="primary" id="rerun">在本地复测</button><button id="samples">下载测试输入</button>
+ <button id="report" disabled>导出判分明细</button></div>
+ <div class="scores" id="scores"><div>乱序但内容一致 · 20 / 20</div><div>小数格式等价 · 20 / 20</div><div>金额一增一减 · 20 / 20</div><div>交期推迟 · 20 / 20</div><div>缺行 · 20 / 20</div><div>多行 · 20 / 20</div><div>单位变化 · 20 / 20</div><div>币种变化 · 20 / 20</div><div>替换料号 · 20 / 20</div><div>同一行多处改变 · 20 / 20</div><div>行号重复 · 20 / 20</div><div>日期无效 · 20 / 20</div></div>
+ <p class="muted">复测后展开场景，可查看逐题预期值和实际值。源码 · <a class="bodylink" href="https://github.com/JIUERNI/order-check/blob/21f27255abc96b5c967b825b50e350710dd26d48/skills/po-confirmation-check/scripts/check.js">CSV checker</a> · <a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/blob/main/docs/bench/suite.js">PO Bench 1.0</a></p>
+ </section>
+ <section class="reading"><h2>给自己的工具判分</h2>
+ <p>下载上面的 JSON 输入，每题含编号和两段 UTF-8 CSV 文本 po 与 reply。把每对文件交给待测工具，按题号将输出整理为一个 JSON 对象。格式示例</p>
+ <pre class="notice">{"T01-01": [], "T04-01": ["020.delivery_date"], "T11-01": ["REJECT"]}</pre>
+ <p>保留行号前导零，每项写成 行号.字段名。无变化用空数组，异常输入用 [&quot;REJECT&quot;]。多报、漏报、重复报均不得分，顺序不影响结果，未答题记零。判分在本地浏览器完成。</p>
+ <p><code>qty · unit_price · sku · unit · currency · delivery_date · missing · extra</code></p>
+ <label class="button">选择结果文件<input type="file" class="grade" id="grade" accept=".json,application/json"></label><p role="alert" id="error"></p>
+ <p><a class="link" href="https://jiuerni.github.io/workskills-ai/zh/skills/po-confirmation-check/">查看采购回单核对指南 →</a></p></section></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

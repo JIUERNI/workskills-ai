@@ -1,0 +1,362 @@
+{
+  "JIUERNI/order-check/po-confirmation-check": [
+    "PO-1048 totals match. Check lines 10, 20 and 30 against the reply, even if their order changed.",
+    "Line 10 drops by 100 units, line 20 rises by $16 per unit, and line 30 moves seven days later. The net change is $0.",
+    "核对示例 PO-1048 的第 10、20、30 行。两份单据顺序不同，小计相同。",
+    "第 10 行少 100 件，第 20 行每件贵 16 美元，第 30 行晚 7 天。净差额为零。"
+  ],
+  "jordan-partstrade/trade-agent-skills/quote-audit": [
+    "A sheet lists 12 units at $8.50, a $96 extension and a hidden cost column. Check before sharing.",
+    "Flag $102 versus $96 and identify the hidden field without changing the workbook.",
+    "一行报价为 12 件、每件 8.50 美元，合计却是 96 美元，另有隐藏成本列。",
+    "指出正确金额为 102 美元，差额 6 美元，标明隐藏字段并保留原表。"
+  ],
+  "anthropics/claude-plugins-official/supplier-quote-request": [
+    "Compare A at $8 for 500 pieces with B at $7.50 for a minimum of 1,000. We need 500.",
+    "State the minimum-order mismatch and ask B for a 500-piece offer before ranking.",
+    "需采购 500 件。甲每件 8 美元，乙每件 7.5 美元但至少买 1,000 件。",
+    "先写明起订量差异，向乙询问 500 件报价后再排序。"
+  ],
+  "anthropics/knowledge-work-plugins/build-dashboard": [
+    "Show January sales of 12 and 18 for East and West. February has East 15 only.",
+    "January sums to 30. Filtering East gives 27. Missing West data stays distinct from zero.",
+    "一月东区 12、西区 18，二月仅有东区 15。制作分区看板。",
+    "一月合计 30，筛到东区合计 27。二月西区缺值不能显示成零。"
+  ],
+  "openai/skills/pdf": [
+    "Review a two-page PDF with an overflowing rightmost column and a scanned appendix.",
+    "Identify the affected page and column. Flag the scan for OCR rather than guessing its text.",
+    "检查两页 PDF，第一页最右一列越界，第二页为扫描附件。",
+    "标出第一页被截断的列，说明第二页是否需要 OCR，不补造文字。"
+  ],
+  "anthropics/knowledge-work-plugins/draft-response": [
+    "Reply to a buyer whose parcel is five days late. The carrier has not supplied a new date.",
+    "Acknowledge the delay, set a follow-up action and avoid inventing a delivery promise.",
+    "包裹晚了五天，承运商没给新日期。给客户写回复。",
+    "说明延误和下一次跟进动作，不承诺未经确认的到货日。"
+  ],
+  "jordan-partstrade/trade-agent-skills/invoice-builder": [
+    "Draft an invoice for 12 cartons of 20 parts at $3 each. No freight was given.",
+    "Show 240 parts and $720 merchandise value. Treat shipping as unspecified.",
+    "12 箱零件，每箱 20 件，每件 3 美元。生成商业发票，尚未提供运费。",
+    "件数 240，货值 720 美元，运费标为待确认。"
+  ],
+  "jordan-partstrade/trade-agent-skills/landed-cost": [
+    "Compare freight-inclusive A at $920 with B at $870 plus unknown local charges.",
+    "Give the $50 break-even threshold and withhold a definitive winner until fees are known.",
+    "甲到门总价 920 美元，乙报价 870 美元但本地杂费未知。",
+    "列出 50 美元的临界差额，不在费用未知时认定乙更便宜。"
+  ],
+  "jordan-partstrade/trade-agent-skills/whatsapp-rfq": [
+    "A buyer first asked for 60 units, then corrected the message to 90. One photo lacks a part number.",
+    "Keep both source references, use the revised quantity and flag the unidentified photo.",
+    "客户先询 60 件，随后改为 90 件，另有一张照片缺少料号。",
+    "保留两条消息的来源，采用修订数量，将照片列为待核实。"
+  ],
+  "anlaiye/ark-ai-bid-agent/ark-bid-review": [
+    "The tender requires three completed projects. We have two acceptance records and one unsigned proposal.",
+    "Map the two records and mark the third as an evidence gap. Do not certify eligibility.",
+    "招标要求三个完工项目，已提供两份验收记录和一份未签方案。",
+    "对应两份有效记录，明确第三项缺证，不宣称已经符合资格。"
+  ],
+  "anthropics/knowledge-work-plugins/validate-data": [
+    "Review a funnel with 2 conversions out of 10 and 9 out of 90. Someone reports 15% overall.",
+    "Explain the denominator. Combined conversion is 11%, while 15% averages segment rates.",
+    "两组转化分别为 2/10 与 9/90，有人报告整体为 15%。",
+    "写清分母。整体为 11%，15% 是两组转化率的简单平均。"
+  ],
+  "openai/skills/transcribe": [
+    "Transcribe an authorized sample with two speakers and a muffled product code at 00:24.",
+    "Separate speakers if possible and mark the unclear segment with its timestamp.",
+    "经授权的双人录音在 00:24 有一段听不清的产品编号。",
+    "尽量区分发言人，保留时间戳并标出不确定片段。"
+  ],
+  "anthropics/knowledge-work-plugins/ticket-triage": [
+    "Prioritize an outage affecting all checkouts and a typo reported by one user.",
+    "Route the outage first, explain its impact and keep the typo in a separate queue.",
+    "同时收到全站无法结账与单个用户反馈的文案错字。",
+    "优先处理结账故障，说明影响范围，错字独立分派。"
+  ],
+  "nexscope-ai/Amazon-Skills/amazon-listing-optimization": [
+    "Rewrite a listing for a 600 ml steel bottle. No insulation test is available.",
+    "Retain capacity and material without inventing a temperature rating or certification.",
+    "改写一款 600 毫升钢制水瓶的商品页，没有保温测试。",
+    "保留容量和材质，不虚构保温时长或认证。"
+  ],
+  "anthropics/knowledge-work-plugins/content-creation": [
+    "Turn a product brief for a free CSV checker into a launch post for procurement teams.",
+    "Explain one concrete check, state the CSV constraint and offer one next step.",
+    "把免费 CSV 核对工具的介绍改成面向采购员的发布帖。",
+    "给出一个具体核对场景，说明 CSV 限制，提供一个试用入口。"
+  ],
+  "anthropics/knowledge-work-plugins/account-research": [
+    "Prepare a call using a company hiring notice and an unconfirmed expansion rumor.",
+    "Separate facts from hypotheses, cite the notice and turn the rumor into a question.",
+    "根据企业招聘公告和未经证实的扩张传闻准备会前简报。",
+    "引用公告，区分事实与假设，把传闻改成待确认的问题。"
+  ],
+  "pbakaus/impeccable/impeccable": [
+    "Improve a pricing page with three competing primary buttons and uneven spacing.",
+    "Prioritize one action, propose consistent spacing and preserve a clear mobile path.",
+    "价格页有三个争抢注意力的主按钮，间距也不一致。",
+    "确定一个主要动作，给出间距规则，保留移动端操作路径。"
+  ],
+  "addyosmani/agent-skills/accessibility-engineering": [
+    "Audit a dialog that opens by mouse only and never returns focus to its trigger.",
+    "Test keyboard access, focus return and escape behavior with a reproducible check.",
+    "对话框只能鼠标打开，关闭后焦点丢失。",
+    "检查键盘访问、退出和焦点归还，给出可复现的验收步骤。"
+  ],
+  "addyosmani/agent-skills/api-and-interface-design": [
+    "Design a paged customer list while existing clients still expect an array.",
+    "Describe a backward-compatible transition, pagination contract and empty result behavior.",
+    "客户列表要增加分页，旧客户端仍按数组读取。",
+    "说明兼容迁移方案、分页参数与空结果的行为。"
+  ],
+  "addyosmani/agent-skills/browser-testing-with-devtools": [
+    "A filter resets only after navigating back in a mobile browser. Reproduce it.",
+    "Record the browser, viewport, navigation steps and observed state before suggesting a cause.",
+    "手机浏览器返回上一页时筛选条件重置，尝试复现。",
+    "先记录浏览器、视口、操作步骤和真实状态，再推测原因。"
+  ],
+  "addyosmani/agent-skills/code-review-and-quality": [
+    "Review a diff that silently changes the default currency from EUR to USD.",
+    "Identify affected callers and suggest a regression case for an omitted currency.",
+    "检查一处把默认币种从 EUR 改到 USD 的代码变更。",
+    "指出受影响的调用方，补充未传币种参数的回归用例。"
+  ],
+  "cathrynlavery/diagram-design/diagram-design": [
+    "Diagram an order that can be approved, rejected or returned for revision.",
+    "Show the revision loop, decision labels and distinct terminal states.",
+    "绘制订单审批流程，结果包括通过、拒绝和退回修改。",
+    "包含修改回路、分支条件和不同终态。"
+  ],
+  "blader/humanizer/humanizer": [
+    "Rewrite a stiff project update without losing the May 12 deadline or the named owner.",
+    "Keep the date and owner intact. Remove empty slogans and preserve uncertainty.",
+    "润色一段生硬的项目通知，保留 5 月 12 日截止时间和负责人。",
+    "日期、责任人不变，删去空话，保留尚未确定的事项。"
+  ],
+  "coreyhaines31/marketingskills/copy-editing": [
+    "Cut a 120-word refund notice in half while retaining both exceptions.",
+    "Compare the new word count and verify both exclusions remain explicit.",
+    "把 120 词退款通知压缩一半，保留两个例外。",
+    "对照修改前后字数，逐项确认例外仍清楚可见。"
+  ],
+  "coreyhaines31/marketingskills/copywriting": [
+    "Write a landing-page headline for an offline CSV comparison tool for small importers.",
+    "Name the target use case and give a single trial action without invented results.",
+    "为面向小型进口商的离线 CSV 核对工具写落地页标题。",
+    "点明业务场景和试用动作，不虚构节省金额。"
+  ],
+  "coreyhaines31/marketingskills/customer-research": [
+    "Two of six interviews mention onboarding friction. Summarize what to investigate.",
+    "Report 2 of 6, preserve counterexamples and avoid extrapolating to all customers.",
+    "六次访谈有两次提到上手困难，整理下一轮研究方向。",
+    "保留 2/6 的样本范围和反例，避免外推到所有客户。"
+  ],
+  "coreyhaines31/marketingskills/emails": [
+    "Plan welcome messages for signups who have not imported a file after two days.",
+    "Specify entry criteria, stop after the first import and honor unsubscribes.",
+    "为注册两天仍未首次导入文件的用户设计欢迎邮件。",
+    "说明触发条件，导入后停止，排除退订用户。"
+  ],
+  "emilkowalski/skills/animate": [
+    "Plan motion for a save confirmation on a small form.",
+    "The saved state stays visible with reduced motion and no blocked input.",
+    "设计小型表单保存成功后的动效。",
+    "减少动态效果时仍有明确成功状态，操作不被阻塞。"
+  ],
+  "emilkowalski/skills/animate-expo": [
+    "Design a swipe-to-dismiss interaction for an Expo task list.",
+    "Cover cancellation, an accessible alternate action and low-end device checks.",
+    "给 Expo 任务列表设计侧滑关闭。",
+    "说明取消手势、无障碍替代动作和低端设备验证。"
+  ],
+  "emilkowalski/skills/apple-design": [
+    "Review a draggable mobile sheet that sometimes snaps to the wrong position.",
+    "Define snap points, cancellation behavior and non-drag navigation.",
+    "检查一个偶尔停在错误位置的移动端拖动面板。",
+    "明确停靠点、取消动作与无拖动的操作入口。"
+  ],
+  "emilkowalski/skills/emil-design-eng": [
+    "Improve a button that jumps sideways when the loading spinner appears.",
+    "Keep dimensions stable and make disabled and loading states distinguishable.",
+    "按钮加载图标出现时横向跳动，优化组件。",
+    "保持尺寸稳定，可区分禁用和加载状态。"
+  ],
+  "K-Dense-AI/scientific-agent-skills/experimental-design": [
+    "Plan a usability study comparing two navigation layouts with uneven device types.",
+    "Define one primary metric, balance device mix and document how dropouts are counted.",
+    "比较两种导航布局的可用性，参与者设备分布不均。",
+    "确定一个主指标，平衡设备分布并说明退出者如何统计。"
+  ],
+  "K-Dense-AI/scientific-agent-skills/exploratory-data-analysis": [
+    "Profile a sample table with duplicate IDs, mixed date formats and blank cells.",
+    "Count each issue separately and keep a copy of the unmodified source.",
+    "分析含重复编号、混杂日期格式和空值的数据表。",
+    "分别统计各类问题，保留未修改的数据源。"
+  ],
+  "K-Dense-AI/scientific-agent-skills/markdown-mermaid-writing": [
+    "Document a three-stage file import with a validation failure path in Mermaid.",
+    "The diagram renders and the text explains how to correct and retry a failed row.",
+    "用 Mermaid 说明三步文件导入流程，包含校验失败分支。",
+    "图可以渲染，正文说明失败行如何修正重试。"
+  ],
+  "K-Dense-AI/scientific-agent-skills/market-research-reports": [
+    "Estimate demand using two reports with different regions and years.",
+    "Label each period and region, cite both sources and separate assumptions from observed counts.",
+    "两份市场报告的地区和年份不同，尝试估算需求。",
+    "分别注明时期、范围与来源，把假设和观测值分开。"
+  ],
+  "alibaba/open-code-review/open-code-review": [
+    "Review only the current branch diff for a missing timezone conversion.",
+    "Identify the changed line, give an example around midnight and state the model provider needed.",
+    "限定当前分支的差异，检查遗漏的时区转换。",
+    "定位改动行，提供跨午夜样例，说明需要配置的模型。"
+  ],
+  "alibaba/open-code-review/open-code-review-delegate": [
+    "Ask the current agent to review a small PR without another model provider.",
+    "Distinguish file selection by the CLI from review by the agent and cite changed lines.",
+    "让当前智能体评审小型 PR，不另接模型。",
+    "说明命令行选取文件与智能体评审各自的职责，引用变更行。"
+  ],
+  "sickn33/agentic-awesome-skills/nitrosend-email-platform-migration": [
+    "Plan a contact import with 80 subscribers, including five prior opt-outs.",
+    "Preserve the suppression list, check overlap and preview counts before any transfer.",
+    "准备迁移 80 位联系人，其中 5 位已退订。",
+    "先保留退订名单，核实重叠范围，迁移前预览数量。"
+  ],
+  "sickn33/agentic-awesome-skills/nitrosend-shopify-email-marketing": [
+    "Design a segment for repeat shoppers with recorded marketing consent.",
+    "Exclude buyers without permission and describe the segment without sending anything.",
+    "为有营销许可的复购客户设计店铺分群。",
+    "排除未经许可的买家，只给分群规则，不发信。"
+  ],
+  "sickn33/agentic-awesome-skills/observability-cloud-planning": [
+    "A small team monitors checkout latency but lacks an alert owner.",
+    "Record the target, measurement window, responsible role and escalation route.",
+    "团队监控结账延迟，但没有告警负责人。",
+    "明确监控目标、时间窗口、责任岗位与升级流程。"
+  ],
+  "sickn33/agentic-awesome-skills/og-social-card-audit": [
+    "Check a page with an og:image path that is relative to the article URL.",
+    "Resolve the absolute asset URL and verify its public status, dimensions and preview text.",
+    "检查文章使用相对路径的分享预览图。",
+    "解析绝对地址，检查公网状态、尺寸与预览文案。"
+  ],
+  "wshobson/agents/nextjs-app-router-patterns": [
+    "Plan a streaming product page with a slow reviews panel.",
+    "Separate the initial product response, loading fallback and failed-review state.",
+    "产品页的评论面板加载很慢，设计分段加载。",
+    "区分首屏商品内容、等待提示和评论加载失败状态。"
+  ],
+  "wshobson/agents/react-modernization": [
+    "Migrate a class component with a timer into a function component.",
+    "Verify cleanup on unmount, stable timer behavior and equivalent initial rendering.",
+    "将有定时器的类组件迁移为函数组件。",
+    "验证卸载清理、定时器行为与初始渲染一致。"
+  ],
+  "wshobson/agents/react-native-architecture": [
+    "Plan offline draft edits that must sync after the phone reconnects.",
+    "Define pending status, duplicate prevention and conflict handling across devices.",
+    "移动端允许离线编辑草稿，联网后需要同步。",
+    "定义待同步状态、去重规则与跨设备冲突处理。"
+  ],
+  "wshobson/agents/react-state-management": [
+    "Separate a local search filter from shared cached server results.",
+    "Explain which state belongs in the URL, local UI and server cache.",
+    "区分本地搜索筛选条件与共享服务端结果。",
+    "说明地址参数、界面状态和服务端缓存各自的范围。"
+  ],
+  "github/awesome-copilot/markdown-to-word-mermaid": [
+    "Export a Markdown report containing a Mermaid flowchart and a long caption.",
+    "Check that the DOCX opens, the diagram remains legible and the caption is not clipped.",
+    "将含流程图和长图注的 Markdown 导出成 Word。",
+    "核实文档可打开、图形可读、图注没有截断。"
+  ],
+  "github/awesome-copilot/oo-component-documentation": [
+    "Document a component with two public methods and one private helper.",
+    "List public contracts, dependencies and error cases without exposing the helper as public.",
+    "组件含两个公开方法和一个私有辅助函数，请整理文档。",
+    "列出公开契约、依赖和异常行为，避免把私有函数写成公开接口。"
+  ],
+  "github/awesome-copilot/penpot-uiux-design": [
+    "Plan a responsive booking form prototype in Penpot.",
+    "Include mobile and desktop layouts plus empty, invalid and confirmed states.",
+    "在 Penpot 规划响应式预约表单原型。",
+    "同时覆盖桌面和手机，以及空白、校验失败、已确认状态。"
+  ],
+  "github/awesome-copilot/planning-oracle-to-postgres-migration-integration-testing": [
+    "Plan an integration test for a migrated .NET report that groups by day.",
+    "Compare timezone boundaries, null handling and expected counts on both databases.",
+    "规划 .NET 按日分组报表的数据库迁移测试。",
+    "在两种数据库上对照时区边界、空值处理和预期行数。"
+  ],
+  "jeremylongshore/tons-of-skills-marketplace/exa-reference-architecture": [
+    "Design a search summary that keeps citations when results arrive asynchronously.",
+    "Trace each claim back to its source and specify what to show when retrieval times out.",
+    "设计异步搜索摘要，要求保留引用。",
+    "每个结论可以追溯到来源，明确检索超时的展示方式。"
+  ],
+  "jeremylongshore/tons-of-skills-marketplace/excel-dcf-modeler": [
+    "Check a synthetic cash-flow workbook for hard-coded inputs mixed into formulas.",
+    "Locate the input cells and verify formula links. Label all assumptions as illustrative.",
+    "检查模拟现金流工作簿中的硬编码输入。",
+    "定位假设单元格，核对公式依赖，并标注示例性质。"
+  ],
+  "jeremylongshore/tons-of-skills-marketplace/excel-lbo-modeler": [
+    "Review the structure of a fictional leveraged buyout workbook with a changed assumption.",
+    "Trace the editable assumption to dependent cells and identify any stale totals.",
+    "模拟杠杆收购工作簿修改一项假设后，检查模型结构。",
+    "从可编辑输入追踪依赖项，标出未更新的合计。"
+  ],
+  "jeremylongshore/tons-of-skills-marketplace/excel-variance-analyzer": [
+    "Compare a budget of 1,000 with actual spending of 1,120 and a second zero-budget line.",
+    "Show a 120 overrun and a 12% variance. Leave the zero-base percentage undefined.",
+    "预算 1,000，实际支出 1,120，另一项目预算为零。",
+    "标出超支 120 和差异率 12%，零基数项目不填百分比。"
+  ],
+  "TencentCloudBase/CloudBase-AI-Toolkit/cloudbase-code-review": [
+    "Review a CloudBase function change that alters an expected response field.",
+    "Identify affected clients and give one compatibility check before release.",
+    "CloudBase 函数的返回字段改变，复核影响。",
+    "列出受影响的调用方和发布前兼容性测试。"
+  ],
+  "TencentCloudBase/CloudBase-AI-Toolkit/ui-design": [
+    "Design a mini program checkout showing unavailable stock and a disabled submit action.",
+    "Explain why checkout is blocked and offer a route back to edit quantity.",
+    "小程序结账遇到库存不足，提交按钮不可用。",
+    "明确不能结账的原因，给出返回修改数量的路径。"
+  ],
+  "everyinfra/seo-skills/seo-suite": [
+    "Audit two language versions of a product page sharing one canonical URL.",
+    "Check each canonical, reciprocal language links and the sitemap entries before suggesting changes.",
+    "检查共用一个规范地址的中英文商品页。",
+    "对照各自的规范地址、双向语言链接和站点地图后再提修改。"
+  ],
+  "GanyuanRan/Aegis/receiving-code-review": [
+    "A reviewer requests a cache but offers no latency measurement. Evaluate the suggestion.",
+    "State the missing evidence, design a measurement and defer an unverified optimization.",
+    "评审者要求增加缓存，但未提供延迟数据。",
+    "说明缺失证据，给出测量步骤，再判断是否值得改动。"
+  ],
+  "GanyuanRan/Aegis/recording-architecture-decisions": [
+    "Document why a static catalog was chosen over a database-backed service.",
+    "Capture constraints, rejected options, consequences and a trigger to revisit the choice.",
+    "记录为什么目录采用静态页面而非数据库服务。",
+    "保留约束、备选项、决策后果和重新评估的触发条件。"
+  ],
+  "GanyuanRan/Aegis/requesting-code-review": [
+    "Ask a reviewer to focus on a migration that changes the CSV header order.",
+    "Include diff scope, compatibility risks, sample inputs and current test coverage.",
+    "请求评审一项改变 CSV 列顺序的迁移。",
+    "给出改动范围、兼容风险、样本与已有测试。"
+  ],
+  "Dodaios/ste80-humanizer/ste80-humanizer": [
+    "Simplify a technical instruction while preserving the 15-second wait and the warning.",
+    "Keep the timing and warning intact, use consistent terms and put actions in order.",
+    "简化一段英文操作说明，保留 15 秒等待和警告。",
+    "时长与警告不变，术语一致，操作顺序清楚。"
+  ]
+}

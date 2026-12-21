@@ -1,5 +1,9 @@
 # WorkSkills AI
 
+**Two purchase orders show the same total. Can you spot all three changes?** [Take the 30-second challenge](https://jiuerni.github.io/workskills-ai/en/order-check-benchmark/) · [挑战采购核对](https://jiuerni.github.io/workskills-ai/zh/order-check-benchmark/)
+
+[English skill guides](https://jiuerni.github.io/workskills-ai/en/) · [中文技能指南](https://jiuerni.github.io/workskills-ai/zh/) · [Reproducible test suite](docs/bench/suite.js) · [Contribute a synthetic test case](https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md)
+
 [**打开中文技能库 →**](https://jiuerni.github.io/workskills-ai/?lang=zh) · [**Browse in English →**](https://jiuerni.github.io/workskills-ai/?lang=en) · [Order Check v0.1.0](https://github.com/JIUERNI/order-check/releases/tag/v0.1.0)
 
 Describe a task, compare up to three agent skills, and copy a prompt. Try “Check data then build a dashboard”. The directory searches locally and shows a suggested workflow, known requirements and input mismatches.
@@ -47,6 +51,8 @@ The default ranker uses bilingual intent patterns and terms. The optional AI mod
 [需求榜](https://jiuerni.github.io/workskills-ai/?lang=zh#requests)读取最多 1,000 条公开的未关闭 GitHub 事项，排除 PR，保留标题以 [Request] 开头的需求。按 👍、评论数、编号降序展示前十。投票请在 GitHub 原帖点 👍。接口不可用时展示已保存的快照。搜索内容不计入需求榜，不会自动创建 Issue。
 
 ## Local preview
+
+Each skill guide includes an original example and a checkable outcome. The PO benchmark tests the CSV engine only. No third-party skill is scored based on repository popularity. For new items, add a bilingual task and expected result to `scripts/acceptance.json`, keyed by owner/repository/skill. Run `node scripts/build-site.js` before testing. Publish the generated pages together with the [sitemap](https://jiuerni.github.io/workskills-ai/sitemap.xml). Guides for versions that rotate out of discovery remain accessible by their original links. Avoid repurposing a skill ID for a different project.
 
 Serve the static directory with `python -m http.server 8080 --bind 127.0.0.1 --directory docs` and open http://127.0.0.1:8080. Direct file opening does not support the JSON feed or model worker in many browsers. Use Node.js 20+ and GitHub CLI for maintenance. No npm installation is required.
 

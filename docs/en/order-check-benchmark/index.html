@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchase order matching benchmark and free CSV test cases · WorkSkills AI</title><meta name="description" content="Can you catch three changes when totals match? Check your own tool against 240 reproducible synthetic purchase orders in your browser.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/en/order-check-benchmark/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/order-check-benchmark/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/order-check-benchmark/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/order-check-benchmark/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/en/order-check-benchmark/"><meta property="og:title" content="Purchase order matching benchmark and free CSV test cases · WorkSkills AI"><meta property="og:description" content="Can you catch three changes when totals match? Check your own tool against 240 reproducible synthetic purchase orders in your browser."><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"Purchase order matching benchmark and free CSV test cases","item":"https://jiuerni.github.io/workskills-ai/en/order-check-benchmark/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Purchase order matching benchmark and free CSV test cases","description":"Can you catch three changes when totals match? Check your own tool against 240 reproducible synthetic purchase orders in your browser.","url":"https://jiuerni.github.io/workskills-ai/en/order-check-benchmark/","inLanguage":"en","@type":"WebPage"}</script>
+<script defer src="/workskills-ai/guide.js"></script><script defer src="/workskills-ai/bench/check-v0.1.0.js"></script><script defer src="/workskills-ai/bench/suite.js"></script><script defer src="/workskills-ai/bench/run.js"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">Guides</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/zh/order-check-benchmark/">简体中文</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Find skills</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">All guides</a></div>
+<div class="kicker">WORKSKILLS AI &nbsp; / &nbsp; PO BENCH 1.0</div>
+ <h1>Same total. What changed?</h1>
+ <p class="introtext">The order and the reply both total $29,300. Select every changed line. Dates use MM/DD. This example uses synthetic data.</p>
+ <form class="taskbox" id="challenge"><div class="scroll"><table><thead><tr><th>Line</th><th>Original order</th><th>Supplier reply</th></tr></thead><tbody>
+ <tr><td><label><input name="line" type="checkbox" value="10"> 10</label></td><td>500 × $32</td><td>400 × $32</td></tr><tr><td><label><input name="line" type="checkbox" value="20"> 20</label></td><td>200 × $40</td><td>200 × $56</td></tr><tr><td><label><input name="line" type="checkbox" value="30"> 30</label></td><td>60 × $80 · 03/12</td><td>60 × $80 · 03/19</td></tr><tr><td><label><input name="line" type="checkbox" value="40"> 40</label></td><td>20 × $25</td><td>20 × $25</td></tr></tbody></table></div>
+ <button type="submit">Check my answer</button><p class="answer" role="status" id="answer" hidden></p></form>
+ <div class="actions"><a class="button primary" href="https://jiuerni.github.io/workskills-ai/order-check.html?lang=en">Try the offline checker →</a><button data-copy="url">Copy page link</button><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md&amp;title=%5BTrial%5D%20po-bench%20%40%20suite-v1">Contribute a tricky case ↗</a></div>
+ <section class="reading" id="suite"><div class="label">REPRODUCIBLE TEST</div><h2>Test a checker on 240 synthetic order pairs</h2>
+ <p>We tested the Order Check 0.1.0 CSV engine on 12 scenarios with 20 variants each. Expected changes come from the mutations used to generate each pair. This measures exact field detection and rejection of two invalid formats. It does not measure OCR, email quality or performance on customer data.</p>
+ <p class="score" role="status" id="result">Order Check 0.1.0 · 240 / 240 exact matches</p>
+ <div class="actions"><button class="primary" id="rerun">Run locally</button><button id="samples">Download test inputs</button>
+ <button id="report" disabled>Export results</button></div>
+ <div class="scores" id="scores"><div>Reordered lines · 20 / 20</div><div>Equivalent decimals · 20 / 20</div><div>Offsetting amounts · 20 / 20</div><div>Later delivery · 20 / 20</div><div>Missing line · 20 / 20</div><div>Extra line · 20 / 20</div><div>Changed unit · 20 / 20</div><div>Changed currency · 20 / 20</div><div>Substitute SKU · 20 / 20</div><div>Two fields on one line · 20 / 20</div><div>Duplicate line ID · 20 / 20</div><div>Invalid date · 20 / 20</div></div>
+ <p class="muted">After running, expand a scenario to compare expected and observed values. Source code · <a class="bodylink" href="https://github.com/JIUERNI/order-check/blob/21f27255abc96b5c967b825b50e350710dd26d48/skills/po-confirmation-check/scripts/check.js">CSV checker</a> · <a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/blob/main/docs/bench/suite.js">PO Bench 1.0</a></p>
+ </section>
+ <section class="reading"><h2>Score your own tool</h2>
+ <p>Download the JSON test inputs above. Each record contains an ID and two UTF-8 CSV strings, po and reply. Give each pair to your checker. Save its output as a JSON object keyed by case ID. Example format</p>
+ <pre class="notice">{"T01-01": [], "T04-01": ["020.delivery_date"], "T11-01": ["REJECT"]}</pre>
+ <p>Keep leading zeros. Each change uses line.field. Empty arrays indicate no changes. Invalid input must return [&quot;REJECT&quot;]. Extra, missing and duplicate answers count as errors. Field order is ignored. Unanswered cases score zero. All scoring stays in the browser.</p>
+ <p><code>qty · unit_price · sku · unit · currency · delivery_date · missing · extra</code></p>
+ <label class="button">Select results file<input type="file" class="grade" id="grade" accept=".json,application/json"></label><p role="alert" id="error"></p>
+ <p><a class="link" href="https://jiuerni.github.io/workskills-ai/en/skills/po-confirmation-check/">Read the Order Check guide →</a></p></section></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">Request a skill ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

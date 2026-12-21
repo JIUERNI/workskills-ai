@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浏览器实测技能使用示例与验收方法 · WorkSkills AI</title><meta name="description" content="通过 Chrome DevTools MCP 检查页面、报错和网络请求。 手机浏览器返回上一页时筛选条件重置，尝试复现。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/skills/browser-testing-with-devtools/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/skills/browser-testing-with-devtools/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/skills/browser-testing-with-devtools/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/skills/browser-testing-with-devtools/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/skills/browser-testing-with-devtools/"><meta property="og:title" content="浏览器实测技能使用示例与验收方法 · WorkSkills AI"><meta property="og:description" content="通过 Chrome DevTools MCP 检查页面、报错和网络请求。 手机浏览器返回上一页时筛选条件重置，尝试复现。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"浏览器实测技能使用示例与验收方法","item":"https://jiuerni.github.io/workskills-ai/zh/skills/browser-testing-with-devtools/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"浏览器实测技能使用示例与验收方法","description":"通过 Chrome DevTools MCP 检查页面、报错和网络请求。 手机浏览器返回上一页时筛选条件重置，尝试复现。","url":"https://jiuerni.github.io/workskills-ai/zh/skills/browser-testing-with-devtools/","inLanguage":"zh-Hans","@type":"WebPage","about":{"@type":"SoftwareSourceCode","name":"browser-testing-with-devtools","codeRepository":"https://github.com/addyosmani/agent-skills","url":"https://github.com/addyosmani/agent-skills/blob/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/browser-testing-with-devtools/SKILL.md"}}</script>
+<script defer src="/workskills-ai/guide.js"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">技能指南</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/en/skills/browser-testing-with-devtools/">English</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">匹配技能</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">全部指南</a></div>
+<div class="kicker">设计开发 &nbsp; / &nbsp; 第三方技能</div>
+  <h1>浏览器实测</h1><p class="introtext">通过 Chrome DevTools MCP 检查页面、报错和网络请求。</p>
+  <div class="actions"><a class="button primary" href="https://github.com/addyosmani/agent-skills/blob/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/browser-testing-with-devtools/SKILL.md">查看原始说明 ↗</a><a class="button" href="https://jiuerni.github.io/workskills-ai/zh/">所有技能</a><button data-copy="url">复制本页链接</button></div>
+  <div class="grid2"><div class="stack">
+  <div class="taskbox"><div class="kicker">模拟任务</div><h2>用这道题试一试</h2>
+  <p>手机浏览器返回上一页时筛选条件重置，尝试复现。</p><h3>验收标准</h3><p>先记录浏览器、视口、操作步骤和真实状态，再推测原因。</p></div>
+  <div class="panel"><h2>调用示例</h2><p class="copytext" id="prompt">使用 browser-testing-with-devtools。手机浏览器返回上一页时筛选条件重置，尝试复现。 缺少资料时先列出所需输入，不要猜测或向外部发送数据。</p>
+  <button data-copy="prompt" class="primary">复制指令</button>
+  <p class="muted">在已安装该技能的智能体中使用，初次测试请用模拟数据。</p></div>
+  </div><div class="stack"><div class="panel">
+  <h2>使用前检查</h2>
+  <dl><dt>输入</dt><dd>页面与复现步骤</dd><dt>运行条件</dt><dd>依赖与权限以原项目为准。</dd><dt>限制</dt><dd>自动收录，未经运行测试或安全审计。</dd>
+  <dt>项目与版本</dt><dd><a class="bodylink" href="https://github.com/addyosmani/agent-skills">addyosmani/agent-skills</a> · <a class="bodylink" href="https://github.com/addyosmani/agent-skills/blob/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/browser-testing-with-devtools/SKILL.md">6d9652ef</a></dd></dl></div>
+  <div class="panel"><h2>验证记录</h2>
+  <p>示例由 WorkSkills AI 设计。本站未实测该第三方技能，请在原项目核对权限和许可。</p>
+  <div class="actions"><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md&amp;title=%5BTrial%5D%20browser-testing-with-devtools%20%40%206d9652ef">反馈试用结果 ↗</a></div><p class="muted">反馈会在 GitHub 公开，请只用虚构数据。</p></div></div></div>
+  <h2>相关任务</h2><div class="related"><a href="https://jiuerni.github.io/workskills-ai/zh/skills/planning-oracle-to-postgres-migration-integration-testing/"><b>数据库迁移测试 ↗</b><p>规划 Oracle 迁移至 PostgreSQL 的 .NET 集成测试。</p></a><a href="https://jiuerni.github.io/workskills-ai/zh/skills/impeccable/"><b>界面打磨 ↗</b><p>检查网页视觉层级，优化排版、布局和交互。</p></a><a href="https://jiuerni.github.io/workskills-ai/zh/skills/accessibility-engineering/"><b>无障碍审查 ↗</b><p>排查键盘导航、对比度与其他无障碍问题。</p></a></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

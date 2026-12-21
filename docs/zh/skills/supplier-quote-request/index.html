@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>供应商询价比价技能使用示例与验收方法 · WorkSkills AI</title><meta name="description" content="起草询价单，按相同条件比较供应商报价，标出缺项。 需采购 500 件。甲每件 8 美元，乙每件 7.5 美元但至少买 1,000 件。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/skills/supplier-quote-request/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/skills/supplier-quote-request/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/skills/supplier-quote-request/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/skills/supplier-quote-request/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/skills/supplier-quote-request/"><meta property="og:title" content="供应商询价比价技能使用示例与验收方法 · WorkSkills AI"><meta property="og:description" content="起草询价单，按相同条件比较供应商报价，标出缺项。 需采购 500 件。甲每件 8 美元，乙每件 7.5 美元但至少买 1,000 件。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"供应商询价比价技能使用示例与验收方法","item":"https://jiuerni.github.io/workskills-ai/zh/skills/supplier-quote-request/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"供应商询价比价技能使用示例与验收方法","description":"起草询价单，按相同条件比较供应商报价，标出缺项。 需采购 500 件。甲每件 8 美元，乙每件 7.5 美元但至少买 1,000 件。","url":"https://jiuerni.github.io/workskills-ai/zh/skills/supplier-quote-request/","inLanguage":"zh-Hans","@type":"WebPage","about":{"@type":"SoftwareSourceCode","name":"supplier-quote-request","codeRepository":"https://github.com/anthropics/claude-plugins-official","url":"https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/claude-for-manufacturing/skills/supplier-quote-request/SKILL.md"}}</script>
+<script defer src="/workskills-ai/guide.js"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">技能指南</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/en/skills/supplier-quote-request/">English</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">匹配技能</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">全部指南</a></div>
+<div class="kicker">采购外贸 &nbsp; / &nbsp; 第三方技能</div>
+  <h1>供应商询价比价</h1><p class="introtext">起草询价单，按相同条件比较供应商报价，标出缺项。</p>
+  <div class="actions"><a class="button primary" href="https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/claude-for-manufacturing/skills/supplier-quote-request/SKILL.md">查看原始说明 ↗</a><a class="button" href="https://jiuerni.github.io/workskills-ai/zh/">所有技能</a><button data-copy="url">复制本页链接</button></div>
+  <div class="grid2"><div class="stack">
+  <div class="taskbox"><div class="kicker">模拟任务</div><h2>用这道题试一试</h2>
+  <p>需采购 500 件。甲每件 8 美元，乙每件 7.5 美元但至少买 1,000 件。</p><h3>验收标准</h3><p>先写明起订量差异，向乙询问 500 件报价后再排序。</p></div>
+  <div class="panel"><h2>调用示例</h2><p class="copytext" id="prompt">使用 supplier-quote-request。需采购 500 件。甲每件 8 美元，乙每件 7.5 美元但至少买 1,000 件。 缺少资料时先列出所需输入，不要猜测或向外部发送数据。</p>
+  <button data-copy="prompt" class="primary">复制指令</button>
+  <p class="muted">在已安装该技能的智能体中使用，初次测试请用模拟数据。</p></div>
+  </div><div class="stack"><div class="panel">
+  <h2>使用前检查</h2>
+  <dl><dt>输入</dt><dd>零件规格和供应商报价</dd><dt>运行条件</dt><dd>Claude 制造业插件</dd><dt>限制</dt><dd>需核实版本和阶梯价</dd>
+  <dt>项目与版本</dt><dd><a class="bodylink" href="https://github.com/anthropics/claude-plugins-official">anthropics/claude-plugins-official</a> · <a class="bodylink" href="https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/claude-for-manufacturing/skills/supplier-quote-request/SKILL.md">c9308d8f</a></dd></dl></div>
+  <div class="panel"><h2>验证记录</h2>
+  <p>示例由 WorkSkills AI 设计。本站未实测该第三方技能，请在原项目核对权限和许可。</p>
+  <div class="actions"><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md&amp;title=%5BTrial%5D%20supplier-quote-request%20%40%20c9308d8f">反馈试用结果 ↗</a></div><p class="muted">反馈会在 GitHub 公开，请只用虚构数据。</p></div></div></div>
+  <h2>相关任务</h2><div class="related"><a href="https://jiuerni.github.io/workskills-ai/zh/skills/po-confirmation-check/"><b>采购回单核对 ↗</b><p>找出订单与回单的数量、价格和交期差异，起草询证邮件。</p></a><a href="https://jiuerni.github.io/workskills-ai/zh/skills/landed-cost/"><b>到门成本比较 ↗</b><p>将多份报价换到同一币种，比较到门总成本，单列未报价费用。</p></a><a href="https://jiuerni.github.io/workskills-ai/zh/skills/quote-audit/"><b>报价表审查 ↗</b><p>核对报价表行金额与合计，排查隐藏内容和内部成本字段。</p></a></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

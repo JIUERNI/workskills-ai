@@ -22,6 +22,7 @@ function link(p,s,href,cls='button'){
   const a=tag(p,'a',t(s),cls);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
 }
 function source(item){return 'https://github.com/'+item.repo+'/blob/'+item.sha+'/'+item.path}
+function guideURL(item){return (zh?'zh/':'en/')+'skills/'+item.id+'/'}
 function author(item){return item.repo==='JIUERNI/order-check'?t('In-house · JIUERNI|自研 · JIUERNI'):item.repo.split('/')[0]}
 function openPanel(title){
   el('heading').textContent=title;
@@ -39,6 +40,7 @@ function show(item){
   tag(body,'div',t(own?'First-party tool. Open the sample in your browser or use the installed skill.|自研工具。可直接试用网页版，也可通过已安装的 Skill 调用。':'Third-party listing based on the linked documentation. Review the source, license and permissions before installation. We have not run this skill.|第三方条目依据原作者的说明整理，本站未运行该技能。安装前请查阅源码、许可和权限要求。'),'warning');
   if(item.auto)tag(body,'p',metadata(item),'meta');
   const actions=tag(body,'div','','actions');
+  link(actions,'Test case & guide ↗|独立指南与试题 ↗',guideURL(item));
   if(own){
     link(actions,'Try in browser ↗|在线试用 ↗',demo(),'button primary');
     link(actions,'Download skill|下载 Skill','https://github.com/JIUERNI/order-check/releases/latest/download/po-confirmation-check.zip');
@@ -91,7 +93,8 @@ function draw(){
       draw();
     },'choose');
     choose.setAttribute('aria-pressed',selected);
-    tag(card,'h3',t(item.title));
+    const title=tag(card,'h3');
+    const guide=tag(title,'a',t(item.title));guide.href=guideURL(item);
     const by=tag(card,'div','','by');
     tag(by,item===catalog[0]?'b':'span',author(item));by.append('  ·  '+t(groups[item.group]));
     tag(card,'p',t(item.desc));
@@ -100,7 +103,8 @@ function draw(){
     if(similarity>=.53)tag(card,'div',t('AI semantic match|AI 语义相关'),'hit');
     if(matched.length)tag(card,'div',t('Matched · |命中 · ')+matched.slice(0,4).join(' / '),'hit');
     const foot=tag(card,'div','','foot');
-    button(foot,'Details & prompt →|详情与指令 →',()=>show(item),'link');
+    button(foot,'Quick view →|快速查看 →',()=>show(item),'link');
+    link(foot,'Test case|验收试题',guideURL(item),'link');
     if(item===catalog[0])link(foot,'Try now ↗|在线试用 ↗',demo(),'button primary');
     else link(foot,'Source ↗|查看来源 ↗',source(item),'button');
   }
@@ -118,6 +122,8 @@ function language(){
   document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t(n.dataset.i));
   el('lang').textContent=t('中文|EN');
   el('try').href=demo();
+  if(el('guideLink'))el('guideLink').href=zh?'zh/':'en/';
+  if(el('benchLink'))el('benchLink').href=(zh?'zh/':'en/')+'order-check-benchmark/';
   el('q').placeholder=t('Compare quotes|比如，帮我比较供应商报价');
   el('q').setAttribute('aria-label',el('q').placeholder);
   el('examples').replaceChildren();tag(el('examples'),'span',t('Try|试试'));
