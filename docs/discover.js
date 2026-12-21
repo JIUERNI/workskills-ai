@@ -76,14 +76,14 @@ function setupDiscovery(){
   features=picks.filter(p=>spaces.own({group:p[5]})).sort((a,b)=>+selected.includes(b[5])-+selected.includes(a[5]));
   expanded=false;pick=0;
   el('chosenTitle').textContent=t(selected.length?'For you|为你推荐':'Editor’s pick|编辑推荐');
-  if(spaces.life)el('hello').textContent=t(h<12?'Have a lovely morning!|早呀，今天也要好好吃饭。':h<18?'Time for a little break.|下午好，给自己放个小假。':'Good evening. Time to unwind.|晚上好，该放松一下啦。');
+  if(spaces.life)el('hello').textContent=t(h<6?'A quiet moment before bed.|夜深了，记得早点休息。':h<12?'Have a lovely morning!|早呀，今天也要好好吃饭。':h<18?'Time for a little break.|下午好，给自己放个小假。':'Good evening. Time to unwind.|晚上好，该放松一下啦。');
   feature();
  }
  el('getSkill').onclick=()=>{
   const body=openPanel(t('Take WorkSkills with you|把技能库带进你的 AI 助手'));
   tag(body,'p',t('Search and compare skills, find guides and check model scores offline. Requires Node.js 18 or later.|以后直接问助手“有哪些技能能帮我改简历？”就行。离线查询需要 Node.js 18 或更高版本。'));
   const actions=tag(body,'div','','actions');
-  link(actions,'Download Skill ↓|下载 Skill 压缩包 ↓','https://github.com/JIUERNI/workskills-ai/releases/download/v0.8.0/workskills-ai.zip','button primary');
+  link(actions,'Download Skill ↓|下载 Skill 压缩包 ↓','https://github.com/JIUERNI/workskills-ai/releases/download/v0.9.0/workskills-ai.zip','button primary');
   link(actions,'View source ↗|查看源文件 ↗','https://github.com/JIUERNI/workskills-ai/tree/main/skills/workskills-ai','button');
   tag(body,'h3',t('Install the folder|安装方法'));
   tag(body,'p',t('Unzip the workskills-ai folder into your agent’s skills directory. For Codex use ~/.codex/skills/. Start a new session.|解压后，把整个 workskills-ai 文件夹放进助手的技能目录。Codex 用户放到 ~/.codex/skills/，然后新开会话。'));

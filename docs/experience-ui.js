@@ -30,9 +30,20 @@
  if(page){
   select(page.dataset.kind);sample();
   const boxes=[...document.querySelectorAll('#practiceSteps input')];
-  $('practiceSteps').onchange=()=>{
+  const last=practiceProgress()[example];
+  if(last)boxes.forEach((b,i)=>b.checked=last.checks[i]);
+  function showSteps(){
    const n=boxes.filter(x=>x.checked).length;
    $('progress').textContent=n===boxes.length?t('Done ✓|完成了 ✓'):n+' / '+boxes.length;
+  };
+  showSteps();
+  $('practiceSteps').onchange=()=>{
+   showSteps();
+   const progress=practiceProgress();
+   if(boxes.some(b=>b.checked))progress[example]={time:Date.now(),checks:boxes.map(b=>b.checked)};
+   else delete progress[example];
+   try{localStorage.setItem('workskills:practice-v1',JSON.stringify(progress))}
+   catch{$('progress').textContent+=t(' · This tab only| · 仅本页有效')}
   };
   $('inviteFriend').onclick=e=>copy(e.currentTarget,document.querySelector('link[rel=canonical]').href);
   for(const outcome of ['worked','stuck']){
@@ -80,7 +91,7 @@
   const parsed=Experience.extract($('notes').value);
   const credit=$('credit').value.trim(),source=credit&&Notebook.clean({url:credit,label:'post',mode});
   const error=(msg,id)=>{$('formStatus').textContent=t(msg);$(id).focus()};
-  if(credit&&!source)return error('Use a public HTTPS post link from Tieba or Zhihu.|请填写贴吧帖子、知乎问题、回答或专栏的 HTTPS 链接。','credit');
+  if(credit&&!source)return error('Use a supported public link.|请填写有效的贴吧、知乎、微软或苹果支持页链接。','credit');
   if(parsed.steps.length<2||parsed.steps.length>16)return error('Write 2–16 steps, one per line.|写 2 到 16 步，每行一步，试着把做法拆开。','notes');
   const title=$('cardTitle').value.trim()||parsed.steps[0].slice(0,46);
   const scene=parsed.scene||$('situation').value.trim()||title;

@@ -44,7 +44,9 @@ function html(url,content){
 }
 function jsonLD(value){return '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org',...value}).replaceAll('<','\\u003c')+'</script>'}
 function social(url,title,description){
- return '<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="'+site+url+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:image" content="'+site+'share.png"><meta name="twitter:card" content="summary_large_image">';
+ const lesson=url.match(/^(en|zh)\/experience\/([a-z]+)\/$/);
+ const image=lesson?'share/'+lesson[1]+'-'+lesson[2]+'.png':'share.png';
+ return '<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="'+site+url+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:image" content="'+site+image+'"><meta name="twitter:card" content="summary_large_image">';
 }
 function related(s){
  const words=a=>new Set(a.terms.toLowerCase().split(/\s+/).filter(x=>x.length>=2));

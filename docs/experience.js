@@ -32,7 +32,7 @@ const Experience=(()=>{
  function feedback(rows,id){
   const people=new Map();
   for(const r of rows){
-   const m=r.title?.match(/^\[Tried\] (sheet|resume|pack|comic) · (worked|stuck)$/);
+   const m=r.title?.match(/^\[Tried\] ([a-z]+) · (worked|stuck)$/);
    if(!m||m[1]!==id||r.pull_request||r.state_reason==='not_planned'||r.user?.type!=='User'||!Number.isSafeInteger(r.user.id)||!r.user.login||r.user.login.toLowerCase()==='jiuerni'||!r.body?.includes('WS-TRIAL-1 · '+id+' / '+m[2]))continue;
    const old=people.get(r.user.id);
    if(!old||old.number<r.number)people.set(r.user.id,{number:r.number,ok:m[2]==='worked'});

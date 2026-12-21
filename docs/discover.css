@@ -328,3 +328,40 @@ html[data-theme=night] [data-mode=life] .briefStats .featured{background:#105448
 .savedSource{flex-wrap:wrap}
 .savedSource>a{min-width:120px}
 #cards .sourceName{font-size:.92rem;overflow-wrap:anywhere}
+.tryDaily{display:flex;align-items:center;gap:15px;padding:12px 18px;margin:-7px 0 18px;background:white;border:1px solid var(--line);border-radius:17px;font-size:.89rem}
+.tryDaily a{display:flex;align-items:center;text-decoration:none;gap:12px}
+#continueTask{flex:auto;flex-wrap:wrap;line-height:1.45}
+#continueTask strong{font-size:1rem;letter-spacing:-.02rem}
+#continueTask span,#continueTask b,#trialGoal,#shuffleTask,.forReason{color:var(--accent)}
+#continueTask span,.forReason{padding:4px 9px;background:var(--soft);border-radius:8px;font-size:.79rem;font-weight:650}
+#continueTask:hover strong,#trialGoal:hover{text-decoration:underline}
+#trialGoal{border-left:1px solid var(--line);padding-left:15px;white-space:nowrap}
+#shuffleTask{font-size:.87rem}
+.forReason{margin:8px 0 0;align-self:flex-start}
+#cards .quick{gap:5px}
+#cards .hideSuggestion{font:500 1.2rem/1 Arial;padding:0;width:28px;height:28px;border-radius:50%;color:#766f89}
+#cards .hideSuggestion:hover{color:#ac4625;background:#fff0e8}
+#toast .undo{padding:4px 9px;margin-left:6px;color:#382583}
+.tune .learnChoice{display:block}
+.tune .restoreHidden{margin-top:8px;font-size:.88rem}
+html[data-theme=night] .tryDaily,html[data-theme=night] .forReason,html[data-theme=night] #continueTask span{background:#29263c}
+html[data-theme=night] #continueTask :is(b,span),html[data-theme=night] #trialGoal,html[data-theme=night] .forReason{color:#d6c9ff}
+@media(max-width:820px){
+ .tryDaily{flex-wrap:wrap;gap:7px 10px;padding:10px 13px}
+ #trialGoal{margin-left:auto;font-size:.78rem}
+ #continueTask{gap:6px}
+ #continueTask strong{font-size:.91rem}
+}
+@media(max-width:620px){
+ #continueTask{flex-basis:100%}
+ #trialGoal{border:0;padding-left:0}
+ #continueTask b{display:none}
+ #continueTask strong:after{content:' →'}
+}
+#cards .quick button{flex:none}
+.libraryPage:not(.canSwitch) #modes:before{transition:none}
+.wordLabel{display:block;margin:12px 0 5px;font-size:.94rem;font-weight:650}
+#myKeywords{display:block;margin:7px 0;width:100%;padding:10px 12px;font-family:inherit;font-size:.94rem;border:1px solid var(--line);border-radius:10px}
+.learnChoice{margin-top:12px}
+.libraryPage #examples .myTerm{max-width:100%;text-overflow:ellipsis;overflow:hidden;background:white;border-color:var(--accent);color:var(--accent);font-weight:650}
+@media(max-width:540px){.libraryPage #examples .myTerm{white-space:normal;overflow-wrap:anywhere}}

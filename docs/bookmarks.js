@@ -11,7 +11,7 @@ function createBookmarks(spaces){
  function list(box,items,manage){
   for(const x of items){
    const row=tag(box,'div','','savedSource');
-   tag(row,'small',x.site==='Tieba'?t('Tieba|贴吧'):t('Zhihu|知乎'));
+   tag(row,'small',x.site==='Tieba'?t('Tieba|贴吧'):x.site==='Zhihu'?t('Zhihu|知乎'):x.site);
    const a=link(row,'',x.url,'link');a.textContent=x.label+' ↗';
    button(row,'Make a skill|做成技能',()=>{
     try{
@@ -27,7 +27,7 @@ function createBookmarks(spaces){
  }
  function open(){
   const body=openPanel(t(spaces.life?'Life bookmarks|生活收藏夹':'Work bookmarks|办公收藏夹'));
-  tag(body,'p',t('Save a public Tieba or Zhihu link with your own search words. Only saved in this browser.|把想再看的贴吧或知乎原帖放在这里，写几个自己记得住的词。仅保存在当前浏览器。'));
+  tag(body,'p',t('Save a Zhihu, Tieba, Apple or Microsoft support link with your own search words. Only saved in this browser.|把想再看的贴吧、知乎原帖或微软、苹果帮助页放在这里，写几个自己记得住的词。仅保存在当前浏览器。'));
   const form=tag(body,'form','','bookmarkForm');
   const field=(label,type,placeholder,max)=>{
    const l=tag(form,'label',t(label)),input=tag(l,'input');input.type=type;input.required=true;input.placeholder=placeholder;input.maxLength=max;return input;

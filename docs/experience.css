@@ -48,3 +48,10 @@ html[data-theme=night] #formStatus{color:#ffbd98}
  #practiceSteps label{padding:10px 0}
  .postLine b{width:100%}
 }
+#references summary{cursor:pointer;font-weight:650}
+#references h2{margin-top:14px}
+.practicePage #references .postLine{margin:8px 0}
+.practicePage #references .postLine b{flex-basis:100%}
+.practicePage .sampleCard{min-width:0}
+.practicePage .sampleCard>span{flex:auto}
+.practicePage .sampleCard[hidden]{display:none!important}

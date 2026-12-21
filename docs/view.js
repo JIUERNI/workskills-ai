@@ -116,6 +116,19 @@ function compare(){
   button(body,'Clear selection|清空选择',()=>{chosen.clear();panel.close();draw()},'link');
 }
 const spaces=createSpaces(),linkMatches=createBookmarks(spaces),discovery=setupDiscovery();
+let practiceOffset=0;
+function daily(){
+ const list=spaces.practice(),entry=list[practiceOffset%list.length];
+ const offset=entry.done>0&&entry.done<3;
+ const base=zh?'zh/':'en/';
+ el('suggestReason').textContent=offset?t('Continue · |接着做 · ')+entry.done+'/3':t(entry.score>0?'For you|为你挑选':'Try today|今日练习');
+ el('suggestTask').textContent=t(entry.x.title);
+ el('tryIt').textContent=t(offset?'Resume →|继续 →':'Try it →|试一试 →');
+ el('continueTask').href=base+'experience/'+entry.id+'/';
+ el('trialGoal').href=base+'join/?mode='+spaces.mode;
+}
+el('shuffleTask').onclick=()=>{practiceOffset++;daily()};
+window.addEventListener('pageshow',()=>{if(el('tryDaily'))daily()});
 function cardSummary(card,m,item){
  const box=tag(card,'div','','briefStats');
  const metricNames={stars:'Repo ★|仓库 ★',activity:'Repo · 7 days|仓库活跃 · 7 天',downloads:'Skill ZIP|技能下载',updated:'File updated|文件更新'};
@@ -135,14 +148,16 @@ function cardSummary(card,m,item){
 }
 function draw(){
   const q=el('q').value.trim();
-  el('showcase').hidden=!!q||bookmarksOnly;
+  el('tryDaily').hidden=el('showcase').hidden=!!q||bookmarksOnly;
+  if(!q&&!bookmarksOnly)daily();
   const humanCount=directoryMatches(q)+linkMatches(q);
   const key=[spaces.mode,q,group,bookmarksOnly,sort,el('automatic').checked,el('ours').checked].join('|');
   if(key!==previous){visibleCount=24;previous=key}
   el('saved').setAttribute('aria-pressed',bookmarksOnly);
   const pool=spaces.pool(),savedCount=pool.filter(x=>saved.has(x.id)).length;
   el('saved').textContent=(bookmarksOnly?'♥ ':'♡ ')+t('Saved|收藏')+(savedCount?' '+savedCount:'');
-  const all=pool.filter(x=>(!bookmarksOnly||saved.has(x.id))&&(!el('automatic').checked||x.auto));
+  const personal=!q&&!bookmarksOnly&&sort==='match';
+  const all=pool.filter(x=>(!personal||!spaces.muted(x))&&(!bookmarksOnly||saved.has(x.id))&&(!el('automatic').checked||x.auto));
   const ours=el('ours').checked;
   const scores=semanticResults(q);
   const combined=scores.length?Object.fromEntries(catalog.map(x=>[x.id,Math.max(...scores.map(s=>s[x.id]||0))])):null;
@@ -157,8 +172,7 @@ function draw(){
    }));
    hits.sort((a,b)=>priority.get(b.item)-priority.get(a.item));
   }
-  const interests=spaces.choices();
-  if(!q&&group<0&&sort==='match'&&interests.length)spaces.personalize(hits);
+  const reasons=personal?spaces.personalize(hits):new Map();
   const cross=el('otherSpace');cross.replaceChildren();cross.hidden=true;
   if(q&&!bookmarksOnly){
    const outside=rankSkills(catalog.filter(x=>!spaces.own(x)),q);
@@ -204,11 +218,16 @@ function draw(){
       draw();
     },'choose');
     choose.setAttribute('aria-pressed',selected);
+    if(personal){
+     const dismiss=button(tools,'−',()=>spaces.hide(item),'hideSuggestion');
+     dismiss.title=t('Not interested|不感兴趣');dismiss.setAttribute('aria-label',dismiss.title+' · '+t(item.title));
+    }
     const title=tag(card,'h3');
     const guide=tag(title,'a',t(item.title));guide.href=guideURL(item);
     if(item.atlas)guide.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();show(item)}};
     const by=tag(card,'div','','by');
     tag(by,ownSkill(item)?'b':'span',author(item));by.append('  ·  '+t(groups[item.group]));
+    if(reasons.has(item.id))tag(card,'div',reasons.get(item.id),'forReason');
     if(item.atlas&&item.desc.endsWith(' · '+item.id)){
      const hints={
       'shot-sheet-qc':'Check a shot list for missing details before filming.|开拍前逐镜检查分镜表，找出漏填的镜头信息。',
@@ -293,7 +312,7 @@ function language(){
   el('publish').href=base+'community/#publish';
   if(el('guideLink'))el('guideLink').href=zh?'zh/':'en/';
   if(el('benchLink'))el('benchLink').href=(zh?'zh/':'en/')+'order-check-benchmark/';
-  spaces.refresh();discovery.greet();discovery.popular();info();board();draw();
+  practiceOffset=0;spaces.refresh();discovery.greet();discovery.popular();info();board();draw();
 }
 function find(){
  const q=el('q').value.trim();

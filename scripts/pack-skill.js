@@ -15,9 +15,9 @@ function pack(){
  const files=require('../eval/models.json').map((m,i)=>({name:m.name,size:sizes[i]}));
  out('references/snapshot.json',JSON.stringify({since,date,repos,results,through,files,methods:require('../docs/studio/methods')},null,1)+'\n');
  out('references/posts.json',JSON.stringify(require('../docs/data/posts.json'),null,2)+'\n');
- for(const name of ['experience-data','match','atlas','studio/route','trends','notebook']){
+ for(const name of ['experience-data','studio/methods','match','atlas','studio/route','trends','notebook']){
   const src=fs.readFileSync(path.join(__dirname,'../docs/'+name+'.js'),'utf8');
-  out('scripts/'+path.basename(name)+'.js',src);
+  out('scripts/'+path.basename(name)+'.js',src.replace("require('./studio/methods')","require('./methods')"));
  }
  const index=require('../skills/workskills-ai/scripts/postings').build(data);
  out('references/terms.json',JSON.stringify(index,null,0)+'\n');

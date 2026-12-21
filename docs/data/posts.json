@@ -1,22 +1,134 @@
 [
   {
+    "topic": "slides",
+    "url": "https://support.apple.com/zh-cn/119885",
+    "date": "2026-12-22",
+    "label": "Keynote basics|设置演示主题和尺寸"
+  },
+  {
+    "topic": "photos",
+    "url": "https://support.apple.com/zh-cn/guide/icloud/mm6feb05b125/1.0/icloud/1.0",
+    "date": "2026-12-22",
+    "label": "iCloud albums|通过网页整理照片"
+  },
+  {
+    "topic": "chart",
+    "url": "https://support.microsoft.com/zh-cn/excel/get-started/create-a-chart-from-start-to-finish",
+    "date": "2026-12-22",
+    "label": "Build a chart|从数据到完整图表"
+  },
+  {
+    "topic": "meeting",
+    "url": "https://support.microsoft.com/zh-cn/teams/meetings/take-meeting-notes-in-microsoft-teams",
+    "date": "2026-12-22",
+    "label": "Shared Teams notes|共享会议笔记与任务"
+  },
+  {
+    "topic": "chores",
+    "url": "https://zhuanlan.zhihu.com/p/630729659",
+    "date": "2026-12-22",
+    "label": "Reducing household tasks|如何减少重复家务"
+  },
+  {
+    "topic": "speaking",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/-iph4d2a39a3b/ios",
+    "date": "2026-12-22",
+    "label": "Voice recording|录下自己的口语练习"
+  },
+  {
+    "topic": "handoff",
+    "url": "https://support.microsoft.com/zh-cn/todo/assign-tasks-in-shared-lists",
+    "date": "2026-12-22",
+    "label": "Assign open tasks|给交接任务指定接手人"
+  },
+  {
+    "topic": "comic",
+    "url": "https://tieba.baidu.com/p/10990821729",
+    "date": "2026-12-22",
+    "label": "First comic workflow|第一篇漫画的创作流程"
+  },
+  {
+    "topic": "sheet",
+    "url": "https://support.microsoft.com/zh-cn/excel/add-or-remove-items-from-a-drop-down-list",
+    "date": "2026-12-22",
+    "label": "Edit menu values|更新下拉菜单内容"
+  },
+  {
+    "topic": "resume",
+    "url": "https://tieba.baidu.com/p/6690307901",
+    "date": "2026-12-22",
+    "label": "Campus interviews|校招面试和简历准备"
+  },
+  {
+    "topic": "photos",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iphc0fc668ab/ios",
+    "date": "2026-12-22",
+    "label": "Albums on iPhone|用相簿给照片分类"
+  },
+  {
+    "topic": "chart",
+    "url": "https://support.microsoft.com/zh-cn/excel/select-data-for-a-chart",
+    "date": "2026-12-22",
+    "label": "Chart data range|给图表选择数据范围"
+  },
+  {
+    "topic": "slides",
+    "url": "https://support.microsoft.com/zh-cn/powerpoint/rehearse-your-slide-show-with-speaker-coach",
+    "date": "2026-12-22",
+    "label": "Rehearse your slides|排练英文演讲并查看报告"
+  },
+  {
+    "topic": "meeting",
+    "url": "https://zhuanlan.zhihu.com/p/2035774789491668936",
+    "date": "2026-12-22",
+    "label": "Owner and deadline|会议跟进人的职责和期限"
+  },
+  {
+    "topic": "chores",
+    "url": "https://support.apple.com/zh-cn/105124",
+    "date": "2026-12-22",
+    "label": "Shared reminders|分配共享提醒事项"
+  },
+  {
+    "topic": "sheet",
+    "url": "https://support.microsoft.com/zh-cn/excel/get-started/create-a-drop-down-list",
+    "date": "2026-12-22",
+    "label": "Allowed cell values|设置单元格允许的选项"
+  },
+  {
+    "topic": "resume",
+    "url": "https://zhuanlan.zhihu.com/p/2043764542547789647",
+    "date": "2026-12-22",
+    "label": "Interview reflection|面试复盘与改答"
+  },
+  {
+    "topic": "slides",
+    "url": "https://support.microsoft.com/zh-cn/powerpoint/tips-for-creating-and-delivering-an-effective-presentation",
+    "date": "2026-12-22",
+    "label": "Presentation tips|页面设计和演讲提示"
+  },
+  {
     "topic": "pack",
     "url": "https://zhuanlan.zhihu.com/p/269435923",
-    "date": "2026-12-21"
+    "date": "2026-12-21",
+    "label": "Packing for children|亲子出行前清点物品"
   },
   {
     "topic": "resume",
     "url": "https://tieba.baidu.com/p/8588982144",
-    "date": "2026-12-21"
+    "date": "2026-12-21",
+    "label": "First engineering jobs|第一份工程工作的求职经历"
   },
   {
     "topic": "sheet",
     "url": "https://zhuanlan.zhihu.com/p/2055580849094055096",
-    "date": "2026-12-21"
+    "date": "2026-12-21",
+    "label": "Dependent menus|设置联动下拉菜单"
   },
   {
     "topic": "comic",
     "url": "https://tieba.baidu.com/p/6741115963",
-    "date": "2026-12-21"
+    "date": "2026-12-21",
+    "label": "Character sketches|从轮廓开始画人物"
   }
 ]

@@ -1,8 +1,14 @@
 # WorkSkills AI
 
-[**办公**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**生活**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=life) · [**Download WorkSkills AI Skill · 下载技能包**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.8.0/workskills-ai.zip)
+[**办公**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**生活**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=life) · [**Download WorkSkills AI Skill · 下载技能包**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.9.0/workskills-ai.zip)
 
-**[经验变技能 · 免费生成 SKILL.md](https://jiuerni.github.io/workskills-ai/zh/experience/)**
+### 你能把一段项目经历，写成一句让人看懂的简历吗？
+
+[![简历三步练习，扫码直接试用](docs/share/zh-resume.png)](https://jiuerni.github.io/workskills-ai/zh/experience/resume/)
+
+[免费试一张卡](https://jiuerni.github.io/workskills-ai/zh/experience/resume/) · [16 个三步练习](https://jiuerni.github.io/workskills-ai/zh/experience/) · [下载中英文扫码卡](https://github.com/JIUERNI/workskills-ai/releases/download/v0.9.0/workskills-cards.zip) · [用你的经验生成 SKILL.md](https://jiuerni.github.io/workskills-ai/zh/experience/#builder)
+
+**Try one of 16 free exercises.** [Write a résumé bullet](https://jiuerni.github.io/workskills-ai/en/experience/resume/) · [Turn meeting notes into actions](https://jiuerni.github.io/workskills-ai/en/experience/meeting/) · [Plan three dinners](https://jiuerni.github.io/workskills-ai/en/experience/dinner/) · [Draw a four-panel story](https://jiuerni.github.io/workskills-ai/en/experience/comic/)
 
 [做个表格下拉框](https://jiuerni.github.io/workskills-ai/zh/experience/sheet/) · [把项目写进简历](https://jiuerni.github.io/workskills-ai/zh/experience/resume/) · [周末轻装出行](https://jiuerni.github.io/workskills-ai/zh/experience/pack/) · [画个四格故事](https://jiuerni.github.io/workskills-ai/zh/experience/comic/)
 
@@ -10,7 +16,7 @@
 
 [Make a skill from your notes](https://jiuerni.github.io/workskills-ai/en/experience/). Try an original exercise, customize the checklist and download a local SKILL.md. No account is needed to practice. Public feedback requires GitHub.
 
-用「定制首页」先选大类，再挑常用任务。两区分别保存偏好。用「我的原帖」收藏贴吧、知乎原文链接，写下自己的关键词。偏好和收藏仅保存在当前浏览器，本站不抓取原文。榜单按来源仓库 7 个 UTC 自然日新增的 Issue 和 PR 数排序。
+用「定制首页」选大类、常用任务、内容偏好和三个自定义关键词。点击技能卡的减号可从综合推荐中隐藏该项，随时可以撤销。未完成的练习会出现在首页，进度只保存在本机。两区分别保存偏好。用「我的原帖」收藏贴吧、知乎原文链接，写下自己的关键词。偏好和收藏仅保存在当前浏览器，本站不抓取原文。榜单按来源仓库 7 个 UTC 自然日新增的 Issue 和 PR 数排序。
 
 Unzip the `workskills-ai` folder into your assistant’s skills directory (for Codex, `~/.codex/skills/`) and start a new session. The [Skill](skills/workskills-ai/SKILL.md) uses Node.js 18+ to look up the bundled snapshot offline. Third-party tools require separate setup. Export a personal link index from **My links** to search it alongside the directory.
 
