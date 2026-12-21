@@ -23,7 +23,7 @@ function pages({page,T,L,lang,action,share,site,esc}){
  const pills=Object.keys(topics).map(g=>`<button type="button" data-category="${g}">${T(topics[g]+'|'+g)}</button>`).join('');
  const post=gh+'/issues/new?template=share.md';
  const head=(k,h,p)=>`<div class="kicker">${k}</div><h1>${T(h)}</h1><p class="introtext">${T(p)}</p>`;
- page(community,L('Skills for life and work · Community|生活与工作技能社区'),L('Swap practical routines, copy prompts for any assistant or share your own skill on GitHub.|从收拾行李到交接班，跟着步骤做，或把提示词交给 AI。分享你自己的方法，参与讨论。'),
+ page(community,L('WorkSkills AI · Skill community|WorkSkills AI · 技能社区'),L('Share work methods, prompts and agent skills with examples.|看看大家如何整理会议纪要、交接工作和复盘项目，分享你用过的方法和提示词。'),
  `<div class="flex hub"><h1>${T('Community|技能社区')}</h1>
  <div class="actions"><a class="button practiceLink" href="../experience/">${T('Make a skill|经验变技能')}</a><a class="button" href="#posts">${T('Posts|看投稿')}</a><a class="button primary" href="#publish">${T('+ Share|＋ 分享')}</a></div></div>
  <div class="flow" id="topic"><button data-category="" aria-pressed="true">${T('All guides|全部方法')}</button>${pills}</div>
@@ -31,7 +31,7 @@ function pages({page,T,L,lang,action,share,site,esc}){
  <div class="actions">${action(L('Find tools|去工作台'),site+work(lang),'link')}${action(L('Download agent pack ↓|下载技能包 ↓'),bundle,'link')}</div><section class="reading" id="posts"><h2>${T('From the community|大家的投稿')}</h2><p>${T('Open a post to comment or vote on GitHub. Posts are unreviewed.|点标题去 GitHub 评论或点赞。投稿未经审核。')}</p>
  <div class="actions"><button id="latest">${T('Latest|最新')}</button><button id="popular">${T('Most liked|最多赞')}</button>${action(L('All posts ↗|全部投稿 ↗'),gh+'/issues?q=is%3Aissue+is%3Aopen+%22%5BShare%5D%22+in%3Atitle','link')}</div><div id="feed" role="status">${T('Loading…|正在读取投稿…')}</div></section>
  <section class="reading" id="publish"><h2>${T('Share a skill|分享方法')}</h2><p>${T('Share a tip, prompt or link. Preview here and publish on GitHub. Keep private and unauthorized material out.|写下方法、提示词或链接。先预览，再去 GitHub 发布。请勿包含隐私或未经授权的内容。')}</p>
- <form id="draft"><label>${T('Title|方法名称')}<input id="postTitle" required maxlength="65" placeholder="${T('How I pack a carry-on|我怎么只带一个背包出门')}"></label>
+ <form id="draft"><label>${T('Title|方法名称')}<input id="postTitle" required maxlength="65" placeholder="${T('My post-meeting checklist|开完会我做的三件事')}"></label>
  <label>${T('Format|适用方式')}<select id="format">${['Personal routine|手动方法','Reusable prompt|通用提示词','Agent skill|智能体技能'].map(n=>'<option>'+T(n)+'</option>').join('')}</select></label>
  <label>${T('Steps and example|步骤和例子')}<textarea required id="bodyText" maxlength="500" minlength="12"></textarea></label>
  <div class="actions"><button class="primary">${T('Preview|预览')}</button>${action(L('Open blank GitHub form ↗|直接用 GitHub 表单 ↗'),post,'link')}</div></form>

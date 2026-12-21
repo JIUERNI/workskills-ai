@@ -180,7 +180,7 @@ function draw(){
    const outside=rankSkills(catalog.filter(x=>!spaces.own(x)),q);
    if(outside.length&&(!hits.length||outside[0].score>hits[0].score)){
     cross.hidden=false;
-    button(cross,spaces.life?'Search Work instead →|切到办公查看结果 →':'Search Life instead →|切到生活查看结果 →',()=>{spaces.change(spaces.life?'work':'life',q);jump()},'primary');
+    button(cross,spaces.life?'Search Work instead →|切到办公查看结果 →':'See more results →|查看其他分区的结果 →',()=>{spaces.change(spaces.life?'work':'life',q);jump()},'primary');
    }
   }
   for(const b of el('sorts').children)b.setAttribute('aria-pressed',b.dataset.sort===sort);

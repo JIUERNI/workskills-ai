@@ -241,7 +241,7 @@ function createSpaces(){
  const pinLimit=10;
  const key='workskills:home-v1';
  function defaults(){return {agents:[],topics:[],quick:[],hot:true,format:'all',learn:true,hidden:[],keywords:[]}}
- let prefs={start:'last',last:'work',work:defaults(),life:defaults()};
+ let prefs={start:'work',last:'work',work:defaults(),life:defaults()};
  try{
   const p=JSON.parse(localStorage.getItem(key));
   if(['work','life','last'].includes(p?.start))prefs.start=p.start;
@@ -326,7 +326,8 @@ function createSpaces(){
   const life=mode==='life';
   if(document.body.dataset.mode)document.body.classList.add('canSwitch');
   document.body.dataset.mode=mode;
-  for(const id of ['work','life'])el(id+'Mode').setAttribute('aria-pressed',id===mode);
+  el('workMode').hidden=!life;
+  el('heroFlows').hidden=life;
   el('welcomeLine').replaceChildren();
   const [a,b,c]=life?(zh?['今天想','玩点什么','？']:['What sounds ','fun',' today?']):(zh?['今天先','忙哪件事','？']:['What’s ','first',' today?']);
   el('welcomeLine').append(a);tag(el('welcomeLine'),'em',b);el('welcomeLine').append(c);
@@ -344,8 +345,7 @@ function createSpaces(){
   el('examples').replaceChildren();tag(el('examples'),'span',t(prefs[mode].quick.length?'Pinned|常用':'Try|试试'));
   for(const word of prefs[mode].keywords)button(el('examples'),word,()=>{bookmarksOnly=false;search(word);jump()},'myTerm');
   for(const term of terms().slice(0,prefs[mode].quick.length?pinLimit:5-prefs[mode].keywords.length))button(el('examples'),term,()=>{bookmarksOnly=false;search(t(term));find()});
-  const explore=tag(el('examples'),'a',t('Explore workflows →|逛逛工作流 →'),'goFlows');
-  explore.id='heroFlows';explore.href='?mode='+mode+'&kind=flows#browse';
+  el('heroFlows').href='?mode='+mode+'&lang='+(zh?'zh':'en')+'&kind=flows#browse';
   el('tabs').replaceChildren();
   for(const n of [-1,...topics[mode]]){
    const tab=button(el('tabs'),n<0?'All|全部':groups[n],()=>{group=n;draw()});
@@ -451,12 +451,14 @@ function createSpaces(){
     const restore=button(form,'',()=>{draft.hidden=[];restore.remove()},'link restoreHidden');
     restore.textContent=t('Restore hidden items · |恢复已隐藏的内容 · ')+draft.hidden.length;
    }
-   row('Open on|每次打开先看',[['last','Last used|上次浏览'],['work','Work|办公'],['life','Life|生活']],id=>start===id,id=>start=id);
+   const display=tag(form,'details');
+   tag(display,'summary',t('Startup preferences|启动偏好'));
+   row('Open on|每次打开先看',[['last','Last used|上次浏览'],['work','Work|办公'],['life','Life|生活']],id=>start===id,id=>start=id,display);
    const label=tag(form,'label'),show=tag(label,'input');show.type='checkbox';show.checked=draft.hot;
    label.append(t(' Show trending projects| 显示热门榜单'));
-   tag(form,'p',t('Saved in this browser. Each space has its own interests and shortcuts.|只存在这台设备的浏览器里。办公和生活的兴趣、快捷入口各自保存。'));
+   tag(form,'p',t('Your preferences stay in this browser.|偏好只保存在当前浏览器。'));
    const actions=tag(form,'div','','actions');
-   button(actions,'Reset this page|恢复本页默认',()=>{Object.assign(draft,defaults());start='last';render()});
+   button(actions,'Reset this page|恢复本页默认',()=>{Object.assign(draft,defaults());start='work';render()});
    button(actions,'Save|保存设置',()=>{
     if(!describe()){keywords.focus();return}
     draft.keywords=parsed();draft.hot=show.checked;prefs[mode]=draft;prefs.start=start;prefs.last=mode;persist();panel.close();
@@ -470,7 +472,10 @@ function createSpaces(){
   render();
  }
  el('customize').onclick=customize;
- for(const id of ['work','life'])el(id+'Mode').onclick=()=>change(id);
+ for(const id of ['work','life'])el(id+'Mode').onclick=()=>{
+  el('extraTools').open=false;change(id);
+  el('q').focus({preventScroll:true});window.scrollTo(0,0);
+ };
  const pins=()=>prefs[mode].quick.flatMap(i=>{const v=starters[mode][i][2];return typeof v==='string'?v.split(' '):[]});
  return {pins,get settings(){return prefs[mode]},refresh,change,personalize,muted,hide,practice,pool,own,choices,terms,get mode(){return mode},get life(){return mode==='life'}};
 }

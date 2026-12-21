@@ -6,15 +6,15 @@ function areaSwitch(target,onSelect,forced){
  if(!initial){
   try{const p=JSON.parse(localStorage.getItem('workskills:home-v1'));initial=p?.start==='last'?p.last:p?.start}catch{}
  }
- for(const id of ['work','life']){
-  const btn=document.createElement('button');btn.type='button';btn.dataset.area=id;
-  btn.textContent=id==='life'?(cn?'生活':'Life'):(cn?'办公':'Work');
-  btn.onclick=()=>select(id,true);wrap.append(btn);
- }
+ const back=document.createElement('button');
+ back.type='button';back.dataset.area='work';
+ back.textContent=cn?'← 返回工作区':'← Back to work';
+ back.onclick=()=>select('work',true);
+ wrap.append(back);
  target.before(wrap);
  function select(mode,update){
   document.body.dataset.mode=mode;
-  for(const b of wrap.children)b.setAttribute('aria-pressed',b.dataset.area===mode);
+  wrap.hidden=mode!=='life';
   if(update){
    const url=new URL(location.href);url.searchParams.set('mode',mode);
    url.searchParams.delete('task');url.searchParams.delete('job');history.replaceState(history.state,'',url);

@@ -10,7 +10,6 @@
 .savedSource a{flex:1;white-space:normal}
 .savedSource button{font-size:.8rem}
 #linkResults{margin:15px 0}
-.libraryPage #modes button:hover{background:transparent}
 .libraryPage .discoverHero .lead{width:56%}
 .libraryPage .editorial{max-height:none}
 .libraryPage .editorial>div{width:62%}
@@ -215,15 +214,14 @@ body.libraryPage{background:#f8f8fc}
 }
 .libraryPage{--accent:#6742d4;--soft:#f0eaff}
 .libraryPage[data-mode=life]{--accent:#08735a;--soft:#e0f4e9;--purple:#08735a;background:#f6faf5;--line:#dae7df}
-.modeBar,.modeBar button,.libraryPage #modes{display:flex;align-items:center}
+.modeBar,.modeBar button{display:flex;align-items:center}
+.modeBar [hidden]{display:none!important}
+.modeBar .goFlows,.modeBar #workMode{font-weight:650;color:var(--accent);font-size:.92rem;text-decoration:none;padding:6px 0}
+.modeBar .goFlows:hover,.modeBar #workMode:hover{text-decoration:underline}
+@media(max-width:480px){.modeBar .goFlows,.modeBar #workMode{font-size:.8rem}}
 .modeBar{justify-content:space-between;margin-top:18px;gap:4px}
-.libraryPage #modes{padding:4px;border:1px solid var(--line);border-radius:16px;position:relative;isolation:isolate;background:white}
-.libraryPage #modes:before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--accent);border-radius:12px;z-index:-1;transition:transform .28s ease,background-color .28s;box-shadow:0 3px 8px #2923431a}
-[data-mode=life] #modes:before{transform:translateX(100%)}
 .modeBar svg{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
 .modeBar button{background:transparent;border:0;font-weight:600;font-size:.98rem;padding:8px 15px;gap:8px;color:#55506b;border-radius:12px}
-.libraryPage #modes button{width:7rem;justify-content:center}
-.libraryPage #modes button[aria-pressed=true]{color:white}
 .modeBar #customize{font-size:.92rem;color:var(--accent);padding-inline:10px}
 .modeBar #customize:hover{background:var(--soft)}
 .libraryPage .discoverHero{margin-top:13px}
@@ -252,8 +250,6 @@ body.libraryPage{background:#f8f8fc}
 html[data-theme=paper] body[data-mode=life] .discoverHero{background:#f4edcb}
 html[data-theme=night] body.libraryPage{background:#191825;--line:#494560;--purple:#c4b3ff}
 html[data-theme=night] body[data-mode=life] .discoverHero{background:#183e3b}
-html[data-theme=night] body.libraryPage #modes{background:#2b2941}
-html[data-theme=night] body.libraryPage #modes button{background:transparent!important}
 /* Keep selection distinct from the global night-mode button background. */
 #panel .tune fieldset button{display:inline-flex;align-items:center;gap:6px;min-height:42px;max-width:100%}
 #panel .tune fieldset button::before{content:"";width:.78em;height:.78em;flex:none;border:1.5px solid currentColor;border-radius:50%;opacity:.5}
@@ -280,7 +276,6 @@ html[data-theme=night] body.libraryPage .editorial:hover b{color:#fff!important}
 @media(max-width:700px){
  .libraryPage header .wrap{flex-wrap:wrap}
  .modeBar{margin-top:12px}
- .libraryPage #modes button{width:5.4rem}
  .modeBar button,.modeBar #customize{font-size:.88rem;padding:7px;gap:5px}
  .libraryPage .discoverHero{margin-top:10px}
 }
@@ -291,14 +286,12 @@ html[data-theme=night] body.libraryPage .editorial:hover b{color:#fff!important}
  .libraryPage .topnav #getSkill{white-space:nowrap}
  .libraryPage .modeBar{flex-wrap:wrap}
  .libraryPage .modeBar button{padding-inline:4px}
- .libraryPage #modes button{width:4.8rem}
  .libraryPage .modeBar #customize{padding-inline:5px}
  .libraryPage .editorial>div{width:66%}
  .libraryPage .editorial img{width:45%}
  .libraryPage .editorial{max-height:none}
 }
 @media(max-width:380px){
- .libraryPage #modes button{width:4.25rem}
  .modeBar svg{width:1em}
  .modeBar #customize svg{display:none}
  .libraryPage .discoverHero .lead h1{font-size:1.14rem}
@@ -377,7 +370,6 @@ html[data-theme=night] #continueTask :is(b,span),html[data-theme=night] #trialGo
  #continueTask strong:after{content:' →'}
 }
 #cards .quick button{flex:none}
-.libraryPage:not(.canSwitch) #modes:before{transition:none}
 .wordLabel{display:block;margin:12px 0 5px;font-size:.94rem;font-weight:650}
 #myKeywords{display:block;margin:7px 0;width:100%;padding:10px 12px;font-family:inherit;font-size:.94rem;border:1px solid var(--line);border-radius:10px}
 .learnChoice{margin-top:12px}

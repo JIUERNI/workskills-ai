@@ -1,4 +1,5 @@
 [hidden]{display:none!important}
+.areaSwitch[hidden]{display:none!important}
 .areaSwitch{display:flex;gap:6px;justify-content:center;align-items:center;margin:16px 0}
 .areaSwitch button{font-weight:600;padding:9px 26px;border-radius:14px}
 .areaSwitch [aria-pressed=true]{background:#6841cf;color:white}

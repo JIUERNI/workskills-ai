@@ -2,26 +2,24 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Find and compare agent skills by task, input and prerequisites. 查找生活方法和智能体技能，匹配适合你的模型，在线试算并分享经验。">
+<meta name="description" content="Find AI skills and workflows for your work. 按工作任务找 AI 技能、搭配工作流、对比模型并验证结果。">
 <meta name="referrer" content="no-referrer">
-<title>WorkSkills AI · AI skills, everyday know-how & model tests | 工作生活技能社区</title>
+<title>WorkSkills AI · 工作技能与工作流 | AI skills & workflows for work</title>
 <link rel="canonical" href="https://jiuerni.github.io/workskills-ai/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/"><meta property="og:title" content="WorkSkills AI · AI skills, everyday know-how &amp; model tests | 工作生活技能社区"><meta property="og:description" content="Find 1,000+ agent skills, Chinese recipes and free tools. Search in English or Chinese. 搜索上千个智能体技能，试用动漫分镜、追番进度、库存核对和食谱工具。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/"><meta property="og:title" content="WorkSkills AI · 工作技能与工作流 | AI skills &amp; workflows for work"><meta property="og:description" content="Find skills and workflows for a work task and compare model results. 按工作任务找 AI 技能、搭配工作流，试算库存、核对报价、对比模型表现。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://jiuerni.github.io/workskills-ai/","name":"WorkSkills AI","inLanguage":["en","zh-Hans"]}</script>
 <link rel="stylesheet" href="guide.css">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio/app.css"><link rel="stylesheet" href="studio/desk.css">
-<link rel="stylesheet" href="discover.css?v=12"><link rel="stylesheet" href="display.css"><link rel="stylesheet" href="workflows.css?v=12"><script src="display.js"></script>
-<script src="studio/methods.js?v=12" defer></script><script src="experience-data.js" defer></script><script src="notebook.js" defer></script><script src="bookmarks.js" defer></script><script src="spaces.js?v=12" defer></script><script src="discover.js?v=12" defer></script><script src="trends.js" defer></script><script src="catalog.js" defer></script><script src="match.js?v=12" defer></script><script src="demand.js" defer></script><script defer src="ranking.js"></script><script src="studio/route.js" defer></script><script src="atlas.js?v=12" defer></script><script src="workflows.js?v=12" defer></script><script src="pairing.js?v=12" defer></script><script src="flow-trials.js?v=12" defer></script><script src="workflow-ui.js?v=12" defer></script><script src="view.js?v=12" defer></script>
+<link rel="stylesheet" href="discover.css?v=13"><link rel="stylesheet" href="display.css"><link rel="stylesheet" href="workflows.css?v=13"><script src="display.js"></script>
+<script src="studio/methods.js?v=13" defer></script><script src="experience-data.js" defer></script><script src="notebook.js" defer></script><script src="bookmarks.js" defer></script><script src="spaces.js?v=13" defer></script><script src="discover.js?v=13" defer></script><script src="trends.js" defer></script><script src="catalog.js" defer></script><script src="match.js?v=13" defer></script><script src="demand.js" defer></script><script defer src="ranking.js"></script><script src="studio/route.js" defer></script><script src="atlas.js?v=13" defer></script><script src="workflows.js?v=13" defer></script><script src="pairing.js?v=13" defer></script><script src="flow-trials.js?v=13" defer></script><script src="workflow-ui.js?v=13" defer></script><script src="view.js?v=13" defer></script>
 </head>
 <body class="libraryPage">
 <header><div class="wrap flex"><a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a>
 <nav class="topnav"><a href="#browse" aria-current="page" data-i="Skills|技能库"></a><a id="goStudio" href="zh/workbench/" data-i="Workbench|工作台">工作台</a><a id="community" href="zh/community/" data-i="Community|社区">社区</a><a id="database" href="zh/results/" data-i="Tests|评测">评测数据库</a><button id="getSkill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i="Get Skill|获取 Skill">获取 Skill</span></button><button id="lang">EN</button></nav></div></header>
 <main class="wrap">
 <div class="modeBar">
-<div id="modes" role="group" aria-label="Work / Life · 办公 / 生活">
-<button id="workMode" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3"/></svg><span data-i="Work|办公">办公</span></button>
-<button id="lifeMode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20q3-10 14-13M6 15C1 4 15 5 21 2c0 14-6 20-15 13Z"/></svg><span data-i="Life|生活">生活</span></button>
-</div>
+<a id="heroFlows" class="goFlows" href="?mode=work&amp;kind=flows#browse" data-i="Explore workflows →|逛逛工作流 →">逛逛工作流 →</a>
+<button id="workMode" hidden data-i="← Back to work|← 返回工作首页"></button>
 <div class="personalNav"><a id="makeCard" href="zh/experience/" data-i="✧ Make a skill|✧ 经验变技能">✧ 经验变技能</a><button id="customize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span data-i="Customize|定制首页">定制首页</span></button></div></div>
 <section class="discoverHero">
 <div class="lead">
@@ -57,7 +55,8 @@
 <div class="doors">
 <a id="enterStudio" href="zh/workbench/"><b data-i="Try your data →|用自己的数据试试 →"></b><span data-i="Match a model and check your numbers|匹配模型、选择技能、当场核算"></span></a>
 <a id="life" href="zh/community/"><b data-i="Office tips →|办公方法 →"></b><span data-i="Meetings, handoffs and reviews|开会、交接班、项目复盘"></span></a>
-<a id="publish" href="zh/community/#publish"><b data-i="Share your method →|分享你的拿手方法 →"></b><span data-i="Share a routine, a prompt or a skill for any agent|日常窍门、提示词、各类智能体技能"></span></a></div>
+<a id="publish" href="zh/community/#publish"><b data-i="Share your method →|分享你的拿手方法 →"></b><span data-i="Share a workflow, prompt or agent skill|工作方法、提示词、智能体技能"></span></a></div>
+<button id="lifeMode" class="link" data-i="Life & hobbies →|生活与兴趣 →"></button>
 <div class="shelf flex"><a id="matrixLink" href="zh/results/" data-i="Compare 864 answers across 5 tasks →|5 种工作场景 · 对比 864 次实测回答 →">评测数据库</a><a id="benchLink" href="zh/order-check-benchmark/" data-i="30-second challenge · Spot three changes →|30 秒挑战 · 总额没变，哪三处改了？ →">采购核对挑战 · Purchase order challenge</a><a id="guideLink" href="zh/" data-i="All skill guides ↗|全部技能指南 ↗">技能指南 · Skill guides</a></div></details>
 <section id="requests"><a class="link" id="joinLink" href="zh/join/" data-i="Be one of our first 100 testers →|加入首批 100 人试用 →"></a><div class="flex"><h2 data-i="What should we build next?|下一个技能，你想要什么？"></h2><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md" data-i="Request a skill ↗|提交新需求 ↗"></a></div>
 <p data-i="Vote with a 👍 on GitHub or tell us about a task you keep repeating.|去 GitHub 给感兴趣的需求点个赞，或者聊聊你每天都要重复做的事。"></p><div id="board"></div><div id="boardTime"></div></section>

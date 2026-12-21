@@ -26,18 +26,19 @@ else (()=>{
  };
  if($('tried')){
   const change=()=>{
-   const task=tasks[$('tried').selectedIndex],result=['worked','stuck'][$('outcome').selectedIndex];
+   const task=tasks[$('tried').value],result=['worked','stuck'][$('outcome').selectedIndex];
    const title='[Tried] '+task+' · '+result;
    const body='WS-TRIAL-1 · '+task+' / '+result+'\n\n'+t('I tried this tool. My feedback (optional)','我已试用。具体反馈（选填）')+'\n';
    $('giveFeedback').href=gh+'/issues/new?'+new URLSearchParams({title,body});
   };
+  const options=[...$('tried').options];
   const pre=tasks.indexOf(new URL(location.href).searchParams.get('task'));
   areaSwitch($('trials'),(life,changed)=>{
    const area=life?'life':'work';
    [...$('trials').children].forEach((a,i)=>a.hidden=(i===1)===life);
    for(const a of document.querySelectorAll('.toc a[data-area]'))a.hidden=a.dataset.area!==area;
-   for(const opt of $('tried').options)opt.hidden=opt.index!==4&&(opt.index===1)===life;
-   $('tried').selectedIndex=!changed&&pre>=0?pre:life?0:1;
+   $('tried').replaceChildren(...options.filter((opt,i)=>i===4||(i===1)!==life));
+   $('tried').value=String(!changed&&pre>=0?pre:life?0:1);
    change();
   },pre===1?'work':pre>=0&&pre<4?'life':null);
   $('tried').onchange=$('outcome').onchange=change;change();

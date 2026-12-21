@@ -162,8 +162,8 @@ ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</sp
  <p>${action(L('Read the Order Check guide →|查看采购回单核对指南 →'),site+detail(lang,items[0]),'link')}</p></section>`,
  {'@type':'WebPage'},['check-v0.1.0','suite','run'].map(n=>'<script defer src="/workskills-ai/bench/'+n+'.js"></script>').join(''));
 }
-const homeTitle='WorkSkills AI · AI skills, everyday know-how & model tests | 工作生活技能社区';
-const homeDesc='Find 1,000+ agent skills, Chinese recipes and free tools. Search in English or Chinese. 搜索上千个智能体技能，试用动漫分镜、追番进度、库存核对和食谱工具。';
+const homeTitle='WorkSkills AI · 工作技能与工作流 | AI skills & workflows for work';
+const homeDesc='Find skills and workflows for a work task and compare model results. 按工作任务找 AI 技能、搭配工作流，试算库存、核对报价、对比模型表现。';
 const home=template.replace('<!-- lab-preview -->',lab.preview()).replace(/<title>.*?<\/title>/,'<title>'+homeTitle+'</title>\n'+canonical('')+'\n'+social('',homeTitle,homeDesc)+'\n'+jsonLD({'@type':'WebSite',url:site,name:'WorkSkills AI',inLanguage:['en','zh-Hans']})+'\n<link rel="stylesheet" href="guide.css">')
 .replace('<!-- resources -->','<div class="shelf flex"><a id="matrixLink" href="zh/results/" data-i="Compare '+db.count+' answers across 5 tasks →|5 种工作场景 · 对比 '+db.count+' 次实测回答 →">评测数据库</a><a id="benchLink" href="zh/order-check-benchmark/" data-i="30-second challenge · Spot three changes →|30 秒挑战 · 总额没变，哪三处改了？ →">采购核对挑战 · Purchase order challenge</a><a id="guideLink" href="zh/" data-i="All skill guides ↗|全部技能指南 ↗">技能指南 · Skill guides</a></div>')
 .replace('</main>','<details class="directory"><summary data-i="Browse static guides|按名称浏览所有指南">Skill guides · 技能指南</summary><p>'+action('English','en/')+' '+action('简体中文','zh/')+' '+action('PO Bench','en/order-check-benchmark/')+'</p><ul>'+items.map(s=>'<li>'+languages.map((l,i)=>action(s.title.split('|')[i],detail(l,s),'bodylink')).join(' · ')+'</li>').join('')+'</ul></details></main>');

@@ -1,20 +1,18 @@
 # WorkSkills AI
 
-[**办公**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**生活**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=life) · [**Download WorkSkills AI Skill · 下载技能包**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.11.0/workskills-ai.zip)
+按工作任务找 AI 技能，搭配工作流，用样例验证结果。
 
-[18 个办公工作流](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work&kind=flows#browse) · [12 个生活工作流](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=life&kind=flows#browse)
+[**找技能**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**浏览工作流**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work&kind=flows#browse) · [**下载离线 Skill**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.11.0/workskills-ai.zip)
 
-选常用 Agent，输入任务，查看搭配的技能、原模板和验收样例。推荐在本地计算。6 个试算只演示部分计算，外部工作流需要自行检查权限、账号和费用。
+例如，收到供应商的新报价表，可以先[试算涨幅](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work&kind=flows&workflow=quote-shift#browse)，再查看核对步骤和原始模板。推荐在本地完成，外部模板需要另行检查权限和费用。
 
-Explore 30 [workflow pairings](https://jiuerni.github.io/workskills-ai/?lang=en&mode=work&kind=flows#browse). Matching runs locally. Agent preferences suggest who can help prepare the input. Templates run separately and may require credentials or paid services.
+Find AI skills and workflows for work. [Explore workflows](https://jiuerni.github.io/workskills-ai/?lang=en&mode=work&kind=flows#browse), choose your preferred assistant and check a sample result. Templates run separately and may require credentials or paid services.
 
-### 按专业和兴趣查找
+### 按专业查找
 
 [法务资料](https://jiuerni.github.io/workskills-ai/zh/topics/law/) · [经济分析](https://jiuerni.github.io/workskills-ai/zh/topics/economics/) · [管理协作](https://jiuerni.github.io/workskills-ai/zh/topics/management/) · [文学写作](https://jiuerni.github.io/workskills-ai/zh/topics/literature/) · [语言学习](https://jiuerni.github.io/workskills-ai/zh/topics/languages/) · [编程实践](https://jiuerni.github.io/workskills-ai/zh/topics/coding/)
 
-[美术创作](https://jiuerni.github.io/workskills-ai/zh/topics/art/) · [摄影修图](https://jiuerni.github.io/workskills-ai/zh/topics/photography/) · [宠物日常](https://jiuerni.github.io/workskills-ai/zh/topics/pets/) · [运动健身](https://jiuerni.github.io/workskills-ai/zh/topics/sports/) · [旅行规划](https://jiuerni.github.io/workskills-ai/zh/topics/travel/)
-
-自制方法卡可以直接阅读或下载 SKILL.md。第三方技能只索引原始文件，使用前请检查其权限与依赖。法务和经济示例用于材料整理与练习。宠物和运动主题聚焦日常记录，不提供诊疗建议。
+自制方法卡可以直接阅读或下载 SKILL.md。第三方技能只索引原始文件，使用前请检查其权限与依赖。法务和经济示例用于材料整理与练习。
 
 ### 你能把一段项目经历，写成一句让人看懂的简历吗？
 
@@ -22,15 +20,15 @@ Explore 30 [workflow pairings](https://jiuerni.github.io/workskills-ai/?lang=en&
 
 [免费试一张卡](https://jiuerni.github.io/workskills-ai/zh/experience/resume/) · [16 个三步练习](https://jiuerni.github.io/workskills-ai/zh/experience/) · [下载中英文扫码卡](https://github.com/JIUERNI/workskills-ai/releases/download/v0.9.0/workskills-cards.zip) · [用你的经验生成 SKILL.md](https://jiuerni.github.io/workskills-ai/zh/experience/#builder)
 
-**Try one of 16 free exercises.** [Write a résumé bullet](https://jiuerni.github.io/workskills-ai/en/experience/resume/) · [Turn meeting notes into actions](https://jiuerni.github.io/workskills-ai/en/experience/meeting/) · [Plan three dinners](https://jiuerni.github.io/workskills-ai/en/experience/dinner/) · [Draw a four-panel story](https://jiuerni.github.io/workskills-ai/en/experience/comic/)
+**Try one of 16 free exercises.** [Write a résumé bullet](https://jiuerni.github.io/workskills-ai/en/experience/resume/) · [Turn meeting notes into actions](https://jiuerni.github.io/workskills-ai/en/experience/meeting/)
 
-[做个表格下拉框](https://jiuerni.github.io/workskills-ai/zh/experience/sheet/) · [把项目写进简历](https://jiuerni.github.io/workskills-ai/zh/experience/resume/) · [周末轻装出行](https://jiuerni.github.io/workskills-ai/zh/experience/pack/) · [画个四格故事](https://jiuerni.github.io/workskills-ai/zh/experience/comic/)
+[做个表格下拉框](https://jiuerni.github.io/workskills-ai/zh/experience/sheet/) · [把项目写进简历](https://jiuerni.github.io/workskills-ai/zh/experience/resume/) · [整理会议纪要](https://jiuerni.github.io/workskills-ai/zh/experience/meeting/)
 
 选一个练习，跟着做三步，把自己的经验整理成技能卡。练习由本站编写，原帖链接供独立查阅。导出前请确认内容来自你自己或已获授权。练习链接不包含你的笔记。欢迎在练习后点「做到了」或「卡住了」，到 GitHub 确认反馈。
 
 [Make a skill from your notes](https://jiuerni.github.io/workskills-ai/en/experience/). Try an original exercise, customize the checklist and download a local SKILL.md. No account is needed to practice. Public feedback requires GitHub.
 
-用「定制首页」选大类、常用任务、内容偏好和三个自定义关键词。点击技能卡的减号可从综合推荐中隐藏该项，随时可以撤销。未完成的练习会出现在首页，进度只保存在本机。两区分别保存偏好。用「我的原帖」收藏贴吧、知乎原文链接，写下自己的关键词。偏好和收藏仅保存在当前浏览器，本站不抓取原文。榜单按来源仓库 7 个 UTC 自然日新增的 Issue 和 PR 数排序。
+用「定制首页」选大类、常用任务、内容偏好和三个自定义关键词。点击技能卡的减号可从综合推荐中隐藏该项，随时可以撤销。未完成的练习会出现在首页，进度只保存在本机。用「我的原帖」收藏贴吧、知乎原文链接，写下自己的关键词。偏好和收藏仅保存在当前浏览器，本站不抓取原文。榜单按来源仓库 7 个 UTC 自然日新增的 Issue 和 PR 数排序。
 
 Unzip the `workskills-ai` folder into your assistant’s skills directory (for Codex, `~/.codex/skills/`) and start a new session. The [Skill](skills/workskills-ai/SKILL.md) uses Node.js 18+ to look up the bundled snapshot offline. Third-party tools require separate setup. Export a personal link index from **My links** to search it alongside the directory.
 
@@ -38,22 +36,20 @@ Unzip the `workskills-ai` folder into your assistant’s skills directory (for C
 node scripts/find.js practice 简历 --lang zh
 node scripts/find.js index --lang zh
 node scripts/find.js search "查库存" --mode work --mb 700
-node scripts/find.js search "旅行" --mode life --links workskills-life.json
+node scripts/find.js search "报价" --mode work --links workskills-work.json
 ```
 
 Run these commands from the extracted folder. The last example requires your own bookmark export.
 
 [**试用一个工具**](https://jiuerni.github.io/workskills-ai/zh/join/) · [**Try a free tool**](https://jiuerni.github.io/workskills-ai/en/join/) · [**离线版 / Offline search**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.6.0/workskills-offline.html) · [**CSV**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.6.0/workskills.csv)
 
-找首批 **100 位试用者**。用一分钟[写四格漫画](https://jiuerni.github.io/workskills-ai/zh/anime/)、[算追番进度](https://jiuerni.github.io/workskills-ai/zh/anime/?mode=3)或[核算库存](https://jiuerni.github.io/workskills-ai/zh/workbench/?job=stock-gap)。工具免登录。[告诉我们哪里卡住了](https://jiuerni.github.io/workskills-ai/zh/join/#feedback)，或者[提一个还搜不到的需求](https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md)。
+找首批 **100 位试用者**。用一分钟[核算库存](https://jiuerni.github.io/workskills-ai/zh/workbench/?job=stock-gap)。工具免登录。[告诉我们哪里卡住了](https://jiuerni.github.io/workskills-ai/zh/join/#feedback)，或者[提一个还搜不到的需求](https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md)。
 
-Search 1,085 agent skill references, plus 233 Chinese recipes and 155 work and life guides. [Plan a comic](https://jiuerni.github.io/workskills-ai/en/anime/) or [try a task](https://jiuerni.github.io/workskills-ai/en/join/) and tell us what you were missing. No account needed to try. Feedback is public on GitHub.
+[Check stock](https://jiuerni.github.io/workskills-ai/en/workbench/?job=stock-gap) or [try a task](https://jiuerni.github.io/workskills-ai/en/join/) and tell us what you were missing. No account needed to try. Feedback is public on GitHub.
 
-[**Find a method**](https://jiuerni.github.io/workskills-ai/en/workbench/) · [**中文工作台**](https://jiuerni.github.io/workskills-ai/zh/workbench/) · [**Community**](https://jiuerni.github.io/workskills-ai/en/community/) · [**工作与生活社区**](https://jiuerni.github.io/workskills-ai/zh/community/)
+[**Find a method**](https://jiuerni.github.io/workskills-ai/en/workbench/) · [**中文工作台**](https://jiuerni.github.io/workskills-ai/zh/workbench/) · [**Community**](https://jiuerni.github.io/workskills-ai/en/community/) · [**技能社区**](https://jiuerni.github.io/workskills-ai/zh/community/)
 
-Try one thing now. [Scale a recipe](https://jiuerni.github.io/workskills-ai/en/methods/scale-recipe/), [rotate chores](https://jiuerni.github.io/workskills-ai/en/methods/chore-turns/), or [check whether a new order fits your inventory](https://jiuerni.github.io/workskills-ai/en/workbench/?job=stock-gap). No account required.
-
-周末出门不想漏带东西？试试[打包清单](https://jiuerni.github.io/workskills-ai/zh/methods/pack-light/)。四人份食谱要做给六个人吃？[改一下人数](https://jiuerni.github.io/workskills-ai/zh/methods/scale-recipe/)就能换算。也可以[分享自己的方法](https://jiuerni.github.io/workskills-ai/zh/community/#publish)，从一个例子讲起。
+也可以[分享自己的方法](https://jiuerni.github.io/workskills-ai/zh/community/#publish)，从一个例子讲起。
 
 ### One method, three ways to use it
 
