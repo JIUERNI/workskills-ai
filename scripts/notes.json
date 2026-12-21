@@ -394,5 +394,355 @@
     "Data access layer",
     "Plan .NET integration tests for the Oracle to PostgreSQL move. Include examples for dates, decimals and nulls.",
     "设计一组从 Oracle 迁到 PostgreSQL 的 .NET 集成测试。日期、小数和空值各举一个例子。"
+  ],
+  "addyosmani/agent-skills/debugging-and-error-recovery": [
+    "故障复盘",
+    "Trace a failed build back to its first error.",
+    "从构建日志中找出最早的故障，区分后续连锁报错。",
+    "错误日志",
+    "Error log",
+    "Trace a failed build back to its first error.",
+    "从构建日志中找出最早的故障，区分后续连锁报错。",
+    4
+  ],
+  "addyosmani/agent-skills/code-simplification": [
+    "代码简化",
+    "Simplify a function without changing its behavior.",
+    "把绕口的代码改得好读些，保留原来的行为。",
+    "函数",
+    "Function",
+    "Simplify a function without changing its behavior.",
+    "把绕口的代码改得好读些，保留原来的行为。",
+    4
+  ],
+  "addyosmani/agent-skills/frontend-ui-engineering": [
+    "响应式页面",
+    "Build interfaces that work across screen sizes.",
+    "把草图做成小屏和桌面都能用的页面。",
+    "页面草图",
+    "Page sketch",
+    "Build interfaces that work across screen sizes.",
+    "把草图做成小屏和桌面都能用的页面。",
+    4
+  ],
+  "addyosmani/agent-skills/planning-and-task-breakdown": [
+    "开发任务拆分",
+    "Turn a feature request into ordered steps.",
+    "把功能需求拆成小任务，标出先后顺序。",
+    "需求",
+    "Requirements",
+    "Turn a feature request into ordered steps.",
+    "把功能需求拆成小任务，标出先后顺序。",
+    4
+  ],
+  "addyosmani/agent-skills/performance-optimization": [
+    "性能排查",
+    "Choose where to measure and what to optimize.",
+    "根据耗时记录找出值得优先优化的环节。",
+    "耗时记录",
+    "Timings",
+    "Choose where to measure and what to optimize.",
+    "根据耗时记录找出值得优先优化的环节。",
+    4
+  ],
+  "coreyhaines31/marketingskills/ad-creative": [
+    "广告创意",
+    "Draft alternative ads and decide what to test.",
+    "围绕一个卖点写几种不同开场，方便比较效果。",
+    "产品卖点",
+    "Product benefits",
+    "Draft alternative ads and decide what to test.",
+    "围绕一个卖点写几种不同开场，方便比较效果。",
+    3
+  ],
+  "coreyhaines31/marketingskills/ai-seo": [
+    "AI 搜索引用",
+    "Make source material clearer for AI answers.",
+    "检查页面上的结论有没有明确来源，方便读者和 AI 引用。",
+    "网页正文",
+    "Page copy",
+    "Make source material clearer for AI answers.",
+    "检查页面上的结论有没有明确来源，方便读者和 AI 引用。",
+    3
+  ],
+  "coreyhaines31/marketingskills/churn-prevention": [
+    "用户流失分析",
+    "Group cancellation reasons and plan retention tests.",
+    "区分用户为什么取消订阅，按原因设计挽留方案。",
+    "取消原因",
+    "Cancellation notes",
+    "Group cancellation reasons and plan retention tests.",
+    "区分用户为什么取消订阅，按原因设计挽留方案。",
+    3
+  ],
+  "coreyhaines31/marketingskills/content-strategy": [
+    "内容选题",
+    "Turn recurring questions into publishing priorities.",
+    "把读者经常问的问题排成选题计划。",
+    "读者问题",
+    "Audience questions",
+    "Turn recurring questions into publishing priorities.",
+    "把读者经常问的问题排成选题计划。",
+    3
+  ],
+  "coreyhaines31/marketingskills/pricing": [
+    "产品套餐设计",
+    "Compare plan boundaries and pricing assumptions.",
+    "梳理免费版与付费版怎么分，列出还要验证的假设。",
+    "功能清单",
+    "Feature list",
+    "Compare plan boundaries and pricing assumptions.",
+    "梳理免费版与付费版怎么分，列出还要验证的假设。",
+    3
+  ],
+  "coreyhaines31/marketingskills/social": [
+    "社交平台短文",
+    "Adapt one announcement to different audiences.",
+    "把一条产品更新改成适合不同平台的短文。",
+    "更新说明",
+    "Release notes",
+    "Adapt one announcement to different audiences.",
+    "把一条产品更新改成适合不同平台的短文。",
+    3
+  ],
+  "wshobson/agents/api-design-principles": [
+    "API 设计原则",
+    "Review REST or GraphQL contracts for consistency.",
+    "检查接口的命名、分页和错误返回是否一致。",
+    "接口草案",
+    "API draft",
+    "Review REST or GraphQL contracts for consistency.",
+    "检查接口的命名、分页和错误返回是否一致。",
+    4
+  ],
+  "wshobson/agents/kpi-dashboard-design": [
+    "经营指标看板",
+    "Choose dashboard metrics and chart types.",
+    "从一堆指标里选出值得每天看的几项，配上合适的图表。",
+    "指标定义",
+    "Metric definitions",
+    "Choose dashboard metrics and chart types.",
+    "从一堆指标里选出值得每天看的几项，配上合适的图表。",
+    1
+  ],
+  "wshobson/agents/postgresql-table-design": [
+    "PostgreSQL 表设计",
+    "Design tables, constraints and indexes for PostgreSQL.",
+    "按查询方式设计表结构、约束和索引。",
+    "数据关系",
+    "Entity relations",
+    "Design tables, constraints and indexes for PostgreSQL.",
+    "按查询方式设计表结构、约束和索引。",
+    4
+  ],
+  "wshobson/agents/tailwind-design-system": [
+    "Tailwind 组件规范",
+    "Share design tokens across Tailwind components.",
+    "把组件里散落的颜色和间距整理成共用样式。",
+    "组件样式",
+    "Component styles",
+    "Share design tokens across Tailwind components.",
+    "把组件里散落的颜色和间距整理成共用样式。",
+    4
+  ],
+  "github/awesome-copilot/convert-excel-to-md": [
+    "Excel 转 Markdown",
+    "Turn workbook sheets into readable Markdown.",
+    "把多张 Excel 工作表转成能直接阅读的 Markdown。",
+    "Excel 文件",
+    "XLSX workbook",
+    "Turn workbook sheets into readable Markdown.",
+    "把多张 Excel 工作表转成能直接阅读的 Markdown。",
+    1
+  ],
+  "github/awesome-copilot/draw-io-diagram-generator": [
+    "绘制 draw.io 图",
+    "Create editable draw.io diagrams from a workflow.",
+    "根据文字步骤画一张能继续修改的 draw.io 图。",
+    "步骤清单",
+    "Process steps",
+    "Create editable draw.io diagrams from a workflow.",
+    "根据文字步骤画一张能继续修改的 draw.io 图。",
+    1
+  ],
+  "github/awesome-copilot/email-drafter": [
+    "商务邮件草稿",
+    "Draft replies in your usual writing style.",
+    "参考以往语气写邮件，保留已经确认的事实。",
+    "往来邮件",
+    "Email context",
+    "Draft replies in your usual writing style.",
+    "参考以往语气写邮件，保留已经确认的事实。",
+    2
+  ],
+  "github/awesome-copilot/excalidraw-diagram-generator": [
+    "Excalidraw 图解",
+    "Sketch editable Excalidraw diagrams.",
+    "把一段流程画成可编辑的手绘风图解。",
+    "流程描述",
+    "Flow description",
+    "Sketch editable Excalidraw diagrams.",
+    "把一段流程画成可编辑的手绘风图解。",
+    1
+  ],
+  "K-Dense-AI/scientific-agent-skills/scientific-slides": [
+    "研究汇报幻灯片",
+    "Structure slides for a research talk.",
+    "把研究问题、方法和结果排成适合口头讲解的幻灯片。",
+    "研究摘要",
+    "Study abstract",
+    "Structure slides for a research talk.",
+    "把研究问题、方法和结果排成适合口头讲解的幻灯片。",
+    1
+  ],
+  "K-Dense-AI/scientific-agent-skills/scientific-visualization": [
+    "研究图表检查",
+    "Make research figures clear and accessible.",
+    "检查坐标轴、单位和图例，让图表更容易读。",
+    "图表数据",
+    "Figure data",
+    "Make research figures clear and accessible.",
+    "检查坐标轴、单位和图例，让图表更容易读。",
+    1
+  ],
+  "obra/superpowers/systematic-debugging": [
+    "系统化调试",
+    "Reproduce a bug before proposing a fix.",
+    "先找稳定复现问题的方法，再缩小原因范围。",
+    "复现步骤",
+    "Reproduction steps",
+    "Reproduce a bug before proposing a fix.",
+    "先找稳定复现问题的方法，再缩小原因范围。",
+    4
+  ],
+  "obra/superpowers/test-driven-development": [
+    "测试驱动开发",
+    "Write a failing test before changing behavior.",
+    "先用测试写清预期行为，再动手实现。",
+    "行为要求",
+    "Expected behavior",
+    "Write a failing test before changing behavior.",
+    "先用测试写清预期行为，再动手实现。",
+    4
+  ],
+  "anthropics/knowledge-work-plugins/data-visualization": [
+    "Python 数据图表",
+    "Plot and compare data in Python.",
+    "用 Python 把数据画成容易比较的图。",
+    "数据表",
+    "Data table",
+    "Plot and compare data in Python.",
+    "用 Python 把数据画成容易比较的图。",
+    1
+  ],
+  "anthropics/knowledge-work-plugins/design-critique": [
+    "界面体验点评",
+    "Review hierarchy, consistency and usability.",
+    "看看页面哪里会让人犹豫，给出具体改法。",
+    "设计稿",
+    "Mockup",
+    "Review hierarchy, consistency and usability.",
+    "看看页面哪里会让人犹豫，给出具体改法。",
+    4
+  ],
+  "anthropics/knowledge-work-plugins/accessibility-review": [
+    "页面无障碍检查",
+    "Review a page against WCAG accessibility criteria.",
+    "按无障碍标准检查页面，标出需要人工确认的地方。",
+    "网页",
+    "Web page",
+    "Review a page against WCAG accessibility criteria.",
+    "按无障碍标准检查页面，标出需要人工确认的地方。",
+    4
+  ],
+  "anthropics/knowledge-work-plugins/design-handoff": [
+    "设计交付说明",
+    "Translate a design into implementation details.",
+    "把设计稿整理成开发能直接对照的尺寸、状态和交互说明。",
+    "界面设计稿",
+    "Interface design",
+    "Translate a design into implementation details.",
+    "把设计稿整理成开发能直接对照的尺寸、状态和交互说明。",
+    4
+  ],
+  "anthropics/knowledge-work-plugins/user-research": [
+    "用户调研计划",
+    "Plan interviews and organize observations.",
+    "把想验证的问题写成访谈提纲，避免诱导回答。",
+    "研究问题",
+    "Research question",
+    "Plan interviews and organize observations.",
+    "把想验证的问题写成访谈提纲，避免诱导回答。",
+    3
+  ],
+  "vuejs-ai/skills/vue-best-practices": [
+    "Vue 组件开发",
+    "Structure Vue components and reactive data.",
+    "规划 Vue 组件的输入、事件和响应式数据。",
+    "组件需求",
+    "Component brief",
+    "Structure Vue components and reactive data.",
+    "规划 Vue 组件的输入、事件和响应式数据。",
+    4
+  ],
+  "vuejs-ai/skills/vue-debug-guides": [
+    "Vue 异常排查",
+    "Trace runtime and hydration failures in Vue.",
+    "定位 Vue 运行时报错和服务端渲染不一致的问题。",
+    "报错信息",
+    "Vue warning",
+    "Trace runtime and hydration failures in Vue.",
+    "定位 Vue 运行时报错和服务端渲染不一致的问题。",
+    4
+  ],
+  "vuejs-ai/skills/vue-pinia-best-practices": [
+    "Pinia 状态管理",
+    "Keep Vue store data reactive.",
+    "检查 Pinia 状态读取后为什么不再更新。",
+    "状态代码",
+    "Store code",
+    "Keep Vue store data reactive.",
+    "检查 Pinia 状态读取后为什么不再更新。",
+    4
+  ],
+  "vuejs-ai/skills/vue-router-best-practices": [
+    "Vue 路由导航",
+    "Review Vue Router parameters and lifecycle behavior.",
+    "处理路由参数变化、页面复用和导航守卫。",
+    "路由配置",
+    "Route configuration",
+    "Review Vue Router parameters and lifecycle behavior.",
+    "处理路由参数变化、页面复用和导航守卫。",
+    4
+  ],
+  "expo/skills/expo-design-system": [
+    "Expo 主题设计",
+    "Reuse colors and spacing across Expo screens.",
+    "给 Expo 应用整理一套可复用的主题和间距。",
+    "应用样式",
+    "App styles",
+    "Reuse colors and spacing across Expo screens.",
+    "给 Expo 应用整理一套可复用的主题和间距。",
+    4
+  ],
+  "alirezarezvani/claude-skills/board-deck-builder": [
+    "董事会汇报",
+    "Prepare a concise board update and decision list.",
+    "把季度表现和待决策事项整理成汇报提纲。",
+    "季度数据",
+    "Quarterly metrics",
+    "Prepare a concise board update and decision list.",
+    "把季度表现和待决策事项整理成汇报提纲。",
+    1
+  ],
+  "nextlevelbuilder/ui-ux-pro-max-skill/slides": [
+    "网页演示文稿",
+    "Create responsive HTML presentations.",
+    "把文字提纲做成可以在浏览器播放的演示文稿。",
+    "演讲提纲",
+    "Talk outline",
+    "Create responsive HTML presentations.",
+    "把文字提纲做成可以在浏览器播放的演示文稿。",
+    1
   ]
 }

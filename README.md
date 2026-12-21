@@ -1,5 +1,24 @@
 # WorkSkills AI
 
+[**Browse 100 skills**](https://jiuerni.github.io/workskills-ai/?lang=en#browse) · [中文技能榜](https://jiuerni.github.io/workskills-ai/?lang=zh&sort=activity#browse) · [Model comparisons](https://jiuerni.github.io/workskills-ai/en/results/) · [中文评测数据库](https://jiuerni.github.io/workskills-ai/zh/results/)
+
+Can you fill an order for 34 units if 9 of your 42 are reserved? [Change the numbers in your browser](https://jiuerni.github.io/workskills-ai/en/skills/stock-gap/#try) or [compare three models](https://jiuerni.github.io/workskills-ai/en/results/?job=stock-gap). No sign-in or API key. Inputs stay on your device.
+
+库存 42 件，已经预留 9 件，还能接 34 件的新单吗？[直接试算](https://jiuerni.github.io/workskills-ai/zh/skills/stock-gap/#try)，再[看看三个模型分别怎么答](https://jiuerni.github.io/workskills-ai/zh/results/?job=stock-gap)。你还可以试试[报价核算](https://jiuerni.github.io/workskills-ai/zh/skills/quote-math/#try)、[客服响应时限](https://jiuerni.github.io/workskills-ai/zh/skills/reply-deadline/#try)、[广告点击率](https://jiuerni.github.io/workskills-ai/zh/skills/click-target/#try)和[表格整理](https://jiuerni.github.io/workskills-ai/zh/skills/row-brief/#try)。
+
+[Download the SQLite snapshot](https://github.com/JIUERNI/workskills-ai/releases/download/v0.4.0/workskills-v1.sqlite) · [Inspect the latest scores](docs/data/summary.json) · [Get the individual skills](https://github.com/JIUERNI/workskills-ai/releases/tag/v0.4.0) · [Share a synthetic failure case](https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md)
+
+The first database snapshot has 864 answers from three small local models, six skills and five tasks. These are controlled comparisons of script outputs and raw inputs on synthetic data. Automatic skill selection and real customer outcomes remain untested. Third-party listings have no model score from us.
+
+## What the rankings mean
+
+- Hot counts issues and pull requests opened in a repository over seven UTC calendar days including today. An active issue tracker can reflect problems as well as interest. Stars also describe the whole project.
+- Latest uses the newest upstream commit touching the listed file on the default branch. The tested or reviewed revision is pinned separately.
+- Downloads use the latest release asset named exactly after the skill plus `.zip`. The separate project total includes all attachments in that release when available. A dash means unavailable. Downloads can include repeat and maintainer requests.
+- Model suggestions require at least 16 claims, at least 75% correct, two or more net gains, and no invalid responses on that specific model. Editorial suggestions highlight documented features independently of popularity. They are not a security audit.
+
+## Original Order Check study
+
 **Can a small model tell what a supplier changed?** [Try three questions](https://jiuerni.github.io/workskills-ai/en/model-benchmark/#play) · [你也来答三题](https://jiuerni.github.io/workskills-ai/zh/model-benchmark/#play)
 
 We ran three GGUF models locally on 24 synthetic order pairs. Each order has one true and one false claim. Here is how many orders each model got completely right.
@@ -58,7 +77,7 @@ The [scanner](scripts/refresh.js) fetches GitHub repository, tree and SKILL.md m
 - Search popular agent-skills repositories, rotate a recently updated skills topic and include selected sources. Sample up to 20 repositories for deeper checks, at most 48 files per run. The repository count shows discovery coverage, not the number tested.
 - Scan active public non-forks with at least 300 stars and 15 forks, at least 30 days old, pushed to in the last 180 days. Require a recognized repository license from the scanner allowlist. These heuristics favor established projects and can miss newer skills.
 - Require a supported task family, well-formed name and description, substantial instructions and headings. Reject selected suspicious patterns. Score structure, examples, description depth and adoption. Require 78/100. This is a discovery filter, not a safety review.
-- Deduplicate by skill name, preserve editorial entries, cap at four per upstream repository and 64 automatic entries. Retain prior finds for up to 30 days between checks. Exclusions use lowercase owner/repository or owner/repository/skill strings in [exclude.json](scripts/exclude.json). If a source has an issue, report its public link in GitHub Issues.
+- Deduplicate by skill name, preserve editorial entries, cap automatic listings at 12 per upstream repository and 144 in total. Retain prior finds for up to 30 days between checks. Exclusions use lowercase owner/repository or owner/repository/skill strings in [exclude.json](scripts/exclude.json). If a source has an issue, report its public link in GitHub Issues.
 
 ## Matching and demand
 
@@ -74,6 +93,9 @@ Serve the static directory with `python -m http.server 8080 --bind 127.0.0.1 --d
 
 ```sh
 node scripts/refresh.js
+# Review new findings, add bilingual examples and update the snapshot before publication.
+node scripts/signals.js
+node scripts/build-site.js
 node --test
 git diff -- docs/discovery.json
 ```

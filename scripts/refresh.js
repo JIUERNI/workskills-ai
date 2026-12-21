@@ -79,7 +79,8 @@ function inspect(repo,sha,file,raw){
   const score=40+Number(example)*15+Number(structured)*10+Number(desc.length>=75)*10+
     Math.min(15,Math.floor(Math.log10(repo.stargazers_count)*3))+Number(repo.forks_count>=100)*10;
   if(score<78)return;
-  const [group,,label,keywords]=family;
+  const [defaultGroup,,label,keywords]=family;
+  const group=notes[repo.full_name+'/'+id]?.[7]??defaultGroup;
   const title=id.split('-').map(x=>x[0].toUpperCase()+x.slice(1)).join(' ');
   const cn=label.split('|')[1];
   const note=notes[repo.full_name+'/'+id];
@@ -101,9 +102,9 @@ function merge(items){
   const ids=new Set(curated.map(x=>x.id)),seen=new Map(),results=[];
   for(const i of items.filter(Boolean).sort((a,b)=>b.score-a.score||b.stars-a.stars||a.id.localeCompare(b.id))){
     const name=i.repo.toLowerCase(),key=name+'/'+i.id;
-    if(ids.has(i.id)||exclude.has(name)||exclude.has(key)||(seen.get(name)||0)>=4)continue;
+    if(ids.has(i.id)||exclude.has(name)||exclude.has(key)||(seen.get(name)||0)>=12)continue;
     ids.add(i.id);seen.set(name,(seen.get(name)||0)+1);results.push(i);
-    if(results.length>=64)break;
+    if(results.length>=144)break;
   }
   return results;
 }

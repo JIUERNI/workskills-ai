@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock gaps — example and test · WorkSkills AI</title><meta name="description" content="Check if stock left after reservations covers demand. Exclude unconfirmed inbound shipments. Check this CSV sample. id,on_hand,reserved,demand / B,42,9,34">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/en/skills/stock-gap/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/skills/stock-gap/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/skills/stock-gap/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/skills/stock-gap/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/en/skills/stock-gap/"><meta property="og:title" content="Stock gaps — example and test · WorkSkills AI"><meta property="og:description" content="Check if stock left after reservations covers demand. Exclude unconfirmed inbound shipments. Check this CSV sample. id,on_hand,reserved,demand / B,42,9,34"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"Stock gaps — example and test","item":"https://jiuerni.github.io/workskills-ai/en/skills/stock-gap/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Stock gaps — example and test","description":"Check if stock left after reservations covers demand. Exclude unconfirmed inbound shipments. Check this CSV sample. id,on_hand,reserved,demand / B,42,9,34","url":"https://jiuerni.github.io/workskills-ai/en/skills/stock-gap/","inLanguage":"en","@type":"WebPage","about":{"@type":"SoftwareSourceCode","name":"stock-gap","codeRepository":"https://github.com/JIUERNI/workskills-ai","url":"https://github.com/JIUERNI/workskills-ai/blob/d78bee5036662122f822ddf4c62a5ac9ce7cc517/skills/stock-gap/SKILL.md"}}</script>
+<script defer src="/workskills-ai/guide.js"></script><script defer src="/workskills-ai/data/stock-gap.js"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/results/">Test database</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">Guides</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/zh/skills/stock-gap/">简体中文</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Find skills</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">All guides</a></div>
+<div class="kicker">Trade and sourcing &nbsp; / &nbsp; WORKSKILLS AI</div>
+  <h1>Stock gaps</h1><p class="introtext">Check if stock left after reservations covers demand. Exclude unconfirmed inbound shipments.</p>
+  <div class="guideStats"><span>Repo ★ 0</span><span>7d activity 0</span><span>ZIP downloads —</span><span>Upstream update —</span><b class="r2">Try with Qwen2.5 1.5B</b></div>
+  <div class="actions"><a class="button primary" href="https://github.com/JIUERNI/workskills-ai/releases/download/v0.4.0/stock-gap.zip">Download ZIP</a><a class="button" href="https://github.com/JIUERNI/workskills-ai/blob/d78bee5036662122f822ddf4c62a5ac9ce7cc517/skills/stock-gap/SKILL.md">Source ↗</a><a class="button" href="https://jiuerni.github.io/workskills-ai/en/">All skills</a><button data-copy="url">Copy page link</button></div>
+  <section id="try" class="reading"><h2>Try a row in your browser</h2><p>Paste plain CSV below. Keep IDs unique. Use three nonnegative integers up to seven digits. Everything stays on this device.</p>
+  <textarea id="inputCSV" maxlength="50000" aria-label="CSV">id,on_hand,reserved,demand
+B,42,9,34</textarea><div class="actions"><button class="primary" id="calc">Check now</button><button id="sampleCSV">Restore example</button><a class="link" href="https://jiuerni.github.io/workskills-ai/en/results/?skill=stock-gap">See model scores →</a></div><pre id="outCSV" class="notice" role="status"></pre></section>
+  <div class="grid2"><div class="stack">
+  <div class="taskbox"><div class="kicker">TRY IT   /   01</div><h2>Try this example</h2>
+  <p>Check this CSV sample. id,on_hand,reserved,demand / B,42,9,34</p><h3>What to check</h3><p>B has 33 available and is short by one unit.</p></div>
+  <div class="panel"><h2>Sample prompt</h2><p class="copytext" id="prompt">Use stock-gap. Check this CSV sample. id,on_hand,reserved,demand / B,42,9,34 Ask for missing inputs before proceeding. Do not invent facts or send data externally.</p>
+  <button data-copy="prompt" class="primary">Copy prompt</button>
+  <p class="muted">Use in an agent with this skill installed. Use synthetic inputs for your first test.</p></div>
+  </div><div class="stack"><div class="panel">
+  <h2>Before you start</h2>
+  <dl><dt>Input</dt><dd>CSV · id,on_hand,reserved,demand</dd><dt>Setup</dt><dd>Node.js 20+</dd><dt>Limits</dt><dd>Simple CSV only. Three nonnegative integer fields and unique IDs.</dd>
+  <dt>Project and revision</dt><dd><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">JIUERNI/workskills-ai</a> · <a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/blob/d78bee5036662122f822ddf4c62a5ac9ce7cc517/skills/stock-gap/SKILL.md">d78bee50</a></dd></dl></div>
+  <div class="panel"><h2>Test notes</h2>
+  <p>We ran this helper on synthetic tables and measured how models used the results.</p><a class="link" href="https://jiuerni.github.io/workskills-ai/en/results/?skill=stock-gap">Compare answers →</a>
+  <div class="actions"><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md&amp;title=%5BTrial%5D%20stock-gap%20%40%20d78bee50">Report a test result ↗</a></div><p class="muted">Public GitHub issue. Use fictional data only.</p></div></div></div>
+  <h2>Related tasks</h2><div class="related"><a href="https://jiuerni.github.io/workskills-ai/en/skills/po-confirmation-check/"><b>Order Check ↗</b><p>Check each PO line against the supplier reply and draft a follow-up.</p></a><a href="https://jiuerni.github.io/workskills-ai/en/skills/quote-audit/"><b>Quote audit ↗</b><p>Check quote arithmetic and spot hidden rows or internal costs before sharing.</p></a><a href="https://jiuerni.github.io/workskills-ai/en/skills/supplier-quote-request/"><b>Supplier quotes ↗</b><p>Prepare an RFQ, align supplier bids and identify missing terms.</p></a></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">Request a skill ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

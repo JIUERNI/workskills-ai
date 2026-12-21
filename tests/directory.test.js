@@ -20,8 +20,8 @@ for(const [q,id] of [
   ['客服回复','draft-response'],['PDF','pdf']
 ])test(q,()=>assert.equal(rank(catalog,q)[0]?.item.id,id));
 test('filters and no match',()=>{
-  assert.equal(rank(catalog,'',-1,true).length,1);
-  assert.equal(rank(catalog,'',1,true).length,0);
+  assert.equal(rank(catalog,'',-1,true).length,6);
+  assert.equal(rank(catalog,'',1,true).length,1);
   assert.equal(rank(catalog,'pizza delivery pizza baking skills xyz').some(x=>x.item.id==='pdf'),false);
   assert.equal(rank(catalog,'xyzzzzz').length,0);
 });

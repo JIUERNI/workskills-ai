@@ -358,5 +358,245 @@
     "Keep the timing and warning intact, use consistent terms and put actions in order.",
     "简化一段英文操作说明，保留 15 秒等待和警告。",
     "时长与警告不变，术语一致，操作顺序清楚。"
+  ],
+  "addyosmani/agent-skills/debugging-and-error-recovery": [
+    "The build fails after a missing file warning. Where should I start?",
+    "Check the file path before treating later errors as separate bugs.",
+    "构建先报文件缺失，随后出现十条错误。先查什么？",
+    "先核对文件路径，再判断哪些报错是连锁反应。"
+  ],
+  "addyosmani/agent-skills/code-simplification": [
+    "Simplify a nested check that accepts zero but rejects null.",
+    "Both zero and null must retain their original outcomes.",
+    "简化一段允许零值但拒绝 null 的嵌套判断。",
+    "用 0 和 null 各验证一次，不能把两者当成同一种值。"
+  ],
+  "addyosmani/agent-skills/frontend-ui-engineering": [
+    "Adapt a three-column form for a 360px phone.",
+    "Labels stay attached to fields and the submit button remains visible.",
+    "把三栏表单改成适合 360 像素宽手机的版本。",
+    "字段标签不能错位，提交按钮不超出屏幕。"
+  ],
+  "addyosmani/agent-skills/planning-and-task-breakdown": [
+    "Plan CSV export before a reporting release.",
+    "Include data mapping and a check for empty exports before release.",
+    "报表上线前要加导出 CSV，请安排开发顺序。",
+    "包含字段对应关系和空表导出检查，标出依赖。"
+  ],
+  "addyosmani/agent-skills/performance-optimization": [
+    "A page takes 900 ms, including 700 ms waiting on data. Pick a first check.",
+    "Measure the data request separately before changing layout code.",
+    "页面加载 900 毫秒，其中等数据花了 700 毫秒。先查哪里？",
+    "优先拆解请求时间，给出优化前后能比较的指标。"
+  ],
+  "coreyhaines31/marketingskills/ad-creative": [
+    "Write two hooks for a free invoice template.",
+    "Change the hook only and avoid invented savings.",
+    "给免费发票模板写两种广告开场。",
+    "两版只换开场，不编造能省多少钱。"
+  ],
+  "coreyhaines31/marketingskills/ai-seo": [
+    "Improve a product FAQ that claims it works everywhere.",
+    "State supported platforms and flag missing evidence.",
+    "常见问题页声称所有平台都能用。怎么改？",
+    "列出有依据的平台，未知平台留待核实。"
+  ],
+  "coreyhaines31/marketingskills/churn-prevention": [
+    "Two users cite price and one cites setup. Group the responses.",
+    "Keep setup separate and report the small sample.",
+    "两人嫌贵，一人不会设置，怎么分别跟进？",
+    "分开处理价格和上手问题，说明只有三份反馈。"
+  ],
+  "coreyhaines31/marketingskills/content-strategy": [
+    "Five readers ask about importing and one about color themes. Pick a tutorial.",
+    "Prioritize importing and show the evidence.",
+    "五人问怎么导入，一人问怎么换主题。先写哪篇教程？",
+    "先写导入教程，说明依据是提问次数。"
+  ],
+  "coreyhaines31/marketingskills/pricing": [
+    "Split a solo editor and team approvals into two plans.",
+    "Make the upgrade trigger explicit without inventing willingness to pay.",
+    "个人编辑和团队审批要分成两档，怎么划？",
+    "讲清何时需要升级，不虚构用户愿付的金额。"
+  ],
+  "coreyhaines31/marketingskills/social": [
+    "Announce a local CSV export in two short posts. Do not publish.",
+    "Both drafts mention CSV and avoid claiming cloud sync.",
+    "把本地导出 CSV 的更新写成两条短文，先别发布。",
+    "都说明能导出 CSV，不额外宣传云同步。"
+  ],
+  "wshobson/agents/api-design-principles": [
+    "Review an endpoint with a page size of zero.",
+    "Specify validation behavior and a sample error.",
+    "查询接口收到每页零条的请求，应该怎么处理？",
+    "写明参数约束，附一个错误响应示例。"
+  ],
+  "wshobson/agents/kpi-dashboard-design": [
+    "Design a weekly view for orders and refund rate.",
+    "Define the refund denominator and use consistent dates.",
+    "给订单量和退款率做一张周报看板。",
+    "标明退款率的分母，并统一统计周期。"
+  ],
+  "wshobson/agents/postgresql-table-design": [
+    "Model orders with multiple lines and unique line numbers per order.",
+    "Use an order and line combination to enforce uniqueness.",
+    "同一订单行号不能重复，跨订单允许重复，怎么建表？",
+    "按订单和行号组合约束，允许不同订单共用行号。"
+  ],
+  "wshobson/agents/tailwind-design-system": [
+    "Unify two buttons that use different spacing for the same size.",
+    "Use one shared spacing token and keep focus states.",
+    "统一两个同尺寸按钮的内边距。",
+    "两者共用间距变量，保留键盘焦点样式。"
+  ],
+  "github/awesome-copilot/convert-excel-to-md": [
+    "Convert a workbook with Sales and Returns sheets.",
+    "Preserve both sheet names and column headers.",
+    "把包含销售和退货两张表的工作簿转成 Markdown。",
+    "保留两张表的名称和各自的表头。"
+  ],
+  "github/awesome-copilot/draw-io-diagram-generator": [
+    "Draw a review flow with approve and return branches.",
+    "Both exits have labels and remain editable.",
+    "把审核通过和退回修改画成流程图。",
+    "两条分支都有标签，节点能继续编辑。"
+  ],
+  "github/awesome-copilot/email-drafter": [
+    "Draft a short reply acknowledging a delay without promising a date.",
+    "Acknowledge the delay and leave the date open.",
+    "客户问延期多久，暂时没有新日期。帮我起草回信。",
+    "承认延期，不承诺未确认的日期。"
+  ],
+  "github/awesome-copilot/excalidraw-diagram-generator": [
+    "Sketch a request passing from app to queue to worker.",
+    "Keep all three nodes and direction of travel.",
+    "把应用、队列和后台任务的关系画成图。",
+    "保留三个节点，箭头按任务传递方向连接。"
+  ],
+  "K-Dense-AI/scientific-agent-skills/scientific-slides": [
+    "Outline a five-minute talk on a small survey.",
+    "Include sample size and one limitation.",
+    "为一份小样本问卷安排五分钟汇报。",
+    "留出说明样本量和研究局限的时间。"
+  ],
+  "K-Dense-AI/scientific-agent-skills/scientific-visualization": [
+    "Review a plot that distinguishes groups only by red and green.",
+    "Add a second visual cue and check axis labels.",
+    "图中两组数据只靠红绿区分，怎么改？",
+    "增加线型或形状区分，补齐坐标轴单位。"
+  ],
+  "obra/superpowers/systematic-debugging": [
+    "A form sometimes submits twice after a slow request. Plan a reproduction.",
+    "Test a slow response and record how many requests are sent.",
+    "网络慢时表单偶尔提交两次。设计一个复现办法。",
+    "控制请求延迟，记录点击次数和实际请求数。"
+  ],
+  "obra/superpowers/test-driven-development": [
+    "Add support for an empty list returning zero.",
+    "Show a failing case before the fix and a passing run after.",
+    "要让空列表返回零，先写个测试。",
+    "说明修改前为什么失败，修改后用同一测试验证。"
+  ],
+  "anthropics/knowledge-work-plugins/data-visualization": [
+    "Plot weekly orders for weeks 1 and 3 only.",
+    "Show week 2 as missing rather than zero.",
+    "第一周和第三周有订单数据，中间一周缺失。画成趋势图。",
+    "第二周标成缺失，不能当成零。"
+  ],
+  "anthropics/knowledge-work-plugins/design-critique": [
+    "Review a dialog with equally prominent Save and Cancel buttons.",
+    "Distinguish the primary action while keeping cancel visible.",
+    "保存和取消按钮一样醒目，怎么调整？",
+    "明确主操作，同时保留容易找到的取消入口。"
+  ],
+  "anthropics/knowledge-work-plugins/accessibility-review": [
+    "Check a form whose inputs only have placeholders.",
+    "Flag missing accessible labels and explain how to verify them.",
+    "表单只有占位提示，没有字段标签。查一下问题。",
+    "检查可访问名称，说明如何用辅助技术复核。"
+  ],
+  "anthropics/knowledge-work-plugins/design-handoff": [
+    "Prepare a search box handoff including loading and empty states.",
+    "Describe both states and keyboard submission.",
+    "给搜索框写交付说明，包含加载和无结果两种状态。",
+    "写明两种状态如何显示，以及按回车会发生什么。"
+  ],
+  "anthropics/knowledge-work-plugins/user-research": [
+    "Explore why new users leave during import.",
+    "Ask about the last attempt without suggesting a reason.",
+    "想知道新人为什么在导入时离开，怎么问？",
+    "询问上一次操作经过，不预先暗示原因。"
+  ],
+  "vuejs-ai/skills/vue-best-practices": [
+    "Design a child input that edits a parent value.",
+    "Keep the prop read-only and emit an update.",
+    "子组件输入框要改动父组件的值，怎么写？",
+    "通过事件通知父组件，不直接改传入属性。"
+  ],
+  "vuejs-ai/skills/vue-debug-guides": [
+    "Review a hydration mismatch caused by a local clock.",
+    "Compare server and client initial values.",
+    "页面首次渲染的本地时间和服务器对不上，怎么查？",
+    "对比服务端和客户端初始值，说明时区影响。"
+  ],
+  "vuejs-ai/skills/vue-pinia-best-practices": [
+    "A destructured store count no longer updates. Explain why.",
+    "Show a reactive reference and distinguish actions.",
+    "把计数从 Pinia 解构后页面不再更新，怎么改？",
+    "保留响应式引用，区分状态和操作方法。"
+  ],
+  "vuejs-ai/skills/vue-router-best-practices": [
+    "A profile switches from ID 1 to 2 without remounting. Refresh the data.",
+    "Watch the changed parameter and avoid showing stale results.",
+    "用户页从编号 1 切到 2，组件没有重新挂载。怎么刷新？",
+    "监听参数变化，避免旧请求覆盖新数据。"
+  ],
+  "expo/skills/expo-design-system": [
+    "Define a surface color for light and dark screens.",
+    "Use one shared semantic name with two values.",
+    "为明暗两套界面定义卡片底色。",
+    "使用同一个颜色名称，分别提供两套取值。"
+  ],
+  "alirezarezvani/claude-skills/board-deck-builder": [
+    "Explain a quarter with rising revenue and falling retention.",
+    "Show both trends and a decision that needs discussion.",
+    "本季度营收上升，留存下降。做一页汇报提纲。",
+    "两条趋势都要展示，列出待讨论的问题。"
+  ],
+  "nextlevelbuilder/ui-ux-pro-max-skill/slides": [
+    "Outline a three-slide product walkthrough for phones.",
+    "Each slide covers one step and avoids horizontal scrolling.",
+    "给手机端做三页产品操作演示。",
+    "每页只讲一个步骤，窄屏不用横向滚动。"
+  ],
+  "JIUERNI/workskills-ai/quote-math": [
+    "Check this CSV sample. id,units,unit_cents,quoted_cents / A,12,850,9600",
+    "A should cost 10200 cents. The quote is short by 600 cents.",
+    "检查这行示例数据。表头为 id,units,unit_cents,quoted_cents，内容为 A,12,850,9600。",
+    "A 行应为 10200 分，少报了 600 分。"
+  ],
+  "JIUERNI/workskills-ai/stock-gap": [
+    "Check this CSV sample. id,on_hand,reserved,demand / B,42,9,34",
+    "B has 33 available and is short by one unit.",
+    "检查这行示例数据。表头为 id,on_hand,reserved,demand，内容为 B,42,9,34。",
+    "B 还剩 33 件可用，差 1 件。"
+  ],
+  "JIUERNI/workskills-ai/reply-deadline": [
+    "Check this CSV sample. id,received_min,replied_min,limit_min / C,625,655,30",
+    "C took exactly 30 minutes and met the deadline.",
+    "检查这行示例数据。表头为 id,received_min,replied_min,limit_min，内容为 C,625,655,30。",
+    "C 恰好用了 30 分钟，算按时回复。"
+  ],
+  "JIUERNI/workskills-ai/click-target": [
+    "Check this CSV sample. id,clicks,impressions,target_pct / D,29,1000,3",
+    "D has 2.9% CTR, below the 3% target.",
+    "检查这行示例数据。表头为 id,clicks,impressions,target_pct，内容为 D,29,1000,3。",
+    "D 的点击率是 2.9%，低于 3% 的目标。"
+  ],
+  "JIUERNI/workskills-ai/row-brief": [
+    "Check this CSV sample. id,field_one,field_two,field_three / E,7,9,12",
+    "Keep E and all three field names paired with 7, 9 and 12 in order.",
+    "检查这行示例数据。表头为 id,field_one,field_two,field_three，内容为 E,7,9,12。",
+    "保留 E 和三个列名，数值依次对应 7、9、12。"
   ]
 }

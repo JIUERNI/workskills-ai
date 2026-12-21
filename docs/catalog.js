@@ -222,6 +222,76 @@ const catalog = [
     "repo": "anthropics/knowledge-work-plugins",
     "path": "partner-built/common-room/skills/account-research/SKILL.md",
     "sha": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+  },
+  {
+    "id": "quote-math",
+    "title": "Quote math|报价金额核算",
+    "group": 0,
+    "desc": "Check whether the quoted line total equals units times unit price in cents.|按件数和单价复算每一行，找出报价单里算错的金额。",
+    "input": "CSV · id,units,unit_cents,quoted_cents|CSV · id,units,unit_cents,quoted_cents",
+    "needs": "Node.js 20+|Node.js 20 或更高版本",
+    "limit": "Simple CSV only. Three nonnegative integer fields and unique IDs.|仅支持简单 CSV，三列非负整数，编号不能重复。",
+    "prompt": "Check whether the quoted line total equals units times unit price in cents. Show each row and the reason.|按件数和单价复算每一行，找出报价单里算错的金额。逐行给出依据。",
+    "terms": "报价 金额 合计 单价 复算 quote total arithmetic",
+    "repo": "JIUERNI/workskills-ai",
+    "path": "skills/quote-math/SKILL.md",
+    "sha": "d78bee5036662122f822ddf4c62a5ac9ce7cc517"
+  },
+  {
+    "id": "stock-gap",
+    "title": "Stock gaps|库存缺口",
+    "group": 0,
+    "desc": "Check if stock left after reservations covers demand. Exclude unconfirmed inbound shipments.|扣掉已经预留的货，再看现有库存能不能满足新订单。",
+    "input": "CSV · id,on_hand,reserved,demand|CSV · id,on_hand,reserved,demand",
+    "needs": "Node.js 20+|Node.js 20 或更高版本",
+    "limit": "Simple CSV only. Three nonnegative integer fields and unique IDs.|仅支持简单 CSV，三列非负整数，编号不能重复。",
+    "prompt": "Check if stock left after reservations covers demand. Exclude unconfirmed inbound shipments. Show each row and the reason.|扣掉已经预留的货，再看现有库存能不能满足新订单。逐行给出依据。",
+    "terms": "库存 备货 补货 缺货 缺口 stock inventory demand",
+    "repo": "JIUERNI/workskills-ai",
+    "path": "skills/stock-gap/SKILL.md",
+    "sha": "d78bee5036662122f822ddf4c62a5ac9ce7cc517"
+  },
+  {
+    "id": "reply-deadline",
+    "title": "First reply|客服首次响应",
+    "group": 2,
+    "desc": "Check first reply deadlines using elapsed minutes from a shared origin. Equality is on time. Use continuous time only.|按实际经过的分钟数，找出首次回复超时的工单。",
+    "input": "CSV · id,received_min,replied_min,limit_min|CSV · id,received_min,replied_min,limit_min",
+    "needs": "Node.js 20+|Node.js 20 或更高版本",
+    "limit": "Simple CSV only. Three nonnegative integer fields and unique IDs.|仅支持简单 CSV，三列非负整数，编号不能重复。",
+    "prompt": "Check first reply deadlines using elapsed minutes from a shared origin. Equality is on time. Use continuous time only. Show each row and the reason.|按实际经过的分钟数，找出首次回复超时的工单。逐行给出依据。",
+    "terms": "工单 响应 超时 时限 首次回复 sla deadline ticket",
+    "repo": "JIUERNI/workskills-ai",
+    "path": "skills/reply-deadline/SKILL.md",
+    "sha": "d78bee5036662122f822ddf4c62a5ac9ce7cc517"
+  },
+  {
+    "id": "click-target",
+    "title": "Click targets|点击率达标检查",
+    "group": 3,
+    "desc": "Check click-through rate against an integer percent target before rounding. Use impressions and clicks from the same period.|用未四舍五入的点击率判断每条广告是否达标。",
+    "input": "CSV · id,clicks,impressions,target_pct|CSV · id,clicks,impressions,target_pct",
+    "needs": "Node.js 20+|Node.js 20 或更高版本",
+    "limit": "Simple CSV only. Three nonnegative integer fields and unique IDs.|仅支持简单 CSV，三列非负整数，编号不能重复。",
+    "prompt": "Check click-through rate against an integer percent target before rounding. Use impressions and clicks from the same period. Show each row and the reason.|用未四舍五入的点击率判断每条广告是否达标。逐行给出依据。",
+    "terms": "点击率 广告 投放 展示 转化 ctr campaigns clicks",
+    "repo": "JIUERNI/workskills-ai",
+    "path": "skills/click-target/SKILL.md",
+    "sha": "d78bee5036662122f822ddf4c62a5ac9ce7cc517"
+  },
+  {
+    "id": "row-brief",
+    "title": "Row brief|表格逐行整理",
+    "group": 1,
+    "desc": "Turn a simple numeric CSV with three measurements into labeled lines while preserving IDs and the original values.|把三列数字按行整理成带字段名的短句，保留原始编号。",
+    "input": "CSV · id,field_one,field_two,field_three|CSV · id,field_one,field_two,field_three",
+    "needs": "Node.js 20+|Node.js 20 或更高版本",
+    "limit": "Simple CSV only. Three nonnegative integer fields and unique IDs.|仅支持简单 CSV，三列非负整数，编号不能重复。",
+    "prompt": "Turn a simple numeric CSV with three measurements into labeled lines while preserving IDs and the original values. Show each row and the reason.|把三列数字按行整理成带字段名的短句，保留原始编号。逐行给出依据。",
+    "terms": "整理 表格 转文字 列名 逐行 csv rows labels",
+    "repo": "JIUERNI/workskills-ai",
+    "path": "skills/row-brief/SKILL.md",
+    "sha": "d78bee5036662122f822ddf4c62a5ac9ce7cc517"
   }
 ];
 if(typeof module!=='undefined') module.exports=catalog;

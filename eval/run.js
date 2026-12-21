@@ -5,8 +5,7 @@ const {spawn}=require('node:child_process');
 const {createHash}=require('node:crypto');
 const {parseArgs}=require('node:util');
 const {setTimeout:sleep}=require('node:timers/promises');
-const {tasks,summarize,version}=require('./tasks');
-const all=tasks();
+const {tasks,summarize}=require('./tasks');
 async function freePort(){
  const s=net.createServer();await new Promise((res,rej)=>s.once('error',rej).listen(0,'127.0.0.1',res));
  const port=s.address().port;await new Promise(resolve=>s.close(resolve));return port;
@@ -14,8 +13,10 @@ async function freePort(){
 async function digest(file){
  const h=createHash('sha256');for await(const chunk of fs.createReadStream(file))h.update(chunk);return h.digest('hex');
 }
-async function run(){
- const {values:v}=parseArgs({options:Object.fromEntries(['server','model','device','label','out','port','hardware','revision'].map(k=>[k,{type:'string'}]))});
+async function run(options,pack){
+ const all=pack?.rows||tasks(),version=pack?.version||'po-verdict-v1';
+ const started=new Date().toISOString();
+ const v=options||parseArgs({options:Object.fromEntries(['server','model','device','label','out','port','hardware','revision'].map(k=>[k,{type:'string'}]))}).values;
  if(!v.model||!v.out||(!v.server&&!v.port)||(v.server&&v.port))throw Error('Provide --model, --out and exactly one of --server (path to llama-server) or --port (existing loopback chat endpoint).');
  if(fs.existsSync(v.out))throw Error('Choose a fresh output filename.');
  const port=v.server?await freePort():Number(v.port);
@@ -51,13 +52,14 @@ async function run(){
   await ask('Respond with Yes.');
   for(const {prompt,...item} of all){
     const result=await ask(prompt);rows.push({...item,...result});
-    if(rows.length%24===0)console.log(name,rows.length+'/'+all.length);
+    if(!pack&&rows.length%24===0)console.log(name,rows.length+'/'+all.length);
   }
-  const stats=Object.fromEntries(['direct','assisted'].map(mode=>[mode,summarize(rows.filter(x=>x.mode===mode))]));
+  const stats=pack?null:Object.fromEntries(['direct','assisted'].map(mode=>[mode,summarize(rows.filter(x=>x.mode===mode))]));
   const output={version,model:name,sha256,runtime,runner:v.revision||null,device:v.device||'CPU or external',hardware:v.hardware||null,startedAt:started,completedAt:new Date().toISOString(),seed:42,temperature:0,constrained:Boolean(v.server),stats,rows};
   fs.writeFileSync(v.out,JSON.stringify(output,null,2)+'\n',{flag:'wx'});
-  console.log(JSON.stringify(stats));
+  if(!pack)console.log(JSON.stringify(stats));
+  return output;
  }finally{if(child&&child.exitCode===null)child.kill()}
 }
-const started=new Date().toISOString();
-run().catch(e=>{console.error(e.message);process.exitCode=1});
+module.exports=run;
+if(require.main===module)run().catch(e=>{console.error(e.message);process.exitCode=1});

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>按模型和工作场景对比 AI 技能的实测数据库 · WorkSkills AI</title><meta name="description" content="比较本地模型在采购、库存、报价、客服、广告五种场景下使用不同技能前后的表现，逐题查看输入和答案。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/results/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/results/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/results/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/results/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/results/"><meta property="og:title" content="按模型和工作场景对比 AI 技能的实测数据库 · WorkSkills AI"><meta property="og:description" content="比较本地模型在采购、库存、报价、客服、广告五种场景下使用不同技能前后的表现，逐题查看输入和答案。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"按模型和工作场景对比 AI 技能的实测数据库","item":"https://jiuerni.github.io/workskills-ai/zh/results/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"按模型和工作场景对比 AI 技能的实测数据库","description":"比较本地模型在采购、库存、报价、客服、广告五种场景下使用不同技能前后的表现，逐题查看输入和答案。","url":"https://jiuerni.github.io/workskills-ai/zh/results/","inLanguage":"zh-Hans","@type":"CollectionPage"}</script>
+<script defer src="/workskills-ai/guide.js"></script><script defer src="/workskills-ai/results.js"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/results/">评测数据库</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">技能指南</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/en/results/">English</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">找技能</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">全部指南</a></div>
+<div class="kicker">WORKSKILLS &nbsp; / &nbsp; BENCHMARKS &nbsp; · &nbsp; 2026-12-21</div>
+ <h1>给你的模型加个技能，会更准吗？</h1>
+ <p class="introtext">同一道题，先看模型直接读表的成绩，再看它读完技能脚本的输出能答对多少。选个场景，就能逐题对照输入和回答。</p>
+ <div class="numbersDB"><div><strong>864</strong> 次判断</div><div><strong>3</strong> 个本地模型</div><div><strong>6</strong> 个已测技能</div><div><strong>5</strong> 种工作场景</div></div>
+ <div class="filtersDB"><label>工作场景<select id="job"><option value="">全部场景</option><option value="po-confirmation-check">采购回单</option><option value="quote-math">报价复算</option><option value="stock-gap">库存核对</option><option value="reply-deadline">客服响应</option><option value="click-target">广告点击</option></select></label>
+ <label>模型<select id="model"><option value="">全部模型</option><option value="Qwen2.5-0.5B-Instruct">Qwen2.5 0.5B</option><option value="SmolLM2-360M-Instruct">SmolLM2 360M</option><option value="Qwen2.5-1.5B-Instruct">Qwen2.5 1.5B</option></select></label>
+ <label>技能<select id="skill"><option value="">全部技能</option><option value="po-confirmation-check">采购回单核对</option><option value="quote-math">报价金额核算</option><option value="stock-gap">库存缺口</option><option value="reply-deadline">客服首次响应</option><option value="click-target">点击率达标检查</option><option value="row-brief">表格逐行整理</option></select></label>
+ <button id="clear">重置</button><button id="shareDB">复制筛选链接</button></div>
+ <p class="muted" id="totalDB" role="status"></p>
+ <div id="scoresDB"><div class="comparison" data-job="po-confirmation-check" data-model="Qwen2.5-0.5B-Instruct" data-skill="po-confirmation-check">
+  <div><span class="domain">采购回单</span><h3><a href="../skills/po-confirmation-check/">采购回单核对 ↗</a></h3><span>Qwen2.5 0.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>24/48</b></div><div><span>技能</span><div><i style="width:77.08333333333333%"></i></div><b>37/48</b></div></div>
+  <div><strong class="right">+13 题</strong><br>改对 21 · 改错 8<br>答是 13/48 · 37.2 ms</div>
+  <div><b class="r2">推荐试用</b><br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="po-confirmation-check" data-model="SmolLM2-360M-Instruct" data-skill="po-confirmation-check">
+  <div><span class="domain">采购回单</span><h3><a href="../skills/po-confirmation-check/">采购回单核对 ↗</a></h3><span>SmolLM2 360M</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:47.916666666666664%"></i></div><b>23/48</b></div><div><span>技能</span><div><i style="width:45.833333333333336%"></i></div><b>22/48</b></div></div>
+  <div><strong class="wrong">-1 题</strong><br>改对 3 · 改错 4<br>答是 14/48 · 37.5 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="po-confirmation-check" data-model="Qwen2.5-1.5B-Instruct" data-skill="po-confirmation-check">
+  <div><span class="domain">采购回单</span><h3><a href="../skills/po-confirmation-check/">采购回单核对 ↗</a></h3><span>Qwen2.5 1.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:56.25%"></i></div><b>27/48</b></div><div><span>技能</span><div><i style="width:79.16666666666667%"></i></div><b>38/48</b></div></div>
+  <div><strong class="right">+11 题</strong><br>改对 13 · 改错 2<br>答是 18/48 · 60.8 ms</div>
+  <div><b class="r2">推荐试用</b><br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="quote-math" data-model="Qwen2.5-0.5B-Instruct" data-skill="row-brief">
+  <div><span class="domain">报价复算</span><h3><a href="../skills/row-brief/">表格逐行整理 ↗</a></h3><span>Qwen2.5 0.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 8 · 改错 8<br>答是 0/16 · 59.3 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="quote-math" data-model="Qwen2.5-0.5B-Instruct" data-skill="quote-math">
+  <div><span class="domain">报价复算</span><h3><a href="../skills/quote-math/">报价金额核算 ↗</a></h3><span>Qwen2.5 0.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:56.25%"></i></div><b>9/16</b></div></div>
+  <div><strong class="right">+1 题</strong><br>改对 6 · 改错 5<br>答是 5/16 · 78.2 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="stock-gap" data-model="Qwen2.5-0.5B-Instruct" data-skill="row-brief">
+  <div><span class="domain">库存核对</span><h3><a href="../skills/row-brief/">表格逐行整理 ↗</a></h3><span>Qwen2.5 0.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 6 · 改错 6<br>答是 4/16 · 56.4 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="stock-gap" data-model="Qwen2.5-0.5B-Instruct" data-skill="stock-gap">
+  <div><span class="domain">库存核对</span><h3><a href="../skills/stock-gap/">库存缺口 ↗</a></h3><span>Qwen2.5 0.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 0 · 改错 0<br>答是 16/16 · 76.3 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="reply-deadline" data-model="Qwen2.5-0.5B-Instruct" data-skill="row-brief">
+  <div><span class="domain">客服响应</span><h3><a href="../skills/row-brief/">表格逐行整理 ↗</a></h3><span>Qwen2.5 0.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:31.25%"></i></div><b>5/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="right">+3 题</strong><br>改对 7 · 改错 4<br>答是 0/16 · 82 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="reply-deadline" data-model="Qwen2.5-0.5B-Instruct" data-skill="reply-deadline">
+  <div><span class="domain">客服响应</span><h3><a href="../skills/reply-deadline/">客服首次响应 ↗</a></h3><span>Qwen2.5 0.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:31.25%"></i></div><b>5/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="right">+3 题</strong><br>改对 7 · 改错 4<br>答是 0/16 · 78.6 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="click-target" data-model="Qwen2.5-0.5B-Instruct" data-skill="row-brief">
+  <div><span class="domain">广告点击</span><h3><a href="../skills/row-brief/">表格逐行整理 ↗</a></h3><span>Qwen2.5 0.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 8 · 改错 8<br>答是 0/16 · 58.7 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="click-target" data-model="Qwen2.5-0.5B-Instruct" data-skill="click-target">
+  <div><span class="domain">广告点击</span><h3><a href="../skills/click-target/">点击率达标检查 ↗</a></h3><span>Qwen2.5 0.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:68.75%"></i></div><b>11/16</b></div></div>
+  <div><strong class="right">+3 题</strong><br>改对 3 · 改错 0<br>答是 13/16 · 79.2 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="quote-math" data-model="SmolLM2-360M-Instruct" data-skill="row-brief">
+  <div><span class="domain">报价复算</span><h3><a href="../skills/row-brief/">表格逐行整理 ↗</a></h3><span>SmolLM2 360M</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 0 · 改错 0<br>答是 16/16 · 34.4 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="quote-math" data-model="SmolLM2-360M-Instruct" data-skill="quote-math">
+  <div><span class="domain">报价复算</span><h3><a href="../skills/quote-math/">报价金额核算 ↗</a></h3><span>SmolLM2 360M</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 0 · 改错 0<br>答是 16/16 · 34.4 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="stock-gap" data-model="SmolLM2-360M-Instruct" data-skill="row-brief">
+  <div><span class="domain">库存核对</span><h3><a href="../skills/row-brief/">表格逐行整理 ↗</a></h3><span>SmolLM2 360M</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 0 · 改错 0<br>答是 16/16 · 34.6 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="stock-gap" data-model="SmolLM2-360M-Instruct" data-skill="stock-gap">
+  <div><span class="domain">库存核对</span><h3><a href="../skills/stock-gap/">库存缺口 ↗</a></h3><span>SmolLM2 360M</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 0 · 改错 0<br>答是 16/16 · 35.5 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="reply-deadline" data-model="SmolLM2-360M-Instruct" data-skill="row-brief">
+  <div><span class="domain">客服响应</span><h3><a href="../skills/row-brief/">表格逐行整理 ↗</a></h3><span>SmolLM2 360M</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 0 · 改错 0<br>答是 16/16 · 36.3 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="reply-deadline" data-model="SmolLM2-360M-Instruct" data-skill="reply-deadline">
+  <div><span class="domain">客服响应</span><h3><a href="../skills/reply-deadline/">客服首次响应 ↗</a></h3><span>SmolLM2 360M</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 0 · 改错 0<br>答是 16/16 · 35.2 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="click-target" data-model="SmolLM2-360M-Instruct" data-skill="row-brief">
+  <div><span class="domain">广告点击</span><h3><a href="../skills/row-brief/">表格逐行整理 ↗</a></h3><span>SmolLM2 360M</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 0 · 改错 0<br>答是 16/16 · 36.7 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="click-target" data-model="SmolLM2-360M-Instruct" data-skill="click-target">
+  <div><span class="domain">广告点击</span><h3><a href="../skills/click-target/">点击率达标检查 ↗</a></h3><span>SmolLM2 360M</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 0 · 改错 0<br>答是 16/16 · 35.9 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="quote-math" data-model="Qwen2.5-1.5B-Instruct" data-skill="row-brief">
+  <div><span class="domain">报价复算</span><h3><a href="../skills/row-brief/">表格逐行整理 ↗</a></h3><span>Qwen2.5 1.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 0 · 改错 0<br>答是 16/16 · 96.9 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="quote-math" data-model="Qwen2.5-1.5B-Instruct" data-skill="quote-math">
+  <div><span class="domain">报价复算</span><h3><a href="../skills/quote-math/">报价金额核算 ↗</a></h3><span>Qwen2.5 1.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:62.5%"></i></div><b>10/16</b></div></div>
+  <div><strong class="right">+2 题</strong><br>改对 8 · 改错 6<br>答是 2/16 · 95.6 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="stock-gap" data-model="Qwen2.5-1.5B-Instruct" data-skill="row-brief">
+  <div><span class="domain">库存核对</span><h3><a href="../skills/row-brief/">表格逐行整理 ↗</a></h3><span>Qwen2.5 1.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 4 · 改错 4<br>答是 16/16 · 96.9 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="stock-gap" data-model="Qwen2.5-1.5B-Instruct" data-skill="stock-gap">
+  <div><span class="domain">库存核对</span><h3><a href="../skills/stock-gap/">库存缺口 ↗</a></h3><span>Qwen2.5 1.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:87.5%"></i></div><b>14/16</b></div></div>
+  <div><strong class="right">+6 题</strong><br>改对 6 · 改错 0<br>答是 10/16 · 93.6 ms</div>
+  <div><b class="r2">推荐试用</b><br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="reply-deadline" data-model="Qwen2.5-1.5B-Instruct" data-skill="row-brief">
+  <div><span class="domain">客服响应</span><h3><a href="../skills/row-brief/">表格逐行整理 ↗</a></h3><span>Qwen2.5 1.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:50%"></i></div><b>8/16</b></div></div>
+  <div><strong class="">0 题</strong><br>改对 0 · 改错 0<br>答是 16/16 · 93.5 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="reply-deadline" data-model="Qwen2.5-1.5B-Instruct" data-skill="reply-deadline">
+  <div><span class="domain">客服响应</span><h3><a href="../skills/reply-deadline/">客服首次响应 ↗</a></h3><span>Qwen2.5 1.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:50%"></i></div><b>8/16</b></div><div><span>技能</span><div><i style="width:75%"></i></div><b>12/16</b></div></div>
+  <div><strong class="right">+4 题</strong><br>改对 4 · 改错 0<br>答是 12/16 · 92.2 ms</div>
+  <div><b class="r2">推荐试用</b><br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="click-target" data-model="Qwen2.5-1.5B-Instruct" data-skill="row-brief">
+  <div><span class="domain">广告点击</span><h3><a href="../skills/row-brief/">表格逐行整理 ↗</a></h3><span>Qwen2.5 1.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:56.25%"></i></div><b>9/16</b></div><div><span>技能</span><div><i style="width:62.5%"></i></div><b>10/16</b></div></div>
+  <div><strong class="right">+1 题</strong><br>改对 7 · 改错 6<br>答是 2/16 · 92.6 ms</div>
+  <div>暂未达标<br><button class="link inspect">看逐题结果 →</button></div></div><div class="comparison" data-job="click-target" data-model="Qwen2.5-1.5B-Instruct" data-skill="click-target">
+  <div><span class="domain">广告点击</span><h3><a href="../skills/click-target/">点击率达标检查 ↗</a></h3><span>Qwen2.5 1.5B</span></div>
+  <div class="rates"><div><span>原表</span><div><i style="width:56.25%"></i></div><b>9/16</b></div><div><span>技能</span><div><i style="width:81.25%"></i></div><b>13/16</b></div></div>
+  <div><strong class="right">+4 题</strong><br>改对 7 · 改错 3<br>答是 5/16 · 92.6 ms</div>
+  <div><b class="r2">推荐试用</b><br><button class="link inspect">看逐题结果 →</button></div></div></div>
+ <dialog id="casesDB"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="dbTitle"></h2><div id="detailsDB"></div></dialog>
+ <section class="reading"><h2>这些数字怎么看？</h2>
+ <p>真假题各一半。全答“是”也能拿到 50%。改对和改错都按同一道原题计算。耗时是预热后单次本地模型请求的中位数，不含核对脚本的时间。</p>
+ <p>同一模型至少做 16 题，答对 75% 以上，比读原表多答对至少两题，且没有无效回答，才标记推荐试用。题目是模拟数据，英文提问，答案限 Yes 或 No。脚本由程序自动运行，没测模型能否自己选用工具。</p>
+ <p>逐行整理只给数值补上字段名，专用脚本还会先做计算。请在同一场景内比较。采购回单沿用上一版 PO Verdict 题库。</p>
+ <div class="actions"><a class="button primary" href="https://github.com/JIUERNI/workskills-ai/releases/download/v0.4.0/workskills-v1.sqlite">下载 SQLite 快照 · v0.4.0</a><a class="button" href="../../data/summary.json" download>最新汇总 JSON</a><a class="button" href="https://github.com/JIUERNI/workskills-ai/tree/main/eval">方法与原始记录 ↗</a></div></section>
+ <div class="actions"><a class="button" href="../model-benchmark/#play">我也来答三题</a><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md">提供一道模拟题 ↗</a></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>
