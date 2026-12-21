@@ -168,6 +168,7 @@
   $('station').hidden=false;
   $('advanced').open=false;
   $('jobName').textContent=t(({'stock-gap':'Check stock|查库存','quote-math':'Verify a quote|核对报价','click-target':'Check CTR|算点击率','reply-deadline':'Check reply time|查回复时限',[po]:'Compare orders|比对采购单'})[job]);
+  $('trialLink').href='../join/?task='+(job==='stock-gap'?'stock':'other')+'#feedback';
   $('guide').href='../skills/'+job+'/';
   $('evidence').href='../results/?job='+job;
   for(const b of $('pathway').children)b.setAttribute('aria-pressed',b.dataset.job===job);
@@ -180,16 +181,18 @@
   userTask=!initial&&!!q;clearRun();box.replaceChildren();$('pathway').replaceChildren();
   route=initial?[initial]:Planner.jobs(q);
   const methods=Planner.human(Methods,q).slice(0,3);
-  const steps=planFor([...catalog,...feed],q,-1,false).filter(s=>s.item&&!route.includes(s.item.id));
+  const pool=[...catalog,...feed];
+  const steps=(splitTasks(q).length>1?planFor(pool,q,-1,false):q?rankSkills(pool,q).slice(0,3):[]).filter(s=>s.item&&!route.includes(s.item.id));
   $('station').hidden=$('live').hidden=!route.length;active='';
   if(!route.length){
-   add(box,'h2',t(methods.length?'Try this|试试这些':steps.length?'Related skills|相关技能':'No tested match yet|还没有找到合适的实测方案'));
+   add(box,'h2',t(Atlas.anime.test(q)?'Anime tools|动漫工具':methods.length?'Try this|试试这些':steps.length?'Related skills|相关技能':'No tested match yet|还没有找到合适的实测方案'));
    add(box,'p',t(methods.length||steps.length?'Pick one to start.|点开就能用。':'Try “packing” or “stock”.|试试“打包”或“库存”。'));
   }
   if(route.length&&(methods.length||steps.length))add(box,'h3',t('Related guides|相关方法'));
   const links=add(box,'div','','flow');
+  if(Atlas.anime.test(q))link(links,t('Open anime studio →|打开动漫工具箱 →'),'../anime/').classList.add('primary');
   for(const m of methods)link(links,t(m.title)+' ↗','../methods/'+m.id+'/');
-  for(const s of steps)link(links,t(s.item.title)+t(' · guide| · 指南'),'../skills/'+s.item.id+'/');
+  for(const {item} of steps)link(links,t(item.title),item.atlas?'../../?lang='+(cn?'zh':'en')+'&skill='+item.id:'../skills/'+item.id+'/');
   if(!route.length){
    if(!links.children.length)link(links,t('Explore all guides →|浏览全部方法 →'),'../community/');return;
   }
@@ -281,7 +284,10 @@
    $('task').value=handoff||t(choices[preset][5]);
    routeTask(handoff?null:preset);
   }else showResults(false);
-  try{const r=await fetch('../../discovery.json');feed=(await r.json()).skills;if(handoff&&!active&&$('task').value===handoff)routeTask()}catch{}
+  const [feedData,extra]=await Promise.all(['discovery.json','data/atlas.json'].map(f=>fetch('../../'+f).then(r=>r.json()).catch(()=>null)));
+  feed=feedData?.skills||[];
+  if(extra)feed.push(...Atlas.expand(extra,[...catalog,...feed]));
+  if(!active&&!$('back').hidden&&$('task').value===(currentRequest?.text||handoff))routeTask();
  }
  start();
 })();

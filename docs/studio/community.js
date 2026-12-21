@@ -44,11 +44,11 @@ else (async()=>{
    box.replaceChildren();
    if(!posts.length)box.textContent=cn?'最近 100 条公开事项里还没有投稿。欢迎分享第一个方法。':'No submissions in the latest 100 open items. Share the first one.';
    for(const x of posts.sort((a,b)=>(popular?b.votes-a.votes:0)||b.number-a.number)){
-    const a=document.createElement('a');a.href=gh+x.number;a.className='entry';
-    for(const text of [x.title,'@'+x.handle,'👍 '+x.votes+' · '+x.comments+(cn?' 条评论 ↗':' comments ↗')]){
-     const span=document.createElement('span');span.textContent=text;a.append(span);
-    }
-    box.append(a);
+    const row=document.createElement('div');row.className='entry';
+    const title=document.createElement('a');title.href=gh+x.number;title.textContent=x.title;
+    const handle=document.createElement('a');handle.href='https://github.com/'+x.handle;handle.textContent='@'+x.handle+' ↗';
+    const reaction=document.createElement('a');reaction.href=title.href;reaction.textContent='👍 '+x.votes+' · '+x.comments+(cn?' 条评论 ↗':' comments ↗');
+    row.append(title,handle,reaction);box.append(row);
    }
   }
   $('latest').onclick=()=>draw(false);$('popular').onclick=()=>draw(true);draw(false);

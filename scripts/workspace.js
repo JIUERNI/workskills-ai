@@ -31,7 +31,7 @@ module.exports=T=>`<div id="desk">
  const job=tools.includes(id),tag=job?'button':'a';
  return '<'+tag+' '+(job?'data-job="'+id+'"':'href="../methods/'+id+'/"')+' data-kind="'+(job||id==='meeting-actions'?1:2)+'" class="example tone'+i%6+'"'+(i>5?' hidden':'')+'><span><svg aria-hidden="true"><use href="../../studio/icons.svg#i'+i+'"/></svg></span><span><b>'+T(title)+'</b><small>'+T(desc)+'</small></span>'+icon('M9 6l6 6-6 6')+'</'+tag+'>';
 }).join('')}</div>
-<div class="moreTasks"><a href="../community/">${T('More tasks →|更多任务 →')}</a></div></div>
+<div class="moreTasks"><a href="../anime/">${T('Anime studio|动漫工具箱')}</a>　<a href="../community/">${T('More tasks →|更多任务 →')}</a></div></div>
 <div id="pathway" class="flow"></div>
 <div id="station" hidden>
 <div class="panel console">
@@ -44,7 +44,7 @@ module.exports=T=>`<div id="desk">
 </details>
 
 <div id="out" role="status"></div><div class="actions runRow"><button id="compute" class="primary">${T('Check now|立即核对')}</button></div>
-<div class="flex tools"><button id="saveResult" class="link" disabled>${T('Save|保存结果')}</button><a class="link" id="guide">${T('How it works →|怎么算的？')}</a><button class="link" id="shareCase">${T('Copy example link|复制示例链接')}</button></div></div>
+<div class="flex tools"><a class="link" id="trialLink" href="../join/?task=other#feedback">${T('Rate this tool|反馈')}</a><button id="saveResult" class="link" disabled>${T('Save|保存结果')}</button><a class="link" id="guide">${T('How it works →|怎么算的？')}</a><button class="link" id="shareCase">${T('Copy example link|复制示例链接')}</button></div></div>
 <details id="advanced"><summary><span>${T('Check with AI|用 AI 复查')}<small id="modelHint"></small></span><span class="toggle"></span></summary>
 <div class="suggestion">
 <div class="prefs"><label>${T('Weight file limit|模型文件上限')}<select id="cap">${[[1200,'1.2 GB'],[700,'700 MB'],[400,'400 MB'],[0,T('No model|只用脚本')]].map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')}</select></label>

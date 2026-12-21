@@ -42,7 +42,7 @@ function pages({page,T,L,lang,action,share,site,esc}){
   page(l=>method(l,m.id),title+L(' · Steps and prompt|的做法和通用提示词'),L(m.desc)+' '+L(m.example),
   `<div class="methodView"><a class="link" href="../../workbench/">← ${T('All tasks|换个任务')}</a>
   <h1>${svg(m.id)}${T(({'pack-light':'Packing list|行李清单','chore-turns':'Split chores|分家务','scale-recipe':'Scale a recipe|算食材用量'})[m.id]||m.title)}</h1>
-  ${simple?`<section class="reading" id="practice" data-method="${m.id}"><h2>${T(m.id==='pack-light'?'Tick what you packed|带了就打勾':'Edit numbers to recalculate|改数字，自动算')}</h2><div id="mini"></div></section>`:''}
+  ${simple?`<section class="reading" id="practice" data-method="${m.id}"><h2>${T(m.id==='pack-light'?'Tick what you packed|带了就打勾':'Edit numbers to recalculate|改数字，自动算')}</h2><div id="mini"></div><a class="link" href="../../join/?task=${m.id==='pack-light'?'travel':m.id==='scale-recipe'?'food':'other'}#feedback">${T('Rate this tool →|反馈 →')}</a></section>`:''}
   <div class="grid2"><section class="panel"><h2>${T('Steps|怎么做')}</h2><ol class="manual">${m.steps.map(s=>'<li>'+T(s)+'</li>').join('')}</ol>
   <h3>${T('A situation to try|举个例子')}</h3><p>${T(m.example)}</p></section>
   <section class="taskbox"><h2>${T('Ask AI|让 AI 帮忙')}</h2><p class="portable" id="prompt">${esc(prompt)}</p>
@@ -62,7 +62,7 @@ function pages({page,T,L,lang,action,share,site,esc}){
  return `<h3 class="teamTitle">${T(s.title)} · ${stats.solver}/16 → ${stats.reviewer}/16</h3>${rows.map(x=>`<details class="question"><summary>${esc(x.claim)} · ${x.solver} → ${x.reviewer} ${x.reviewer===x.expected?'✓':'×'}</summary><p>${T('Expected|正确答案')} ${x.expected} · ${x.ms.join(' / ')} ms</p><pre>${esc(x.csv+'\n\n'+x.evidence)}</pre></details>`).join('')}`}).join('')}</section>`,
  {'@type':'WebPage'},scripts([]));
  page(work,L('Match an AI model and skills to your task|按需求匹配模型和技能，在线验证结果'),L('Describe a task, check CSVs locally and test a compatible small model with your own rows.|用一句话说出需求，匹配模型和技能。浏览器本地核对报价、订单、库存、客服时限和广告点击率。'),
- require('./workspace')(T),{'@type':'WebApplication','applicationCategory':'BusinessApplication'},scripts(['catalog','match','studio/route','studio/methods','bench/check-v0.1.0','data/studio','studio/local','studio/app']));
+ require('./workspace')(T),{'@type':'WebApplication','applicationCategory':'BusinessApplication'},scripts(['catalog','match','atlas','studio/route','studio/methods','bench/check-v0.1.0','data/studio','studio/local','studio/app']));
 }
 function cards(write){
  for(const m of methods){

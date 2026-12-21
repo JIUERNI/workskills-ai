@@ -18,14 +18,30 @@ function ranks(){
  }
 }
 const chosen=new Set(),t=s=>s.split('|')[zh?1:0]??s;
-const groups=['Trade & sourcing|采购外贸','Data & docs|数据文档','Support|客户服务','Marketing|营销销售','Design & dev|设计开发'];
+const groups=Atlas.topics.map(x=>x[1]);
+let visibleCount=24,previous='',bookmarksOnly=false,atlasError=false;
+let saved=new Set();
+try{saved=new Set(JSON.parse(localStorage.getItem('workskills:saved')||'[]'))}catch{}
+el('more').onclick=()=>{visibleCount+=24;draw()};
+el('saved').onclick=()=>{
+ bookmarksOnly=!bookmarksOnly;
+ if(bookmarksOnly)search('');else draw();
+};
+function favorite(item){
+ const on=saved.has(item.id);
+ if(on)saved.delete(item.id);else saved.add(item.id);
+ try{localStorage.setItem('workskills:saved',JSON.stringify([...saved]))}
+ catch{el('toast').textContent=t('Saved only until reload.|仅在本页暂存。');setTimeout(()=>el('toast').textContent='',2200)}
+ draw();
+}
 const demo=()=>'order-check.html?lang='+(zh?'zh':'en');
 const panel=el('panel');
 const customIcons=new Map(Object.entries({
+ 'baoyu-comic':10,'visual-novel':8,'video-animatic':6,'video-beat-board':4,
  'po-confirmation-check':4,'quote-audit':2,'stock-gap':0,'quote-math':2,'supplier-quote-request':8,
  'reply-deadline':6,'click-target':7,'pdf-review':4,'draft-response':8,'slides':7
 }));
-const icons=[0,4,8,7,10];
+const icons=[0,4,8,7,10,10,8,3,1,7];
 function tag(p,name,text='',cls=''){
   const n=document.createElement(name);n.textContent=text;n.className=cls;p.append(n);return n;
 }
@@ -35,8 +51,11 @@ function button(p,s,fn,cls=''){
 function link(p,s,href,cls='button'){
   const a=tag(p,'a',t(s),cls);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
 }
-function source(item){return 'https://github.com/'+item.repo+'/blob/'+item.sha+'/'+item.path}
-function guideURL(item){return (zh?'zh/':'en/')+'skills/'+item.id+'/'}
+function source(item){return item.manual?guideURL(item):Atlas.url(item)}
+function guideURL(item){
+ if(item.atlas)return '?lang='+(zh?'zh':'en')+'&skill='+encodeURIComponent(item.id);
+ return (zh?'zh/':'en/')+(item.manual?'methods/':'skills/')+item.id+'/';
+}
 function author(item){return ownSkill(item)?t('WorkSkills AI|WorkSkills AI'):item.repo.split('/')[0]}
 function openPanel(title){
   el('heading').textContent=title;
@@ -45,22 +64,26 @@ function openPanel(title){
   panel.scrollTop=0;return body;
 }
 function show(item){
+  if(item.manual){location.assign(guideURL(item));return}
   const own=item.repo==='JIUERNI/order-check';
   const body=openPanel(t(item.title));
   link(body,author(item)+' / '+item.id+' ↗',source(item),'link');
   for(const [name,key] of [['Use for|适用需求','desc'],['Input|所需输入','input'],['Requirements|使用条件','needs'],['Limits|限制','limit']]){
     tag(body,'h3',t(name));tag(body,'p',t(item[key]));
   }
-  tag(body,'div',t(item.repo==='JIUERNI/workskills-ai'?'Run the sample locally or download the script.|可以直接在本页的技能指南里试算，也可下载脚本，在电脑上运行。':own?'First-party tool. Open the sample in your browser or use the installed skill.|我们做的订单核对工具。你可以直接在网页上试用，或装好技能后交给 AI 助手。':'Third-party listing based on the linked documentation. Review the source, license and permissions before installation. We have not run this skill.|我们按作者的说明整理了这份介绍，还没运行过这个技能。安装前请查看源码、许可和所需权限。'),'warning');
+  if(item.proof)tag(body,'p',t(item.proof),'meta');
+  if(!item.food)tag(body,'div',t(item.repo==='JIUERNI/workskills-ai'?'Run the sample locally or download the script.|可以直接在本页的技能指南里试算，也可下载脚本，在电脑上运行。':own?'First-party tool. Open the sample in your browser or use the installed skill.|我们做的订单核对工具。你可以直接在网页上试用，或装好技能后交给 AI 助手。':'Third-party listing based on the linked documentation. Review the source, license and permissions before installation. We have not run this skill.|我们按作者的说明整理了这份介绍，还没运行过这个技能。安装前请查看源码、许可和所需权限。'),'warning');
   tag(body,'p',metadata(item)+' · '+Ranking.reason(metadataFor(item),t),'meta');
   const actions=tag(body,'div','','actions');
-  link(actions,'Worked example ↗|看完整示例 ↗',guideURL(item));
+  if(!item.atlas)link(actions,'Worked example ↗|看完整示例 ↗',guideURL(item));
+  if(item.atlas)button(actions,'Copy link|复制链接',async()=>{const url=new URL(guideURL(item),location.href).href;try{await navigator.clipboard.writeText(url);el('heading').textContent=t('Link copied|链接已复制')}catch{window.prompt(t('Link|链接'),url)}});
   if(own){
     link(actions,'Try in browser ↗|在线试用 ↗',demo(),'button primary');
     link(actions,'Download skill|下载 Skill','https://github.com/JIUERNI/order-check/releases/latest/download/po-confirmation-check.zip');
   }
   link(actions,'Source guide ↗|原始说明 ↗',source(item));
   link(actions,'Project ↗|项目仓库 ↗','https://github.com/'+item.repo);
+  if(item.food){link(actions,'Scale recipe|换算人数',(zh?'zh':'en')+'/methods/scale-recipe/','button primary');return}
   tag(body,'h3',t('Prompt for an agent with this skill installed|装好技能后，可以这样问'));
   const text=tag(body,'textarea');text.setAttribute('aria-label',t('Prompt|调用指令'));text.readOnly=true;
   text.value=(el('q').value.trim()?t('I need help with this task. |我想做这件事。')+el('q').value.trim()+'\n':'')+t('Use |请用 ')+item.id+t('. |。')+t(item.prompt);
@@ -79,31 +102,51 @@ function compare(){
     const row=tag(table,'tr');tag(row,'th',t(label));
     for(const s of list){const cell=tag(row,'td');if(fn)cell.textContent=fn(s);else button(cell,'View prompt →|查看指令 →',()=>show(s),'link')}
   }
+  if(list.length>1){
+   tag(body,'h3',t('Use together|一起用'));
+   const plan=tag(body,'textarea');plan.readOnly=true;plan.setAttribute('aria-label',t('Combined prompt|组合提示词'));
+   plan.value=[t('Goal (fill in): |我的目标（请补充） '),
+    ...list.map((s,i)=>(i+1)+'. '+t(s.title)+' ('+s.id+') · '+t(s.prompt)+'\n'+new URL(guideURL(s),location.href).href),
+    t('Pass each result to the next step. Flag missing tools or inputs. Ask before any installation, upload or external action.|把每一步的结果交给下一步。缺工具或资料请指出。安装、上传或对外操作前先问我。')].join('\n');
+   const copy=button(body,'Copy workflow|复制组合提示词',async()=>{
+    try{await navigator.clipboard.writeText(plan.value);copy.textContent=t('Copied|已复制')}
+    catch{plan.select();copy.textContent=t('Selected · Copy manually|已选中，请手动复制')}
+   },'primary');
+  }
   button(body,'Clear selection|清空选择',()=>{chosen.clear();panel.close();draw()},'link');
 }
 function draw(){
   const q=el('q').value.trim();
   const humanCount=directoryMatches(q);
-  const all=el('automatic').checked?catalog.filter(x=>x.auto):catalog;
+  const key=[q,group,bookmarksOnly,sort,el('automatic').checked,el('ours').checked].join('|');
+  if(key!==previous){visibleCount=24;previous=key}
+  el('saved').setAttribute('aria-pressed',bookmarksOnly);
+  el('saved').textContent=(bookmarksOnly?'♥ ':'♡ ')+t('Saved|收藏')+(saved.size?' '+saved.size:'');
+  const all=catalog.filter(x=>(!bookmarksOnly||saved.has(x.id))&&(!el('automatic').checked||x.auto));
   const ours=el('ours').checked;
   const scores=semanticResults(q);
   const combined=scores.length?Object.fromEntries(catalog.map(x=>[x.id,Math.max(...scores.map(s=>s[x.id]||0))])):null;
   const hits=Ranking.sort(rankSkills(all,q,group,ours,combined),sort,signals,db);
   for(const b of el('sorts').children)b.setAttribute('aria-pressed',b.dataset.sort===sort);
-  renderPlan(q?planFor(all,q,group,ours,scores):[]);
+  renderPlan(q&&splitTasks(q).length>1?planFor(all,q,group,ours,scores):[]);
   el('cards').replaceChildren();
   el('compare').textContent=t('Compare|对比')+' ('+chosen.size+'/3)';
   el('compare').disabled=!chosen.size;
   el('compare').className=chosen.size?'primary':'';
-  el('count').textContent=hits.length+t(scores.length?' skills · AI matching| 个技能 · 语义匹配':' skills| 个技能');
+  const agents=hits.filter(h=>!h.item.food&&!h.item.manual).length;
+  el('count').textContent=agents+t(' skills| 个技能')+(hits.length>agents?' · '+(hits.length-agents)+t(' guides| 份生活指南'):'');
   [...el('tabs').children].forEach((btn,i)=>{btn.className=i-1===group?'on':'';btn.setAttribute('aria-pressed',i-1===group)});
-  for(const {item,matched,warning,similarity} of hits){
+  el('more').hidden=hits.length<=visibleCount;
+  for(const {item,matched,warning,similarity} of hits.slice(0,visibleCount)){
     const selected=chosen.has(item);
     const card=tag(el('cards'),'article','','g'+item.group+(selected?' selected':''));
     const row=tag(card,'div','','flex'),icon=tag(row,'span','','icon');
     const pic=customIcons.get(item.id)??icons[item.group]??4;
     icon.innerHTML='<svg aria-hidden="true" width="38" height="38"><use href="studio/icons.svg#i'+pic+'"/></svg>';
-    const choose=button(row,selected?'✓ Selected|✓ 已选择':'+ Compare|＋ 对比',()=>{
+    const tools=tag(row,'div','','quick');
+    const fav=button(tools,saved.has(item.id)?'♥':'♡',()=>favorite(item),'heart');
+    fav.setAttribute('aria-pressed',saved.has(item.id));fav.setAttribute('aria-label',t('Save |收藏 ')+t(item.title));
+    const choose=button(tools,selected?'✓ Selected|✓ 已选择':'+ Compare|＋ 对比',()=>{
       if(selected)chosen.delete(item);
       else if(chosen.size<3)chosen.add(item);
       else{compare();return}
@@ -112,11 +155,13 @@ function draw(){
     choose.setAttribute('aria-pressed',selected);
     const title=tag(card,'h3');
     const guide=tag(title,'a',t(item.title));guide.href=guideURL(item);
+    if(item.atlas)guide.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();show(item)}};
     const by=tag(card,'div','','by');
     tag(by,ownSkill(item)?'b':'span',author(item));by.append('  ·  '+t(groups[item.group]));
-    tag(card,'p',t(item.desc));
+    tag(card,'p',item.atlas&&item.desc.endsWith(' · '+item.id)?(zh?item.id:t(item.needs)):t(item.desc));
+    if(item.manual){link(card,'Open →|打开 →',guideURL(item),'button');continue}
     const m=metadataFor(item);
-    const badge=tag(card,m.tested?'a':'div',Ranking.reason(m,t),'rating r'+m.rec);
+    const badge=tag(card,m.tested?'a':'div',item.atlas?t(item.food?'Recipe · Chinese|中文菜谱':'SKILL.md · Not tested|SKILL.md · 未实测'):Ranking.reason(m,t),'rating r'+m.rec);
     if(m.tested)badge.href=(zh?'zh/':'en/')+'results/?skill='+item.id;
     const stats=tag(card,'details','','statsMore');
     tag(stats,'summary',t('Stats|详细数据'));
@@ -127,16 +172,26 @@ function draw(){
     if(matched.length)tag(card,'div',t('Matched · |命中 · ')+matched.slice(0,4).join(' / '),'hit');
     const foot=tag(card,'div','','foot');
     button(foot,'Preview|预览',()=>show(item),'link');
+    if(item.atlas){link(foot,item.food?'Read recipe ↗|看做法 ↗':'Open SKILL.md ↗|查看源码 ↗',source(item),'button');continue}
     link(foot,'Example|示例',guideURL(item),'link');
     if(item===catalog[0])link(foot,'Try now|试用',demo(),'button primary');
     else if(ownSkill(item))link(foot,'Try now|试用',guideURL(item)+'#try','button primary');
     else link(foot,'Source ↗|查看来源 ↗',source(item),'button');
   }
-  if(!hits.length&&!humanCount){
+  if(!hits.length){
     const box=tag(el('cards'),'div','','empty');
-    tag(box,'h3',t('No matches yet|还没找到合适的技能'));
-    tag(box,'p',t('Try a shorter task name or request a skill below.|试试更短的任务名称，或在下方提交需求。'));
-    button(box,'Reset filters|重置筛选',()=>search(''));
+    const others=q?rankSkills(catalog,q):[];
+    if(others.length){
+     tag(box,'h3',others.length+t(' matches outside these filters| 个结果在其他分类或筛选里'));
+     button(box,'Show all matches →|查看全部结果 →',()=>{bookmarksOnly=false;search(q)},'primary');
+    }else if(bookmarksOnly){
+     tag(box,'p',t('Tap ♡ on a skill to keep it on this device.|点卡片上的 ♡，就能收藏到本机。'));
+     button(box,'Browse|浏览全部',()=>{bookmarksOnly=false;search('')});
+    }else if(!humanCount){
+     tag(box,'h3',t('What did you need?|还想找什么？'));
+     for(const term of ['Anime|动漫','Resume|简历','Breakfast|早餐'])button(box,term,()=>search(t(term)));
+     link(box,'Request a skill ↗|告诉我们 ↗','https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md');
+    }else box.remove();
   }
 }
 function search(s){sort='match';el('q').value=s;group=-1;el('ours').checked=false;el('automatic').checked=false;draw()}
@@ -147,10 +202,13 @@ function studioLink(task){
 function directoryMatches(q){
  const box=el('relatedMethods');box.replaceChildren();
  const methods=Planner.human(Methods,q).slice(0,4),jobs=Planner.jobs(q);
+ if(Atlas.anime.test(q)){
+  const a=tag(box,'a',t('Anime studio →|动漫工具箱 →'),'button primary');a.href=(zh?'zh':'en')+'/anime/'+(/追番|番剧|episode/i.test(q)?'?mode=3':/人设|角色/.test(q)?'?mode=1':/分镜/.test(q)?'?mode=2':'');
+ }
  if(jobs.length)button(box,'Match models & try this task →|匹配模型并现场试算 →',()=>studioLink(q),'primary');
  for(const m of methods){const a=tag(box,'a',t(m.title)+' →','button');a.href=(zh?'zh/':'en/')+'methods/'+m.id+'/'}
  box.hidden=!box.children.length;
- return methods.length;
+ return box.children.length;
 }
 function jump(){el('browse').scrollIntoView({block:'start'})}
 function language(){
@@ -159,6 +217,7 @@ function language(){
   el('lang').textContent=t('中文|EN');
   ranks();el('matrixLink').href=el('database').href=(zh?'zh/':'en/')+'results/';
   const base=zh?'zh/':'en/';
+  el('joinLink').href=base+'join/';
   el('lab').href=base+'model-benchmark/';
   el('community').href=el('life').href=base+'community/';
   el('goStudio').href=el('enterStudio').href=base+'workbench/';
@@ -168,8 +227,8 @@ function language(){
   el('q').placeholder=t('Try “packing”|输入技能名或你想做的事');
   el('q').setAttribute('aria-label',el('q').placeholder);
   el('examples').replaceChildren();tag(el('examples'),'span',t('Try|试试'));
-  for(const q of ['Stock check|查库存','Pack for a trip|旅行打包','Plan dinner|安排晚餐','Meeting minutes|会议纪要']){
-    button(el('examples'),q,()=>{search(t(q));find()});
+  for(const q of ['Anime|动漫','Resume|简历','Stock check|查库存','Packing|旅行打包','Breakfast|早餐']){
+    button(el('examples'),q,()=>{bookmarksOnly=false;search(t(q));find()});
   }
   info();board();el('tabs').replaceChildren();
   ['All skills|全部技能',...groups].forEach((name,i)=>button(el('tabs'),name,()=>{group=i-1;draw()}));
@@ -201,6 +260,7 @@ function info(){
   if(report){
     tag(el('sync'),'span',t('Updated |更新于 ')+report.date);
     link(el('sync'),'Selection criteria ↗|收录标准 ↗','https://github.com/JIUERNI/workskills-ai#discovery','link');
+    if(atlasError)tag(el('sync'),'span',t('Some sources unavailable. Reload to retry.|扩展库加载失败，请刷新。'));
   }else el('sync').textContent=t(failed?'Discovery unavailable · curated list only|自动目录暂不可用，当前仅显示精选技能':'Loading the GitHub directory…|正在加载 GitHub 目录…');
 }
 function renderPlan(steps){
@@ -254,6 +314,14 @@ async function loadCatalog(){
     report=data;catalog.push(...report.skills);
     if(!live)requests=report.requests;
   }catch{failed=true}
+  catalog.push(...Atlas.manuals(Methods));
+  try{
+    const res=await fetch('data/atlas.json',{signal:AbortSignal.timeout(15000)});
+    if(!res.ok)throw Error();
+    catalog.push(...Atlas.expand(await res.json(),catalog));
+  }catch{atlasError=true}
+  const item=catalog.find(x=>x.id===param.get('skill'));
+  if(item?.atlas)show(item);
   info();board();draw();el('ai').disabled=false;
 }
 function semanticResults(q){
@@ -294,6 +362,7 @@ el('ai').onclick=()=>{
   }catch{stopModel(true)}
 };
 el('ai').disabled=true;
+if(Atlas.topics.some(x=>x[0]===param.get('topic')))group=Atlas.topics.findIndex(x=>x[0]===param.get('topic'));
 language();loadCatalog();updateBoard();
 Promise.all(['signals.json','data/summary.json'].map(async file=>{
  try{const response=await fetch('./'+file,{cache:'no-cache'});return response.ok?await response.json():null}catch{return null}

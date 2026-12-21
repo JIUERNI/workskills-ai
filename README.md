@@ -1,5 +1,11 @@
 # WorkSkills AI
 
+[**试用一个工具**](https://jiuerni.github.io/workskills-ai/zh/join/) · [**Try a free tool**](https://jiuerni.github.io/workskills-ai/en/join/) · [**离线版 / Offline search**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.6.0/workskills-offline.html) · [**CSV**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.6.0/workskills.csv)
+
+找首批 **100 位试用者**。用一分钟[写四格漫画](https://jiuerni.github.io/workskills-ai/zh/anime/)、[算追番进度](https://jiuerni.github.io/workskills-ai/zh/anime/?mode=3)或[核算库存](https://jiuerni.github.io/workskills-ai/zh/workbench/?job=stock-gap)。工具免登录。[告诉我们哪里卡住了](https://jiuerni.github.io/workskills-ai/zh/join/#feedback)，或者[提一个还搜不到的需求](https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md)。
+
+Search 1,039 agent skill references, plus 120 Chinese recipes and 12 work and life guides. [Plan a comic](https://jiuerni.github.io/workskills-ai/en/anime/) or [try a task](https://jiuerni.github.io/workskills-ai/en/join/) and tell us what you were missing. No account needed to try. Feedback is public on GitHub.
+
 [**Find a method**](https://jiuerni.github.io/workskills-ai/en/workbench/) · [**中文工作台**](https://jiuerni.github.io/workskills-ai/zh/workbench/) · [**Community**](https://jiuerni.github.io/workskills-ai/en/community/) · [**工作与生活社区**](https://jiuerni.github.io/workskills-ai/zh/community/)
 
 Try one thing now. [Scale a recipe](https://jiuerni.github.io/workskills-ai/en/methods/scale-recipe/), [rotate chores](https://jiuerni.github.io/workskills-ai/en/methods/chore-turns/), or [check whether a new order fits your inventory](https://jiuerni.github.io/workskills-ai/en/workbench/?job=stock-gap). No account required.
@@ -28,7 +34,7 @@ The homepage passes your task to the workbench through a one-use session storage
 
 ### Tested skills and directory
 
-[**Browse 100 skills**](https://jiuerni.github.io/workskills-ai/?lang=en#browse) · [中文技能榜](https://jiuerni.github.io/workskills-ai/?lang=zh&sort=activity#browse) · [Model comparisons](https://jiuerni.github.io/workskills-ai/en/results/) · [中文评测数据库](https://jiuerni.github.io/workskills-ai/zh/results/)
+[**Browse 1,039 skills**](https://jiuerni.github.io/workskills-ai/?lang=en#browse) · [中文技能榜](https://jiuerni.github.io/workskills-ai/?lang=zh&sort=activity#browse) · [Model comparisons](https://jiuerni.github.io/workskills-ai/en/results/) · [中文评测数据库](https://jiuerni.github.io/workskills-ai/zh/results/)
 
 Can you fill an order for 34 units if 9 of your 42 are reserved? [Change the numbers in your browser](https://jiuerni.github.io/workskills-ai/en/skills/stock-gap/#try) or [compare three models](https://jiuerni.github.io/workskills-ai/en/results/?job=stock-gap). No sign-in or API key. Inputs stay on your device.
 
@@ -98,6 +104,16 @@ Issues are public. Use synthetic examples only. 公开讨论请勿上传真实�
 
 ## Discovery
 
+The [expanded index](docs/data/atlas.json) is a separate, pinned v0.6.0 collection. It adds 939 individually indexed SKILL.md files from 14 public GitHub repositories with MIT or Apache-2.0 project labels. We read Markdown as data, check front matter, require a description of at least 42 characters, 800 characters of instructions, two headings and four structural markers such as list items or fences. We exclude duplicate IDs, repeated normalized bodies, selected risky patterns and mismatched entries. The index holds IDs, local Chinese labels, paths, file checks and repository snapshots. English headings are derived from IDs. Data values, repository licenses and stars are snapshots. The secondary collection does not use the daily scanner’s per-repository cap. The daily scan reserves these IDs.
+
+[HowToCook](https://github.com/Anduin2017/HowToCook) provides 120 separately linked guides with quantities and instructions. They and the 12 first-party methods are counted separately from the agent directory. See [all categories](https://jiuerni.github.io/workskills-ai/en/join/). For new sources, verify the document and license before updating the index. We have not run the new skills. Quality checks cover the documentation and link targets only.
+
+- Run `python scripts/check-atlas.py` to compare pinned source files to the index. Fetches public archives and recipe files, without extracting executable files. To use cached archives pass a folder containing `OWNER_REPO.tgz` as the first argument.
+- Run `node scripts/offline.js <output-directory>` for the searchable HTML and CSV. The offline edition includes the agent directory only.
+- Distinct GitHub account IDs self-reporting via the trial form count toward 100. The counter skips author, bot, duplicate, rejected or malformed submissions. It does not verify a person’s identity. No queries, files, bookmarks or project data are sent by the feedback form. Public feedback requires confirming on GitHub.
+
+### Daily discovery
+
 The [scanner](scripts/refresh.js) fetches GitHub repository, tree and SKILL.md metadata through the authenticated GitHub CLI. It never installs a skill. The [snapshot](docs/discovery.json) stores source paths, pinned commits, project statistics, task metadata and public issue titles. Descriptions use local templates or [editorial notes](scripts/notes.json). Repository stars and license labels refer to the upstream repository. Confirm individual skill terms at the linked version.
 
 每天由维护者的本地 Codex 定时任务发起扫描，运行依赖设备在线、网络和 GitHub 登录状态。页面显示最近成功更新的日期。静态网站不包含 GitHub 令牌。
@@ -115,7 +131,7 @@ The default ranker uses bilingual intent patterns and terms. The optional AI mod
 
 ## Local preview
 
-Each skill guide includes an original example and a checkable outcome. The PO benchmark tests the CSV engine only. No third-party skill is scored based on repository popularity. For new items, add a bilingual task and expected result to `scripts/acceptance.json`, keyed by owner/repository/skill. Run `node scripts/build-site.js` before testing. Publish the generated pages together with the [sitemap](https://jiuerni.github.io/workskills-ai/sitemap.xml). Guides for versions that rotate out of discovery remain accessible by their original links. Avoid repurposing a skill ID for a different project.
+Each of the 100 original skill guides includes an original example and a checkable outcome. The PO benchmark tests the CSV engine only. No third-party skill is scored based on repository popularity. For new items, add a bilingual task and expected result to `scripts/acceptance.json`, keyed by owner/repository/skill. Run `node scripts/build-site.js` before testing. Publish the generated pages together with the [sitemap](https://jiuerni.github.io/workskills-ai/sitemap.xml). Guides for versions that rotate out of discovery remain accessible by their original links. Avoid repurposing a skill ID for a different project.
 
 Serve the static directory with `python -m http.server 8080 --bind 127.0.0.1 --directory docs` and open http://127.0.0.1:8080. Direct file opening does not support the JSON feed or model worker in many browsers. Use Node.js 20+ and GitHub CLI for maintenance. No npm installation is required.
 

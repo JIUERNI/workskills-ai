@@ -182,3 +182,57 @@ body.workspace,body.libraryPage{min-height:100vh;background:radial-gradient(elli
  .methodView .prefs label{min-width:96px}
  .methodView #mini .notice{font-size:16px}
 }
+
+.quick{display:flex;gap:4px;align-items:center}
+.quick .heart{background:none;border:0;color:#685c86;font-size:23px;padding:0 4px}
+#saved[aria-pressed=true],.quick .heart[aria-pressed=true]{color:#ab3062;background:#fff1f6}
+#saved{margin-left:auto}
+#browse #tabs{flex:1 0 100%;gap:4px}
+#browse .flex:has(>#tabs){justify-content:flex-end;gap:9px}
+#browse #tabs button{padding:7px 11px;font-size:14px}
+#browse #tabs .on{background:#292342;color:white}
+#browse #compare,#saved{font-size:14px;padding:6px 11px}
+#browse .sorting{margin-top:8px}
+.pageMore{text-align:center;margin:20px}
+#cards article p,.guide .methodView{overflow-wrap:anywhere}
+#cards article .foot a.button{white-space:normal}
+#cards .empty>*{margin:5px}
+#alternatives .button.primary{background:#6344cb;color:white}
+#relatedMethods .button.primary{color:white}
+#browse #cards .statsMore .stats{white-space:pre-line}
+@media(min-width:1060px){
+ #browse #tabs{flex:1}
+ #browse #tabs button{padding-inline:9px}
+}
+@media(max-width:580px){
+ #browse #tabs{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;padding-bottom:4px;max-width:100%}
+ #browse #tabs button{flex:none}
+ #browse #tabs button:nth-child(6){order:-1}
+ #browse #tabs button:nth-child(7){order:-1}
+ #browse #tabs button:nth-child(9){order:-1}
+ #browse #tabs button:first-child{order:-2}
+ #browse #saved{margin:0 auto 0 0}
+ .libraryPage .examples{gap:4px}
+ .libraryPage .examples button{padding:6px}
+}
+
+#joinLink,.libraryPage .smart{display:inline-block;color:#5543a1;margin:14px 10px 0;font-size:13px;vertical-align:top}
+#joinLink{font-weight:600}
+.topicList{columns:2;list-style:none;padding:0}
+.topicList li{break-inside:avoid;padding:10px 5px;border-bottom:1px solid #eee}
+.topicList a{color:#4c35b5}
+.topicList small{color:#6b667f}
+.labStart #inputSet{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.labStart #inputSet input{height:45px;font-size:16px}
+.entry a:first-child{font-size:16px;flex:1 1 300px;color:#42398c;font-weight:600}
+.labStart .notice{font-family:inherit;line-height:1.9;font-size:17px;max-height:310px;overflow:auto}
+.labStart .muted{margin-top:14px}
+.labStart #feedback{scroll-margin:20px}
+#saved,#more{color:#6044c9}
+@media(max-width:650px){
+ .topicList{columns:1}
+ .labStart #inputSet{grid-template-columns:1fr;gap:0}
+ .labStart #inputSet label{margin-top:6px}
+ .labStart .notice{font-size:15px}
+ #desk .tools{justify-content:flex-start;gap:12px}
+}

@@ -99,7 +99,7 @@ function promptFor(note){
  return en+' Ask first before opening files, contacting services or making changes.|'+zh+'打开文件、调用外部服务或动手修改前，请先问我。';
 }
 function merge(items){
-  const ids=new Set(curated.map(x=>x.id)),seen=new Map(),results=[];
+  const ids=new Set([...curated.map(x=>x.id),...require('../docs/data/atlas.json').items.map(x=>x[0])]),seen=new Map(),results=[];
   for(const i of items.filter(Boolean).sort((a,b)=>b.score-a.score||b.stars-a.stars||a.id.localeCompare(b.id))){
     const name=i.repo.toLowerCase(),key=name+'/'+i.id;
     if(ids.has(i.id)||exclude.has(name)||exclude.has(key)||(seen.get(name)||0)>=12)continue;

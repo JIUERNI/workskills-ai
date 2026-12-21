@@ -64,7 +64,7 @@ for(const lang of languages){
  const row=(s)=>'<a href="'+site+detail(lang,s)+'"><b>'+T(s.title)+' ↗</b><p>'+T(s.desc)+'</p></a>';
  const page=(addr,title,description,body,schema,scripts='')=>{
    const url=addr(lang),other=addr(zh?'en':'zh');
-   const desk=/\/(workbench|community|methods)\//.test(url);
+   const desk=/\/(workbench|community|methods|topics|join|anime)\//.test(url);
    const navLink=(label,slug)=>'<a class="bodylink"'+(url===lang+slug?' aria-current="page"':'')+' href="'+site+lang+slug+'">'+T(label)+'</a>';
    const crumbs=[{name:'WorkSkills AI',item:site},{name:L('Skill guides|技能指南'),item:site+base(lang)}];
    if(url!==base(lang))crumbs.push({name:title,item:site+url});
@@ -91,6 +91,7 @@ ${action(zh?'English':'简体中文',site+other)}</nav></div></header>
 ${desk?'':`<div class="crumb">${action(L('Find skills|找技能'),home,'bodylink')} / ${action(L('All guides|全部指南'),site+base(lang),'bodylink')}</div>`}
 ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span>${action(L('Request a skill ↗|提需求 ↗'),gh+'/issues/new?template=request.md','bodylink')}${action('GitHub ↗',gh,'bodylink')}</footer></body></html>`);
  };
+ require('./topics')({page,T,L,lang,site,esc,items});
  studio.pages({page,T,L,lang,action,share,site,esc});
  page(results,L('Agent skill benchmark database by model and task|按模型和工作场景对比 AI 技能的实测数据库'),L('Compare local models on purchase orders, stock, quote totals, support deadlines and ad clicks. Inspect each prompt and answer.|比较本地模型在采购、库存、报价、客服、广告五种场景下使用不同技能前后的表现，逐题查看输入和答案。'),require('./results')(db,L),{'@type':'CollectionPage'},'<script defer src="/workskills-ai/results.js"></script>');
  page(models,L('Qwen2.5 vs SmolLM2 on purchase orders|Qwen2.5 和 SmolLM2 采购订单核对实测'),L('Explore all 288 local model answers on 24 sample orders. Compare raw CSV input with Order Check and test your own model for free.|三个模型读同样的 24 张模拟订单，先核对再回答能少犯多少错？逐题查看 288 次回答，也可以用自己的模型试试。'),lab.report(zh),{'@type':'WebPage'},'<script defer src="/workskills-ai/lab.js"></script>');
@@ -158,7 +159,7 @@ ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</sp
  {'@type':'WebPage'},['check-v0.1.0','suite','run'].map(n=>'<script defer src="/workskills-ai/bench/'+n+'.js"></script>').join(''));
 }
 const homeTitle='WorkSkills AI · AI skills, everyday know-how & model tests | 工作生活技能社区';
-const homeDesc='Compare bilingual agent skills with worked examples, test criteria and a free purchase order benchmark. 查找中英文技能、试用案例与采购核对测试集。';
+const homeDesc='Find 1,000+ agent skills, Chinese recipes and free tools. Search in English or Chinese. 搜索上千个智能体技能，试用动漫分镜、追番进度、库存核对和食谱工具。';
 const home=template.replace('<!-- lab-preview -->',lab.preview()).replace(/<title>.*?<\/title>/,'<title>'+homeTitle+'</title>\n'+canonical('')+'\n'+social('',homeTitle,homeDesc)+'\n'+jsonLD({'@type':'WebSite',url:site,name:'WorkSkills AI',inLanguage:['en','zh-Hans']})+'\n<link rel="stylesheet" href="guide.css">')
 .replace('<!-- resources -->','<div class="shelf flex"><a id="matrixLink" href="zh/results/" data-i="Compare '+db.count+' answers across 5 tasks →|5 种工作场景 · 对比 '+db.count+' 次实测回答 →">评测数据库</a><a id="benchLink" href="zh/order-check-benchmark/" data-i="30-second challenge · Spot three changes →|30 秒挑战 · 总额没变，哪三处改了？ →">采购核对挑战 · Purchase order challenge</a><a id="guideLink" href="zh/" data-i="All skill guides ↗|全部技能指南 ↗">技能指南 · Skill guides</a></div>')
 .replace('</main>','<details class="directory"><summary data-i="Browse static guides|按名称浏览所有指南">Skill guides · 技能指南</summary><p>'+action('English','en/')+' '+action('简体中文','zh/')+' '+action('PO Bench','en/order-check-benchmark/')+'</p><ul>'+items.map(s=>'<li>'+languages.map((l,i)=>action(s.title.split('|')[i],detail(l,s),'bodylink')).join(' · ')+'</li>').join('')+'</ul></details></main>');

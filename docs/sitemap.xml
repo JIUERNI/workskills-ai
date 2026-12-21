@@ -2,7 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jiuerni.github.io/workskills-ai/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/anime/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/community/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/join/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/chore-turns/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/gift-ideas/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/handoff/</loc></url>
@@ -119,9 +121,21 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/vue-pinia-best-practices/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/vue-router-best-practices/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/whatsapp-rfq/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/topics/career/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/topics/creative/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/topics/design/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/topics/docs/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/topics/food/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/topics/growth/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/topics/home/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/topics/product/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/topics/support/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/topics/trade/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/workbench/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/anime/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/community/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/join/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/chore-turns/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/gift-ideas/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/handoff/</loc></url>
@@ -238,5 +252,15 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/vue-pinia-best-practices/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/vue-router-best-practices/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/whatsapp-rfq/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/topics/career/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/topics/creative/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/topics/design/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/topics/docs/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/topics/food/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/topics/growth/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/topics/home/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/topics/product/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/topics/support/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/topics/trade/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/workbench/</loc></url>
 </urlset>

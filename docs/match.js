@@ -43,14 +43,18 @@ function rankSkills(items,query,group=-1,own=false,semantic=null){
   const q=query.normalize('NFKC').toLowerCase().trim();
   const words=new Set(q.match(/[a-z0-9]+/g)||[]);
   const hits=[];
+  const anime=/动漫|二次元|番剧|日漫|漫画|漫剧|国漫|アニメ|\b(?:anime|manga|comics?|donghua)\b/i.test(q);
   for(const item of items){
-    if(group!==-1&&item.group!==group||own&&!['JIUERNI/order-check','JIUERNI/workskills-ai'].includes(item.repo))continue;
+    const design=group===4&&item.group===5;
+    if(group!==-1&&item.group!==group&&!design&&!(group===7&&item.food)||own&&!['JIUERNI/order-check','JIUERNI/workskills-ai'].includes(item.repo))continue;
     const tags=new Set((item.terms+' '+item.title.split('|')[0]+' '+item.id.replaceAll('-',' ')+' '+item.repo.split('/')[0]).toLowerCase().split(/\s+/));
     const matched=[...tags].filter(k=>k&&!/^(a|an|and|of|to|with|the|in|on|for)$/.test(k)&&(/[\u3400-\u9fff]/.test(k)?q.includes(k):words.has(k)));
     const intent=q&&q.match(intents[item.id]||/(?!)/)?.[0];
     if(intent&&!matched.includes(intent))matched.unshift(intent);
     const exact=q&&(item.id===q||item.title.toLowerCase().split('|').includes(q));
     let score=matched.reduce((n,k)=>n+Math.min(5,k.length),0)+(intent?12:0);
+    if(anime&&['baoyu-comic','visual-novel','video-animatic','video-beat-board'].includes(item.id))score+=item.id==='baoyu-comic'?24:12;
+    if(item.atlas&&q&&q.includes(item.title.split('|')[1]))score+=12;
     if(exact)score+=35;
     else if(q.length>1&&(item.id.includes(q)||item.title.toLowerCase().includes(q)||item.repo.toLowerCase().includes(q)))score+=8;
     const similarity=semantic?.[item.id]||0;
