@@ -41,6 +41,14 @@ function run(args){
   const links=notebook.validate(JSON.parse(fs.readFileSync(path,'utf8')));
   result.bookmarks=notebook.match(links,q,mode).slice(0,10);
  }
+ if(cmd==='practice'||cmd==='search'){
+  const lessons=require('./experience-data'),posts=require('../references/posts.json');
+  result.practice=Object.entries(lessons).filter(([id,x])=>(!mode||x.mode===mode)&&(!q||q===id||x.terms.split(' ').some(term=>q.toLowerCase().includes(term)))).map(([id,x])=>({
+   id,title:t(x.title),scene:t(x.scene),tools:t(x.tools),steps:x.steps.map(t),check:t(x.check),url:site+'experience/'+id+'/',
+   relatedPosts:posts.filter(p=>p.topic===id).map(p=>p.url)
+  }));
+  if(cmd==='practice')return result;
+ }
  if(cmd==='index'){
   const groups=atlas.topics.map(([id,name],n)=>({id,name:t(name),entries:items.filter(x=>x.group===n).length})).filter(x=>x.entries);
   return {...result,total:items.length,groups};

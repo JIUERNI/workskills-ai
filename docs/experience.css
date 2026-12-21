@@ -1,0 +1,50 @@
+.practicePage{max-width:920px;margin:26px auto 60px;--tone:#6540bc;--tint:#f0edff}
+[data-mode=life] .practicePage{--tone:#097359;--tint:#e0f5e7}
+.practicePage .practiceIntro,.practicePage .sampleCard{display:flex;align-items:center;gap:16px;border-radius:22px}
+.practicePage .practiceIntro{background:linear-gradient(115deg,var(--tint) 64%,#ffebd2);padding:27px 34px;margin:18px 0;justify-content:space-between}
+.practiceIntro>div{min-width:0}
+.practicePage .practiceIntro h1{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 10px;letter-spacing:-.035em;line-height:1.34}
+.practicePage p{margin:6px 0 15px}
+.practiceIntro b{font-size:.94rem;color:var(--tone)}
+.practiceIntro svg{width:108px;height:108px;flex:none;transform:rotate(7deg)}
+.practicePage .primary{background:var(--tone);color:white}
+.sampleGrid,.practicePage .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.practicePage .sampleCard{background:#fff;padding:20px 17px;border:1px solid var(--line);text-decoration:none;color:inherit;gap:11px}
+.practicePage .sampleCard:hover{border-color:var(--tone);box-shadow:0 5px 22px #3125670f}
+.sampleCard svg{width:50px;height:50px;flex:none}
+.sampleCard strong{font-size:1.06rem}
+.sampleCard span span{display:block;font-size:.91rem;line-height:1.65;color:var(--muted);margin-top:6px}
+.sampleCard b{color:var(--tone)}
+.postLine,.sourceList{padding-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.postLine b{margin-right:auto}
+.sourceList{font-size:.87rem;color:var(--muted)}
+.practicePage .sourceLink{font-size:.85rem;background:var(--tint);padding:6px 10px;border-radius:9px;color:var(--tone)}
+.practicePage .reading{margin-top:16px}
+.practicePage .actions{margin:16px 0}
+#practiceSteps label{display:flex;align-items:flex-start;padding:12px;gap:11px;line-height:1.65;cursor:pointer;border-radius:12px}
+#practiceSteps label:has(:checked){background:var(--tint)}
+#practiceSteps h2{margin:0}
+#practiceSteps input{width:19px;height:19px;margin:4px 0;accent-color:var(--tone);flex-shrink:0}
+.checkNote,#resultCard{margin-top:12px;background:var(--tint);padding:17px 20px;border-radius:15px}
+.checkNote p,#formStatus:empty{margin:0}
+#experienceForm label{font-size:.93rem;font-weight:600;display:block;margin-top:10px}
+#experienceForm :is(input,textarea){display:block;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfafe;margin-top:6px;color:inherit;font-weight:400;font-family:inherit;font-size:1rem;line-height:1.6}
+#resultCard li{line-height:1.8}
+#formStatus{color:#a34221;font-weight:600}
+.practicePage small{color:var(--muted)}
+html[data-theme=night] .practicePage{--tone:#c9b6ff;--tint:#39324e}
+html[data-theme=night] [data-mode=life] .practicePage{--tone:#9ff4d8;--tint:#1d413c}
+html[data-theme=night] .practicePage :is(.practiceIntro,.sampleCard){background:var(--tint)}
+html[data-theme=night] .practicePage .primary{background:#6846cb}
+html[data-theme=night] #formStatus{color:#ffbd98}
+@media(max-width:700px){
+ .sampleGrid,.practicePage .fields{grid-template-columns:1fr;gap:8px}
+ .practicePage .practiceIntro{padding:19px;gap:7px}
+ .practiceIntro img{width:32%;height:auto}
+ .practiceIntro svg{width:66px;height:66px}
+ .practicePage .practiceIntro h1{font-size:1.4rem}
+ .practicePage .practiceIntro p{font-size:.92rem}
+ .practicePage .reading{padding:16px}
+ #practiceSteps label{padding:10px 0}
+ .postLine b{width:100%}
+}

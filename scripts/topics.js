@@ -44,6 +44,7 @@ function publish({page,T,L,lang,site,esc,items}){
  `<div class="methodView labStart"><h1>${T('Try one task|选一件事试试')}</h1>
  <p>${T('No sign-in to try. We’re looking for our first 100 testers.|免登录，免费用。招募首批 100 位体验者。')}</p>
  <div class="actions" id="trials">${go(base+'anime/','Plan a comic|写四格漫画')}${go(base+'workbench/?job=stock-gap','Check stock|查库存')}${go(base+'methods/scale-recipe/','Scale a recipe|算食材')}${go(base+'methods/pack-light/','Pack a bag|行李清单')}</div><div class="actions">${go('https://github.com/JIUERNI/workskills-ai/releases/download/v0.6.0/workskills-offline.html','Download offline search ↓|离线技能库 ↓')}${go('https://github.com/JIUERNI/workskills-ai/releases/download/v0.6.0/workskills.csv','Download CSV ↓|下载表格 ↓')}</div>
+ <a href="../experience/" class="button practiceLink">${T('Practice and make a skill →|试一张练习卡，做成自己的技能 →')}</a>
  <section class="reading" id="feedback"><h2>${T('How did it go?|用完觉得怎么样？')}</h2>
  <p id="testerCount" class="muted" role="status"></p>
  <div class="prefs"><label>${T('I tried|我试了')}<select id="tried">${['Anime studio|动漫工具箱','Stock check|查库存','Cooking|做饭','Travel|旅行','Other|其他'].map((v,i)=>'<option value="'+i+'">'+T(v)+'</option>').join('')}</select></label><label>${T('Result|结果')}<select id="outcome"><option>${T('Worked|有用')}</option><option>${T('Got stuck|没做成')}</option></select></label></div>

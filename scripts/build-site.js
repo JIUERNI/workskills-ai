@@ -64,7 +64,7 @@ for(const lang of languages){
  const row=(s)=>'<a href="'+site+detail(lang,s)+'"><b>'+T(s.title)+' ↗</b><p>'+T(s.desc)+'</p></a>';
  const page=(addr,title,description,body,schema,scripts='')=>{
    const url=addr(lang),other=addr(zh?'en':'zh');
-   const desk=/\/(workbench|community|methods|topics|join|anime)\//.test(url);
+   const desk=/\/(workbench|community|methods|topics|join|anime|experience)\//.test(url);
    const navLink=(label,slug)=>'<a class="bodylink"'+(url===lang+slug?' aria-current="page"':'')+' href="'+site+lang+slug+'">'+T(label)+'</a>';
    const crumbs=[{name:'WorkSkills AI',item:site},{name:L('Skill guides|技能指南'),item:site+base(lang)}];
    if(url!==base(lang))crumbs.push({name:title,item:site+url});
@@ -92,6 +92,7 @@ ${action(zh?'English':'简体中文',site+other)}</nav></div></header>
 ${desk?'':`<div class="crumb">${action(L('Find skills|找技能'),home,'bodylink')} / ${action(L('All guides|全部指南'),site+base(lang),'bodylink')}</div>`}
 ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span>${action(L('Request a skill ↗|提需求 ↗'),gh+'/issues/new?template=request.md','bodylink')}${action('GitHub ↗',gh,'bodylink')}</footer></body></html>`);
  };
+ require('./experience')({page,T,L,lang,site,esc});
  require('./topics')({page,T,L,lang,site,esc,items});
  studio.pages({page,T,L,lang,action,share,site,esc});
  page(results,L('Agent skill benchmark database by model and task|按模型和工作场景对比 AI 技能的实测数据库'),L('Compare local models on purchase orders, stock, quote totals, support deadlines and ad clicks. Inspect each prompt and answer.|比较本地模型在采购、库存、报价、客服、广告五种场景下使用不同技能前后的表现，逐题查看输入和答案。'),require('./results')(db,L),{'@type':'CollectionPage'},'<script defer src="/workskills-ai/results.js"></script>');

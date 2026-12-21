@@ -3,7 +3,7 @@ const tasks=['anime','stock','food','travel','other'];
 function countTesters(issues){
  const users=new Set();
  for(const row of issues){
-  const match=row.title?.match(/^\[Tried\] (anime|stock|food|travel|other) · (worked|stuck)$/);
+  const match=row.title?.match(/^\[Tried\] (anime|stock|food|travel|other|sheet|resume|comic|pack) · (worked|stuck)$/);
   if(row.pull_request||!match||row.user?.type!=='User'||!Number.isSafeInteger(row.user.id)||!row.user.login||row.user.login.toLowerCase()==='jiuerni'||row.state_reason==='not_planned')continue;
   if(!row.body?.includes('WS-TRIAL-1')||!row.body.includes(match[1]+' / '+match[2]))continue;
   users.add(row.user.id);

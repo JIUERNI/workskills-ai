@@ -3,7 +3,7 @@ const el=id=>document.getElementById(id);
 const param=new URLSearchParams(location.search);
 let zh=param.has('lang')?param.get('lang')==='zh':navigator.language.startsWith('zh');
 let group=Atlas.topics.findIndex(x=>x[0]===param.get("topic")),signals=null,db=null;
-const sortKeys={match:'Relevant|综合',activity:'Hot|最热',updated:'Latest|最新',downloads:'Downloads|下载量',stars:'Stars|Star 数',rec:'Recommended|推荐优先'};
+const sortKeys={match:'Overview|综合',activity:'Hot|最热',updated:'Latest|最新',downloads:'Downloads|下载量',stars:'Stars|Star 数',rec:'Recommended|推荐优先'};
 let sort=Object.hasOwn(sortKeys,param.get('sort'))?param.get('sort'):'match';
 const ownSkill=item=>['JIUERNI/order-check','JIUERNI/workskills-ai'].includes(item.repo);
 const metadataFor=item=>Ranking.get(item,signals,db);
@@ -116,6 +116,23 @@ function compare(){
   button(body,'Clear selection|清空选择',()=>{chosen.clear();panel.close();draw()},'link');
 }
 const spaces=createSpaces(),linkMatches=createBookmarks(spaces),discovery=setupDiscovery();
+function cardSummary(card,m,item){
+ const box=tag(card,'div','','briefStats');
+ const metricNames={stars:'Repo ★|仓库 ★',activity:'Repo · 7 days|仓库活跃 · 7 天',downloads:'Skill ZIP|技能下载',updated:'File updated|文件更新'};
+ const chosen=Object.hasOwn(metricNames,sort)?sort:'';
+ const keys=[...new Set([chosen,'stars','activity','downloads','updated'])].filter(k=>k&&(m[k]!=null||k===chosen)).slice(0,3);
+ if(!keys.length){box.remove();return}
+ for(const k of keys){
+  const cell=tag(box,'div','',chosen===k?'featured':'');
+  tag(cell,'span',t(metricNames[k]));
+  tag(cell,'strong',m[k]==null?t('No data|暂无数据'):k==='updated'?m[k]:countLabel(m[k]));
+ }
+ if(m.repoDownloads!=null||m.updated&&!keys.includes('updated')){
+  const details=tag(card,'details','','statsMore');
+  tag(details,'summary',t('More stats|更多数据'));
+  tag(details,'div',metadata(item),'meta stats');
+ }
+}
 function draw(){
   const q=el('q').value.trim();
   el('showcase').hidden=!!q||bookmarksOnly;
@@ -130,8 +147,18 @@ function draw(){
   const scores=semanticResults(q);
   const combined=scores.length?Object.fromEntries(catalog.map(x=>[x.id,Math.max(...scores.map(s=>s[x.id]||0))])):null;
   const hits=Ranking.sort(rankSkills(all,q,group,ours,combined),sort,signals,db);
+  if(!q&&sort==='match'&&!bookmarksOnly){
+   const seen=new Map();
+   const priority=new Map(hits.map(({item})=>{
+    const key=item.manual?'methods':item.repo;
+    const n=seen.get(key)||0;seen.set(key,n+1);
+    const m=metadataFor(item);
+    return [item,2*m.rec+Number(m.tested)+Number(item.manual)+Number(ownSkill(item))+(m.activity>0 ? .25 : 0)-Math.floor(n/2)*2];
+   }));
+   hits.sort((a,b)=>priority.get(b.item)-priority.get(a.item));
+  }
   const interests=spaces.choices();
-  if(!q&&group<0&&sort==='match'&&interests.length)hits.sort((a,b)=>+interests.includes(b.item.group)-+interests.includes(a.item.group));
+  if(!q&&group<0&&sort==='match'&&interests.length)spaces.personalize(hits);
   const cross=el('otherSpace');cross.replaceChildren();cross.hidden=true;
   if(q&&!bookmarksOnly){
    const outside=rankSkills(catalog.filter(x=>!spaces.own(x)),q);
@@ -149,8 +176,19 @@ function draw(){
   const agents=hits.filter(h=>!h.item.food&&!h.item.manual).length;
   el('count').textContent=agents+t(' skills| 个技能')+(hits.length>agents?' · '+(hits.length-agents)+t(' guides| 份指南'):'');
   [...el('tabs').children].forEach(btn=>{const on=+btn.dataset.group===group;btn.className=on?'on':'';btn.setAttribute('aria-pressed',on)});
-  el('more').hidden=hits.length<=visibleCount;
-  for(const {item,matched,warning,similarity} of hits.slice(0,visibleCount)){
+  const byRepo=!q&&!bookmarksOnly&&['activity','stars'].includes(sort);
+  const buckets=new Map();
+  if(byRepo){
+   for(const h of hits){
+    const k=h.item.manual?h.item.id:h.item.repo;
+    if(!buckets.has(k))buckets.set(k,[]);
+    buckets.get(k).push(h);
+   }
+   el('count').textContent+=t(' · Grouped by repo| · 按仓库合并');
+  }
+  const shown=byRepo?[...buckets.values()].map(batch=>batch[0]):hits;
+  el('more').hidden=shown.length<=visibleCount;
+  for(const {item,matched,warning,similarity} of shown.slice(0,visibleCount)){
     const selected=chosen.has(item);
     const card=tag(el('cards'),'article','','g'+item.group+(selected?' selected':''));
     const row=tag(card,'div','','flex'),icon=tag(row,'span','','icon');
@@ -171,15 +209,28 @@ function draw(){
     if(item.atlas)guide.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();show(item)}};
     const by=tag(card,'div','','by');
     tag(by,ownSkill(item)?'b':'span',author(item));by.append('  ·  '+t(groups[item.group]));
-    tag(card,'p',item.atlas&&item.desc.endsWith(' · '+item.id)?t(item.prompt):t(item.desc));
+    if(item.atlas&&item.desc.endsWith(' · '+item.id)){
+     const hints={
+      'shot-sheet-qc':'Check a shot list for missing details before filming.|开拍前逐镜检查分镜表，找出漏填的镜头信息。',
+      '3d-printing':'Explore a 3D printing workflow.|从模型到实物，了解打印前要做的准备。',
+      'cinematic-shot-prompting':'Describe a shot using framing and camera movement.|把想象中的画面写成带景别、运镜的提示词。'
+     };
+     if(Object.hasOwn(hints,item.id))tag(card,'p',t(hints[item.id]));
+     else tag(card,'p',zh?item.title.split('|')[0]:item.id,'sourceName');
+    }else tag(card,'p',t(item.desc));
     if(item.manual){link(card,'Open →|打开 →',guideURL(item),'button');continue}
     const m=metadataFor(item);
     const badge=tag(card,m.tested?'a':'div',item.atlas?t(item.food?'Recipe · Chinese|中文菜谱':'SKILL.md · Not tested|SKILL.md · 未实测'):Ranking.reason(m,t),'rating r'+m.rec);
     if(m.tested)badge.href=(zh?'zh/':'en/')+'results/?skill='+item.id;
-    const stats=tag(card,'details','','statsMore');
-    tag(stats,'summary',t('Stats|详细数据'));
-    stats.open=!['match','rec'].includes(sort);
-    tag(stats,'div',metadata(item),'meta stats');
+    cardSummary(card,m,item);
+    const siblings=buckets.get(item.repo);
+    if(siblings?.length>1){
+     const more=button(card,'',()=>{
+      const u=new URL(location.href);u.searchParams.delete('sort');history.replaceState(null,'',u);
+      el('q').value=item.repo;sort='match';draw();jump();
+     },'repoMore');
+     more.textContent=item.repo.split('/')[1]+' · '+t('View all |查看全部 ')+siblings.length+t(' entries →| 项 →');
+    }
     if(warning)tag(card,'div',t(warning),'caution');
     if(similarity>=.53)tag(card,'div',t('AI semantic match|AI 语义相关'),'hit');
     if(matched.length)tag(card,'div',t('Matched · |命中 · ')+matched.slice(0,4).join(' / '),'hit');
@@ -215,6 +266,11 @@ function studioLink(task){
 function directoryMatches(q){
  const box=el('relatedMethods');box.replaceChildren();
  const methods=Planner.human(Methods,q).filter(m=>(m.group==='工作')!==spaces.life).slice(0,4),jobs=spaces.life?[]:Planner.jobs(q);
+ if(q.trim())for(const [id,x] of Object.entries(Exercises)){
+  if(x.mode!==spaces.mode||!x.terms.split(' ').some(term=>q.toLowerCase().includes(term)))continue;
+  const tile=tag(box,'a',t('Practice · |三步练习 · ')+t(x.title)+' →','button');
+  tile.href=(zh?'zh/':'en/')+'experience/'+id+'/';
+ }
  if(spaces.life&&Atlas.anime.test(q)){
   const a=tag(box,'a',t('Anime studio →|动漫工具箱 →'),'button primary');a.href=(zh?'zh':'en')+'/anime/'+(/追番|番剧|episode/i.test(q)?'?mode=3':/人设|角色/.test(q)?'?mode=1':/分镜/.test(q)?'?mode=2':'');
  }

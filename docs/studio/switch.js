@@ -19,8 +19,8 @@ function areaSwitch(target,onSelect,forced){
    const url=new URL(location.href);url.searchParams.set('mode',mode);
    url.searchParams.delete('task');url.searchParams.delete('job');history.replaceState(history.state,'',url);
   }
-  for(const a of document.querySelectorAll('header a,.moreTasks a,.library + .actions a[href*="/workbench/"]')){
-   const url=new URL(a.href);if(url.origin!==location.origin||!/(workbench|community|join|workskills-ai)\/$/.test(url.pathname))continue;
+  for(const a of document.querySelectorAll('header a,.moreTasks a,.practiceLink,.library + .actions a[href*="/workbench/"]')){
+   const url=new URL(a.href);if(url.origin!==location.origin||!/(workbench|community|join|experience|workskills-ai)\/$/.test(url.pathname))continue;
    url.searchParams.set('mode',mode);a.href=url;
   }
   onSelect(mode==='life',update);

@@ -13,6 +13,12 @@ function createBookmarks(spaces){
    const row=tag(box,'div','','savedSource');
    tag(row,'small',x.site==='Tieba'?t('Tieba|贴吧'):t('Zhihu|知乎'));
    const a=link(row,'',x.url,'link');a.textContent=x.label+' ↗';
+   button(row,'Make a skill|做成技能',()=>{
+    try{
+     sessionStorage.setItem('workskills:once-link',JSON.stringify(x));
+     location.assign((zh?'zh/':'en/')+'experience/?mode='+spaces.mode+'&from=saved#builder');
+    }catch{open();el('linkHint').textContent=t('Session storage is disabled.|浏览器未允许暂存链接。')}
+   });
    if(manage)button(row,'Remove|移除',()=>{
     if(store(rows.filter(n=>n!==x)))manage();
     else el('linkHint').textContent=t('Unable to save.|浏览器没有允许保存。');

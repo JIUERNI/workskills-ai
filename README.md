@@ -1,12 +1,21 @@
 # WorkSkills AI
 
-[**办公**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**生活**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=life) · [**Download WorkSkills AI Skill · 下载技能包**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.7.0/workskills-ai.zip)
+[**办公**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**生活**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=life) · [**Download WorkSkills AI Skill · 下载技能包**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.8.0/workskills-ai.zip)
 
-用「定制首页」选常用任务和兴趣。两区分别保存偏好。用「我的原帖」收藏贴吧、知乎原文链接，写下自己的关键词。偏好和收藏仅保存在当前浏览器，本站不抓取原文。榜单按来源仓库 7 个 UTC 自然日新增的 Issue 和 PR 数排序。
+**[经验变技能 · 免费生成 SKILL.md](https://jiuerni.github.io/workskills-ai/zh/experience/)**
+
+[做个表格下拉框](https://jiuerni.github.io/workskills-ai/zh/experience/sheet/) · [把项目写进简历](https://jiuerni.github.io/workskills-ai/zh/experience/resume/) · [周末轻装出行](https://jiuerni.github.io/workskills-ai/zh/experience/pack/) · [画个四格故事](https://jiuerni.github.io/workskills-ai/zh/experience/comic/)
+
+选一个练习，跟着做三步，把自己的经验整理成技能卡。练习由本站编写，原帖链接供独立查阅。导出前请确认内容来自你自己或已获授权。练习链接不包含你的笔记。欢迎在练习后点「做到了」或「卡住了」，到 GitHub 确认反馈。
+
+[Make a skill from your notes](https://jiuerni.github.io/workskills-ai/en/experience/). Try an original exercise, customize the checklist and download a local SKILL.md. No account is needed to practice. Public feedback requires GitHub.
+
+用「定制首页」先选大类，再挑常用任务。两区分别保存偏好。用「我的原帖」收藏贴吧、知乎原文链接，写下自己的关键词。偏好和收藏仅保存在当前浏览器，本站不抓取原文。榜单按来源仓库 7 个 UTC 自然日新增的 Issue 和 PR 数排序。
 
 Unzip the `workskills-ai` folder into your assistant’s skills directory (for Codex, `~/.codex/skills/`) and start a new session. The [Skill](skills/workskills-ai/SKILL.md) uses Node.js 18+ to look up the bundled snapshot offline. Third-party tools require separate setup. Export a personal link index from **My links** to search it alongside the directory.
 
 ```sh
+node scripts/find.js practice 简历 --lang zh
 node scripts/find.js index --lang zh
 node scripts/find.js search "查库存" --mode work --mb 700
 node scripts/find.js search "旅行" --mode life --links workskills-life.json

@@ -24,7 +24,7 @@ function pages({page,T,L,lang,action,share,site,esc}){
  const head=(k,h,p)=>`<div class="kicker">${k}</div><h1>${T(h)}</h1><p class="introtext">${T(p)}</p>`;
  page(community,L('Skills for life and work · Community|生活与工作技能社区'),L('Swap practical routines, copy prompts for any assistant or share your own skill on GitHub.|从收拾行李到交接班，跟着步骤做，或把提示词交给 AI。分享你自己的方法，参与讨论。'),
  `<div class="flex hub"><h1>${T('Community|技能社区')}</h1>
- <div class="actions"><a class="button" href="#posts">${T('Posts|看投稿')}</a><a class="button primary" href="#publish">${T('+ Share|＋ 分享')}</a></div></div>
+ <div class="actions"><a class="button practiceLink" href="../experience/">${T('Make a skill|经验变技能')}</a><a class="button" href="#posts">${T('Posts|看投稿')}</a><a class="button primary" href="#publish">${T('+ Share|＋ 分享')}</a></div></div>
  <div class="flow" id="topic"><button data-category="" aria-pressed="true">${T('All guides|全部方法')}</button>${pills}</div>
  <div class="library">${methods.map(m=>`<a href="${site+method(lang,m.id)}" data-group="${m.group}"${m.group==='工作'?'':' hidden'}><span>${svg(m.id)} ${T(topics[m.group]+'|'+m.group)}</span><h3>${T(m.title)} →</h3></a>`).join('')}</div>
  <div class="actions">${action(L('Find tools|去工作台'),site+work(lang),'link')}${action(L('Download agent pack ↓|下载技能包 ↓'),bundle,'link')}</div><section class="reading" id="posts"><h2>${T('From the community|大家的投稿')}</h2><p>${T('Open a post to comment or vote on GitHub. Posts are unreviewed.|点标题去 GitHub 评论或点赞。投稿未经审核。')}</p>

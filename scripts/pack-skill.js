@@ -14,7 +14,8 @@ function pack(){
  const sizes=[675710816,386404992,1117320736];
  const files=require('../eval/models.json').map((m,i)=>({name:m.name,size:sizes[i]}));
  out('references/snapshot.json',JSON.stringify({since,date,repos,results,through,files,methods:require('../docs/studio/methods')},null,1)+'\n');
- for(const name of ['match','atlas','studio/route','trends','notebook']){
+ out('references/posts.json',JSON.stringify(require('../docs/data/posts.json'),null,2)+'\n');
+ for(const name of ['experience-data','match','atlas','studio/route','trends','notebook']){
   const src=fs.readFileSync(path.join(__dirname,'../docs/'+name+'.js'),'utf8');
   out('scripts/'+path.basename(name)+'.js',src);
  }

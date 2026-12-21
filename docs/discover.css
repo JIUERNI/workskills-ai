@@ -292,3 +292,39 @@ html[data-theme=night] body.libraryPage .editorial:hover b{color:#fff!important}
  .libraryPage .discoverHero .lead p{font-size:.8rem}
 }
 @media(prefers-reduced-motion:reduce){.libraryPage *,.libraryPage *:before{transition:none!important;animation:none!important}}
+.personalNav,.taskHead{display:flex;align-items:center;gap:10px}
+#makeCard{color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:650}
+#makeCard:hover{text-decoration:underline}
+.taskHead{justify-content:space-between}
+.taskHead span{color:var(--accent);font-weight:650}
+.tune .subTasks{border-radius:14px;background:#f6f5fa;margin:10px 0;padding:13px 16px}
+.tune .subTasks fieldset,.tune .subTasks p{margin:0}
+.tune .subTasks fieldset+fieldset{margin-top:14px}
+.tune .subTasks legend{font-size:.85rem;color:var(--muted);margin:0 0 6px}
+.tune fieldset button{padding:7px 12px}
+[data-theme=night] .tune .subTasks{background:#201e30}
+[data-theme=night] :is(#makeCard,.taskHead span){color:#d7ccff}
+@media(max-width:560px){
+ .libraryPage .modeBar{flex-wrap:wrap}
+ .personalNav{gap:6px;margin-left:auto}
+ .personalNav #makeCard,.modeBar #customize{font-size:.8rem}
+ .personalNav svg{display:none}
+}
+.libraryPage[data-mode] .taskTile a.editorial:is(:hover,:focus-visible) b{background:var(--accent);color:#fff!important}
+.libraryPage #cards .briefStats{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:4px 0 13px}
+.briefStats>div{flex:1 0 auto;padding:7px 9px;border-radius:10px;background:#f6f6fb;display:grid;align-content:center;gap:3px}
+.briefStats span{font-size:.77rem;line-height:1.35;color:#5a5873}
+.briefStats strong{font-size:.99rem;line-height:1.3;font-variant-numeric:tabular-nums}
+.briefStats .featured{background:var(--soft);color:var(--accent)}
+.briefStats .featured strong{font-size:1.26rem}
+.libraryPage #cards article :is(.r1,.r2,.caution){font-size:.95rem;font-weight:650}
+.libraryPage #cards .caution{padding:9px 12px;background:#fff1df;color:#8e3f09;border-radius:9px}
+html[data-theme=night] .briefStats>div{background:#36314e;color:#fff}
+html[data-theme=night] .briefStats span{color:#e1dcff}
+html[data-theme=night] .briefStats .featured{background:#503a88}
+html[data-theme=night] [data-mode=life] .briefStats .featured{background:#105448}
+#cards .repoMore{font-size:.86rem;padding:6px 0;margin-bottom:10px;background:transparent;color:var(--accent);border:none;white-space:normal;text-align:left;justify-content:flex-start;overflow-wrap:anywhere}
+#cards .repoMore:hover{text-decoration:underline}
+.savedSource{flex-wrap:wrap}
+.savedSource>a{min-width:120px}
+#cards .sourceName{font-size:.92rem;overflow-wrap:anywhere}
