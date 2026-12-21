@@ -77,3 +77,7 @@ html[data-scale="130"] header nav,html[data-scale="115"] header nav{gap:10px}
  #reading label{min-width:40%}
  body header .wrap nav a.bodylink{display:none!important}
 }
+/* Hold space-specific lists until preferences have selected a single area. */
+@media (scripting:enabled){
+ body:not([data-mode]) :is(#hub .sampleGrid,#hub #references,#trials,.labStart .toc,#topic + .library){visibility:hidden}
+}
