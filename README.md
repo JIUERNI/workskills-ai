@@ -1,5 +1,33 @@
 # WorkSkills AI
 
+[**Find a method**](https://jiuerni.github.io/workskills-ai/en/workbench/) · [**中文工作台**](https://jiuerni.github.io/workskills-ai/zh/workbench/) · [**Community**](https://jiuerni.github.io/workskills-ai/en/community/) · [**工作与生活社区**](https://jiuerni.github.io/workskills-ai/zh/community/)
+
+Try one thing now. [Scale a recipe](https://jiuerni.github.io/workskills-ai/en/methods/scale-recipe/), [rotate chores](https://jiuerni.github.io/workskills-ai/en/methods/chore-turns/), or [check whether a new order fits your inventory](https://jiuerni.github.io/workskills-ai/en/workbench/?job=stock-gap). No account required.
+
+周末出门不想漏带东西？试试[打包清单](https://jiuerni.github.io/workskills-ai/zh/methods/pack-light/)。四人份食谱要做给六个人吃？[改一下人数](https://jiuerni.github.io/workskills-ai/zh/methods/scale-recipe/)就能换算。也可以[分享自己的方法](https://jiuerni.github.io/workskills-ai/zh/community/#publish)，从一个例子讲起。
+
+### One method, three ways to use it
+
+1. Follow a three-step guide or save its Markdown card.
+2. Copy the worked prompt to an assistant and adapt the example.
+3. [Download 12 bilingual SKILL.md folders](https://github.com/JIUERNI/workskills-ai/releases/download/v0.5.0/everyday-skills.zip) for agents that support the format. Review the contents and follow your agent's installation instructions. Platform-specific installation has not been tested across all agents.
+
+[Share your own approach](https://jiuerni.github.io/workskills-ai/en/community/#publish) as a local draft or public GitHub issue. Posts titled `[Share] ...` from the latest 100 open issues and PRs appear with the author's GitHub handle, comments and likes. Submit only material you can make public. The community feed is separate from reviewed listings.
+
+### Can a second model catch the mistake?
+
+[Inspect 64 handoffs](https://jiuerni.github.io/workskills-ai/en/review/) · [逐题查看复核结果](https://jiuerni.github.io/workskills-ai/zh/review/) · [Reproduction code](eval/team.js)
+
+On four synthetic tasks, a Qwen2.5 1.5B solver read a helper's output. A Qwen2.5 0.5B reviewer saw the proposed answer and original CSV. The reviewer fixed 5 errors and introduced 12. The two agreed on 47 answers, including 8 wrong ones. This fixed-role experiment is separate from the main benchmark.
+
+### Local model trial
+
+The [workbench](https://jiuerni.github.io/workskills-ai/en/workbench/) matches task descriptions to available tools and uses the existing benchmark to order tested models by accuracy or latency, within a weight file budget. Enter values, paste plain CSV or open a small local file. A script checks every row. Optional browser inference asks a model about the first row twice. The browser run uses a one-token answer and a different runtime. It may differ from benchmark results. Keep the calculation for verification.
+
+The homepage passes your task to the workbench through a one-use session storage entry. Text, CSVs and trial results stay in the browser. Only the optional model run requests [wllama 2.3.5](https://github.com/ngxson/wllama) from jsDelivr and, unless you select matching local weights, GGUF weights from Hugging Face (386–1,118 MB). The app checks file digests. Inspect [model sources](eval/models.json) and their terms. A model may not fit your device. All deterministic tools work without a model.
+
+### Tested skills and directory
+
 [**Browse 100 skills**](https://jiuerni.github.io/workskills-ai/?lang=en#browse) · [中文技能榜](https://jiuerni.github.io/workskills-ai/?lang=zh&sort=activity#browse) · [Model comparisons](https://jiuerni.github.io/workskills-ai/en/results/) · [中文评测数据库](https://jiuerni.github.io/workskills-ai/zh/results/)
 
 Can you fill an order for 34 units if 9 of your 42 are reserved? [Change the numbers in your browser](https://jiuerni.github.io/workskills-ai/en/skills/stock-gap/#try) or [compare three models](https://jiuerni.github.io/workskills-ai/en/results/?job=stock-gap). No sign-in or API key. Inputs stay on your device.
@@ -14,7 +42,7 @@ The first database snapshot has 864 answers from three small local models, six s
 
 - Hot counts issues and pull requests opened in a repository over seven UTC calendar days including today. An active issue tracker can reflect problems as well as interest. Stars also describe the whole project.
 - Latest uses the newest upstream commit touching the listed file on the default branch. The tested or reviewed revision is pinned separately.
-- Downloads use the latest release asset named exactly after the skill plus `.zip`. The separate project total includes all attachments in that release when available. A dash means unavailable. Downloads can include repeat and maintainer requests.
+- Downloads use the ZIP named after the skill in the latest release or the linked WorkSkills tool release. The separate project total includes all attachments in that release when available. A dash means unavailable. Downloads can include repeat and maintainer requests.
 - Model suggestions require at least 16 claims, at least 75% correct, two or more net gains, and no invalid responses on that specific model. Editorial suggestions highlight documented features independently of popularity. They are not a security audit.
 
 ## Original Order Check study

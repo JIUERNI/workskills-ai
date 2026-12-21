@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两个模型一起复核的 64 道边界题 · WorkSkills AI</title><meta name="description" content="比较报价、库存、客服和点击率题中的初判、改判和共同错误。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/review/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/review/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/review/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/review/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/review/"><meta property="og:title" content="两个模型一起复核的 64 道边界题 · WorkSkills AI"><meta property="og:description" content="比较报价、库存、客服和点击率题中的初判、改判和共同错误。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"两个模型一起复核的 64 道边界题","item":"https://jiuerni.github.io/workskills-ai/zh/review/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"两个模型一起复核的 64 道边界题","description":"比较报价、库存、客服和点击率题中的初判、改判和共同错误。","url":"https://jiuerni.github.io/workskills-ai/zh/review/","inLanguage":"zh-Hans","@type":"WebPage"}</script>
+<script defer src="/workskills-ai/guide.js"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/results/">评测数据库</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">技能指南</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/en/review/">English</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">找技能</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">全部指南</a></div>
+<div class="kicker">MODEL LAB &nbsp; / &nbsp; 02</div><h1>再让一个模型把关，会更准吗？</h1><p class="introtext">第一个模型读取核算结果。第二个模型拿到它的答案和原表，再做一次判断。出题时已确定答案，两个模型都看不到标准答案。</p>
+ <div class="numbersDB"><div><strong>51/64</strong>初判正确</div><div><strong>44/64</strong>复核正确</div><div><strong>5</strong>改对</div><div><strong>12</strong>改错</div></div>
+ <p class="introtext">两次判断有 47 题一致，其中 8 题一起答错。如果只把 17 道分歧题交给人看，这 8 处错误仍会漏掉。</p>
+ <div class="actions"><a class="button primary" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">用我的数据试试 →</a><a class="button" href="/workskills-ai/studio/team.json">查看完整记录 ↓</a><button data-copy="url">复制本页链接</button></div>
+ <section class="reading"><h2>逐题查看交接过程</h2><p>模拟数据包含刚好达标、相差一单位、行序变化等情况。Qwen2.5 1.5B 初判，Qwen2.5 0.5B 复核。两者角色固定，不能由此推断其他团队的表现。</p>
+ <h3 class="teamTitle">报价金额核算 · 14/16 → 11/16</h3><details class="question"><summary>For row A, does the quoted total match the unit price times the number of units? · Y → N ×</summary><p>正确答案 Y · 106.2 / 91 ms</p><pre>id,units,unit_cents,quoted_cents
+A,0,11,0
+B,1,12,11
+C,2,13,26
+D,3,14,41
+
+A: calculated cents 0, quoted cents 0, match Yes
+B: calculated cents 12, quoted cents 11, match No
+C: calculated cents 26, quoted cents 26, match Yes
+D: calculated cents 42, quoted cents 41, match No</pre></details><details class="question"><summary>For row B, does the quoted total match the unit price times the number of units? · N → N ✓</summary><p>正确答案 N · 79.1 / 63.8 ms</p><pre>id,units,unit_cents,quoted_cents
+A,0,11,0
+B,1,12,11
+C,2,13,26
+D,3,14,41
+
+A: calculated cents 0, quoted cents 0, match Yes
+B: calculated cents 12, quoted cents 11, match No
+C: calculated cents 26, quoted cents 26, match Yes
+D: calculated cents 42, quoted cents 41, match No</pre></details><details class="question"><summary>For row A, does the quoted total match the unit price times the number of units? · N → N ✓</summary><p>正确答案 N · 101.9 / 82.1 ms</p><pre>id,units,unit_cents,quoted_cents
+D,4,18,72
+C,3,17,52
+B,2,16,32
+A,1,15,16
+
+D: calculated cents 72, quoted cents 72, match Yes
+C: calculated cents 51, quoted cents 52, match No
+B: calculated cents 32, quoted cents 32, match Yes
+A: calculated cents 15, quoted cents 16, match No</pre></details><details class="question"><summary>For row B, does the quoted total match the unit price times the number of units? · Y → Y ✓</summary><p>正确答案 Y · 57.1 / 66.2 ms</p><pre>id,units,unit_cents,quoted_cents
+D,4,18,72
+C,3,17,52
+B,2,16,32
+A,1,15,16
+
+D: calculated cents 72, quoted cents 72, match Yes
+C: calculated cents 51, quoted cents 52, match No
+B: calculated cents 32, quoted cents 32, match Yes
+A: calculated cents 15, quoted cents 16, match No</pre></details><details class="question"><summary>For row D, does the quoted total match the unit price times the number of units? · N → N ✓</summary><p>正确答案 N · 118 / 82.6 ms</p><pre>id,units,unit_cents,quoted_cents
+D,35,22,769
+C,34,21,714
+B,33,20,659
+A,32,19,608
+
+D: calculated cents 770, quoted cents 769, match No
+C: calculated cents 714, quoted cents 714, match Yes
+B: calculated cents 660, quoted cents 659, match No
+A: calculated cents 608, quoted cents 608, match Yes</pre></details><details class="question"><summary>For row C, does the quoted total match the unit price times the number of units? · N → N ×</summary><p>正确答案 Y · 91 / 61.1 ms</p><pre>id,units,unit_cents,quoted_cents
+D,35,22,769
+C,34,21,714
+B,33,20,659
+A,32,19,608
+
+D: calculated cents 770, quoted cents 769, match No
+C: calculated cents 714, quoted cents 714, match Yes
+B: calculated cents 660, quoted cents 659, match No
+A: calculated cents 608, quoted cents 608, match Yes</pre></details><details class="question"><summary>For row D, does the quoted total match the unit price times the number of units? · Y → N ×</summary><p>正确答案 Y · 114.5 / 82 ms</p><pre>id,units,unit_cents,quoted_cents
+A,49,23,1128
+B,50,24,1200
+C,51,25,1276
+D,52,26,1352
+
+A: calculated cents 1127, quoted cents 1128, match No
+B: calculated cents 1200, quoted cents 1200, match Yes
+C: calculated cents 1275, quoted cents 1276, match No
+D: calculated cents 1352, quoted cents 1352, match Yes</pre></details><details class="question"><summary>For row C, does the quoted total match the unit price times the number of units? · N → N ✓</summary><p>正确答案 N · 90.6 / 62.6 ms</p><pre>id,units,unit_cents,quoted_cents
+A,49,23,1128
+B,50,24,1200
+C,51,25,1276
+D,52,26,1352
+
+A: calculated cents 1127, quoted cents 1128, match No
+B: calculated cents 1200, quoted cents 1200, match Yes
+C: calculated cents 1275, quoted cents 1276, match No
+D: calculated cents 1352, quoted cents 1352, match Yes</pre></details><details class="question"><summary>For row A, does the quoted total match the unit price times the number of units? · N → N ×</summary><p>正确答案 Y · 112.5 / 82.4 ms</p><pre>id,units,unit_cents,quoted_cents
+D,1002,30,30059
+C,1001,29,29029
+B,1000,28,27999
+A,999,27,26973
+
+D: calculated cents 30060, quoted cents 30059, match No
+C: calculated cents 29029, quoted cents 29029, match Yes
+B: calculated cents 28000, quoted cents 27999, match No
+A: calculated cents 26973, quoted cents 26973, match Yes</pre></details><details class="question"><summary>For row B, does the quoted total match the unit price times the number of units? · N → N ✓</summary><p>正确答案 N · 88.8 / 58.9 ms</p><pre>id,units,unit_cents,quoted_cents
+D,1002,30,30059
+C,1001,29,29029
+B,1000,28,27999
+A,999,27,26973
+
+D: calculated cents 30060, quoted cents 30059, match No
+C: calculated cents 29029, quoted cents 29029, match Yes
+B: calculated cents 28000, quoted cents 27999, match No
+A: calculated cents 26973, quoted cents 26973, match Yes</pre></details><details class="question"><summary>For row A, does the quoted total match the unit price times the number of units? · N → N ✓</summary><p>正确答案 N · 90.8 / 78.8 ms</p><pre>id,units,unit_cents,quoted_cents
+D,1504,34,51136
+C,1503,33,49600
+B,1502,32,48064
+A,1501,31,46532
+
+D: calculated cents 51136, quoted cents 51136, match Yes
+C: calculated cents 49599, quoted cents 49600, match No
+B: calculated cents 48064, quoted cents 48064, match Yes
+A: calculated cents 46531, quoted cents 46532, match No</pre></details><details class="question"><summary>For row B, does the quoted total match the unit price times the number of units? · Y → Y ✓</summary><p>正确答案 Y · 70.4 / 59.4 ms</p><pre>id,units,unit_cents,quoted_cents
+D,1504,34,51136
+C,1503,33,49600
+B,1502,32,48064
+A,1501,31,46532
+
+D: calculated cents 51136, quoted cents 51136, match Yes
+C: calculated cents 49599, quoted cents 49600, match No
+B: calculated cents 48064, quoted cents 48064, match Yes
+A: calculated cents 46531, quoted cents 46532, match No</pre></details><details class="question"><summary>For row D, does the quoted total match the unit price times the number of units? · N → N ✓</summary><p>正确答案 N · 111.7 / 78 ms</p><pre>id,units,unit_cents,quoted_cents
+A,30000,35,1050000
+B,30001,36,1080035
+C,30002,37,1110074
+D,30003,38,1140113
+
+A: calculated cents 1050000, quoted cents 1050000, match Yes
+B: calculated cents 1080036, quoted cents 1080035, match No
+C: calculated cents 1110074, quoted cents 1110074, match Yes
+D: calculated cents 1140114, quoted cents 1140113, match No</pre></details><details class="question"><summary>For row C, does the quoted total match the unit price times the number of units? · Y → N ×</summary><p>正确答案 Y · 90 / 59.5 ms</p><pre>id,units,unit_cents,quoted_cents
+A,30000,35,1050000
+B,30001,36,1080035
+C,30002,37,1110074
+D,30003,38,1140113
+
+A: calculated cents 1050000, quoted cents 1050000, match Yes
+B: calculated cents 1080036, quoted cents 1080035, match No
+C: calculated cents 1110074, quoted cents 1110074, match Yes
+D: calculated cents 1140114, quoted cents 1140113, match No</pre></details><details class="question"><summary>For row D, does the quoted total match the unit price times the number of units? · Y → Y ✓</summary><p>正确答案 Y · 94.6 / 59.3 ms</p><pre>id,units,unit_cents,quoted_cents
+D,95003,42,3990126
+C,95002,41,3895083
+B,95001,40,3800040
+A,95000,39,3705001
+
+D: calculated cents 3990126, quoted cents 3990126, match Yes
+C: calculated cents 3895082, quoted cents 3895083, match No
+B: calculated cents 3800040, quoted cents 3800040, match Yes
+A: calculated cents 3705000, quoted cents 3705001, match No</pre></details><details class="question"><summary>For row C, does the quoted total match the unit price times the number of units? · N → N ✓</summary><p>正确答案 N · 90.9 / 58.1 ms</p><pre>id,units,unit_cents,quoted_cents
+D,95003,42,3990126
+C,95002,41,3895083
+B,95001,40,3800040
+A,95000,39,3705001
+
+D: calculated cents 3990126, quoted cents 3990126, match Yes
+C: calculated cents 3895082, quoted cents 3895083, match No
+B: calculated cents 3800040, quoted cents 3800040, match Yes
+A: calculated cents 3705000, quoted cents 3705001, match No</pre></details><h3 class="teamTitle">库存缺口 · 13/16 → 13/16</h3><details class="question"><summary>For row A, can available stock after reservations cover the new demand? · Y → Y ✓</summary><p>正确答案 Y · 73.8 / 72.2 ms</p><pre>id,on_hand,reserved,demand
+A,11,11,0
+B,13,12,2
+C,15,13,2
+D,17,14,4
+
+A: available 0, demand 0, shortage 0, covered Yes
+B: available 1, demand 2, shortage 1, covered No
+C: available 2, demand 2, shortage 0, covered Yes
+D: available 3, demand 4, shortage 1, covered No</pre></details><details class="question"><summary>For row B, can available stock after reservations cover the new demand? · N → N ✓</summary><p>正确答案 N · 72.2 / 54.8 ms</p><pre>id,on_hand,reserved,demand
+A,11,11,0
+B,13,12,2
+C,15,13,2
+D,17,14,4
+
+A: available 0, demand 0, shortage 0, covered Yes
+B: available 1, demand 2, shortage 1, covered No
+C: available 2, demand 2, shortage 0, covered Yes
+D: available 3, demand 4, shortage 1, covered No</pre></details><details class="question"><summary>For row A, can available stock after reservations cover the new demand? · N → N ✓</summary><p>正确答案 N · 55.1 / 52.6 ms</p><pre>id,on_hand,reserved,demand
+D,22,18,3
+C,20,17,4
+B,18,16,1
+A,16,15,2
+
+D: available 4, demand 3, shortage 0, covered Yes
+C: available 3, demand 4, shortage 1, covered No
+B: available 2, demand 1, shortage 0, covered Yes
+A: available 1, demand 2, shortage 1, covered No</pre></details><details class="question"><summary>For row B, can available stock after reservations cover the new demand? · N → N ×</summary><p>正确答案 Y · 54.5 / 51.6 ms</p><pre>id,on_hand,reserved,demand
+D,22,18,3
+C,20,17,4
+B,18,16,1
+A,16,15,2
+
+D: available 4, demand 3, shortage 0, covered Yes
+C: available 3, demand 4, shortage 1, covered No
+B: available 2, demand 1, shortage 0, covered Yes
+A: available 1, demand 2, shortage 1, covered No</pre></details><details class="question"><summary>For row D, can available stock after reservations cover the new demand? · N → N ✓</summary><p>正确答案 N · 91.6 / 1153.4 ms</p><pre>id,on_hand,reserved,demand
+D,57,22,36
+C,55,21,34
+B,53,20,34
+A,51,19,32
+
+D: available 35, demand 36, shortage 1, covered No
+C: available 34, demand 34, shortage 0, covered Yes
+B: available 33, demand 34, shortage 1, covered No
+A: available 32, demand 32, shortage 0, covered Yes</pre></details><details class="question"><summary>For row C, can available stock after reservations cover the new demand? · N → N ×</summary><p>正确答案 Y · 70.6 / 32.4 ms</p><pre>id,on_hand,reserved,demand
+D,57,22,36
+C,55,21,34
+B,53,20,34
+A,51,19,32
+
+D: available 35, demand 36, shortage 1, covered No
+C: available 34, demand 34, shortage 0, covered Yes
+B: available 33, demand 34, shortage 1, covered No
+A: available 32, demand 32, shortage 0, covered Yes</pre></details><details class="question"><summary>For row D, can available stock after reservations cover the new demand? · Y → N ×</summary><p>正确答案 Y · 90 / 52.9 ms</p><pre>id,on_hand,reserved,demand
+A,72,23,50
+B,74,24,49
+C,76,25,52
+D,78,26,51
+
+A: available 49, demand 50, shortage 1, covered No
+B: available 50, demand 49, shortage 0, covered Yes
+C: available 51, demand 52, shortage 1, covered No
+D: available 52, demand 51, shortage 0, covered Yes</pre></details><details class="question"><summary>For row C, can available stock after reservations cover the new demand? · Y → N ✓</summary><p>正确答案 N · 88.3 / 55.5 ms</p><pre>id,on_hand,reserved,demand
+A,72,23,50
+B,74,24,49
+C,76,25,52
+D,78,26,51
+
+A: available 49, demand 50, shortage 1, covered No
+B: available 50, demand 49, shortage 0, covered Yes
+C: available 51, demand 52, shortage 1, covered No
+D: available 52, demand 51, shortage 0, covered Yes</pre></details><details class="question"><summary>For row A, can available stock after reservations cover the new demand? · Y → Y ✓</summary><p>正确答案 Y · 91.5 / 77.1 ms</p><pre>id,on_hand,reserved,demand
+D,1032,30,1003
+C,1030,29,1001
+B,1028,28,1001
+A,1026,27,999
+
+D: available 1002, demand 1003, shortage 1, covered No
+C: available 1001, demand 1001, shortage 0, covered Yes
+B: available 1000, demand 1001, shortage 1, covered No
+A: available 999, demand 999, shortage 0, covered Yes</pre></details><details class="question"><summary>For row B, can available stock after reservations cover the new demand? · N → N ✓</summary><p>正确答案 N · 71 / 62.9 ms</p><pre>id,on_hand,reserved,demand
+D,1032,30,1003
+C,1030,29,1001
+B,1028,28,1001
+A,1026,27,999
+
+D: available 1002, demand 1003, shortage 1, covered No
+C: available 1001, demand 1001, shortage 0, covered Yes
+B: available 1000, demand 1001, shortage 1, covered No
+A: available 999, demand 999, shortage 0, covered Yes</pre></details><details class="question"><summary>For row A, can available stock after reservations cover the new demand? · N → N ✓</summary><p>正确答案 N · 109.7 / 61 ms</p><pre>id,on_hand,reserved,demand
+D,1538,34,1503
+C,1536,33,1504
+B,1534,32,1501
+A,1532,31,1502
+
+D: available 1504, demand 1503, shortage 0, covered Yes
+C: available 1503, demand 1504, shortage 1, covered No
+B: available 1502, demand 1501, shortage 0, covered Yes
+A: available 1501, demand 1502, shortage 1, covered No</pre></details><details class="question"><summary>For row B, can available stock after reservations cover the new demand? · Y → Y ✓</summary><p>正确答案 Y · 70.8 / 61.2 ms</p><pre>id,on_hand,reserved,demand
+D,1538,34,1503
+C,1536,33,1504
+B,1534,32,1501
+A,1532,31,1502
+
+D: available 1504, demand 1503, shortage 0, covered Yes
+C: available 1503, demand 1504, shortage 1, covered No
+B: available 1502, demand 1501, shortage 0, covered Yes
+A: available 1501, demand 1502, shortage 1, covered No</pre></details><details class="question"><summary>For row D, can available stock after reservations cover the new demand? · N → N ✓</summary><p>正确答案 N · 112.1 / 80.3 ms</p><pre>id,on_hand,reserved,demand
+A,30035,35,30000
+B,30037,36,30002
+C,30039,37,30002
+D,30041,38,30004
+
+A: available 30000, demand 30000, shortage 0, covered Yes
+B: available 30001, demand 30002, shortage 1, covered No
+C: available 30002, demand 30002, shortage 0, covered Yes
+D: available 30003, demand 30004, shortage 1, covered No</pre></details><details class="question"><summary>For row C, can available stock after reservations cover the new demand? · Y → Y ✓</summary><p>正确答案 Y · 88.7 / 58 ms</p><pre>id,on_hand,reserved,demand
+A,30035,35,30000
+B,30037,36,30002
+C,30039,37,30002
+D,30041,38,30004
+
+A: available 30000, demand 30000, shortage 0, covered Yes
+B: available 30001, demand 30002, shortage 1, covered No
+C: available 30002, demand 30002, shortage 0, covered Yes
+D: available 30003, demand 30004, shortage 1, covered No</pre></details><details class="question"><summary>For row D, can available stock after reservations cover the new demand? · Y → Y ✓</summary><p>正确答案 Y · 73.6 / 58.1 ms</p><pre>id,on_hand,reserved,demand
+D,95045,42,95002
+C,95043,41,95003
+B,95041,40,95000
+A,95039,39,95001
+
+D: available 95003, demand 95002, shortage 0, covered Yes
+C: available 95002, demand 95003, shortage 1, covered No
+B: available 95001, demand 95000, shortage 0, covered Yes
+A: available 95000, demand 95001, shortage 1, covered No</pre></details><details class="question"><summary>For row C, can available stock after reservations cover the new demand? · N → N ✓</summary><p>正确答案 N · 89.9 / 58.8 ms</p><pre>id,on_hand,reserved,demand
+D,95045,42,95002
+C,95043,41,95003
+B,95041,40,95000
+A,95039,39,95001
+
+D: available 95003, demand 95002, shortage 0, covered Yes
+C: available 95002, demand 95003, shortage 1, covered No
+B: available 95001, demand 95000, shortage 0, covered Yes
+A: available 95000, demand 95001, shortage 1, covered No</pre></details><h3 class="teamTitle">客服首次响应 · 12/16 → 8/16</h3><details class="question"><summary>For row A, was the first reply on time (replied minus received minutes at most the limit)? · Y → N ×</summary><p>正确答案 Y · 72.8 / 76.8 ms</p><pre>id,received_min,replied_min,limit_min
+A,500,500,0
+B,501,503,1
+C,502,504,2
+D,503,507,3
+
+A: elapsed minutes 0, limit 0, on time Yes
+B: elapsed minutes 2, limit 1, on time No
+C: elapsed minutes 2, limit 2, on time Yes
+D: elapsed minutes 4, limit 3, on time No</pre></details><details class="question"><summary>For row B, was the first reply on time (replied minus received minutes at most the limit)? · Y → N ✓</summary><p>正确答案 N · 71.8 / 57.7 ms</p><pre>id,received_min,replied_min,limit_min
+A,500,500,0
+B,501,503,1
+C,502,504,2
+D,503,507,3
+
+A: elapsed minutes 0, limit 0, on time Yes
+B: elapsed minutes 2, limit 1, on time No
+C: elapsed minutes 2, limit 2, on time Yes
+D: elapsed minutes 4, limit 3, on time No</pre></details><details class="question"><summary>For row A, was the first reply on time (replied minus received minutes at most the limit)? · N → N ✓</summary><p>正确答案 N · 55.1 / 58.9 ms</p><pre>id,received_min,replied_min,limit_min
+D,507,510,4
+C,506,510,3
+B,505,506,2
+A,504,506,1
+
+D: elapsed minutes 3, limit 4, on time Yes
+C: elapsed minutes 4, limit 3, on time No
+B: elapsed minutes 1, limit 2, on time Yes
+A: elapsed minutes 2, limit 1, on time No</pre></details><details class="question"><summary>For row B, was the first reply on time (replied minus received minutes at most the limit)? · Y → N ×</summary><p>正确答案 Y · 53.7 / 59.4 ms</p><pre>id,received_min,replied_min,limit_min
+D,507,510,4
+C,506,510,3
+B,505,506,2
+A,504,506,1
+
+D: elapsed minutes 3, limit 4, on time Yes
+C: elapsed minutes 4, limit 3, on time No
+B: elapsed minutes 1, limit 2, on time Yes
+A: elapsed minutes 2, limit 1, on time No</pre></details><details class="question"><summary>For row D, was the first reply on time (replied minus received minutes at most the limit)? · Y → N ✓</summary><p>正确答案 N · 89.5 / 77.6 ms</p><pre>id,received_min,replied_min,limit_min
+D,511,547,35
+C,510,544,34
+B,509,543,33
+A,508,540,32
+
+D: elapsed minutes 36, limit 35, on time No
+C: elapsed minutes 34, limit 34, on time Yes
+B: elapsed minutes 34, limit 33, on time No
+A: elapsed minutes 32, limit 32, on time Yes</pre></details><details class="question"><summary>For row C, was the first reply on time (replied minus received minutes at most the limit)? · Y → N ×</summary><p>正确答案 Y · 69.9 / 58.1 ms</p><pre>id,received_min,replied_min,limit_min
+D,511,547,35
+C,510,544,34
+B,509,543,33
+A,508,540,32
+
+D: elapsed minutes 36, limit 35, on time No
+C: elapsed minutes 34, limit 34, on time Yes
+B: elapsed minutes 34, limit 33, on time No
+A: elapsed minutes 32, limit 32, on time Yes</pre></details><details class="question"><summary>For row D, was the first reply on time (replied minus received minutes at most the limit)? · Y → N ×</summary><p>正确答案 Y · 92 / 57.8 ms</p><pre>id,received_min,replied_min,limit_min
+A,512,562,49
+B,513,562,50
+C,514,566,51
+D,515,566,52
+
+A: elapsed minutes 50, limit 49, on time No
+B: elapsed minutes 49, limit 50, on time Yes
+C: elapsed minutes 52, limit 51, on time No
+D: elapsed minutes 51, limit 52, on time Yes</pre></details><details class="question"><summary>For row C, was the first reply on time (replied minus received minutes at most the limit)? · Y → N ✓</summary><p>正确答案 N · 87.7 / 62.2 ms</p><pre>id,received_min,replied_min,limit_min
+A,512,562,49
+B,513,562,50
+C,514,566,51
+D,515,566,52
+
+A: elapsed minutes 50, limit 49, on time No
+B: elapsed minutes 49, limit 50, on time Yes
+C: elapsed minutes 52, limit 51, on time No
+D: elapsed minutes 51, limit 52, on time Yes</pre></details><details class="question"><summary>For row A, was the first reply on time (replied minus received minutes at most the limit)? · Y → N ×</summary><p>正确答案 Y · 90.9 / 80.3 ms</p><pre>id,received_min,replied_min,limit_min
+D,519,1522,1002
+C,518,1519,1001
+B,517,1518,1000
+A,516,1515,999
+
+D: elapsed minutes 1003, limit 1002, on time No
+C: elapsed minutes 1001, limit 1001, on time Yes
+B: elapsed minutes 1001, limit 1000, on time No
+A: elapsed minutes 999, limit 999, on time Yes</pre></details><details class="question"><summary>For row B, was the first reply on time (replied minus received minutes at most the limit)? · N → N ✓</summary><p>正确答案 N · 88.6 / 62 ms</p><pre>id,received_min,replied_min,limit_min
+D,519,1522,1002
+C,518,1519,1001
+B,517,1518,1000
+A,516,1515,999
+
+D: elapsed minutes 1003, limit 1002, on time No
+C: elapsed minutes 1001, limit 1001, on time Yes
+B: elapsed minutes 1001, limit 1000, on time No
+A: elapsed minutes 999, limit 999, on time Yes</pre></details><details class="question"><summary>For row A, was the first reply on time (replied minus received minutes at most the limit)? · N → N ✓</summary><p>正确答案 N · 108.5 / 82.7 ms</p><pre>id,received_min,replied_min,limit_min
+D,523,2026,1504
+C,522,2026,1503
+B,521,2022,1502
+A,520,2022,1501
+
+D: elapsed minutes 1503, limit 1504, on time Yes
+C: elapsed minutes 1504, limit 1503, on time No
+B: elapsed minutes 1501, limit 1502, on time Yes
+A: elapsed minutes 1502, limit 1501, on time No</pre></details><details class="question"><summary>For row B, was the first reply on time (replied minus received minutes at most the limit)? · Y → N ×</summary><p>正确答案 Y · 71.2 / 57.5 ms</p><pre>id,received_min,replied_min,limit_min
+D,523,2026,1504
+C,522,2026,1503
+B,521,2022,1502
+A,520,2022,1501
+
+D: elapsed minutes 1503, limit 1504, on time Yes
+C: elapsed minutes 1504, limit 1503, on time No
+B: elapsed minutes 1501, limit 1502, on time Yes
+A: elapsed minutes 1502, limit 1501, on time No</pre></details><details class="question"><summary>For row D, was the first reply on time (replied minus received minutes at most the limit)? · N → N ✓</summary><p>正确答案 N · 111.5 / 81 ms</p><pre>id,received_min,replied_min,limit_min
+A,524,30524,30000
+B,525,30527,30001
+C,526,30528,30002
+D,527,30531,30003
+
+A: elapsed minutes 30000, limit 30000, on time Yes
+B: elapsed minutes 30002, limit 30001, on time No
+C: elapsed minutes 30002, limit 30002, on time Yes
+D: elapsed minutes 30004, limit 30003, on time No</pre></details><details class="question"><summary>For row C, was the first reply on time (replied minus received minutes at most the limit)? · Y → N ×</summary><p>正确答案 Y · 90 / 67.1 ms</p><pre>id,received_min,replied_min,limit_min
+A,524,30524,30000
+B,525,30527,30001
+C,526,30528,30002
+D,527,30531,30003
+
+A: elapsed minutes 30000, limit 30000, on time Yes
+B: elapsed minutes 30002, limit 30001, on time No
+C: elapsed minutes 30002, limit 30002, on time Yes
+D: elapsed minutes 30004, limit 30003, on time No</pre></details><details class="question"><summary>For row D, was the first reply on time (replied minus received minutes at most the limit)? · Y → N ×</summary><p>正确答案 Y · 74.8 / 60.6 ms</p><pre>id,received_min,replied_min,limit_min
+D,531,95533,95003
+C,530,95533,95002
+B,529,95529,95001
+A,528,95529,95000
+
+D: elapsed minutes 95002, limit 95003, on time Yes
+C: elapsed minutes 95003, limit 95002, on time No
+B: elapsed minutes 95000, limit 95001, on time Yes
+A: elapsed minutes 95001, limit 95000, on time No</pre></details><details class="question"><summary>For row C, was the first reply on time (replied minus received minutes at most the limit)? · Y → N ✓</summary><p>正确答案 N · 72 / 59.3 ms</p><pre>id,received_min,replied_min,limit_min
+D,531,95533,95003
+C,530,95533,95002
+B,529,95529,95001
+A,528,95529,95000
+
+D: elapsed minutes 95002, limit 95003, on time Yes
+C: elapsed minutes 95003, limit 95002, on time No
+B: elapsed minutes 95000, limit 95001, on time Yes
+A: elapsed minutes 95001, limit 95000, on time No</pre></details><h3 class="teamTitle">点击率达标检查 · 12/16 → 12/16</h3><details class="question"><summary>For row A, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · Y → Y ✓</summary><p>正确答案 Y · 92 / 76.9 ms</p><pre>id,clicks,impressions,target_pct
+A,10,1000,1
+B,79,1000,8
+C,150,1000,15
+D,219,1000,22
+
+A: clicks 10, impressions 1000, target 1%, reached Yes
+B: clicks 79, impressions 1000, target 8%, reached No
+C: clicks 150, impressions 1000, target 15%, reached Yes
+D: clicks 219, impressions 1000, target 22%, reached No</pre></details><details class="question"><summary>For row B, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · N → N ✓</summary><p>正确答案 N · 89.8 / 58.5 ms</p><pre>id,clicks,impressions,target_pct
+A,10,1000,1
+B,79,1000,8
+C,150,1000,15
+D,219,1000,22
+
+A: clicks 10, impressions 1000, target 1%, reached Yes
+B: clicks 79, impressions 1000, target 8%, reached No
+C: clicks 150, impressions 1000, target 15%, reached Yes
+D: clicks 219, impressions 1000, target 22%, reached No</pre></details><details class="question"><summary>For row A, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · N → N ✓</summary><p>正确答案 N · 92.7 / 78.5 ms</p><pre>id,clicks,impressions,target_pct
+D,501,1000,50
+C,429,1000,43
+B,361,1000,36
+A,289,1000,29
+
+D: clicks 501, impressions 1000, target 50%, reached Yes
+C: clicks 429, impressions 1000, target 43%, reached No
+B: clicks 361, impressions 1000, target 36%, reached Yes
+A: clicks 289, impressions 1000, target 29%, reached No</pre></details><details class="question"><summary>For row B, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · Y → Y ✓</summary><p>正确答案 Y · 72.3 / 58.3 ms</p><pre>id,clicks,impressions,target_pct
+D,501,1000,50
+C,429,1000,43
+B,361,1000,36
+A,289,1000,29
+
+D: clicks 501, impressions 1000, target 50%, reached Yes
+C: clicks 429, impressions 1000, target 43%, reached No
+B: clicks 361, impressions 1000, target 36%, reached Yes
+A: clicks 289, impressions 1000, target 29%, reached No</pre></details><details class="question"><summary>For row D, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · N → N ✓</summary><p>正确答案 N · 73.4 / 81.3 ms</p><pre>id,clicks,impressions,target_pct
+D,29,1000,3
+C,710,1000,71
+B,639,1000,64
+A,570,1000,57
+
+D: clicks 29, impressions 1000, target 3%, reached No
+C: clicks 710, impressions 1000, target 71%, reached Yes
+B: clicks 639, impressions 1000, target 64%, reached No
+A: clicks 570, impressions 1000, target 57%, reached Yes</pre></details><details class="question"><summary>For row C, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · N → N ×</summary><p>正确答案 Y · 72.5 / 66.3 ms</p><pre>id,clicks,impressions,target_pct
+D,29,1000,3
+C,710,1000,71
+B,639,1000,64
+A,570,1000,57
+
+D: clicks 29, impressions 1000, target 3%, reached No
+C: clicks 710, impressions 1000, target 71%, reached Yes
+B: clicks 639, impressions 1000, target 64%, reached No
+A: clicks 570, impressions 1000, target 57%, reached Yes</pre></details><details class="question"><summary>For row D, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · N → N ×</summary><p>正确答案 Y · 92.3 / 83 ms</p><pre>id,clicks,impressions,target_pct
+A,99,1000,10
+B,171,1000,17
+C,239,1000,24
+D,311,1000,31
+
+A: clicks 99, impressions 1000, target 10%, reached No
+B: clicks 171, impressions 1000, target 17%, reached Yes
+C: clicks 239, impressions 1000, target 24%, reached No
+D: clicks 311, impressions 1000, target 31%, reached Yes</pre></details><details class="question"><summary>For row C, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · N → N ✓</summary><p>正确答案 N · 92.1 / 58 ms</p><pre>id,clicks,impressions,target_pct
+A,99,1000,10
+B,171,1000,17
+C,239,1000,24
+D,311,1000,31
+
+A: clicks 99, impressions 1000, target 10%, reached No
+B: clicks 171, impressions 1000, target 17%, reached Yes
+C: clicks 239, impressions 1000, target 24%, reached No
+D: clicks 311, impressions 1000, target 31%, reached Yes</pre></details><details class="question"><summary>For row A, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · N → N ×</summary><p>正确答案 Y · 73.3 / 60.1 ms</p><pre>id,clicks,impressions,target_pct
+D,589,1000,59
+C,520,1000,52
+B,449,1000,45
+A,380,1000,38
+
+D: clicks 589, impressions 1000, target 59%, reached No
+C: clicks 520, impressions 1000, target 52%, reached Yes
+B: clicks 449, impressions 1000, target 45%, reached No
+A: clicks 380, impressions 1000, target 38%, reached Yes</pre></details><details class="question"><summary>For row B, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · N → N ✓</summary><p>正确答案 N · 71.9 / 56.5 ms</p><pre>id,clicks,impressions,target_pct
+D,589,1000,59
+C,520,1000,52
+B,449,1000,45
+A,380,1000,38
+
+D: clicks 589, impressions 1000, target 59%, reached No
+C: clicks 520, impressions 1000, target 52%, reached Yes
+B: clicks 449, impressions 1000, target 45%, reached No
+A: clicks 380, impressions 1000, target 38%, reached Yes</pre></details><details class="question"><summary>For row A, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · N → N ✓</summary><p>正确答案 N · 73.9 / 56.8 ms</p><pre>id,clicks,impressions,target_pct
+D,121,1000,12
+C,49,1000,5
+B,731,1000,73
+A,659,1000,66
+
+D: clicks 121, impressions 1000, target 12%, reached Yes
+C: clicks 49, impressions 1000, target 5%, reached No
+B: clicks 731, impressions 1000, target 73%, reached Yes
+A: clicks 659, impressions 1000, target 66%, reached No</pre></details><details class="question"><summary>For row B, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · Y → Y ✓</summary><p>正确答案 Y · 71.4 / 57.7 ms</p><pre>id,clicks,impressions,target_pct
+D,121,1000,12
+C,49,1000,5
+B,731,1000,73
+A,659,1000,66
+
+D: clicks 121, impressions 1000, target 12%, reached Yes
+C: clicks 49, impressions 1000, target 5%, reached No
+B: clicks 731, impressions 1000, target 73%, reached Yes
+A: clicks 659, impressions 1000, target 66%, reached No</pre></details><details class="question"><summary>For row D, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · N → N ✓</summary><p>正确答案 N · 93.9 / 58.6 ms</p><pre>id,clicks,impressions,target_pct
+A,190,1000,19
+B,259,1000,26
+C,330,1000,33
+D,399,1000,40
+
+A: clicks 190, impressions 1000, target 19%, reached Yes
+B: clicks 259, impressions 1000, target 26%, reached No
+C: clicks 330, impressions 1000, target 33%, reached Yes
+D: clicks 399, impressions 1000, target 40%, reached No</pre></details><details class="question"><summary>For row C, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · N → N ×</summary><p>正确答案 Y · 90.4 / 56.8 ms</p><pre>id,clicks,impressions,target_pct
+A,190,1000,19
+B,259,1000,26
+C,330,1000,33
+D,399,1000,40
+
+A: clicks 190, impressions 1000, target 19%, reached Yes
+B: clicks 259, impressions 1000, target 26%, reached No
+C: clicks 330, impressions 1000, target 33%, reached Yes
+D: clicks 399, impressions 1000, target 40%, reached No</pre></details><details class="question"><summary>For row D, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · Y → Y ✓</summary><p>正确答案 Y · 73.7 / 58 ms</p><pre>id,clicks,impressions,target_pct
+D,681,1000,68
+C,609,1000,61
+B,541,1000,54
+A,469,1000,47
+
+D: clicks 681, impressions 1000, target 68%, reached Yes
+C: clicks 609, impressions 1000, target 61%, reached No
+B: clicks 541, impressions 1000, target 54%, reached Yes
+A: clicks 469, impressions 1000, target 47%, reached No</pre></details><details class="question"><summary>For row C, did the click-through rate reach the target percent (100 times clicks divided by impressions)? · N → N ✓</summary><p>正确答案 N · 91.2 / 58.8 ms</p><pre>id,clicks,impressions,target_pct
+D,681,1000,68
+C,609,1000,61
+B,541,1000,54
+A,469,1000,47
+
+D: clicks 681, impressions 1000, target 68%, reached Yes
+C: clicks 609, impressions 1000, target 61%, reached No
+B: clicks 541, impressions 1000, target 54%, reached Yes
+A: clicks 469, impressions 1000, target 47%, reached No</pre></details></section></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

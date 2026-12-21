@@ -19,6 +19,9 @@ for(const id of Object.keys(samples)){
 }
 const lab=require('./render-lab');
 const models=l=>base(l)+'model-benchmark/';
+const studio=require('./studio');
+studio.assets(db,write);
+studio.cards(write);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const action=(text,href,cls='button')=>'<a class="'+cls+'" href="'+esc(href)+'">'+esc(text)+'</a>';
 const languages=['en','zh'];
@@ -72,11 +75,13 @@ for(const lang of languages){
 ${canonical(url)}
 ${alternates(addr)}
 ${social(url,full,description)}
-<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
 ${jsonLD({'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))})}
 ${jsonLD({name:title,description,url:site+url,inLanguage:zh?'zh-Hans':'en',...schema})}
 <script defer src="/workskills-ai/guide.js"></script>${scripts}</head>
 <body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="${home}"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+${action(L('Workbench|工作台'),site+lang+'/workbench/','bodylink')}
+${action(L('Community|社区'),site+lang+'/community/','bodylink')}
 ${action(L('Test database|评测数据库'),site+results(lang),'bodylink')}
 ${action(L('Guides|技能指南'),site+base(lang),'bodylink')}
 ${action(zh?'English':'简体中文',site+other)}</nav></div></header>
@@ -84,6 +89,7 @@ ${action(zh?'English':'简体中文',site+other)}</nav></div></header>
 <div class="crumb">${action(L('Find skills|找技能'),home,'bodylink')} / ${action(L('All guides|全部指南'),site+base(lang),'bodylink')}</div>
 ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span>${action(L('Request a skill ↗|提需求 ↗'),gh+'/issues/new?template=request.md','bodylink')}${action('GitHub ↗',gh,'bodylink')}</footer></body></html>`);
  };
+ studio.pages({page,T,L,lang,action,share,site,esc});
  page(results,L('Agent skill benchmark database by model and task|按模型和工作场景对比 AI 技能的实测数据库'),L('Compare local models on purchase orders, stock, quote totals, support deadlines and ad clicks. Inspect each prompt and answer.|比较本地模型在采购、库存、报价、客服、广告五种场景下使用不同技能前后的表现，逐题查看输入和答案。'),require('./results')(db,L),{'@type':'CollectionPage'},'<script defer src="/workskills-ai/results.js"></script>');
  page(models,L('Qwen2.5 vs SmolLM2 on purchase orders|Qwen2.5 和 SmolLM2 采购订单核对实测'),L('Explore all 288 local model answers on 24 sample orders. Compare raw CSV input with Order Check and test your own model for free.|三个模型读同样的 24 张模拟订单，先核对再回答能少犯多少错？逐题查看 288 次回答，也可以用自己的模型试试。'),lab.report(zh),{'@type':'WebPage'},'<script defer src="/workskills-ai/lab.js"></script>');
  page(base,L('Agent skills by task and test case|按工作任务查找 AI 技能与验收案例'),L('Choose a practical task, copy a sample prompt and evaluate an agent skill against a concrete acceptance criterion.|按采购、营销、客服、文档与开发任务查找技能，复制调用示例，按具体验收条件检查结果。'),
@@ -149,7 +155,7 @@ ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</sp
  <p>${action(L('Read the Order Check guide →|查看采购回单核对指南 →'),site+detail(lang,items[0]),'link')}</p></section>`,
  {'@type':'WebPage'},['check-v0.1.0','suite','run'].map(n=>'<script defer src="/workskills-ai/bench/'+n+'.js"></script>').join(''));
 }
-const homeTitle='WorkSkills AI · Agent skills directory and practical tests | AI 技能库与实测';
+const homeTitle='WorkSkills AI · AI skills, everyday know-how & model tests | 工作生活技能社区';
 const homeDesc='Compare bilingual agent skills with worked examples, test criteria and a free purchase order benchmark. 查找中英文技能、试用案例与采购核对测试集。';
 const home=template.replace('<!-- lab-preview -->',lab.preview()).replace(/<title>.*?<\/title>/,'<title>'+homeTitle+'</title>\n'+canonical('')+'\n'+social('',homeTitle,homeDesc)+'\n'+jsonLD({'@type':'WebSite',url:site,name:'WorkSkills AI',inLanguage:['en','zh-Hans']})+'\n<link rel="stylesheet" href="guide.css">')
 .replace('<section id="browse">','<div class="shelf flex"><a id="matrixLink" href="zh/results/" data-i="Compare '+db.count+' answers across 5 tasks →|5 种工作场景 · 对比 '+db.count+' 次实测回答 →">评测数据库</a><a id="benchLink" href="zh/order-check-benchmark/" data-i="30-second challenge · Spot three changes →|30 秒挑战 · 总额没变，哪三处改了？ →">采购核对挑战 · Purchase order challenge</a><a id="guideLink" href="zh/" data-i="All skill guides ↗|全部技能指南 ↗">技能指南 · Skill guides</a></div><section id="browse">')

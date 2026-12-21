@@ -19,6 +19,8 @@ async function signals(items){
  const prior=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{};
  const date=new Date().toISOString().slice(0,10);
  const since=new Date(Date.parse(date)-6*86400000).toISOString().slice(0,10);
+ // Individual packages are linked to their release rather than the latest site snapshot.
+ const packages=await gh('repos/JIUERNI/workskills-ai/releases/tags/v0.4.0');
  const names=[...new Set(items.map(x=>x.repo))].sort(),repos={},skills={};
  for(let i=0;i<names.length;i+=8){
   const group=names.slice(i,i+8);
@@ -31,8 +33,8 @@ async function signals(items){
    repos[n]={stars:r.stargazerCount,activity:data['s'+j].issueCount,release:rel?.tagName||null,releaseDownloads:complete?a.nodes.reduce((s,x)=>s+x.downloadCount,0):null};
    for(const item of items.filter(x=>x.repo===n)){
     const old=prior.skills?.[item.id];
-    const match=a?.nodes.find(x=>x.name===item.id+'.zip');
-    skills[item.id]={source:n+'/'+item.path,downloads:match?.downloadCount??null,updated:old?.source===n+'/'+item.path?old.updated:null,checked:old?.checked||null};
+    const match=n==='JIUERNI/workskills-ai'?packages.assets.find(x=>x.name===item.id+'.zip'):a?.nodes.find(x=>x.name===item.id+'.zip');
+    skills[item.id]={source:n+'/'+item.path,downloads:match?.download_count??match?.downloadCount??null,updated:old?.source===n+'/'+item.path?old.updated:null,checked:old?.checked||null};
    }
   }
  }

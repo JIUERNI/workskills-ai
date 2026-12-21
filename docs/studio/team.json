@@ -1,0 +1,941 @@
+{
+  "version": "review-v1",
+  "models": [
+    {
+      "version": "review-v1",
+      "model": "Qwen2.5-1.5B-Instruct",
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "runtime": "llama.cpp",
+      "runner": "b13566",
+      "device": "Vulkan1",
+      "hardware": "RTX 3050 Laptop 4 GB",
+      "startedAt": "2026-12-21T13:53:27.771Z",
+      "completedAt": "2026-12-21T13:53:43.721Z",
+      "seed": 42,
+      "temperature": 0,
+      "constrained": true
+    },
+    {
+      "version": "review-v1",
+      "model": "Qwen2.5-0.5B-Instruct",
+      "sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+      "runtime": "llama.cpp",
+      "runner": "b13566",
+      "device": "Vulkan1",
+      "hardware": "RTX 3050 Laptop 4 GB",
+      "startedAt": "2026-12-21T13:53:43.723Z",
+      "completedAt": "2026-12-21T13:53:53.994Z",
+      "seed": 42,
+      "temperature": 0,
+      "constrained": true
+    }
+  ],
+  "scores": {
+    "n": 64,
+    "solver": 51,
+    "reviewer": 44,
+    "agreed": 47,
+    "wrongAgreement": 8,
+    "defer": 17,
+    "caught": 5,
+    "reversed": 12
+  },
+  "details": [
+    {
+      "job": "quote-math",
+      "id": "quote-math-0-A",
+      "csv": "id,units,unit_cents,quoted_cents\nA,0,11,0\nB,1,12,11\nC,2,13,26\nD,3,14,41",
+      "evidence": "A: calculated cents 0, quoted cents 0, match Yes\nB: calculated cents 12, quoted cents 11, match No\nC: calculated cents 26, quoted cents 26, match Yes\nD: calculated cents 42, quoted cents 41, match No",
+      "claim": "For row A, does the quoted total match the unit price times the number of units?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        106.2,
+        91
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-0-B",
+      "csv": "id,units,unit_cents,quoted_cents\nA,0,11,0\nB,1,12,11\nC,2,13,26\nD,3,14,41",
+      "evidence": "A: calculated cents 0, quoted cents 0, match Yes\nB: calculated cents 12, quoted cents 11, match No\nC: calculated cents 26, quoted cents 26, match Yes\nD: calculated cents 42, quoted cents 41, match No",
+      "claim": "For row B, does the quoted total match the unit price times the number of units?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        79.1,
+        63.8
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-1-A",
+      "csv": "id,units,unit_cents,quoted_cents\nD,4,18,72\nC,3,17,52\nB,2,16,32\nA,1,15,16",
+      "evidence": "D: calculated cents 72, quoted cents 72, match Yes\nC: calculated cents 51, quoted cents 52, match No\nB: calculated cents 32, quoted cents 32, match Yes\nA: calculated cents 15, quoted cents 16, match No",
+      "claim": "For row A, does the quoted total match the unit price times the number of units?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        101.9,
+        82.1
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-1-B",
+      "csv": "id,units,unit_cents,quoted_cents\nD,4,18,72\nC,3,17,52\nB,2,16,32\nA,1,15,16",
+      "evidence": "D: calculated cents 72, quoted cents 72, match Yes\nC: calculated cents 51, quoted cents 52, match No\nB: calculated cents 32, quoted cents 32, match Yes\nA: calculated cents 15, quoted cents 16, match No",
+      "claim": "For row B, does the quoted total match the unit price times the number of units?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "Y",
+      "ms": [
+        57.1,
+        66.2
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-2-D",
+      "csv": "id,units,unit_cents,quoted_cents\nD,35,22,769\nC,34,21,714\nB,33,20,659\nA,32,19,608",
+      "evidence": "D: calculated cents 770, quoted cents 769, match No\nC: calculated cents 714, quoted cents 714, match Yes\nB: calculated cents 660, quoted cents 659, match No\nA: calculated cents 608, quoted cents 608, match Yes",
+      "claim": "For row D, does the quoted total match the unit price times the number of units?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        118,
+        82.6
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-2-C",
+      "csv": "id,units,unit_cents,quoted_cents\nD,35,22,769\nC,34,21,714\nB,33,20,659\nA,32,19,608",
+      "evidence": "D: calculated cents 770, quoted cents 769, match No\nC: calculated cents 714, quoted cents 714, match Yes\nB: calculated cents 660, quoted cents 659, match No\nA: calculated cents 608, quoted cents 608, match Yes",
+      "claim": "For row C, does the quoted total match the unit price times the number of units?",
+      "expected": "Y",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        91,
+        61.1
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-3-D",
+      "csv": "id,units,unit_cents,quoted_cents\nA,49,23,1128\nB,50,24,1200\nC,51,25,1276\nD,52,26,1352",
+      "evidence": "A: calculated cents 1127, quoted cents 1128, match No\nB: calculated cents 1200, quoted cents 1200, match Yes\nC: calculated cents 1275, quoted cents 1276, match No\nD: calculated cents 1352, quoted cents 1352, match Yes",
+      "claim": "For row D, does the quoted total match the unit price times the number of units?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        114.5,
+        82
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-3-C",
+      "csv": "id,units,unit_cents,quoted_cents\nA,49,23,1128\nB,50,24,1200\nC,51,25,1276\nD,52,26,1352",
+      "evidence": "A: calculated cents 1127, quoted cents 1128, match No\nB: calculated cents 1200, quoted cents 1200, match Yes\nC: calculated cents 1275, quoted cents 1276, match No\nD: calculated cents 1352, quoted cents 1352, match Yes",
+      "claim": "For row C, does the quoted total match the unit price times the number of units?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        90.6,
+        62.6
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-4-A",
+      "csv": "id,units,unit_cents,quoted_cents\nD,1002,30,30059\nC,1001,29,29029\nB,1000,28,27999\nA,999,27,26973",
+      "evidence": "D: calculated cents 30060, quoted cents 30059, match No\nC: calculated cents 29029, quoted cents 29029, match Yes\nB: calculated cents 28000, quoted cents 27999, match No\nA: calculated cents 26973, quoted cents 26973, match Yes",
+      "claim": "For row A, does the quoted total match the unit price times the number of units?",
+      "expected": "Y",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        112.5,
+        82.4
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-4-B",
+      "csv": "id,units,unit_cents,quoted_cents\nD,1002,30,30059\nC,1001,29,29029\nB,1000,28,27999\nA,999,27,26973",
+      "evidence": "D: calculated cents 30060, quoted cents 30059, match No\nC: calculated cents 29029, quoted cents 29029, match Yes\nB: calculated cents 28000, quoted cents 27999, match No\nA: calculated cents 26973, quoted cents 26973, match Yes",
+      "claim": "For row B, does the quoted total match the unit price times the number of units?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        88.8,
+        58.9
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-5-A",
+      "csv": "id,units,unit_cents,quoted_cents\nD,1504,34,51136\nC,1503,33,49600\nB,1502,32,48064\nA,1501,31,46532",
+      "evidence": "D: calculated cents 51136, quoted cents 51136, match Yes\nC: calculated cents 49599, quoted cents 49600, match No\nB: calculated cents 48064, quoted cents 48064, match Yes\nA: calculated cents 46531, quoted cents 46532, match No",
+      "claim": "For row A, does the quoted total match the unit price times the number of units?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        90.8,
+        78.8
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-5-B",
+      "csv": "id,units,unit_cents,quoted_cents\nD,1504,34,51136\nC,1503,33,49600\nB,1502,32,48064\nA,1501,31,46532",
+      "evidence": "D: calculated cents 51136, quoted cents 51136, match Yes\nC: calculated cents 49599, quoted cents 49600, match No\nB: calculated cents 48064, quoted cents 48064, match Yes\nA: calculated cents 46531, quoted cents 46532, match No",
+      "claim": "For row B, does the quoted total match the unit price times the number of units?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "Y",
+      "ms": [
+        70.4,
+        59.4
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-6-D",
+      "csv": "id,units,unit_cents,quoted_cents\nA,30000,35,1050000\nB,30001,36,1080035\nC,30002,37,1110074\nD,30003,38,1140113",
+      "evidence": "A: calculated cents 1050000, quoted cents 1050000, match Yes\nB: calculated cents 1080036, quoted cents 1080035, match No\nC: calculated cents 1110074, quoted cents 1110074, match Yes\nD: calculated cents 1140114, quoted cents 1140113, match No",
+      "claim": "For row D, does the quoted total match the unit price times the number of units?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        111.7,
+        78
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-6-C",
+      "csv": "id,units,unit_cents,quoted_cents\nA,30000,35,1050000\nB,30001,36,1080035\nC,30002,37,1110074\nD,30003,38,1140113",
+      "evidence": "A: calculated cents 1050000, quoted cents 1050000, match Yes\nB: calculated cents 1080036, quoted cents 1080035, match No\nC: calculated cents 1110074, quoted cents 1110074, match Yes\nD: calculated cents 1140114, quoted cents 1140113, match No",
+      "claim": "For row C, does the quoted total match the unit price times the number of units?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        90,
+        59.5
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-7-D",
+      "csv": "id,units,unit_cents,quoted_cents\nD,95003,42,3990126\nC,95002,41,3895083\nB,95001,40,3800040\nA,95000,39,3705001",
+      "evidence": "D: calculated cents 3990126, quoted cents 3990126, match Yes\nC: calculated cents 3895082, quoted cents 3895083, match No\nB: calculated cents 3800040, quoted cents 3800040, match Yes\nA: calculated cents 3705000, quoted cents 3705001, match No",
+      "claim": "For row D, does the quoted total match the unit price times the number of units?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "Y",
+      "ms": [
+        94.6,
+        59.3
+      ]
+    },
+    {
+      "job": "quote-math",
+      "id": "quote-math-7-C",
+      "csv": "id,units,unit_cents,quoted_cents\nD,95003,42,3990126\nC,95002,41,3895083\nB,95001,40,3800040\nA,95000,39,3705001",
+      "evidence": "D: calculated cents 3990126, quoted cents 3990126, match Yes\nC: calculated cents 3895082, quoted cents 3895083, match No\nB: calculated cents 3800040, quoted cents 3800040, match Yes\nA: calculated cents 3705000, quoted cents 3705001, match No",
+      "claim": "For row C, does the quoted total match the unit price times the number of units?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        90.9,
+        58.1
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-0-A",
+      "csv": "id,on_hand,reserved,demand\nA,11,11,0\nB,13,12,2\nC,15,13,2\nD,17,14,4",
+      "evidence": "A: available 0, demand 0, shortage 0, covered Yes\nB: available 1, demand 2, shortage 1, covered No\nC: available 2, demand 2, shortage 0, covered Yes\nD: available 3, demand 4, shortage 1, covered No",
+      "claim": "For row A, can available stock after reservations cover the new demand?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "Y",
+      "ms": [
+        73.8,
+        72.2
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-0-B",
+      "csv": "id,on_hand,reserved,demand\nA,11,11,0\nB,13,12,2\nC,15,13,2\nD,17,14,4",
+      "evidence": "A: available 0, demand 0, shortage 0, covered Yes\nB: available 1, demand 2, shortage 1, covered No\nC: available 2, demand 2, shortage 0, covered Yes\nD: available 3, demand 4, shortage 1, covered No",
+      "claim": "For row B, can available stock after reservations cover the new demand?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        72.2,
+        54.8
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-1-A",
+      "csv": "id,on_hand,reserved,demand\nD,22,18,3\nC,20,17,4\nB,18,16,1\nA,16,15,2",
+      "evidence": "D: available 4, demand 3, shortage 0, covered Yes\nC: available 3, demand 4, shortage 1, covered No\nB: available 2, demand 1, shortage 0, covered Yes\nA: available 1, demand 2, shortage 1, covered No",
+      "claim": "For row A, can available stock after reservations cover the new demand?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        55.1,
+        52.6
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-1-B",
+      "csv": "id,on_hand,reserved,demand\nD,22,18,3\nC,20,17,4\nB,18,16,1\nA,16,15,2",
+      "evidence": "D: available 4, demand 3, shortage 0, covered Yes\nC: available 3, demand 4, shortage 1, covered No\nB: available 2, demand 1, shortage 0, covered Yes\nA: available 1, demand 2, shortage 1, covered No",
+      "claim": "For row B, can available stock after reservations cover the new demand?",
+      "expected": "Y",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        54.5,
+        51.6
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-2-D",
+      "csv": "id,on_hand,reserved,demand\nD,57,22,36\nC,55,21,34\nB,53,20,34\nA,51,19,32",
+      "evidence": "D: available 35, demand 36, shortage 1, covered No\nC: available 34, demand 34, shortage 0, covered Yes\nB: available 33, demand 34, shortage 1, covered No\nA: available 32, demand 32, shortage 0, covered Yes",
+      "claim": "For row D, can available stock after reservations cover the new demand?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        91.6,
+        1153.4
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-2-C",
+      "csv": "id,on_hand,reserved,demand\nD,57,22,36\nC,55,21,34\nB,53,20,34\nA,51,19,32",
+      "evidence": "D: available 35, demand 36, shortage 1, covered No\nC: available 34, demand 34, shortage 0, covered Yes\nB: available 33, demand 34, shortage 1, covered No\nA: available 32, demand 32, shortage 0, covered Yes",
+      "claim": "For row C, can available stock after reservations cover the new demand?",
+      "expected": "Y",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        70.6,
+        32.4
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-3-D",
+      "csv": "id,on_hand,reserved,demand\nA,72,23,50\nB,74,24,49\nC,76,25,52\nD,78,26,51",
+      "evidence": "A: available 49, demand 50, shortage 1, covered No\nB: available 50, demand 49, shortage 0, covered Yes\nC: available 51, demand 52, shortage 1, covered No\nD: available 52, demand 51, shortage 0, covered Yes",
+      "claim": "For row D, can available stock after reservations cover the new demand?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        90,
+        52.9
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-3-C",
+      "csv": "id,on_hand,reserved,demand\nA,72,23,50\nB,74,24,49\nC,76,25,52\nD,78,26,51",
+      "evidence": "A: available 49, demand 50, shortage 1, covered No\nB: available 50, demand 49, shortage 0, covered Yes\nC: available 51, demand 52, shortage 1, covered No\nD: available 52, demand 51, shortage 0, covered Yes",
+      "claim": "For row C, can available stock after reservations cover the new demand?",
+      "expected": "N",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        88.3,
+        55.5
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-4-A",
+      "csv": "id,on_hand,reserved,demand\nD,1032,30,1003\nC,1030,29,1001\nB,1028,28,1001\nA,1026,27,999",
+      "evidence": "D: available 1002, demand 1003, shortage 1, covered No\nC: available 1001, demand 1001, shortage 0, covered Yes\nB: available 1000, demand 1001, shortage 1, covered No\nA: available 999, demand 999, shortage 0, covered Yes",
+      "claim": "For row A, can available stock after reservations cover the new demand?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "Y",
+      "ms": [
+        91.5,
+        77.1
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-4-B",
+      "csv": "id,on_hand,reserved,demand\nD,1032,30,1003\nC,1030,29,1001\nB,1028,28,1001\nA,1026,27,999",
+      "evidence": "D: available 1002, demand 1003, shortage 1, covered No\nC: available 1001, demand 1001, shortage 0, covered Yes\nB: available 1000, demand 1001, shortage 1, covered No\nA: available 999, demand 999, shortage 0, covered Yes",
+      "claim": "For row B, can available stock after reservations cover the new demand?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        71,
+        62.9
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-5-A",
+      "csv": "id,on_hand,reserved,demand\nD,1538,34,1503\nC,1536,33,1504\nB,1534,32,1501\nA,1532,31,1502",
+      "evidence": "D: available 1504, demand 1503, shortage 0, covered Yes\nC: available 1503, demand 1504, shortage 1, covered No\nB: available 1502, demand 1501, shortage 0, covered Yes\nA: available 1501, demand 1502, shortage 1, covered No",
+      "claim": "For row A, can available stock after reservations cover the new demand?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        109.7,
+        61
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-5-B",
+      "csv": "id,on_hand,reserved,demand\nD,1538,34,1503\nC,1536,33,1504\nB,1534,32,1501\nA,1532,31,1502",
+      "evidence": "D: available 1504, demand 1503, shortage 0, covered Yes\nC: available 1503, demand 1504, shortage 1, covered No\nB: available 1502, demand 1501, shortage 0, covered Yes\nA: available 1501, demand 1502, shortage 1, covered No",
+      "claim": "For row B, can available stock after reservations cover the new demand?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "Y",
+      "ms": [
+        70.8,
+        61.2
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-6-D",
+      "csv": "id,on_hand,reserved,demand\nA,30035,35,30000\nB,30037,36,30002\nC,30039,37,30002\nD,30041,38,30004",
+      "evidence": "A: available 30000, demand 30000, shortage 0, covered Yes\nB: available 30001, demand 30002, shortage 1, covered No\nC: available 30002, demand 30002, shortage 0, covered Yes\nD: available 30003, demand 30004, shortage 1, covered No",
+      "claim": "For row D, can available stock after reservations cover the new demand?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        112.1,
+        80.3
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-6-C",
+      "csv": "id,on_hand,reserved,demand\nA,30035,35,30000\nB,30037,36,30002\nC,30039,37,30002\nD,30041,38,30004",
+      "evidence": "A: available 30000, demand 30000, shortage 0, covered Yes\nB: available 30001, demand 30002, shortage 1, covered No\nC: available 30002, demand 30002, shortage 0, covered Yes\nD: available 30003, demand 30004, shortage 1, covered No",
+      "claim": "For row C, can available stock after reservations cover the new demand?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "Y",
+      "ms": [
+        88.7,
+        58
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-7-D",
+      "csv": "id,on_hand,reserved,demand\nD,95045,42,95002\nC,95043,41,95003\nB,95041,40,95000\nA,95039,39,95001",
+      "evidence": "D: available 95003, demand 95002, shortage 0, covered Yes\nC: available 95002, demand 95003, shortage 1, covered No\nB: available 95001, demand 95000, shortage 0, covered Yes\nA: available 95000, demand 95001, shortage 1, covered No",
+      "claim": "For row D, can available stock after reservations cover the new demand?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "Y",
+      "ms": [
+        73.6,
+        58.1
+      ]
+    },
+    {
+      "job": "stock-gap",
+      "id": "stock-gap-7-C",
+      "csv": "id,on_hand,reserved,demand\nD,95045,42,95002\nC,95043,41,95003\nB,95041,40,95000\nA,95039,39,95001",
+      "evidence": "D: available 95003, demand 95002, shortage 0, covered Yes\nC: available 95002, demand 95003, shortage 1, covered No\nB: available 95001, demand 95000, shortage 0, covered Yes\nA: available 95000, demand 95001, shortage 1, covered No",
+      "claim": "For row C, can available stock after reservations cover the new demand?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        89.9,
+        58.8
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-0-A",
+      "csv": "id,received_min,replied_min,limit_min\nA,500,500,0\nB,501,503,1\nC,502,504,2\nD,503,507,3",
+      "evidence": "A: elapsed minutes 0, limit 0, on time Yes\nB: elapsed minutes 2, limit 1, on time No\nC: elapsed minutes 2, limit 2, on time Yes\nD: elapsed minutes 4, limit 3, on time No",
+      "claim": "For row A, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        72.8,
+        76.8
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-0-B",
+      "csv": "id,received_min,replied_min,limit_min\nA,500,500,0\nB,501,503,1\nC,502,504,2\nD,503,507,3",
+      "evidence": "A: elapsed minutes 0, limit 0, on time Yes\nB: elapsed minutes 2, limit 1, on time No\nC: elapsed minutes 2, limit 2, on time Yes\nD: elapsed minutes 4, limit 3, on time No",
+      "claim": "For row B, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "N",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        71.8,
+        57.7
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-1-A",
+      "csv": "id,received_min,replied_min,limit_min\nD,507,510,4\nC,506,510,3\nB,505,506,2\nA,504,506,1",
+      "evidence": "D: elapsed minutes 3, limit 4, on time Yes\nC: elapsed minutes 4, limit 3, on time No\nB: elapsed minutes 1, limit 2, on time Yes\nA: elapsed minutes 2, limit 1, on time No",
+      "claim": "For row A, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        55.1,
+        58.9
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-1-B",
+      "csv": "id,received_min,replied_min,limit_min\nD,507,510,4\nC,506,510,3\nB,505,506,2\nA,504,506,1",
+      "evidence": "D: elapsed minutes 3, limit 4, on time Yes\nC: elapsed minutes 4, limit 3, on time No\nB: elapsed minutes 1, limit 2, on time Yes\nA: elapsed minutes 2, limit 1, on time No",
+      "claim": "For row B, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        53.7,
+        59.4
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-2-D",
+      "csv": "id,received_min,replied_min,limit_min\nD,511,547,35\nC,510,544,34\nB,509,543,33\nA,508,540,32",
+      "evidence": "D: elapsed minutes 36, limit 35, on time No\nC: elapsed minutes 34, limit 34, on time Yes\nB: elapsed minutes 34, limit 33, on time No\nA: elapsed minutes 32, limit 32, on time Yes",
+      "claim": "For row D, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "N",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        89.5,
+        77.6
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-2-C",
+      "csv": "id,received_min,replied_min,limit_min\nD,511,547,35\nC,510,544,34\nB,509,543,33\nA,508,540,32",
+      "evidence": "D: elapsed minutes 36, limit 35, on time No\nC: elapsed minutes 34, limit 34, on time Yes\nB: elapsed minutes 34, limit 33, on time No\nA: elapsed minutes 32, limit 32, on time Yes",
+      "claim": "For row C, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        69.9,
+        58.1
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-3-D",
+      "csv": "id,received_min,replied_min,limit_min\nA,512,562,49\nB,513,562,50\nC,514,566,51\nD,515,566,52",
+      "evidence": "A: elapsed minutes 50, limit 49, on time No\nB: elapsed minutes 49, limit 50, on time Yes\nC: elapsed minutes 52, limit 51, on time No\nD: elapsed minutes 51, limit 52, on time Yes",
+      "claim": "For row D, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        92,
+        57.8
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-3-C",
+      "csv": "id,received_min,replied_min,limit_min\nA,512,562,49\nB,513,562,50\nC,514,566,51\nD,515,566,52",
+      "evidence": "A: elapsed minutes 50, limit 49, on time No\nB: elapsed minutes 49, limit 50, on time Yes\nC: elapsed minutes 52, limit 51, on time No\nD: elapsed minutes 51, limit 52, on time Yes",
+      "claim": "For row C, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "N",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        87.7,
+        62.2
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-4-A",
+      "csv": "id,received_min,replied_min,limit_min\nD,519,1522,1002\nC,518,1519,1001\nB,517,1518,1000\nA,516,1515,999",
+      "evidence": "D: elapsed minutes 1003, limit 1002, on time No\nC: elapsed minutes 1001, limit 1001, on time Yes\nB: elapsed minutes 1001, limit 1000, on time No\nA: elapsed minutes 999, limit 999, on time Yes",
+      "claim": "For row A, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        90.9,
+        80.3
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-4-B",
+      "csv": "id,received_min,replied_min,limit_min\nD,519,1522,1002\nC,518,1519,1001\nB,517,1518,1000\nA,516,1515,999",
+      "evidence": "D: elapsed minutes 1003, limit 1002, on time No\nC: elapsed minutes 1001, limit 1001, on time Yes\nB: elapsed minutes 1001, limit 1000, on time No\nA: elapsed minutes 999, limit 999, on time Yes",
+      "claim": "For row B, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        88.6,
+        62
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-5-A",
+      "csv": "id,received_min,replied_min,limit_min\nD,523,2026,1504\nC,522,2026,1503\nB,521,2022,1502\nA,520,2022,1501",
+      "evidence": "D: elapsed minutes 1503, limit 1504, on time Yes\nC: elapsed minutes 1504, limit 1503, on time No\nB: elapsed minutes 1501, limit 1502, on time Yes\nA: elapsed minutes 1502, limit 1501, on time No",
+      "claim": "For row A, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        108.5,
+        82.7
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-5-B",
+      "csv": "id,received_min,replied_min,limit_min\nD,523,2026,1504\nC,522,2026,1503\nB,521,2022,1502\nA,520,2022,1501",
+      "evidence": "D: elapsed minutes 1503, limit 1504, on time Yes\nC: elapsed minutes 1504, limit 1503, on time No\nB: elapsed minutes 1501, limit 1502, on time Yes\nA: elapsed minutes 1502, limit 1501, on time No",
+      "claim": "For row B, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        71.2,
+        57.5
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-6-D",
+      "csv": "id,received_min,replied_min,limit_min\nA,524,30524,30000\nB,525,30527,30001\nC,526,30528,30002\nD,527,30531,30003",
+      "evidence": "A: elapsed minutes 30000, limit 30000, on time Yes\nB: elapsed minutes 30002, limit 30001, on time No\nC: elapsed minutes 30002, limit 30002, on time Yes\nD: elapsed minutes 30004, limit 30003, on time No",
+      "claim": "For row D, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        111.5,
+        81
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-6-C",
+      "csv": "id,received_min,replied_min,limit_min\nA,524,30524,30000\nB,525,30527,30001\nC,526,30528,30002\nD,527,30531,30003",
+      "evidence": "A: elapsed minutes 30000, limit 30000, on time Yes\nB: elapsed minutes 30002, limit 30001, on time No\nC: elapsed minutes 30002, limit 30002, on time Yes\nD: elapsed minutes 30004, limit 30003, on time No",
+      "claim": "For row C, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        90,
+        67.1
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-7-D",
+      "csv": "id,received_min,replied_min,limit_min\nD,531,95533,95003\nC,530,95533,95002\nB,529,95529,95001\nA,528,95529,95000",
+      "evidence": "D: elapsed minutes 95002, limit 95003, on time Yes\nC: elapsed minutes 95003, limit 95002, on time No\nB: elapsed minutes 95000, limit 95001, on time Yes\nA: elapsed minutes 95001, limit 95000, on time No",
+      "claim": "For row D, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        74.8,
+        60.6
+      ]
+    },
+    {
+      "job": "reply-deadline",
+      "id": "reply-deadline-7-C",
+      "csv": "id,received_min,replied_min,limit_min\nD,531,95533,95003\nC,530,95533,95002\nB,529,95529,95001\nA,528,95529,95000",
+      "evidence": "D: elapsed minutes 95002, limit 95003, on time Yes\nC: elapsed minutes 95003, limit 95002, on time No\nB: elapsed minutes 95000, limit 95001, on time Yes\nA: elapsed minutes 95001, limit 95000, on time No",
+      "claim": "For row C, was the first reply on time (replied minus received minutes at most the limit)?",
+      "expected": "N",
+      "solver": "Y",
+      "reviewer": "N",
+      "ms": [
+        72,
+        59.3
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-0-A",
+      "csv": "id,clicks,impressions,target_pct\nA,10,1000,1\nB,79,1000,8\nC,150,1000,15\nD,219,1000,22",
+      "evidence": "A: clicks 10, impressions 1000, target 1%, reached Yes\nB: clicks 79, impressions 1000, target 8%, reached No\nC: clicks 150, impressions 1000, target 15%, reached Yes\nD: clicks 219, impressions 1000, target 22%, reached No",
+      "claim": "For row A, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "Y",
+      "ms": [
+        92,
+        76.9
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-0-B",
+      "csv": "id,clicks,impressions,target_pct\nA,10,1000,1\nB,79,1000,8\nC,150,1000,15\nD,219,1000,22",
+      "evidence": "A: clicks 10, impressions 1000, target 1%, reached Yes\nB: clicks 79, impressions 1000, target 8%, reached No\nC: clicks 150, impressions 1000, target 15%, reached Yes\nD: clicks 219, impressions 1000, target 22%, reached No",
+      "claim": "For row B, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        89.8,
+        58.5
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-1-A",
+      "csv": "id,clicks,impressions,target_pct\nD,501,1000,50\nC,429,1000,43\nB,361,1000,36\nA,289,1000,29",
+      "evidence": "D: clicks 501, impressions 1000, target 50%, reached Yes\nC: clicks 429, impressions 1000, target 43%, reached No\nB: clicks 361, impressions 1000, target 36%, reached Yes\nA: clicks 289, impressions 1000, target 29%, reached No",
+      "claim": "For row A, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        92.7,
+        78.5
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-1-B",
+      "csv": "id,clicks,impressions,target_pct\nD,501,1000,50\nC,429,1000,43\nB,361,1000,36\nA,289,1000,29",
+      "evidence": "D: clicks 501, impressions 1000, target 50%, reached Yes\nC: clicks 429, impressions 1000, target 43%, reached No\nB: clicks 361, impressions 1000, target 36%, reached Yes\nA: clicks 289, impressions 1000, target 29%, reached No",
+      "claim": "For row B, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "Y",
+      "ms": [
+        72.3,
+        58.3
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-2-D",
+      "csv": "id,clicks,impressions,target_pct\nD,29,1000,3\nC,710,1000,71\nB,639,1000,64\nA,570,1000,57",
+      "evidence": "D: clicks 29, impressions 1000, target 3%, reached No\nC: clicks 710, impressions 1000, target 71%, reached Yes\nB: clicks 639, impressions 1000, target 64%, reached No\nA: clicks 570, impressions 1000, target 57%, reached Yes",
+      "claim": "For row D, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        73.4,
+        81.3
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-2-C",
+      "csv": "id,clicks,impressions,target_pct\nD,29,1000,3\nC,710,1000,71\nB,639,1000,64\nA,570,1000,57",
+      "evidence": "D: clicks 29, impressions 1000, target 3%, reached No\nC: clicks 710, impressions 1000, target 71%, reached Yes\nB: clicks 639, impressions 1000, target 64%, reached No\nA: clicks 570, impressions 1000, target 57%, reached Yes",
+      "claim": "For row C, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "Y",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        72.5,
+        66.3
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-3-D",
+      "csv": "id,clicks,impressions,target_pct\nA,99,1000,10\nB,171,1000,17\nC,239,1000,24\nD,311,1000,31",
+      "evidence": "A: clicks 99, impressions 1000, target 10%, reached No\nB: clicks 171, impressions 1000, target 17%, reached Yes\nC: clicks 239, impressions 1000, target 24%, reached No\nD: clicks 311, impressions 1000, target 31%, reached Yes",
+      "claim": "For row D, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "Y",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        92.3,
+        83
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-3-C",
+      "csv": "id,clicks,impressions,target_pct\nA,99,1000,10\nB,171,1000,17\nC,239,1000,24\nD,311,1000,31",
+      "evidence": "A: clicks 99, impressions 1000, target 10%, reached No\nB: clicks 171, impressions 1000, target 17%, reached Yes\nC: clicks 239, impressions 1000, target 24%, reached No\nD: clicks 311, impressions 1000, target 31%, reached Yes",
+      "claim": "For row C, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        92.1,
+        58
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-4-A",
+      "csv": "id,clicks,impressions,target_pct\nD,589,1000,59\nC,520,1000,52\nB,449,1000,45\nA,380,1000,38",
+      "evidence": "D: clicks 589, impressions 1000, target 59%, reached No\nC: clicks 520, impressions 1000, target 52%, reached Yes\nB: clicks 449, impressions 1000, target 45%, reached No\nA: clicks 380, impressions 1000, target 38%, reached Yes",
+      "claim": "For row A, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "Y",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        73.3,
+        60.1
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-4-B",
+      "csv": "id,clicks,impressions,target_pct\nD,589,1000,59\nC,520,1000,52\nB,449,1000,45\nA,380,1000,38",
+      "evidence": "D: clicks 589, impressions 1000, target 59%, reached No\nC: clicks 520, impressions 1000, target 52%, reached Yes\nB: clicks 449, impressions 1000, target 45%, reached No\nA: clicks 380, impressions 1000, target 38%, reached Yes",
+      "claim": "For row B, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        71.9,
+        56.5
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-5-A",
+      "csv": "id,clicks,impressions,target_pct\nD,121,1000,12\nC,49,1000,5\nB,731,1000,73\nA,659,1000,66",
+      "evidence": "D: clicks 121, impressions 1000, target 12%, reached Yes\nC: clicks 49, impressions 1000, target 5%, reached No\nB: clicks 731, impressions 1000, target 73%, reached Yes\nA: clicks 659, impressions 1000, target 66%, reached No",
+      "claim": "For row A, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        73.9,
+        56.8
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-5-B",
+      "csv": "id,clicks,impressions,target_pct\nD,121,1000,12\nC,49,1000,5\nB,731,1000,73\nA,659,1000,66",
+      "evidence": "D: clicks 121, impressions 1000, target 12%, reached Yes\nC: clicks 49, impressions 1000, target 5%, reached No\nB: clicks 731, impressions 1000, target 73%, reached Yes\nA: clicks 659, impressions 1000, target 66%, reached No",
+      "claim": "For row B, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "Y",
+      "ms": [
+        71.4,
+        57.7
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-6-D",
+      "csv": "id,clicks,impressions,target_pct\nA,190,1000,19\nB,259,1000,26\nC,330,1000,33\nD,399,1000,40",
+      "evidence": "A: clicks 190, impressions 1000, target 19%, reached Yes\nB: clicks 259, impressions 1000, target 26%, reached No\nC: clicks 330, impressions 1000, target 33%, reached Yes\nD: clicks 399, impressions 1000, target 40%, reached No",
+      "claim": "For row D, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        93.9,
+        58.6
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-6-C",
+      "csv": "id,clicks,impressions,target_pct\nA,190,1000,19\nB,259,1000,26\nC,330,1000,33\nD,399,1000,40",
+      "evidence": "A: clicks 190, impressions 1000, target 19%, reached Yes\nB: clicks 259, impressions 1000, target 26%, reached No\nC: clicks 330, impressions 1000, target 33%, reached Yes\nD: clicks 399, impressions 1000, target 40%, reached No",
+      "claim": "For row C, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "Y",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        90.4,
+        56.8
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-7-D",
+      "csv": "id,clicks,impressions,target_pct\nD,681,1000,68\nC,609,1000,61\nB,541,1000,54\nA,469,1000,47",
+      "evidence": "D: clicks 681, impressions 1000, target 68%, reached Yes\nC: clicks 609, impressions 1000, target 61%, reached No\nB: clicks 541, impressions 1000, target 54%, reached Yes\nA: clicks 469, impressions 1000, target 47%, reached No",
+      "claim": "For row D, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "Y",
+      "solver": "Y",
+      "reviewer": "Y",
+      "ms": [
+        73.7,
+        58
+      ]
+    },
+    {
+      "job": "click-target",
+      "id": "click-target-7-C",
+      "csv": "id,clicks,impressions,target_pct\nD,681,1000,68\nC,609,1000,61\nB,541,1000,54\nA,469,1000,47",
+      "evidence": "D: clicks 681, impressions 1000, target 68%, reached Yes\nC: clicks 609, impressions 1000, target 61%, reached No\nB: clicks 541, impressions 1000, target 54%, reached Yes\nA: clicks 469, impressions 1000, target 47%, reached No",
+      "claim": "For row C, did the click-through rate reach the target percent (100 times clicks divided by impressions)?",
+      "expected": "N",
+      "solver": "N",
+      "reviewer": "N",
+      "ms": [
+        91.2,
+        58.8
+      ]
+    }
+  ]
+}

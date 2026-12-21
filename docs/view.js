@@ -90,6 +90,7 @@ function compare(){
 }
 function draw(){
   const q=el('q').value.trim();
+  const humanCount=directoryMatches(q);
   const all=el('automatic').checked?catalog.filter(x=>x.auto):catalog;
   const ours=el('ours').checked;
   const scores=semanticResults(q);
@@ -134,7 +135,7 @@ function draw(){
     else if(ownSkill(item))link(foot,'Try now ↗|在线试算 ↗',guideURL(item)+'#try','button primary');
     else link(foot,'Source ↗|查看来源 ↗',source(item),'button');
   }
-  if(!hits.length){
+  if(!hits.length&&!humanCount){
     const box=tag(el('cards'),'div','','empty');
     tag(box,'h3',t('No matches yet|还没找到合适的技能'));
     tag(box,'p',t('Try a shorter task name or request a skill below.|试试更短的任务名称，或在下方提交需求。'));
@@ -142,27 +143,48 @@ function draw(){
   }
 }
 function search(s){sort='match';el('q').value=s;group=-1;el('ours').checked=false;el('automatic').checked=false;draw()}
+function studioLink(task){
+  try{sessionStorage.setItem('ws-once',JSON.stringify({time:Date.now(),task}))}catch{}
+  location.assign((zh?'zh':'en')+'/workbench/');
+}
+function directoryMatches(q){
+ const box=el('relatedMethods');box.replaceChildren();
+ const methods=Planner.human(Methods,q).slice(0,4),jobs=Planner.jobs(q);
+ if(jobs.length)button(box,'Match models & try this task →|匹配模型并现场试算 →',()=>studioLink(q),'primary');
+ for(const m of methods){const a=tag(box,'a',t(m.title)+' →','button');a.href=(zh?'zh/':'en/')+'methods/'+m.id+'/'}
+ box.hidden=!box.children.length;
+ return methods.length;
+}
 function jump(){el('browse').scrollIntoView({block:'start'})}
 function language(){
   document.documentElement.lang=zh?'zh-CN':'en';
   document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t(n.dataset.i));
   el('lang').textContent=t('中文|EN');
   ranks();el('matrixLink').href=el('database').href=(zh?'zh/':'en/')+'results/';
-  for(const id of ['labNav','lab'])el(id).href=(zh?'zh/':'en/')+'model-benchmark/'+(id==='labNav'?'#play':'');
+  const base=zh?'zh/':'en/';
+  el('lab').href=base+'model-benchmark/';
+  el('community').href=el('life').href=base+'community/';
+  el('goStudio').href=el('enterStudio').href=base+'workbench/';
+  el('publish').href=base+'community/#publish';
   if(el('guideLink'))el('guideLink').href=zh?'zh/':'en/';
   if(el('benchLink'))el('benchLink').href=(zh?'zh/':'en/')+'order-check-benchmark/';
-  el('q').placeholder=t('Compare quotes|比如，比较两份报价');
+  el('q').placeholder=t('Try inventory or packing|比如，查库存、整理行李或安排晚餐');
   el('q').setAttribute('aria-label',el('q').placeholder);
   el('examples').replaceChildren();tag(el('examples'),'span',t('Try|试试'));
-  for(const q of ['Check a PO|核对采购单','Check data then build a dashboard|检查数据，再做看板','Draft a reply|回复客户投诉']){
-    button(el('examples'),q,()=>{search(t(q));jump()});
+  for(const q of ['Stock check|查库存','Pack for a trip|旅行打包','Plan dinner|安排晚餐','Meeting minutes|会议纪要']){
+    button(el('examples'),q,()=>{search(t(q));find()});
   }
   info();board();el('tabs').replaceChildren();
   ['All skills|全部技能',...groups].forEach((name,i)=>button(el('tabs'),name,()=>{group=i-1;draw()}));
   draw();
 }
-el('q').oninput=draw;el('q').onkeydown=e=>{if(e.key==='Enter')jump()};
-el('go').onclick=()=>{draw();jump()};
+function find(){
+ const q=el('q').value.trim();
+ if(Planner.jobs(q).length)studioLink(q);
+ else{draw();jump()}
+}
+el('q').oninput=draw;el('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)find()};
+el('go').onclick=find;
 el('compare').onclick=compare;
 for(const k of ['ours','automatic'])el(k).onchange=()=>{if(el(k).checked)el(k==='ours'?'automatic':'ours').checked=false;draw()};
 el('lang').onclick=()=>{zh=!zh;language()};

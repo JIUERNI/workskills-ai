@@ -2,9 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jiuerni.github.io/workskills-ai/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/community/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/chore-turns/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/gift-ideas/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/handoff/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/language-practice/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/meeting-actions/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/move-boxes/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/pack-light/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/photo-sort/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/project-retro/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/read-recall/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/scale-recipe/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/methods/weekly-menu/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/model-benchmark/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/order-check-benchmark/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/results/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/review/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/accessibility-engineering/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/accessibility-review/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/account-research/</loc></url>
@@ -105,10 +119,25 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/vue-pinia-best-practices/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/vue-router-best-practices/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/whatsapp-rfq/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/workbench/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/community/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/chore-turns/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/gift-ideas/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/handoff/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/language-practice/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/meeting-actions/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/move-boxes/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/pack-light/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/photo-sort/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/project-retro/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/read-recall/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/scale-recipe/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/methods/weekly-menu/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/model-benchmark/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/order-check-benchmark/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/results/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/review/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/accessibility-engineering/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/accessibility-review/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/account-research/</loc></url>
@@ -209,4 +238,5 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/vue-pinia-best-practices/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/vue-router-best-practices/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/whatsapp-rfq/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/workbench/</loc></url>
 </urlset>

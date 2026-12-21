@@ -1,4 +1,5 @@
 'use strict';
+for(const a of document.querySelectorAll('.dl'))a.download='';
 const zh=document.documentElement.lang.startsWith('zh');
 for(const btn of document.querySelectorAll('[data-copy]')){
  btn.onclick=async()=>{

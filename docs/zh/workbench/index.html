@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>按需求匹配模型和技能，在线验证结果 · WorkSkills AI</title><meta name="description" content="用一句话说出需求，匹配模型和技能。浏览器本地核对报价、订单、库存、客服时限和广告点击率。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/workbench/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/workbench/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/workbench/"><meta property="og:title" content="按需求匹配模型和技能，在线验证结果 · WorkSkills AI"><meta property="og:description" content="用一句话说出需求，匹配模型和技能。浏览器本地核对报价、订单、库存、客服时限和广告点击率。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"按需求匹配模型和技能，在线验证结果","item":"https://jiuerni.github.io/workskills-ai/zh/workbench/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"按需求匹配模型和技能，在线验证结果","description":"用一句话说出需求，匹配模型和技能。浏览器本地核对报价、订单、库存、客服时限和广告点击率。","url":"https://jiuerni.github.io/workskills-ai/zh/workbench/","inLanguage":"zh-Hans","@type":"WebApplication","applicationCategory":"BusinessApplication"}</script>
+<script defer src="/workskills-ai/guide.js"></script><script defer src="/workskills-ai/catalog.js"></script><script defer src="/workskills-ai/match.js"></script><script defer src="/workskills-ai/studio/route.js"></script><script defer src="/workskills-ai/studio/methods.js"></script><script defer src="/workskills-ai/bench/check-v0.1.0.js"></script><script defer src="/workskills-ai/data/studio.js"></script><script defer src="/workskills-ai/studio/local.js"></script><script defer src="/workskills-ai/studio/app.js"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/results/">评测数据库</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">技能指南</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/en/workbench/">English</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">找技能</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/">全部指南</a></div>
+<div class="kicker">TASK STUDIO &nbsp; / &nbsp; WORKSKILLS AI</div>
+<h1>带个问题来，当场试一试。</h1>
+<p class="introtext">说说你在忙什么。我们帮你找方法、看模型实测，还能用自己的数字核一遍。内容留在浏览器里。</p>
+<form id="ask" class="queryBox"><input id="task" maxlength="400" autocomplete="off" aria-label="描述需求" placeholder="库存 42 件，预留 9 件，还能接 34 件吗？"><button class="primary">匹配方案 →</button></form>
+<div id="starters" class="flow"></div>
+<div id="pathway" class="flow"></div><div id="alternatives"></div>
+<div class="station" id="station">
+<div class="suggestion"><div class="kicker">01 &nbsp; / &nbsp; 方案</div><h2 id="jobName"></h2>
+<div class="prefs"><label>模型文件上限<select id="cap"><option value="1200">1.2 GB</option><option value="700">700 MB</option><option value="400">400 MB</option><option value="0">只用脚本</option></select></label>
+<label>偏好<select id="priority"><option value="accuracy">准确优先</option><option value="speed">速度优先</option></select></label></div>
+<div id="advice" role="status"></div>
+<div class="actions"><a class="link" id="evidence">查看评测 →</a><a class="link" id="guide">技能说明 →</a></div>
+<p class="muted">以上为模拟题历史成绩和 RTX 3050 笔记本的请求耗时中位数。文件大小不含运行内存。无需付费 API。</p>
+</div>
+<div class="panel console"><div class="kicker">02 &nbsp; / &nbsp; 试算</div>
+<div class="flex"><h2 id="inputName"></h2><button id="resetData" class="link">恢复示例</button></div>
+<div id="values"></div>
+<details id="bulk"><summary>粘贴 CSV 或选取本机文件</summary>
+<label id="csvLabel" for="raw"></label><textarea id="raw" maxlength="50000" spellcheck="false" aria-label="CSV"></textarea><input type="file" id="chooseRaw" accept=".csv,text/csv">
+<div id="second"><label for="reply">供应商回单</label><textarea id="reply" maxlength="50000" aria-label="Reply CSV" spellcheck="false"></textarea><input type="file" id="chooseReply" accept=".csv,text/csv"></div>
+</details>
+<p class="muted" id="dataHint"></p><div class="actions"><button id="compute" class="primary">在本机试算</button><button id="saveResult" disabled>保存结果</button></div>
+<div id="out" role="status"></div></div></div>
+<section class="reading" id="live"><div class="kicker">03 &nbsp; / &nbsp; 自选</div><h2>让模型也来答一次</h2>
+<p>取首行做两次判断，一次读原始数据，一次读脚本结果。浏览器用 CPU 单线程推理，建议在内存充足的电脑上运行。即使模型答错或加载失败，仍能查看试算结果。</p>
+<div class="prefs"><label>选择模型<select id="pick"></select></label><label>也可选取已有的 GGUF 文件<input id="weights" type="file" accept=".gguf"></label></div>
+<p id="downloadHint" class="muted"></p><a id="weightsLink" class="link" target="_blank" rel="noreferrer">获取对应的模型文件 ↗</a>
+<div class="actions"><button id="infer" class="primary">启动本地模型</button><button id="stop" hidden>停止</button></div>
+<div id="verdict" role="status"></div>
+</section>
+<div class="actions" id="workActions"><button id="shareCase">复制示例链接</button><a class="button" href="../review/">看双模型复核 →</a><a class="button" href="../community/#publish">分享自己的方法 →</a></div>
+<p class="muted">示例链接只带预设场景编号，不包含你的文字、数字或文件。</p></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

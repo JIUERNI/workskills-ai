@@ -6,7 +6,7 @@ const domain='https://jiuerni.github.io/workskills-ai/';
 const locations=[...fs.readFileSync('docs/sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 test('sitemap, unique titles, descriptions, canonical addresses, JSON-LD and cross-links',()=>{
  const titles=new Set(),descriptions=new Set();
- assert.equal(locations.length,9+2*items.length);
+ assert.equal(locations.length,15+2*require('../docs/studio/methods').length+2*items.length);
  assert.equal(new Set(locations).size,locations.length);
  for(const url of locations){
   assert(url.startsWith(domain));

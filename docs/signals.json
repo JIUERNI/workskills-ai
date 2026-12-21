@@ -24,10 +24,10 @@
       "stars": 0,
       "activity": 0,
       "release": "v0.4.0",
-      "releaseDownloads": 0
+      "releaseDownloads": 6
     },
     "K-Dense-AI/scientific-agent-skills": {
-      "stars": 61198,
+      "stars": 61200,
       "activity": 15,
       "release": "v2.72.0",
       "releaseDownloads": null
@@ -39,7 +39,7 @@
       "releaseDownloads": 16
     },
     "addyosmani/agent-skills": {
-      "stars": 126028,
+      "stars": 126031,
       "activity": 30,
       "release": "0.6.20",
       "releaseDownloads": null
@@ -48,11 +48,11 @@
       "stars": 59744,
       "activity": 67,
       "release": "v1.14.17",
-      "releaseDownloads": 169
+      "releaseDownloads": 199
     },
     "alirezarezvani/claude-skills": {
       "stars": 31510,
-      "activity": 10,
+      "activity": 11,
       "release": "v2.14.20",
       "releaseDownloads": null
     },
@@ -63,7 +63,7 @@
       "releaseDownloads": null
     },
     "anthropics/claude-plugins-official": {
-      "stars": 50339,
+      "stars": 50340,
       "activity": 32,
       "release": null,
       "releaseDownloads": null
@@ -75,32 +75,32 @@
       "releaseDownloads": null
     },
     "blader/humanizer": {
-      "stars": 83132,
+      "stars": 83140,
       "activity": 8,
       "release": "v5.0.2",
       "releaseDownloads": null
     },
     "cathrynlavery/diagram-design": {
-      "stars": 83341,
+      "stars": 83347,
       "activity": 24,
       "release": null,
       "releaseDownloads": null
     },
     "coreyhaines31/marketingskills": {
-      "stars": 67534,
-      "activity": 32,
+      "stars": 67537,
+      "activity": 33,
       "release": "v2.14.64",
       "releaseDownloads": null
     },
     "emilkowalski/skills": {
-      "stars": 67104,
+      "stars": 67111,
       "activity": 8,
       "release": null,
       "releaseDownloads": null
     },
     "everyinfra/seo-skills": {
       "stars": 1900,
-      "activity": 0,
+      "activity": 1,
       "release": "v0.48.5",
       "releaseDownloads": null
     },
@@ -111,13 +111,13 @@
       "releaseDownloads": null
     },
     "github/awesome-copilot": {
-      "stars": 42311,
-      "activity": 205,
+      "stars": 42312,
+      "activity": 206,
       "release": null,
       "releaseDownloads": null
     },
     "jeremylongshore/tons-of-skills-marketplace": {
-      "stars": 3005,
+      "stars": 3004,
       "activity": 19,
       "release": "v4.34.0",
       "releaseDownloads": null
@@ -135,32 +135,32 @@
       "releaseDownloads": null
     },
     "nextlevelbuilder/ui-ux-pro-max-skill": {
-      "stars": 166311,
+      "stars": 166322,
       "activity": 40,
       "release": "v2.15.0",
       "releaseDownloads": null
     },
     "obra/superpowers": {
-      "stars": 341603,
+      "stars": 341611,
       "activity": 24,
       "release": "v7.1.0",
       "releaseDownloads": null
     },
     "openai/skills": {
-      "stars": 30630,
+      "stars": 30633,
       "activity": 4,
       "release": null,
       "releaseDownloads": null
     },
     "pbakaus/impeccable": {
-      "stars": 129106,
-      "activity": 109,
+      "stars": 129118,
+      "activity": 114,
       "release": "engine-v0.1.55",
-      "releaseDownloads": 106
+      "releaseDownloads": 129
     },
     "sickn33/agentic-awesome-skills": {
-      "stars": 53252,
-      "activity": 221,
+      "stars": 53278,
+      "activity": 223,
       "release": "v22.9.0",
       "releaseDownloads": null
     },
@@ -171,7 +171,7 @@
       "releaseDownloads": null
     },
     "wshobson/agents": {
-      "stars": 43999,
+      "stars": 44000,
       "activity": 19,
       "release": null,
       "releaseDownloads": null
@@ -210,31 +210,31 @@
     },
     "quote-math": {
       "source": "JIUERNI/workskills-ai/skills/quote-math/SKILL.md",
-      "downloads": 0,
+      "downloads": 1,
       "updated": "2026-12-21",
       "checked": "2026-12-21"
     },
     "stock-gap": {
       "source": "JIUERNI/workskills-ai/skills/stock-gap/SKILL.md",
-      "downloads": 0,
+      "downloads": 1,
       "updated": "2026-12-21",
       "checked": "2026-12-21"
     },
     "reply-deadline": {
       "source": "JIUERNI/workskills-ai/skills/reply-deadline/SKILL.md",
-      "downloads": 0,
+      "downloads": 1,
       "updated": "2026-12-21",
       "checked": "2026-12-21"
     },
     "click-target": {
       "source": "JIUERNI/workskills-ai/skills/click-target/SKILL.md",
-      "downloads": 0,
+      "downloads": 1,
       "updated": "2026-12-21",
       "checked": "2026-12-21"
     },
     "row-brief": {
       "source": "JIUERNI/workskills-ai/skills/row-brief/SKILL.md",
-      "downloads": 0,
+      "downloads": 1,
       "updated": "2026-12-21",
       "checked": "2026-12-21"
     },
