@@ -254,7 +254,20 @@ html[data-theme=night] body.libraryPage{background:#191825;--line:#494560;--purp
 html[data-theme=night] body[data-mode=life] .discoverHero{background:#183e3b}
 html[data-theme=night] body.libraryPage #modes{background:#2b2941}
 html[data-theme=night] body.libraryPage #modes button{background:transparent!important}
-html[data-theme=night] body.libraryPage .tune button[aria-pressed=true]{background:var(--accent)!important}
+/* Keep selection distinct from the global night-mode button background. */
+#panel .tune fieldset button{display:inline-flex;align-items:center;gap:6px;min-height:42px;max-width:100%}
+#panel .tune fieldset button::before{content:"";width:.78em;height:.78em;flex:none;border:1.5px solid currentColor;border-radius:50%;opacity:.5}
+#panel .tune .multi button::before{border-radius:3px}
+#panel .tune fieldset button[aria-pressed=true]{background:var(--accent)!important;border-color:var(--accent)!important;color:white!important}
+#panel .tune fieldset button[aria-pressed=true]::before{width:.78em;height:.43em;border:solid currentColor;border-width:0 0 2px 2px;border-radius:0;opacity:1;transform:translateY(-.1em) rotate(-45deg)}
+#panel .tune button:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+#panel .tune fieldset button:hover{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+#panel .tune .actions{position:sticky;bottom:-26px;z-index:1;background:white;padding:12px 0;border-top:1px solid var(--line)}
+#panel .tune .formatHint{margin:-6px 0 12px;color:var(--muted);font-size:.88rem}
+#panel .tune .subTasks legend{font-size:.94rem;font-weight:650}
+#panel .tune button,#panel .tune input{scroll-margin-bottom:100px}
+html[data-theme=night] #panel .tune .actions{background:#262339}
+@media(max-width:760px){#panel .tune .actions{bottom:-18px;gap:8px}#panel .tune .actions button{padding:8px;font-size:.9rem}}
 html[data-theme=night] .libraryPage :is(#browse .browseTitle #count,.period,#timeIcon){color:#d0c7eb}
 html[data-theme=night] body.libraryPage .editorial{color:#281e49!important}
 html[data-theme=night] .editorial p{color:#4f415f!important}
@@ -343,6 +356,11 @@ html[data-theme=night] [data-mode=life] .briefStats .featured{background:#105448
 #cards .hideSuggestion:hover{color:#ac4625;background:#fff0e8}
 #toast .undo{padding:4px 9px;margin-left:6px;color:#382583}
 .tune .learnChoice{display:block}
+@media(max-width:500px){
+ #panel .tune :is(.formatOptions,.subTasks fieldset) div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #panel .tune :is(.formatOptions,.subTasks fieldset) button{padding:8px;justify-content:flex-start;text-align:left;overflow-wrap:anywhere;line-height:1.35}
+}
+html[data-theme=paper] #panel .tune .actions{background:#fffcf4}
 .tune .restoreHidden{margin-top:8px;font-size:.88rem}
 html[data-theme=night] .tryDaily,html[data-theme=night] .forReason,html[data-theme=night] #continueTask span{background:#29263c}
 html[data-theme=night] #continueTask :is(b,span),html[data-theme=night] #trialGoal,html[data-theme=night] .forReason{color:#d6c9ff}

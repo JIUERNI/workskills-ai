@@ -4,7 +4,7 @@ const team=require('../docs/studio/team.json'),{report}=require('../eval/team');
 const gh='https://github.com/JIUERNI/workskills-ai';
 const topics={工作:'Work',居家:'Home',学习:'Learning',旅行:'Travel',兴趣:'Hobbies',生活:'Life'};
 const bundle=gh+'/releases/download/v0.5.0/everyday-skills.zip';
-const art={'pack-light':3,'weekly-menu':9,'scale-recipe':1,'move-boxes':0,'chore-turns':5,'read-recall':4,'language-practice':8,'photo-sort':10,'gift-ideas':11,'meeting-actions':8,handoff:4,'project-retro':6};
+const art={'pack-light':3,'weekly-menu':9,'scale-recipe':1,'move-boxes':0,'chore-turns':5,'read-recall':4,'language-practice':8,'photo-sort':10,'gift-ideas':11,'meeting-actions':8,handoff:4,'project-retro':6,'delivery-followup':3,'sample-check':1,'customer-start':4,'complaint-reply':8,'support-escalate':6,'faq-card':4,'support-followup':8,'day-trip':3,'closet-sort':0,'shopping-list':9,'party-plan':11,'music-practice':8,'travel-journal':4,'plant-log':5,'movie-night':10};
 const svg=id=>'<svg aria-hidden="true" width="42" height="42"><use href="/workskills-ai/studio/icons.svg#i'+art[id]+'"/></svg>';
 function assets(db,write){
  const sizes=[675710816,386404992,1117320736];

@@ -400,6 +400,7 @@ async function loadCatalog(){
     if(!res.ok)throw Error();
     catalog.push(...Atlas.expand(await res.json(),catalog));
   }catch{atlasError=true}
+  indexTasks(catalog);
   const item=catalog.find(x=>x.id===param.get('skill'));
   if(item?.atlas){if(!spaces.own(item))spaces.change(Atlas.space(item),'',false);show(item)}
   discovery.popular();info();board();draw();el('ai').disabled=false;
@@ -443,6 +444,11 @@ el('ai').onclick=()=>{
 };
 el('ai').disabled=true;
 language();loadCatalog();updateBoard();
+if(param.get('customize')==='1'){
+ const url=new URL(location.href);
+ url.searchParams.delete('customize');history.replaceState(null,'',url);
+ el('customize').click();
+}
 Promise.all(['signals.json','data/summary.json'].map(async file=>{
  try{const response=await fetch('./'+file,{cache:'no-cache'});return response.ok?await response.json():null}catch{return null}
 })).then(values=>{[signals,db]=values;discovery.popular();draw()});

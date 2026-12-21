@@ -1,16 +1,216 @@
 'use strict';
+// Positions are persisted in home-v1. Append new topics to each list.
+const starters={
+ work:[
+  ['Resume|简历',6,'review-resume'],
+  ['Meeting notes|会议纪要',6,'meeting-actions meeting-minutes summarize-meeting'],
+  ['Stock check|查库存',0,'stock-gap'],
+  ['Slides|PPT',1,'slides baoyu-slide-deck gws-slides'],
+  ['Customer replies|客服回信',2,'draft-response'],
+  ['CTR|点击率',3,'click-target'],
+  ['Code review|代码审查',4,'open-code-review code-reviewer'],
+  ['Product|产品',9,'product-strategy product-vision'],
+  ['Quote math|核对报价',0,'quote-math quote-audit'],
+  ['Dashboard|数据看板',1,'build-dashboard kpi-dashboard-design'],
+  ['Purchase order|采购单',0,'po-confirmation-check'],
+  ['Supplier|供应商',0,'vendor-management supplier-quote-request'],
+  ['Excel|表格处理',1,'row-brief gws-sheets convert-excel-to-md'],
+  ['PDF|PDF',1,'pdf convert-pdf-to-md'],
+  ['Ticket triage|工单分级',2,'ticket-triage'],
+  ['Reply time|回复时限',2,'reply-deadline'],
+  ['Copywriting|营销文案',3,'content-creation copywriting'],
+  ['SEO|搜索优化',3,'seo-suite ai-seo'],
+  ['UI|界面设计',4,'ui-design penpot-uiux-design'],
+  ['Testing|软件测试',4,'test-driven-development api-test-suite-builder'],
+  ['Review|项目复盘',6,'project-retro postmortem'],
+  ['Handoff|交接班',6,'handoff'],
+  ['Product requirements|产品需求',9,'create-prd prd'],
+  ['Feature requests|功能需求',9,'analyze-feature-requests'],
+  ['A/B test|AB测试',9,'ab-test-analysis'],
+  ['Charts|图表',1,'data-visualization scientific-visualization'],
+  ['Interview|面试',6,'interview-system-designer technical-job-search'],
+  ['Translation|翻译',1,'baoyu-translate i18n-localization'],
+  ['Writing|写作',1,'khazix-writer beautiful-article'],
+  ['Email|邮件',3,'emails nitrosend-shopify-email-marketing'],
+  ['Compare offers|询价比价',0,'supplier-quote-request'],
+  ['Shipping costs|到门成本',0,'landed-cost'],
+  ['Packing list|装箱单',0,'invoice-builder'],
+  ['Commercial invoice|商业发票',0,'invoice-builder'],
+  ['WhatsApp|询盘整理',0,'whatsapp-rfq'],
+  ['Bid review|标书审查',0,'ark-bid-review'],
+  ['RFP response|投标应答',0,'rfp-responder'],
+  ['Sourcing strategy|采购优化',0,'procurement-optimizer'],
+  ['Delivery follow-up|催交货',0,'delivery-followup'],
+  ['Sample check|样品验收',0,'sample-check'],
+  ['Transcription|录音转写',1,'transcribe'],
+  ['Flowcharts|流程图',1,'diagram-design draw-io-diagram-generator'],
+  ['Data checks|数据校验',1,'validate-data data-quality-auditor'],
+  ['Statistics|统计分析',1,'statistical-analyst'],
+  ['SQL|SQL',1,'sql-database-assistant sql-optimization-patterns'],
+  ['Word export|转为Word',1,'md-to-docx markdown-to-word-mermaid'],
+  ['Markdown|Markdown',1,'baoyu-format-markdown md-review'],
+  ['Image compression|图片压缩',1,'baoyu-compress-image'],
+  ['Budget review|预算差异',1,'excel-variance-analyzer'],
+  ['Research summary|调研摘要',1,'research-summarizer'],
+  ['Caption review|字幕校对',1,'caption-qa'],
+  ['Slide review|检查PPT',1,'pptx-quality-gates'],
+  ['Email drafts|商务邮件',2,'email-drafter'],
+  ['Support desk|客服助手',2,'persona-customer-support'],
+  ['Support operations|客服运营',2,'support-ops'],
+  ['Customer experience|客户体验',2,'chief-customer-officer-advisor'],
+  ['Onboarding|客户入门',2,'customer-start'],
+  ['Customer success|客户成功',2,'customer-success-manager'],
+  ['Complaint handling|投诉处理',2,'complaint-reply'],
+  ['Escalation|升级工单',2,'support-escalate'],
+  ['FAQ|常见问题',2,'faq-card'],
+  ['Follow-up|售后回访',2,'support-followup'],
+  ['Copy editing|文案润色',3,'humanizer copy-editing'],
+  ['Market research|市场调研',3,'market-research-reports market-sizing'],
+  ['Customer research|客户调研',3,'account-research customer-research'],
+  ['Competitors|竞品分析',3,'competitor-profiling competitive-battlecard'],
+  ['Ads|广告创意',3,'ad-creative'],
+  ['Pricing|定价策略',3,'pricing pricing-strategy'],
+  ['Retention|用户流失',3,'churn-prevention'],
+  ['Social media|社交媒体',3,'social'],
+  ['WeChat|公众号',3,'baoyu-wechat-summary baoyu-post-to-wechat'],
+  ['Amazon|亚马逊商品',3,'amazon-listing-optimization'],
+  ['Content plan|内容选题',3,'content-strategy'],
+  ['Influencers|达人合作',3,'influencer-marketing'],
+  ['Conversion|转化追踪',3,'conversion-tracking'],
+  ['Community|社群营销',3,'community-marketing'],
+  ['Attribution|归因分析',3,'attribution'],
+  ['Lead magnets|获客资料',3,'lead-magnets'],
+  ['Debugging|调试排错',4,'systematic-debugging'],
+  ['Performance|性能优化',4,'performance-optimization'],
+  ['Accessibility|无障碍',4,'accessibility-engineering accessibility-review'],
+  ['Frontend|前端开发',4,'frontend-ui-engineering senior-frontend'],
+  ['API design|接口设计',4,'api-and-interface-design api-design-principles'],
+  ['Design critique|设计评审',4,'design-critique'],
+  ['Design handoff|设计交付',4,'design-handoff'],
+  ['Database design|数据库设计',4,'postgresql-table-design database-designer'],
+  ['Next.js|Next.js',4,'nextjs-app-router-patterns'],
+  ['Apple design|苹果应用设计',4,'apple-design apple-hig-expert'],
+  ['Cover image|封面设计',4,'baoyu-cover-image'],
+  ['React|React',4,'react-container-presentation-component react19-concurrent-patterns'],
+  ['Cloud costs|云成本',4,'aws-cost-optimize'],
+  ['Terraform|基础设施',4,'terraform-module-library'],
+  ['Job search|求职',6,'technical-job-search'],
+  ['Exam prep|备考',6,'exam-ready'],
+  ['Weekly report|周报',6,'weekly-review'],
+  ['Calendar|日程安排',6,'gws-calendar-agenda'],
+  ['Deep work|专注工作',6,'deep-work'],
+  ['Task list|待办清单',6,'gws-tasks gws-workflow-email-to-task'],
+  ['Knowledge base|知识库',6,'wiki kb-retriever'],
+  ['Close reading|深度阅读',6,'deepread'],
+  ['Team updates|团队沟通',6,'team-communications internal-comms'],
+  ['Project plan|项目计划',6,'writing-plans create-implementation-plan'],
+  ['Decision log|决策记录',6,'decision-logger'],
+  ['Workshops|工作坊',6,'workshop-create'],
+  ['Mentoring|带新人',6,'mentoring-juniors'],
+  ['Sprint|迭代计划',6,'sprint-plan'],
+  ['User personas|用户画像',9,'user-personas'],
+  ['Journey map|用户旅程',9,'customer-journey-map'],
+  ['Surveys|问卷设计',9,'survey-design'],
+  ['User interviews|用户访谈',9,'interview-script'],
+  ['User stories|用户故事',9,'user-stories'],
+  ['Segmentation|用户分群',9,'user-segmentation'],
+  ['Prioritization|功能排序',9,'prioritize-features prioritization-frameworks'],
+  ['Roadmap|产品路线图',9,'outcome-roadmap'],
+  ['Product name|产品起名',9,'product-name'],
+  ['Release notes|更新日志',9,'release-notes'],
+  ['Metrics|指标看板',9,'metrics-dashboard'],
+  ['Cohorts|同期群分析',9,'cohort-analysis'],
+  ['Sentiment|情感分析',9,'sentiment-analysis'],
+  ['Business model|商业模式',9,'business-model lean-canvas'],
+  ['OKRs|目标拆解',9,'brainstorm-okrs'],
+  ['Launch risks|上线风险',9,'pre-mortem'],
+  ['Product positioning|产品定位',9,'positioning-ideas']
+ ],
+ life:[
+  ['Anime|动漫',5,'baoyu-comic video-animatic visual-novel'],
+  ['Breakfast|早餐',8,/\/breakfast\//],
+  ['Packing|旅行打包',7,'pack-light'],
+  ['Gifts|礼物',7,'gift-ideas'],
+  ['Game|游戏',5,'game-docs game-loop game-jam'],
+  ['Dessert|甜品',8,/\/dessert\//],
+  ['Photos|整理照片',7,'photo-sort'],
+  ['Chores|家务',7,'chore-turns'],
+  ['Dinner|晚餐',8,/\/meat_dish\//],
+  ['Storyboard|分镜',5,'video-beat-board shot-sheet-qc video-animatic'],
+  ['Illustrator|插画',5,'baoyu-article-illustrator baoyu-image-gen'],
+  ['Reading|读书',7,'read-recall'],
+  ['Soup|汤粥',8,/\/soup\//],
+  ['Drinks|饮料',8,/\/drink\//],
+  ['Speaking|口语',7,'language-practice'],
+  ['Moving|搬家',7,'move-boxes'],
+  ['Video|视频',5,'video-director rea-video'],
+  ['Music|音效',5,'sound-studio audio-design'],
+  ['Chicken|鸡肉',8,/鸡翅|鸡腿|鸡丁|鸡肉|滑鸡|烧鸡|焖鸡|黄油鸡|口水鸡|鸡丝/],
+  ['AI art|AI绘画',5,'baoyu-image-gen generate-image gpt-image-2'],
+  ['Animation|角色动画',5,'unity-animation godot-animation'],
+  ['Interactive fiction|互动剧情',5,'visual-novel dialogue-systems'],
+  ['Camera|镜头设计',5,'cinematic-shot-prompting camera-systems'],
+  ['Video editing|剪辑',5,'video-conform rea-video'],
+  ['Social graphics|小红书配图',5,'baoyu-xhs-images'],
+  ['3D printing|3D打印',5,'3d-printing'],
+  ['Level design|关卡设计',5,'level-design'],
+  ['Card game|卡牌游戏',5,'card-game'],
+  ['RPG|角色扮演',5,'rpg'],
+  ['Puzzle|解谜游戏',5,'puzzle'],
+  ['Game art|游戏美术',5,'create-game-assets game-visuals'],
+  ['Game UI|游戏界面',5,'game-ui-ux'],
+  ['Unity|Unity',5,'unity-physics unity-csharp-scripting'],
+  ['Godot|Godot',5,'godot-nodes-scenes godot-gdscript'],
+  ['Roblox|Roblox',5,'roblox-studio-workflow'],
+  ['Unreal|虚幻引擎',5,'unreal-blueprints'],
+  ['Steam|游戏上架',5,'steam-publish itch-publish'],
+  ['Meal plan|一周食谱',7,'weekly-menu'],
+  ['Servings|食材用量',7,'scale-recipe'],
+  ['Weekend trip|周末出游',7,'day-trip'],
+  ['Declutter|衣柜整理',7,'closet-sort'],
+  ['Shopping list|购物清单',7,'shopping-list'],
+  ['Party|朋友聚会',7,'party-plan'],
+  ['Hobby practice|练琴',7,'music-practice'],
+  ['Travel journal|旅行手账',7,'travel-journal'],
+  ['Plant care|绿植记录',7,'plant-log'],
+  ['Movie night|挑电影',7,'movie-night'],
+  ['Staples|主食',8,/\/staple\//],
+  ['Vegetables|素菜',8,/\/vegetable_dish\//],
+  ['Seafood|海鲜',8,/\/aquatic\//],
+  ['Sauces|酱料',8,/\/condiment\//],
+  ['Quick meals|快手菜',8,/\/semi-finished\//],
+  ['Tofu|豆腐',8,/豆腐/],
+  ['Eggs|鸡蛋',8,/鸡蛋|蒸蛋|炒蛋|蛋羹|滑蛋/],
+  ['Beef|牛肉',8,/牛肉|牛腩|牛柳|肥牛/],
+  ['Pork ribs|排骨',8,/排骨/],
+  ['Noodles|面条',8,/面条|面$|面加蛋/],
+  ['Potatoes|土豆',8,/土豆/],
+  ['Air fryer|空气炸锅',8,/空气炸锅/],
+  ['Rice cooker|电饭煲',8,/电饭煲/],
+  ['Microwave|微波炉',8,/微波/],
+  ['Shrimp|虾',8,/虾/],
+  ['Salads|凉拌菜',8,/凉拌/],
+  ['Rice|米饭',8,/饭$/],
+  ['Cakes|蛋糕',8,/蛋糕/]
+ ],
+};
+function indexTasks(items){
+ const byId=new Map(items.map(item=>[item.id,item]));
+ for(const item of items)item.taskNames=[];
+ for(const [name,group,targets] of [...starters.work,...starters.life]){
+  const selected=group===8?items.filter(x=>x.food&&targets.test(x.path+' '+x.title.split('|')[1])):targets.split(' ').map(id=>byId.get(id));
+  for(const item of selected){
+   if(item?.group===group)item.taskNames.push(...name.toLowerCase().split('|'));
+  }
+ }
+}
+if(typeof module!=='undefined')module.exports={starters,indexTasks};
 function createSpaces(){
  const topics={
   work:[0,1,2,3,4,6,9],
   life:[5,7,8]
  };
- const starters={
-  work:[['Resume|简历',6],['Meeting notes|会议纪要',6],['Stock check|查库存',0],['Slides|PPT',1],['Customer replies|客服回信',2],['CTR|点击率',3],['Code review|代码审查',4],['Product|产品',9],['Quote math|核对报价',0],['Dashboard|数据看板',1],
-   ['Purchase order|采购单',0],['Supplier|供应商',0],['Excel|表格处理',1],['PDF|PDF',1],['Ticket triage|工单分级',2],['Reply time|回复时限',2],
-   ['Copywriting|营销文案',3],['SEO|搜索优化',3],['UI|界面设计',4],['Testing|软件测试',4],['Review|项目复盘',6],['Handoff|交接班',6],
-   ['Product requirements|产品需求',9],['Feature requests|功能需求',9],['A/B test|AB测试',9],['Charts|图表',1],['Interview|面试',6],['Translation|翻译',1],['Writing|写作',1],['Email|邮件',3]],
-  life:[['Anime|动漫',5],['Breakfast|早餐',8],['Packing|旅行打包',7],['Gifts|礼物',7],['Game|游戏',5],['Dessert|甜品',8],['Photos|整理照片',7],['Chores|家务',7],['Dinner|晚餐',8],['Storyboard|分镜',5],['Illustrator|插画',5],['Reading|读书',7],['Soup|汤粥',8],['Drinks|饮料',8],['Speaking|口语',7],['Moving|搬家',7],['Video|视频',5],['Music|音效',5],['Chicken|鸡肉',8]]
- };
+ const pinLimit=10;
  const key='workskills:home-v1';
  function defaults(){return {topics:[],quick:[],hot:true,format:'all',learn:true,hidden:[],keywords:[]}}
  let prefs={start:'last',last:'work',work:defaults(),life:defaults()};
@@ -20,7 +220,7 @@ function createSpaces(){
   if(p?.last==='life')prefs.last='life';
   for(const id of ['work','life']){
    const v=p?.[id];if(!v)continue;
-   const quick=[...new Set(Array.isArray(v.quick)?v.quick:[])].filter(i=>Number.isInteger(i)&&starters[id][i]).slice(0,5);
+   const quick=[...new Set(Array.isArray(v.quick)?v.quick:[])].filter(i=>Number.isInteger(i)&&starters[id][i]).slice(0,pinLimit);
    const selected=topics[id].filter(n=>Array.isArray(v.topics)&&v.topics.includes(n));
    prefs[id]={topics:[...new Set([...selected,...quick.map(i=>starters[id][i][1])])],quick,keywords:Array.isArray(v.keywords)?v.keywords.filter(x=>typeof x==='string'&&x.length>0&&x.length<=24&&!x.includes('|')).slice(0,3):[],hot:v.hot!==false,learn:v.learn!==false,format:['all','ready','agent','tested'].includes(v.format)?v.format:'all',hidden:Array.isArray(v.hidden)?v.hidden.filter(id=>typeof id==='string').slice(-300):[]};
   }
@@ -57,7 +257,8 @@ function createSpaces(){
   }
   for(const i of settings.quick){
    const [name,n]=starters[mode][i];
-   const results=rankSkills(hits.map(h=>h.item).filter(x=>x.group===n),t(name));
+   const named=hits.filter(h=>h.item.group===n&&h.item.taskNames?.includes(t(name).toLowerCase()));
+   const results=named.length?named:rankSkills(hits.map(h=>h.item).filter(x=>x.group===n),t(name));
    results.slice(0,4).forEach(({item},j)=>offer(item,12-j,t('Pinned · |常用 · ')+t(name)));
   }
   for(const {item} of hits){
@@ -114,7 +315,7 @@ function createSpaces(){
   el('browseLabel').textContent=t(life?'Life & hobbies|生活灵感':'Work skills|办公技能');
   el('examples').replaceChildren();tag(el('examples'),'span',t(prefs[mode].quick.length?'Pinned|常用':'Try|试试'));
   for(const word of prefs[mode].keywords)button(el('examples'),word,()=>{bookmarksOnly=false;search(word);jump()},'myTerm');
-  for(const term of terms().slice(0,prefs[mode].quick.length?5:5-prefs[mode].keywords.length))button(el('examples'),term,()=>{bookmarksOnly=false;search(t(term));find()});
+  for(const term of terms().slice(0,prefs[mode].quick.length?pinLimit:5-prefs[mode].keywords.length))button(el('examples'),term,()=>{bookmarksOnly=false;search(t(term));find()});
   el('tabs').replaceChildren();
   for(const n of [-1,...topics[mode]]){
    const tab=button(el('tabs'),n<0?'All|全部':groups[n],()=>{group=n;draw()});
@@ -153,8 +354,8 @@ function createSpaces(){
   let start=prefs.start;
   function render(){
    body.replaceChildren();const form=tag(body,'div','','tune');
-   function row(label,values,pressed,set,parent=form){
-    const field=tag(parent,'fieldset');tag(field,'legend',t(label));
+   function row(label,values,pressed,set,parent=form,kind=''){
+    const field=tag(parent,'fieldset','',kind);tag(field,'legend',t(label));
     const wrap=tag(field,'div');
     for(const [id,caption] of values){
      const b=button(wrap,caption,()=>{
@@ -169,25 +370,32 @@ function createSpaces(){
     toggle(draft.topics,n);
     draft.quick=draft.quick.filter(i=>draft.topics.includes(starters[mode][i][1]));
     renderTasks();
-   });
+   },form,'multi');
    const head=tag(form,'div','','taskHead');
    tag(head,'b',t('2 · Pin frequent tasks|② 再挑常用任务'));
    const total=tag(head,'span');total.setAttribute('role','status');
    const sub=tag(form,'div','','subTasks'),note=tag(form,'small');note.setAttribute('role','status');
-   function count(){total.textContent=draft.quick.length+' / 5'}
+   function count(){total.textContent=draft.quick.length+' / '+pinLimit}
    function renderTasks(){
     note.textContent='';count();sub.replaceChildren();
     if(!draft.topics.length)tag(sub,'p',t('Select a category above to see its tasks.|选好大类，这里就会出现对应的小项。'));
     for(const group of draft.topics){
      const items=starters[mode].flatMap(([name,g],i)=>g===group?[[i,name]]:[]);
-     row(groups[group],items,i=>draft.quick.includes(i),i=>{
-      if(draft.quick.length>=5&&!draft.quick.includes(i)){note.textContent=t('Unpin one first.|已经选了 5 个，先取消一个吧。');return}
+     row(groups[group].split('|').map(n=>n+' · '+items.length).join('|'),items,i=>draft.quick.includes(i),i=>{
+      if(draft.quick.length>=pinLimit&&!draft.quick.includes(i)){note.textContent=t('Unpin one first.|已经选了 10 个，先取消一个吧。');return}
       toggle(draft.quick,i);count();note.textContent='';
-     },sub);
+     },sub,'multi');
     }
    }
    renderTasks();
-   row('3 · What would you prefer?|③ 你更想看到什么？',[['all','A mix|都看看'],['ready','Ready to try|直接能用'],['agent','Agent skills|AI 技能'],['tested','Model tested|有模型实测']],id=>draft.format===id,id=>draft.format=id);
+   row('3 · What would you prefer?|③ 你更想看到什么？',[['all','A mix|都看看'],['ready','Ready to try|直接能用'],['agent','Agent skills|AI 技能'],['tested','Model tested|有模型实测']],id=>draft.format===id,id=>{draft.format=id;describeFormat()},form,'formatOptions');
+   const hint=tag(form,'p','','formatHint');hint.setAttribute('role','status');
+   function describeFormat(){
+    const labels={all:'Mix skills and guides|技能和指南都推荐',ready:'Show tools and guides first|优先看工具和操作指南',agent:'Show AI skills first|优先看 AI 技能',tested:'Show skills with model results first|优先看有实测结果的技能'};
+    const none=draft.format==='tested'&&db&&!pool().some(x=>metadataFor(x).tested);
+    hint.textContent=none?t('No model results here yet. Showing a mix for now.|这里暂时没有实测结果，先为你综合推荐。'):t(labels[draft.format])+t(' · Applies to the default sort| · 在综合排序中生效');
+   }
+   describeFormat();
    const labelWords=tag(form,'label',t('Topics I follow · up to three|我还想看（选填，最多三个关键词）'),'wordLabel');
    const keywords=tag(labelWords,'input');keywords.type='text';keywords.id='myKeywords';keywords.maxLength=90;keywords.autocomplete='off';
    keywords.placeholder=t(mode==='work'?'Excel, translation, PDF|例如 Excel、翻译、周报':'Photos, anime, dinner|例如 动漫、旅行、番茄炒蛋');
@@ -219,6 +427,10 @@ function createSpaces(){
    button(actions,'Save|保存设置',()=>{
     if(!describe()){keywords.focus();return}
     draft.keywords=parsed();draft.hot=show.checked;prefs[mode]=draft;prefs.start=start;prefs.last=mode;persist();panel.close();
+    bookmarksOnly=false;search('');
+    const url=new URL(location.href);
+    for(const k of ['topic','skill','sort'])url.searchParams.delete(k);
+    url.searchParams.set('mode',mode);history.replaceState(null,'',url);
     language();
    },'primary').id='saveHome';
   }

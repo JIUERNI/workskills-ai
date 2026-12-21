@@ -90,7 +90,7 @@ const Atlas=(()=>{
   return result;
  }
  function manuals(list){
-  return list.map(m=>({...m,group:m.group==='工作'?6:7,repo:'JIUERNI/workskills-ai',manual:true,
+  return list.map(m=>({...m,group:m.category??(m.group==='工作'?6:7),repo:'JIUERNI/workskills-ai',manual:true,
    input:m.example,needs:'Follow the guide or copy the prompt.|跟着步骤做，或复制提示词。',
    prompt:m.example,limit:'Use with your own data.|请自行核对结果。'}));
  }

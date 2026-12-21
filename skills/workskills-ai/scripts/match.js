@@ -61,6 +61,10 @@ function rankSkills(items,query,group=-1,own=false,semantic=null){
     let score=matched.reduce((n,k)=>n+Math.min(5,k.length),0)+(intent?12:0);
     if(anime&&['baoyu-comic','visual-novel','video-animatic','video-beat-board'].includes(item.id))score+=item.id==='baoyu-comic'?24:12;
     if(item.atlas&&q&&q.includes(item.title.split('|')[1]))score+=12;
+    if(q&&item.taskNames?.includes(q)){
+      score+=50;
+      if(!matched.includes(q))matched.unshift(q);
+    }
     if(exact)score+=35;
     else if(q.length>1&&(item.id.includes(q)||item.title.toLowerCase().includes(q)||item.repo.toLowerCase().includes(q)))score+=8;
     const similarity=semantic?.[item.id]||0;

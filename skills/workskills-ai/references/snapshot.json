@@ -1124,6 +1124,208 @@
     "Pick one change, an owner, a review date and a measure.|只选一个改进动作，写下谁来做、何时验证、用什么指标。"
    ],
    "example": "Delivery was two days late and requirements changed three times.|设计交付比计划晚了两天，需求中途改了三次。"
+  },
+  {
+   "id": "delivery-followup",
+   "group": "工作",
+   "category": 0,
+   "title": "Follow up on a late shipment|催交货，问清哪天能发",
+   "terms": "交期 催单 供应商 催交货 delivery supplier overdue",
+   "desc": "Draft a supplier note that separates dispatch from arrival.|把发货和到货分开问，避免拿错日期排计划。",
+   "steps": [
+    "List the order line, quantity still due and last promised date.|列出订单行号、欠交数量和上次承诺的日期。",
+    "Ask for the earliest dispatch, arrival estimate and partial shipment options.|分别询问最早发货日、预计到货日和能否分批交。",
+    "Mark unconfirmed dates as pending. Leave the note as a draft.|没确认的日期写待定，保留为草稿。"
+   ],
+   "example": "We still need 80 units by Friday. Can 30 ship first?|周五要用的 80 件还没发，能否先发 30 件？"
+  },
+  {
+   "id": "sample-check",
+   "group": "工作",
+   "category": 0,
+   "title": "Check a supplier sample|样品验收记录",
+   "terms": "样品验收 打样 样品 验货 sample inspection",
+   "desc": "Compare the sample with a specific version of the approved drawing.|对照确认过的图纸版本，把样品差异逐条记下来。",
+   "steps": [
+    "Record the sample ID and drawing revision.|记下样品编号和图纸版本。",
+    "Pair each requirement with the observed value, unit and photo ID.|每项要求旁边填实测值、单位和照片编号。",
+    "Flag missing tolerances for clarification before judging the item.|没有公差范围的项目先列为待确认。"
+   ],
+   "example": "Drawing B says 20 mm. I measured 20.3 mm. No tolerance is listed.|B 版图纸标 20 毫米，实测 20.3 毫米，没写公差。"
+  },
+  {
+   "id": "customer-start",
+   "group": "工作",
+   "category": 2,
+   "title": "Guide a new customer|新客户上手指南",
+   "terms": "客户入门 指引 上手 onboarding welcome",
+   "desc": "Help someone finish their first task in a product.|带新用户走完第一次操作。",
+   "steps": [
+    "Pick one outcome and list the access it needs.|选一个目标，写明需要什么权限。",
+    "Give the shortest path using confirmed button names.|按真实按钮名称写出最短操作路径。",
+    "Describe what success looks like and where to get help if blocked.|写出成功后能看到什么，卡住时找谁。"
+   ],
+   "example": "A viewer wants to open a shared report for the first time.|只有查看权限的客户第一次打开共享报表。"
+  },
+  {
+   "id": "complaint-reply",
+   "group": "工作",
+   "category": 2,
+   "title": "Reply to a complaint|回复客户投诉",
+   "terms": "投诉处理 投诉 安抚 客诉 complaint apology",
+   "desc": "Acknowledge the impact and offer one verifiable next step.|说清楚给客户添了什么麻烦，以及下一步会做什么。",
+   "steps": [
+    "Separate what the customer reported from confirmed facts.|分开记录客户反馈和已核实的情况。",
+    "Acknowledge the inconvenience in one specific sentence.|用一句话回应对方遇到的具体麻烦。",
+    "Draft a next step within your authority. Leave refunds and deadlines unconfirmed unless approved.|只写权限内能做的事，未获批的退款和期限别承诺。"
+   ],
+   "example": "A gift arrived late and the customer missed a birthday.|礼物送晚了，客户没赶上生日当天送出。"
+  },
+  {
+   "id": "support-escalate",
+   "group": "工作",
+   "category": 2,
+   "title": "Hand off a support ticket|工单升级交接",
+   "terms": "升级工单 转交 排查 escalation handover",
+   "desc": "Give the next team a reproducible case without personal data.|让接手的人能复现问题，交接时去掉个人信息。",
+   "steps": [
+    "Record the environment, impact and first occurrence.|记录环境、影响范围和首次出现时间。",
+    "List steps, expected behavior, observed behavior and attempted fixes.|依次写出操作、预期、实际结果和试过的办法。",
+    "Remove identifiers and specify the decision needed from the next team.|隐去身份信息，注明需要接手方判断的事项。"
+   ],
+   "example": "Export stops at 80 percent on two browsers after a retry.|换了两个浏览器，重试后导出仍卡在 80%。"
+  },
+  {
+   "id": "faq-card",
+   "group": "工作",
+   "category": 2,
+   "title": "Write an FAQ entry|整理常见问题",
+   "terms": "常见问题 知识库 答疑 faq questions",
+   "desc": "Turn repeat questions into a short answer with a clear scope.|把反复出现的问题写成一问一答，标明适用范围。",
+   "steps": [
+    "Group questions only if they share the same answer.|只合并答案一致的问法。",
+    "Use the customer’s wording as the title and give the answer first.|标题沿用客户的说法，开头直接回答。",
+    "Include the relevant version and a fallback for exceptions.|补上适用版本和遇到例外时的求助方式。"
+   ],
+   "example": "People ask where to find last month’s receipts on mobile.|大家总问手机端在哪里看上月收据。"
+  },
+  {
+   "id": "support-followup",
+   "group": "工作",
+   "category": 2,
+   "title": "Check whether a fix worked|售后回访提纲",
+   "terms": "售后回访 回访 售后 followup feedback",
+   "desc": "Draft a follow-up that checks the original problem.|围绕原问题写一条客户容易回复的回访消息。",
+   "steps": [
+    "Summarize the issue and the specific change made.|概括原问题和这次做的调整。",
+    "Ask the customer to repeat the affected action once.|请客户再试一次原来失败的操作。",
+    "Offer two reply options and ask for the error text only if it persists.|给出已解决和仍有问题两个选项，失败时再问报错文字。"
+   ],
+   "example": "The team corrected an export setting yesterday.|团队昨天改了导出设置，想知道客户能否正常下载。"
+  },
+  {
+   "id": "day-trip",
+   "group": "旅行",
+   "title": "Make a day trip fit|排一条不赶路的周末路线",
+   "terms": "周末出游 路线 一日游 旅行 itinerary weekend",
+   "desc": "Fit nearby stops around a fixed return time.|先确定返程时间，再安排顺路的停靠点。",
+   "steps": [
+    "Start from the last ride home and reserve a transfer buffer.|从末班车往前推，给换乘留出余量。",
+    "Group nearby stops and subtract travel and meal time.|把附近的景点放一起，扣掉交通和吃饭时间。",
+    "Mark one optional stop and list opening times to verify.|选一个可以放弃的点，把待查的开放时间列出来。"
+   ],
+   "example": "We have six hours for a museum, a park and lunch.|只有六小时，想去博物馆、公园，还要吃午饭。"
+  },
+  {
+   "id": "closet-sort",
+   "group": "居家",
+   "title": "Reset one closet shelf|从一层衣柜开始整理",
+   "terms": "衣柜整理 收纳 断舍离 衣服 closet declutter",
+   "desc": "Organize a small area without emptying the entire closet.|只整理一层，先给最常穿的衣服腾出位置。",
+   "steps": [
+    "Choose one shelf and set aside items worn this month.|选一层，挑出这个月穿过的衣服。",
+    "Group those by use and keep frequent choices within reach.|按场合分组，把常穿的放在伸手可及的位置。",
+    "Put uncertain items in a dated box for review before giving anything away.|犹豫的先装箱写上复查日期，到时再决定去留。"
+   ],
+   "example": "My work shirts are buried under winter sweaters.|上班穿的衬衫都压在冬天的毛衣底下。"
+  },
+  {
+   "id": "shopping-list",
+   "group": "居家",
+   "title": "Make a grocery list|按货架整理购物清单",
+   "terms": "购物清单 采购 超市 买菜 grocery shopping",
+   "desc": "Combine quantities and subtract what is already at home.|合并重复食材，扣掉家里已有的量。",
+   "steps": [
+    "Write the amount needed for each meal and convert matching units.|列出每餐用量，把可以换算的单位统一。",
+    "Subtract usable stock. Keep packs and grams separate if pack size is unknown.|减去现有存量，不知道每包多重就把包和克分开。",
+    "Sort remaining items by aisle and flag optional purchases.|按货架分组，把可买可不买的单独标出来。"
+   ],
+   "example": "Two dishes need five eggs in total. We have three.|两道菜共要五个鸡蛋，冰箱还有三个。"
+  },
+  {
+   "id": "party-plan",
+   "group": "生活",
+   "title": "Plan a small gathering|朋友聚会分工表",
+   "terms": "朋友聚会 派对 聚餐 聚会 party friends",
+   "desc": "Split food, setup and cleanup between friends.|吃的、布置和收尾都安排到人，避免重复准备。",
+   "steps": [
+    "Confirm headcount, dietary preferences and the venue rules.|确认人数、饮食偏好和场地要求。",
+    "Assign one person per shared item and record quantities.|每样公用物品只安排一人带，注明数量。",
+    "Reserve cleanup time and mark assignments still awaiting a reply.|预留收尾时间，标出还没确认的分工。"
+   ],
+   "example": "Six friends are meeting for a picnic and two have offered drinks.|六个人去野餐，已经有两个人说要带饮料了。"
+  },
+  {
+   "id": "music-practice",
+   "group": "兴趣",
+   "title": "Practice a tricky passage|练顺卡住的两小节",
+   "terms": "练琴 乐器 节拍 钢琴 music practice piano",
+   "desc": "Turn a short practice session into a repeatable test.|用一次短练习，找出哪几个音最容易弹错。",
+   "steps": [
+    "Circle the transition where the rhythm breaks.|圈出节奏断掉的衔接处。",
+    "Slow down and repeat from one beat before to one beat after.|放慢速度，从前一拍练到后一拍。",
+    "After three clean repeats, restore the full phrase and record the tempo.|连续三次弹顺后接回完整乐句，记下速度。"
+   ],
+   "example": "My left hand hesitates between bars 8 and 9.|第 8 到第 9 小节换手时，左手总慢半拍。"
+  },
+  {
+   "id": "travel-journal",
+   "group": "旅行",
+   "title": "Capture one travel memory|写一页旅行手账",
+   "terms": "旅行手账 游记 旅行 日记 journal travel",
+   "desc": "Pair a photo with a detail worth remembering.|挑一张照片，把镜头外的细节留下来。",
+   "steps": [
+    "Pick one scene and note the time and place.|选一个场景，记下时间和地点。",
+    "Add a sound, smell or line of dialogue you remember.|补上当时的声音、气味或一句对话。",
+    "End with what surprised you. Leave uncertain details out.|用最意外的一点收尾，记不清的就留白。"
+   ],
+   "example": "I have one photo of the harbor before sunrise.|只拍了一张天亮前的港口，想记下那一刻。"
+  },
+  {
+   "id": "plant-log",
+   "group": "居家",
+   "title": "Keep a plant diary|给绿植做观察记录",
+   "terms": "绿植记录 植物 养花 阳台 plants garden",
+   "desc": "Compare photos and changes across the week.|对照一周的照片，看看叶片和摆放位置有什么变化。",
+   "steps": [
+    "Label each pot and take a photo from a consistent angle.|给每盆植物编号，固定角度拍照。",
+    "Record new leaves, light and watering dates separately.|分别记录新叶数、光照和浇水日期。",
+    "Compare with the previous week and separate observations from guesses.|与上周对比，把观察到的变化和猜测分开写。"
+   ],
+   "example": "Two pots moved to the balcony last weekend.|上周末有两盆绿植搬到了阳台。"
+  },
+  {
+   "id": "movie-night",
+   "group": "兴趣",
+   "title": "Choose a film together|两个人怎么挑电影",
+   "terms": "挑电影 电影 观影 看片 movie film",
+   "desc": "Narrow a shared watchlist without spoilers.|从共同片单里挑一部两个人都愿意看的电影。",
+   "steps": [
+    "Agree on a time limit and any genres to exclude.|先约定时长上限和不想看的类型。",
+    "Each person picks two titles and can veto one.|每人提两部，各有一次否决机会。",
+    "Choose the shortest remaining film with a known runtime and keep a backup.|从时长已知的候选中挑最短的一部，留一部备选。"
+   ],
+   "example": "We have 100 minutes and want something light.|今晚只有 100 分钟，想看点轻松的。"
   }
  ]
 }
