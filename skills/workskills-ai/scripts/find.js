@@ -12,7 +12,7 @@ function run(args){
  for(let i=0;i<parts.length;){
   if(!parts[i].startsWith('--')){i++;continue}
   const [opt,value]=parts.splice(i,2);
-  if(!['--lang','--mb','--prefer','--mode','--links'].includes(opt)||!value)throw Error('Expected --lang zh|en, --mb 0..1200, --prefer speed|accuracy');
+  if(!['--lang','--mb','--prefer','--mode','--links','--agent','--platform','--cost'].includes(opt)||!value)throw Error('Expected --lang zh|en, --mb 0..1200, --prefer speed|accuracy');
   options[opt]=value;
  }
  const q=parts.join(' ').trim(),lang=options['--lang']||(/[\u3400-\u9fff]/.test(q)?'zh':'en'),mb=Number(options['--mb']??1200),prefer=options['--prefer']||'accuracy';
@@ -37,6 +37,23 @@ function run(args){
   return output;
  }
  const result={snapshot:data.date};
+ if(['workflows','search','plan'].includes(cmd)){
+  const pair=require('./pairing'),agent=options['--agent'],platform=options['--platform'],cost=options['--cost'];
+  if(agent&&!Object.hasOwn(pair.agents,agent))throw Error('Expected --agent '+Object.keys(pair.agents).join('|'));
+  if(platform&&!pair.flows.some(f=>f.platform===platform))throw Error('Expected --platform n8n|Dify|Orange|Make|ComfyUI');
+  if(cost&&!Object.hasOwn(pair.costs,cost))throw Error('Expected --cost local|demo|account|model');
+  const scores=q?Object.fromEntries(rank(items,q).map(h=>[h.item.id,h.score])):{};
+  const rows=pair.rank(items,q,{mode,agents:[agent],only:!!agent,platform,cost,scores});
+  if(cmd==='workflows'||(q&&rows.length))result.workflows=rows.slice(0,cmd==='workflows'?rows.length:2).map(row=>{
+   const {flow:f,skill}=row,guide=details(skill).guide;
+   const steps=data.methods.find(m=>m.id===skill.id)?.steps;
+   return {id:f.id,title:t(f.title),platform:f.platform,requirements:t(pair.costs[f.cost]),notes:t(f.notes),
+    agent:agent&&t(pair.agents[agent][0]),skillId:skill.id,guide,input:t(f.input),output:t(f.output),check:t(f.check),
+    source:f.url,file:f.file,url:root+'?lang='+lang+'&mode='+atlas.space(f)+'&kind=flows&workflow='+f.id+'#browse',
+    prompt:q?pair.prompt({...row,skill:{...skill,steps}},q,lang==='zh'):undefined};
+  });
+  if(cmd==='workflows')return result;
+ }
  if(options['--links']){
   const fs=require('node:fs'),path=options['--links'];
   const stat=fs.statSync(path);
@@ -57,7 +74,7 @@ function run(args){
   return {...result,total:items.length,groups};
  }
  if(cmd==='hot')return {...result,since:data.since,metric:'GitHub issues + pull requests (UTC, per repository)',projects:trends(items,data).slice(0,8).map(x=>({repo:x.repo,count:x.activity,skills:x.items.length,url:'https://github.com/'+x.repo}))};
- if(!q||!['plan','compare','search'].includes(cmd))throw Error('Use search <task>, plan <task>, compare <1–3 IDs>, or hot');
+ if(!q||!['plan','compare','search'].includes(cmd))throw Error('Use workflows [task], search <task>, plan <task>, compare <1–3 IDs>, or hot');
  if(cmd==='compare'){
   if(parts.length>3)throw Error('Maximum 3 IDs');
   result.matches=parts.map(id=>{const row=items.find(x=>x.id===id);return row?details(row):{id,missing:true}});

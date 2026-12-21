@@ -1,0 +1,53 @@
+#browse [hidden]{display:none!important}
+#examples .goFlows{font-weight:700;background:transparent;border-color:transparent;color:var(--accent)}
+.flowMenu,#typeStrip,#combo,.pairButtons,.flowMeta,.flowSelects,.flowRoute{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.flowMenu,.flowMeta,#combo{justify-content:space-between}
+.flowMenu{margin:2px 0 15px}
+#typeStrip{padding:4px;border-radius:15px;background:var(--soft);gap:2px}
+#typeStrip button,#agentShortcut{font-size:.9rem;padding:8px 15px;min-height:40px}
+#typeStrip button{border:0;background:transparent;color:var(--muted)}
+#typeStrip button[aria-pressed=true],html[data-theme=night] #browse #typeStrip button[aria-pressed=true]{background:var(--accent)!important;color:white!important;box-shadow:0 2px 5px #211b3914}
+#agentShortcut{font-weight:600;color:var(--accent)}
+#combo{padding:17px 21px;border:1px solid var(--line);border-radius:18px;margin:4px 0 18px;background:linear-gradient(102deg,var(--soft),#fff)}
+.pairText{flex:1 1 350px;min-width:0;overflow-wrap:anywhere}
+.pairText small,.flowMeta b,.pairedSkill{color:var(--accent);font-size:.83rem;font-weight:650}
+.pairText h3{font-size:1.19rem;line-height:1.4;margin:6px 0 2px}
+.pairText p,#flowHelp,.flowCard .foot span,.flowDetail small{color:var(--muted);font-size:.86rem}
+.pairButtons{gap:14px}
+.pairButtons button{font-size:.9rem}
+#flowOptions{margin:0 0 16px;padding:12px 0;border-top:1px solid var(--line)}
+.flowSelects select,.flowRoute select,.flowTrial input{max-width:100%;min-width:0;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:white;color:inherit;font:inherit;font-size:.88rem}
+#flowHelp,.flowDetail small{display:block;margin:9px 0 0}
+#flowList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:16px;margin-bottom:24px}
+#flowList .empty{grid-column:1/-1}
+.flowMeta b{display:inline-flex;align-items:center;gap:7px}
+.flowMeta b:before{content:"";width:.65em;height:.65em;border:2px solid currentColor;border-radius:3px;box-shadow:.29em .29em 0 -1px var(--accent);margin-right:4px;transform:translateY(-2px)}
+.flowMeta span{border-radius:8px;padding:4px 9px;background:var(--soft);font-size:.78rem}
+.flowCard{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.flowCard .pairedSkill{margin-bottom:14px}
+.flowCard h3 a:hover{text-decoration:underline}
+.flowCard .foot button{font-size:.9rem;min-height:40px}
+.flowDetail .flowNotice,.flowTrial{border-radius:14px;background:var(--soft);padding:14px 16px;margin:14px 0}
+.flowDetail .flowNotice{font-size:.94rem;line-height:1.65}
+.flowRoute label,.flowTrial label{display:grid;gap:5px;flex:1 1 150px;min-width:0;font-weight:600;font-size:.85rem}
+.flowDetail a.link{display:inline-block;margin:6px 18px 0 0;overflow-wrap:anywhere}
+#panel .flowDetail h3{margin:18px 0 4px;font-size:1.02rem}
+.flowPrompt{margin:16px 0 8px}
+.flowPrompt pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.9rem;margin-top:8px}
+.flowTrial .flowSelects{margin:8px 0}
+.flowTrial output{font-weight:650}
+#panel .flowDetail .actions{justify-content:flex-start}
+#agentChoices{scroll-margin:55px}
+[data-theme=night] #combo,[data-theme=night] :is(.flowMeta span,.flowTrial,.flowNotice,#typeStrip){background:#342e4b}
+[data-theme=night] :is(.flowMeta b,.pairedSkill){color:#d6caff}
+[data-theme=night] [data-mode=life] :is(.flowMeta b,.pairedSkill){color:#86ecc5}
+@media(max-width:600px){
+ .flowMenu{gap:8px}#typeStrip{flex:1 0 100%;display:grid;grid-template-columns:repeat(4,1fr)}
+ #typeStrip button{padding:6px 3px;font-size:.83rem}
+ #agentShortcut{padding:5px 11px;min-height:36px;font-size:.82rem;margin-left:auto}
+ .flowSelects select{flex:1 1 116px;padding:9px 6px}
+ #combo{padding:14px 15px}
+ .pairButtons{width:100%;justify-content:space-between}
+ .flowTrial label{flex-basis:104px}
+ #flowList{grid-template-columns:1fr}
+}

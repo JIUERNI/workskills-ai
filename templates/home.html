@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <title>WorkSkills AI · Skill directory</title>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio/app.css"><link rel="stylesheet" href="studio/desk.css">
-<link rel="stylesheet" href="discover.css?v=11"><link rel="stylesheet" href="display.css"><script src="display.js"></script>
-<script src="studio/methods.js?v=11" defer></script><script src="experience-data.js" defer></script><script src="notebook.js" defer></script><script src="bookmarks.js" defer></script><script src="spaces.js?v=11" defer></script><script src="discover.js?v=11" defer></script><script src="trends.js" defer></script><script src="catalog.js" defer></script><script src="match.js?v=11" defer></script><script src="demand.js" defer></script><script defer src="ranking.js"></script><script src="studio/route.js" defer></script><script src="atlas.js?v=11" defer></script><script src="view.js?v=11" defer></script>
+<link rel="stylesheet" href="discover.css?v=12"><link rel="stylesheet" href="display.css"><link rel="stylesheet" href="workflows.css?v=12"><script src="display.js"></script>
+<script src="studio/methods.js?v=12" defer></script><script src="experience-data.js" defer></script><script src="notebook.js" defer></script><script src="bookmarks.js" defer></script><script src="spaces.js?v=12" defer></script><script src="discover.js?v=12" defer></script><script src="trends.js" defer></script><script src="catalog.js" defer></script><script src="match.js?v=12" defer></script><script src="demand.js" defer></script><script defer src="ranking.js"></script><script src="studio/route.js" defer></script><script src="atlas.js?v=12" defer></script><script src="workflows.js?v=12" defer></script><script src="pairing.js?v=12" defer></script><script src="flow-trials.js?v=12" defer></script><script src="workflow-ui.js?v=12" defer></script><script src="view.js?v=12" defer></script>
 </head>
 <body class="libraryPage">
 <header><div class="wrap flex"><a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a>
@@ -31,13 +31,16 @@
 <div id="projects" aria-live="polite"></div><div class="subline" id="trendNote"></div></div>
 <div class="taskTile" id="feature"><div class="trendTitle"><h2><span class="twink">✦</span><span id="chosenTitle"></span></h2><div class="flip"><button id="prevPick">‹</button><button id="nextPick">›</button></div></div><div id="postcard" aria-live="polite"></div></div></section>
 <section id="browse"><div class="browseTitle"><h2 id="browseLabel"></h2><span id="count" role="status"></span><button id="bookmarks" class="link" data-i="My links|我的原帖"></button><details class="smart"><summary data-i="AI search|AI 搜索"></summary><div id="aiLine"><button id="ai" class="link"></button><span id="aiInfo" role="status"></span></div></details></div>
+<div class="flowMenu"><div id="typeStrip" role="group" aria-label="内容类型 / Content type"></div><button id="agentShortcut"></button></div>
+<div id="combo" hidden></div>
 <div id="linkResults" hidden></div><div id="otherSpace" hidden></div><div id="relatedMethods" hidden></div><div id="plan" hidden></div><div class="flex libraryFilters"><div id="tabs"></div><button id="saved" aria-pressed="false" data-i="♡ Saved|♡ 收藏"></button><button id="compare" disabled></button></div>
 <div class="sorting"><div id="sorts" role="group" aria-label="Sort / 排序"></div><details id="method"><summary data-i="How rankings work|榜单怎么算？"></summary>
 <p data-i="Overview prioritizes task matches, interests, test and editor picks, then varies the sources. Hot counts new issues and pull requests in the last seven UTC calendar days, including today. Stars and activity belong to the whole repository. Latest uses the upstream skill file’s last change.|综合先看搜索相关性和你的偏好。浏览时优先实测、编辑推荐和本站方法，穿插不同来源。最热按 GitHub 仓库近 7 个 UTC 自然日（含今天）新增的 Issue 和 PR 数排序。Star 和活跃度属于整个仓库。最新按上游技能文件的修改日期排序。"></p>
 <p data-i="Downloads count ZIPs named after a skill in the latest release or the linked WorkSkills release. A separate project total includes all release assets, never used for sorting. A dash means unknown. Downloads include repeat visits.|下载量只统计与技能同名的 ZIP。本站技能按下载链接对应的发行版统计，其他技能按最新版统计。另列的仓库下载量涵盖该版全部附件，不参与技能下载排序。横线表示未知，重复下载也会计数。"></p>
 <p data-i="A test pick needs at least 16 questions, 75% accuracy, at least two additional correct answers over raw input and no invalid answers. Editor picks are based on documented usefulness. Untested means we have no scores.|实测推荐要求同一模型至少做 16 题，正确率达到 75%，比直接读表多答对至少 2 题且没有无效回答。编辑推荐依据文档中的具体用途。未测技能没有实测分。"></p></details></div>
 <div class="flex line"><div class="status"><div id="sync"></div></div><div class="actions"><label><input id="automatic" type="checkbox"><span data-i="From GitHub scans|GitHub 自动收录"></span></label><label><input id="ours" type="checkbox"><span data-i="By WorkSkills|我们做的"></span></label></div></div>
-<div id="cards"></div><div class="pageMore"><button id="more" hidden data-i="Show more ↓|再看 24 个 ↓"></button></div></section>
+<div id="flowOptions" hidden><div class="flowSelects"><select id="flowPlatform" aria-label="运行平台 / Platform"></select><select id="flowCost" aria-label="使用条件 / Requirements"></select><select id="flowAgent" aria-label="常用助手 / Agent"></select></div><small id="flowHelp"></small></div>
+<div id="flowList" hidden></div><div id="cards"></div><div class="pageMore"><button id="more" hidden data-i="Show more ↓|再看 24 个 ↓"></button></div></section>
 <details class="extras" id="extraTools"><summary data-i="Model tests, challenges and community links|查看模型实测、挑战和社区入口"></summary><!-- lab-preview -->
 
 <div class="doors">

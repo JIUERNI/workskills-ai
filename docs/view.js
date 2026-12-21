@@ -115,7 +115,7 @@ function compare(){
   }
   button(body,'Clear selection|清空选择',()=>{chosen.clear();panel.close();draw()},'link');
 }
-const spaces=createSpaces(),linkMatches=createBookmarks(spaces),discovery=setupDiscovery();
+const spaces=createSpaces(),linkMatches=createBookmarks(spaces),discovery=setupDiscovery(),workflowUI=createWorkflows();
 let practiceOffset=0;
 function daily(){
  const list=spaces.practice(),entry=list[practiceOffset%list.length];
@@ -148,16 +148,18 @@ function cardSummary(card,m,item){
 }
 function draw(){
   const q=el('q').value.trim();
-  el('tryDaily').hidden=el('showcase').hidden=!!q||bookmarksOnly;
-  if(!q&&!bookmarksOnly)daily();
+  el('tryDaily').hidden=el('showcase').hidden=!!q||bookmarksOnly||workflowUI.active();
+  if(!q&&!bookmarksOnly&&!workflowUI.active())daily();
+  const kind=workflowUI.kind(),flowOnly=workflowUI.active();
   const humanCount=directoryMatches(q)+linkMatches(q);
-  const key=[spaces.mode,q,group,bookmarksOnly,sort,el('automatic').checked,el('ours').checked].join('|');
+  if(kind!=='all'){el('relatedMethods').hidden=true;el('linkResults').hidden=true}
+  const key=[spaces.mode,kind,q,group,bookmarksOnly,sort,el('automatic').checked,el('ours').checked].join('|');
   if(key!==previous){visibleCount=24;previous=key}
   el('saved').setAttribute('aria-pressed',bookmarksOnly);
   const pool=spaces.pool(),savedCount=pool.filter(x=>saved.has(x.id)).length;
   el('saved').textContent=(bookmarksOnly?'♥ ':'♡ ')+t('Saved|收藏')+(savedCount?' '+savedCount:'');
   const personal=!q&&!bookmarksOnly&&sort==='match';
-  const all=pool.filter(x=>(!personal||!spaces.muted(x))&&(!bookmarksOnly||saved.has(x.id))&&(!el('automatic').checked||x.auto));
+  const all=pool.filter(x=>(kind!=='guides'||x.food||x.manual)&&(kind!=='skills'||!x.food&&!x.manual)&&(!personal||!spaces.muted(x))&&(!bookmarksOnly||saved.has(x.id))&&(!el('automatic').checked||x.auto));
   const ours=el('ours').checked;
   const scores=semanticResults(q);
   const combined=scores.length?Object.fromEntries(catalog.map(x=>[x.id,Math.max(...scores.map(s=>s[x.id]||0))])):null;
@@ -182,7 +184,7 @@ function draw(){
    }
   }
   for(const b of el('sorts').children)b.setAttribute('aria-pressed',b.dataset.sort===sort);
-  renderPlan(q&&splitTasks(q).length>1?planFor(all,q,group,ours,scores):[]);
+  renderPlan(kind==='all'&&q&&splitTasks(q).length>1?planFor(all,q,group,ours,scores):[]);
   el('cards').replaceChildren();
   el('compare').textContent=t('Compare|对比')+' ('+chosen.size+'/3)';
   el('compare').disabled=!chosen.size;
@@ -190,6 +192,15 @@ function draw(){
   const agents=hits.filter(h=>!h.item.food&&!h.item.manual).length;
   el('count').textContent=agents+t(' skills| 个技能')+(hits.length>agents?' · '+(hits.length-agents)+t(' guides| 份指南'):'');
   [...el('tabs').children].forEach(btn=>{const on=+btn.dataset.group===group;btn.className=on?'on':'';btn.setAttribute('aria-pressed',on)});
+  const suggested=workflowUI.draw(q,hits);
+  if(flowOnly){
+   if(suggested)cross.hidden=true;
+   return;
+  }
+  if(suggested){
+   el('count').textContent+=' · '+suggested+t(' workflows| 个工作流');
+   cross.hidden=true;
+  }
   const byRepo=!q&&!bookmarksOnly&&['activity','stars'].includes(sort);
   const buckets=new Map();
   if(byRepo){
@@ -261,16 +272,16 @@ function draw(){
     else if(ownSkill(item))link(foot,'Try now|试用',guideURL(item)+'#try','button primary');
     else link(foot,'Source ↗|查看来源 ↗',source(item),'button');
   }
-  if(!hits.length){
+  if(!hits.length&&!suggested){
     const box=tag(el('cards'),'div','','empty');
     const others=q?rankSkills(pool,q):[];if(!cross.hidden&&!others.length){box.remove();return}
     if(others.length){
      tag(box,'h3',others.length+t(' matches outside these filters| 个结果在其他分类或筛选里'));
-     button(box,'Show all matches →|查看全部结果 →',()=>{bookmarksOnly=false;search(q)},'primary');
+     button(box,'Show all matches →|查看全部结果 →',()=>{bookmarksOnly=false;workflowUI.all();search(q)},'primary');
     }else if(bookmarksOnly){
      tag(box,'p',t('Tap ♡ on a skill to keep it on this device.|点卡片上的 ♡，就能收藏到本机。'));
      button(box,'Browse|浏览全部',()=>{bookmarksOnly=false;search('')});
-    }else if(!humanCount){
+    }else if(!humanCount||kind!=='all'){
      tag(box,'h3',t('What did you need?|还想找什么？'));
      for(const term of spaces.terms().slice(0,3))button(box,term,()=>search(t(term)));
      link(box,'Request a skill ↗|告诉我们 ↗','https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md');
@@ -316,7 +327,7 @@ function language(){
 }
 function find(){
  const q=el('q').value.trim();
- if(!spaces.life&&Planner.jobs(q).length)studioLink(q);
+ if(workflowUI.kind()==='all'&&!spaces.life&&Planner.jobs(q).length===1&&splitTasks(q).length===1&&!/工作流|流程|组合|自动|workflow/i.test(q))studioLink(q);
  else{draw();jump()}
 }
 el('q').oninput=draw;el('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)find()};
@@ -403,7 +414,7 @@ async function loadCatalog(){
   indexTasks(catalog);
   const item=catalog.find(x=>x.id===param.get('skill'));
   if(item?.atlas){if(!spaces.own(item))spaces.change(Atlas.space(item),'',false);show(item)}
-  discovery.popular();info();board();draw();el('ai').disabled=false;
+  discovery.popular();info();board();draw();workflowUI.openLinked();el('ai').disabled=false;
 }
 function semanticResults(q){
   if(!ready)return [];

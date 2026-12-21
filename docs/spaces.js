@@ -240,7 +240,7 @@ function createSpaces(){
  };
  const pinLimit=10;
  const key='workskills:home-v1';
- function defaults(){return {topics:[],quick:[],hot:true,format:'all',learn:true,hidden:[],keywords:[]}}
+ function defaults(){return {agents:[],topics:[],quick:[],hot:true,format:'all',learn:true,hidden:[],keywords:[]}}
  let prefs={start:'last',last:'work',work:defaults(),life:defaults()};
  try{
   const p=JSON.parse(localStorage.getItem(key));
@@ -250,7 +250,7 @@ function createSpaces(){
    const v=p?.[id];if(!v)continue;
    const quick=[...new Set(Array.isArray(v.quick)?v.quick:[])].filter(i=>Number.isInteger(i)&&starters[id][i]).slice(0,pinLimit);
    const selected=topics[id].filter(n=>Array.isArray(v.topics)&&v.topics.includes(n));
-   prefs[id]={topics:[...new Set([...selected,...quick.map(i=>starters[id][i][1])])],quick,keywords:Array.isArray(v.keywords)?v.keywords.filter(x=>typeof x==='string'&&x.length>0&&x.length<=24&&!x.includes('|')).slice(0,3):[],hot:v.hot!==false,learn:v.learn!==false,format:['all','ready','agent','tested'].includes(v.format)?v.format:'all',hidden:Array.isArray(v.hidden)?v.hidden.filter(id=>typeof id==='string').slice(-300):[]};
+   prefs[id]={agents:Pairing.cleanAgents(v.agents),topics:[...new Set([...selected,...quick.map(i=>starters[id][i][1])])],quick,keywords:Array.isArray(v.keywords)?v.keywords.filter(x=>typeof x==='string'&&x.length>0&&x.length<=24&&!x.includes('|')).slice(0,3):[],hot:v.hot!==false,learn:v.learn!==false,format:['all','ready','agent','tested'].includes(v.format)?v.format:'all',hidden:Array.isArray(v.hidden)?v.hidden.filter(id=>typeof id==='string').slice(-300):[]};
   }
  }catch{}
  const forced=param.get('mode');
@@ -344,6 +344,8 @@ function createSpaces(){
   el('examples').replaceChildren();tag(el('examples'),'span',t(prefs[mode].quick.length?'Pinned|常用':'Try|试试'));
   for(const word of prefs[mode].keywords)button(el('examples'),word,()=>{bookmarksOnly=false;search(word);jump()},'myTerm');
   for(const term of terms().slice(0,prefs[mode].quick.length?pinLimit:5-prefs[mode].keywords.length))button(el('examples'),term,()=>{bookmarksOnly=false;search(t(term));find()});
+  const explore=tag(el('examples'),'a',t('Explore workflows →|逛逛工作流 →'),'goFlows');
+  explore.id='heroFlows';explore.href='?mode='+mode+'&kind=flows#browse';
   el('tabs').replaceChildren();
   for(const n of [-1,...topics[mode]]){
    const tab=button(el('tabs'),n<0?'All|全部':groups[n],()=>{group=n;draw()});
@@ -378,7 +380,7 @@ function createSpaces(){
  }
  function customize(){
   const body=openPanel(t(mode==='life'?'Your life page|定制生活首页':'Your work page|定制办公首页'));
-  const draft={...prefs[mode],topics:[...choices()],quick:[...prefs[mode].quick],hidden:[...prefs[mode].hidden]};
+  const draft={...prefs[mode],agents:[...prefs[mode].agents],topics:[...choices()],quick:[...prefs[mode].quick],hidden:[...prefs[mode].hidden]};
   let start=prefs.start;
   function render(){
    body.replaceChildren();const form=tag(body,'div','','tune');
@@ -392,6 +394,7 @@ function createSpaces(){
      });
      b.setAttribute('aria-pressed',pressed(id));
     }
+    return field;
    }
    function toggle(list,id){if(list.includes(id))list.splice(list.indexOf(id),1);else list.push(id)}
    row('1 · Choose interests|① 先选大类（可多选）',topics[mode].map(n=>[n,groups[n]]),n=>draft.topics.includes(n),n=>{
@@ -424,6 +427,8 @@ function createSpaces(){
     hint.textContent=none?t('No model results here yet. Showing a mix for now.|这里暂时没有实测结果，先为你综合推荐。'):t(labels[draft.format])+t(' · Applies to the default sort| · 在综合排序中生效');
    }
    describeFormat();
+   row('4 · Assistants you use|④ 常用 Agent（可多选）',Object.entries(Pairing.agents).map(([id,[name]])=>[id,name]),id=>draft.agents.includes(id),id=>toggle(draft.agents,id),form,'multi').id='agentChoices';
+   tag(form,'p',t('Choose your favorites in order. We suggest matching tasks. This does not connect your accounts.|先选最常用的助手。只影响组合推荐，不连接账号。'),'formatHint');
    const labelWords=tag(form,'label',t('Topics I follow · up to three|我还想看（选填，最多三个关键词）'),'wordLabel');
    const keywords=tag(labelWords,'input');keywords.type='text';keywords.id='myKeywords';keywords.maxLength=90;keywords.autocomplete='off';
    keywords.placeholder=t(mode==='work'?'Excel, translation, PDF|例如 Excel、翻译、周报':'Photos, anime, dinner|例如 动漫、旅行、番茄炒蛋');
@@ -455,7 +460,7 @@ function createSpaces(){
    button(actions,'Save|保存设置',()=>{
     if(!describe()){keywords.focus();return}
     draft.keywords=parsed();draft.hot=show.checked;prefs[mode]=draft;prefs.start=start;prefs.last=mode;persist();panel.close();
-    bookmarksOnly=false;search('');
+    if(!workflowUI.active()&&!el('q').value.trim()){bookmarksOnly=false;search('')}
     const url=new URL(location.href);
     for(const k of ['topic','skill','sort'])url.searchParams.delete(k);
     url.searchParams.set('mode',mode);history.replaceState(null,'',url);
@@ -466,5 +471,6 @@ function createSpaces(){
  }
  el('customize').onclick=customize;
  for(const id of ['work','life'])el(id+'Mode').onclick=()=>change(id);
- return {refresh,change,personalize,muted,hide,practice,pool,own,choices,terms,get mode(){return mode},get life(){return mode==='life'}};
+ const pins=()=>prefs[mode].quick.flatMap(i=>{const v=starters[mode][i][2];return typeof v==='string'?v.split(' '):[]});
+ return {pins,get settings(){return prefs[mode]},refresh,change,personalize,muted,hide,practice,pool,own,choices,terms,get mode(){return mode},get life(){return mode==='life'}};
 }

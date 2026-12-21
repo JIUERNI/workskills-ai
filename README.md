@@ -1,6 +1,12 @@
 # WorkSkills AI
 
-[**办公**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**生活**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=life) · [**Download WorkSkills AI Skill · 下载技能包**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.10.0/workskills-ai.zip)
+[**办公**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**生活**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=life) · [**Download WorkSkills AI Skill · 下载技能包**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.11.0/workskills-ai.zip)
+
+[18 个办公工作流](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work&kind=flows#browse) · [12 个生活工作流](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=life&kind=flows#browse)
+
+选常用 Agent，输入任务，查看搭配的技能、原模板和验收样例。推荐在本地计算。6 个试算只演示部分计算，外部工作流需要自行检查权限、账号和费用。
+
+Explore 30 [workflow pairings](https://jiuerni.github.io/workskills-ai/?lang=en&mode=work&kind=flows#browse). Matching runs locally. Agent preferences suggest who can help prepare the input. Templates run separately and may require credentials or paid services.
 
 ### 按专业和兴趣查找
 
