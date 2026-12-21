@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 240" fill="none">
+<defs>
+ <linearGradient id="back" x2=".8" y2="1"><stop stop-color="#ab92ff"/><stop offset="1" stop-color="#5232cc"/></linearGradient>
+ <linearGradient id="cover" x1=".3" x2=".5" y2="1"><stop stop-color="#c1b2ff"/><stop offset=".3" stop-color="#a78eff"/><stop offset="1" stop-color="#8061ef"/></linearGradient>
+ <linearGradient id="teal" x2=".7" y2="1"><stop stop-color="#83efe2"/><stop offset="1" stop-color="#1abbaf"/></linearGradient>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#faf8ff"/></linearGradient>
+ <linearGradient id="pen"><stop stop-color="#ffb432"/><stop offset=".55" stop-color="#ffdb71"/><stop offset=".56" stop-color="#ffa229"/><stop offset="1" stop-color="#ff9324"/></linearGradient>
+ <filter id="shade" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dy="8" stdDeviation="8" flood-color="#42307b" flood-opacity=".16"/></filter>
+ <path id="spark" d="M0 -13Q2 -2 12 0Q2 2 0 13Q-2 2 -12 0Q-2 -2 0 -13" fill="currentColor"/>
+</defs>
+<g stroke="#b19aff" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round"><path d="M3 171Q44 169 52 140T38 130Q27 152 84 143M192 94Q246 82 246 40"/><path d="M798 59Q829 53 844 84T876 108M982 146Q1032 142 1020 120T1004 130Q1006 152 1038 158"/></g>
+<g transform="translate(61 69) rotate(-11 70 60)" filter="url(#shade)">
+ <path d="M5 18Q5 7 16 7h34q5 0 8 5l6 9h65q10 0 10 11v70q0 12-13 12H17q-12 0-12-12z" fill="url(#back)"/>
+ <g transform="rotate(16 80 72)"><rect x="42" y="-5" width="79" height="92" rx="7" fill="#d8d0ff"/><rect x="25" y="1" width="86" height="97" rx="7" fill="url(#paper)"/><path d="M39 15h27M39 25h51M39 35h32" stroke="#cfc5ff" stroke-width="4" stroke-linecap="round"/></g>
+ <path d="M10 56Q10 45 21 45h118q12 0 10 12l-8 49q-1 9-13 9H16q-11 0-11-10z" fill="url(#cover)" stroke="#967af2"/>
+ <path d="M11 58Q11 46 21 46h117q11 0 10 10" stroke="#dacfff" stroke-width="2"/>
+ <use href="#spark" transform="translate(76 80) scale(1.42)" color="white"/><use href="#spark" transform="translate(93 66) scale(.55)" color="#fff"/>
+</g>
+<g transform="translate(859 48) rotate(12 58 70)" filter="url(#shade)">
+ <rect x="0" y="11" width="106" height="130" rx="15" fill="#19a9a4"/><rect x="0" y="7" width="106" height="130" rx="15" fill="url(#teal)"/>
+ <rect x="9" y="16" width="88" height="111" rx="9" fill="url(#paper)"/>
+ <rect x="31" y="3" width="44" height="20" rx="6" fill="#6954bd"/><rect x="31" width="44" height="19" rx="6" fill="url(#cover)"/>
+ <path d="M22 45l5 5 9-12M22 69l5 5 9-12M22 93l5 5 9-12" stroke="#20bb9c" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+ <path d="M46 45h34M46 69h29M46 93h19" stroke="#cecae9" stroke-width="5" stroke-linecap="round"/>
+ <g transform="translate(121 34) rotate(26)"><rect width="17" height="88" rx="5" fill="#ff9979"/><path d="M0 12h17v7H0z" fill="#7863b3"/><path d="M0 19h17v68H0z" fill="url(#pen)"/><path d="M0 87h17L8 105Z" fill="#ffe0b4"/><path d="M5 98h7l-4 7z" fill="#3c345a"/></g>
+</g>
+<use href="#spark" x="50" y="61" color="#ffbb36"/><use href="#spark" x="216" y="131" color="#9980f8"/><circle cx="134" cy="34" r="4" fill="#ae96ff"/><circle cx="824" cy="133" r="4" fill="#4fd5c2"/><use href="#spark" x="1006" y="58" color="#8c6dff"/><use href="#spark" x="865" y="28" color="#ffb839"/>
+</svg>

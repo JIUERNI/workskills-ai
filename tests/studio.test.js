@@ -15,6 +15,27 @@ test('bilingual work routes, combinations and conservative extraction',()=>{
  for(const q of ['库存100件预留12件','库存10，预留-2，需求3','库存30箱，需求3件，预留2件','库存1.5，需求2，预留1','库存100件预留约13件需求4件'])assert.equal(router.infer('stock-gap',q),undefined);
  assert.equal(router.infer('quote-math','数量12，单价850元，报价合计9600元'),undefined);
 });
+test('workbench starts empty and links to each task or its calculator',()=>{
+ const sprite=fs.readFileSync('docs/studio/icons.svg','utf8');
+ for(const lang of ['en','zh']){
+  const html=fs.readFileSync('docs/'+lang+'/workbench/index.html','utf8');
+  assert.match(html,/<div id="station" hidden>/);
+  assert.match(html,/<details id="advanced">/);
+  const entries=[...html.matchAll(/<(button|a) (data-job|href)="([^"]+)" data-kind="(\d)" class="example tone\d"( hidden)?>/g)];
+  assert.equal(entries.length,12);
+  assert.equal(entries.filter(m=>!m[5]).length,6);
+  for(const kind of ['1','2'])assert.equal(entries.filter(m=>m[4]===kind).length,6);
+  for(const [,tag,,target] of entries){
+   if(tag==='button')assert(db.skills[target]);
+   else assert(fs.existsSync('docs/'+lang+'/workbench/'+target+'index.html'));
+  }
+  const icons=[...html.matchAll(/icons\.svg#(i\d+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(icons).size,12);
+  for(const id of icons)assert(sprite.includes('<symbol id="'+id+'"'));
+ }
+ assert.deepEqual(router.jobs('核对报价'),['quote-math']);
+ assert.equal(router.human(methods,'算食材用量')[0].id,'scale-recipe');
+});
 test('model ranking follows constraints and never invents scores',()=>{
  assert.equal(router.options(db,'stock-gap',0,'speed').length,0);
  assert.equal(router.options(db,'pack-light',1200,'speed').length,0);

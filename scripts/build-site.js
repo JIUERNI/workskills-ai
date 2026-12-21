@@ -64,6 +64,8 @@ for(const lang of languages){
  const row=(s)=>'<a href="'+site+detail(lang,s)+'"><b>'+T(s.title)+' ↗</b><p>'+T(s.desc)+'</p></a>';
  const page=(addr,title,description,body,schema,scripts='')=>{
    const url=addr(lang),other=addr(zh?'en':'zh');
+   const desk=/\/(workbench|community|methods)\//.test(url);
+   const navLink=(label,slug)=>'<a class="bodylink"'+(url===lang+slug?' aria-current="page"':'')+' href="'+site+lang+slug+'">'+T(label)+'</a>';
    const crumbs=[{name:'WorkSkills AI',item:site},{name:L('Skill guides|技能指南'),item:site+base(lang)}];
    if(url!==base(lang))crumbs.push({name:title,item:site+url});
    const full=title+' · WorkSkills AI';
@@ -76,17 +78,17 @@ ${canonical(url)}
 ${alternates(addr)}
 ${social(url,full,description)}
 <link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
-${jsonLD({'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))})}
+${desk?'<link rel="stylesheet" href="/workskills-ai/studio/desk.css">':''}${jsonLD({'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))})}
 ${jsonLD({name:title,description,url:site+url,inLanguage:zh?'zh-Hans':'en',...schema})}
 <script defer src="/workskills-ai/guide.js"></script>${scripts}</head>
-<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="${home}"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
-${action(L('Workbench|工作台'),site+lang+'/workbench/','bodylink')}
-${action(L('Community|社区'),site+lang+'/community/','bodylink')}
-${action(L('Test database|评测数据库'),site+results(lang),'bodylink')}
-${action(L('Guides|技能指南'),site+base(lang),'bodylink')}
+<body class="guidePage${desk?' workspace':''}"><header><div class="wrap flex guide"><a class="brand" href="${home}"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+${desk?action(L('Skills|技能库'),home,'bodylink')+navLink('Workbench|工作台','/workbench/'):action(L('Workbench|工作台'),site+lang+'/workbench/','bodylink')}
+${desk?navLink('Community|社区','/community/'):action(L('Community|社区'),site+lang+'/community/','bodylink')}
+${action(L(desk?'Tests|评测':'Test database|评测数据库'),site+results(lang),'bodylink')}
+${desk?'':action(L('Guides|技能指南'),site+base(lang),'bodylink')}
 ${action(zh?'English':'简体中文',site+other)}</nav></div></header>
 <main class="wrap guide">
-<div class="crumb">${action(L('Find skills|找技能'),home,'bodylink')} / ${action(L('All guides|全部指南'),site+base(lang),'bodylink')}</div>
+${desk?'':`<div class="crumb">${action(L('Find skills|找技能'),home,'bodylink')} / ${action(L('All guides|全部指南'),site+base(lang),'bodylink')}</div>`}
 ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span>${action(L('Request a skill ↗|提需求 ↗'),gh+'/issues/new?template=request.md','bodylink')}${action('GitHub ↗',gh,'bodylink')}</footer></body></html>`);
  };
  studio.pages({page,T,L,lang,action,share,site,esc});
@@ -158,7 +160,7 @@ ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</sp
 const homeTitle='WorkSkills AI · AI skills, everyday know-how & model tests | 工作生活技能社区';
 const homeDesc='Compare bilingual agent skills with worked examples, test criteria and a free purchase order benchmark. 查找中英文技能、试用案例与采购核对测试集。';
 const home=template.replace('<!-- lab-preview -->',lab.preview()).replace(/<title>.*?<\/title>/,'<title>'+homeTitle+'</title>\n'+canonical('')+'\n'+social('',homeTitle,homeDesc)+'\n'+jsonLD({'@type':'WebSite',url:site,name:'WorkSkills AI',inLanguage:['en','zh-Hans']})+'\n<link rel="stylesheet" href="guide.css">')
-.replace('<section id="browse">','<div class="shelf flex"><a id="matrixLink" href="zh/results/" data-i="Compare '+db.count+' answers across 5 tasks →|5 种工作场景 · 对比 '+db.count+' 次实测回答 →">评测数据库</a><a id="benchLink" href="zh/order-check-benchmark/" data-i="30-second challenge · Spot three changes →|30 秒挑战 · 总额没变，哪三处改了？ →">采购核对挑战 · Purchase order challenge</a><a id="guideLink" href="zh/" data-i="All skill guides ↗|全部技能指南 ↗">技能指南 · Skill guides</a></div><section id="browse">')
+.replace('<!-- resources -->','<div class="shelf flex"><a id="matrixLink" href="zh/results/" data-i="Compare '+db.count+' answers across 5 tasks →|5 种工作场景 · 对比 '+db.count+' 次实测回答 →">评测数据库</a><a id="benchLink" href="zh/order-check-benchmark/" data-i="30-second challenge · Spot three changes →|30 秒挑战 · 总额没变，哪三处改了？ →">采购核对挑战 · Purchase order challenge</a><a id="guideLink" href="zh/" data-i="All skill guides ↗|全部技能指南 ↗">技能指南 · Skill guides</a></div>')
 .replace('</main>','<details class="directory"><summary data-i="Browse static guides|按名称浏览所有指南">Skill guides · 技能指南</summary><p>'+action('English','en/')+' '+action('简体中文','zh/')+' '+action('PO Bench','en/order-check-benchmark/')+'</p><ul>'+items.map(s=>'<li>'+languages.map((l,i)=>action(s.title.split('|')[i],detail(l,s),'bodylink')).join(' · ')+'</li>').join('')+'</ul></details></main>');
 html('',home);
 const map='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'  <url><loc>'+site+u+'</loc></url>').join('\n')+'\n</urlset>';

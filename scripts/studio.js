@@ -4,11 +4,8 @@ const team=require('../docs/studio/team.json'),{report}=require('../eval/team');
 const gh='https://github.com/JIUERNI/workskills-ai';
 const topics={工作:'Work',居家:'Home',学习:'Learning',旅行:'Travel',兴趣:'Hobbies',生活:'Life'};
 const bundle=gh+'/releases/download/v0.5.0/everyday-skills.zip';
-const colors=['#7255e0','#157e76','#b64e39','#2767ba'];
-const svg=(i)=>{
- const paths=['M4 6h16v13H4z M9 6V3h6v3M4 11h16M9 11v2m6-2v2','M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6','M3 5l9 2 9-2v14l-9 2-9-2zM12 7v14','M3 17l6-9 4 5 3-4 6 9H3zM15 4h2'];
- return `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="${colors[i%4]}" stroke-linecap="round" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="${paths[i%4]}"/></svg>`;
-};
+const art={'pack-light':3,'weekly-menu':9,'scale-recipe':1,'move-boxes':0,'chore-turns':5,'read-recall':4,'language-practice':8,'photo-sort':10,'gift-ideas':11,'meeting-actions':8,handoff:4,'project-retro':6};
+const svg=id=>'<svg aria-hidden="true" width="42" height="42"><use href="/workskills-ai/studio/icons.svg#i'+art[id]+'"/></svg>';
 function assets(db,write){
  const sizes=[675710816,386404992,1117320736];
  const files=require('../eval/models.json').map((m,i)=>({...m,size:sizes[i]}));
@@ -26,31 +23,31 @@ function pages({page,T,L,lang,action,share,site,esc}){
  const post=gh+'/issues/new?template=share.md';
  const head=(k,h,p)=>`<div class="kicker">${k}</div><h1>${T(h)}</h1><p class="introtext">${T(p)}</p>`;
  page(community,L('Skills for life and work · Community|生活与工作技能社区'),L('Swap practical routines, copy prompts for any assistant or share your own skill on GitHub.|从收拾行李到交接班，跟着步骤做，或把提示词交给 AI。分享你自己的方法，参与讨论。'),
- `${head('COMMUNITY &nbsp; / &nbsp; WORK + LIFE','How do you do it?|这件事，你有什么好办法？','Learn a routine, adapt it for an assistant or share your own. You can read all the guides without an account.|做晚饭、整理照片、接手一个项目。可以照着步骤做，也可以把方法交给你常用的 AI。')}
- <div class="actions"><a class="button primary" href="#publish">${T('Share a skill ↓|分享我的方法 ↓')}</a><a class="button" href="#posts">${T('Community posts ↓|看大家的投稿 ↓')}</a>${action(L('Find by task →|按需求匹配 →'),site+work(lang))}${action(L('12 agent skills ↓|下载 12 个智能体技能 ↓'),bundle,'link')}</div>
+ `<div class="flex hub"><h1>${T('Community|技能社区')}</h1>
+ <div class="actions"><a class="button" href="#posts">${T('Posts|看投稿')}</a><a class="button primary" href="#publish">${T('+ Share|＋ 分享')}</a></div></div>
  <div class="flow" id="topic"><button data-category="" aria-pressed="true">${T('All guides|全部方法')}</button>${pills}</div>
- <div class="library">${methods.map((m,i)=>`<a href="${site+method(lang,m.id)}" data-group="${m.group}"><span>${svg(i)} ${T(topics[m.group]+'|'+m.group)} · WorkSkills</span><h3>${T(m.title)} ↗</h3><p>${T(m.desc)}</p></a>`).join('')}</div>
- <section class="reading" id="posts"><h2>${T('From the community|大家的投稿')}</h2><p>${T('Open GitHub posts, newest first. Click a title to comment or vote. These submissions are unreviewed. Review linked content before use.|这里展示 GitHub 上公开、未关闭的最新投稿，尚未经编辑审核。点标题去评论或点赞，使用前请自行核实。')}</p>
- <div class="actions"><button id="latest">${T('Latest|最新')}</button><button id="popular">${T('Most liked|最多赞')}</button>${action(L('All posts ↗|全部讨论 ↗'),gh+'/issues?q=is%3Aissue+is%3Aopen+%22%5BShare%5D%22+in%3Atitle','link')}</div><div id="feed" role="status">${T('Loading…|正在读取投稿…')}</div></section>
- <section class="reading" id="publish"><h2>${T('Pass along a skill|把你的方法写下来')}</h2><p>${T('Share a personal routine, an AI prompt or a link to a skill for any agent. Draft locally. Continue to GitHub to review and publish under your account. No private details or third-party material without permission.|可以是生活小窍门、一段提示词，或任意智能体的技能链接。草稿在这里写，去 GitHub 确认后再以你的账号公开发表。请删去私人信息，分享他人作品前先确认授权。')}</p>
+ <div class="library">${methods.map(m=>`<a href="${site+method(lang,m.id)}" data-group="${m.group}"><span>${svg(m.id)} ${T(topics[m.group]+'|'+m.group)}</span><h3>${T(m.title)} →</h3></a>`).join('')}</div>
+ <div class="actions">${action(L('Find tools|去工作台'),site+work(lang),'link')}${action(L('Download agent pack ↓|下载技能包 ↓'),bundle,'link')}</div><section class="reading" id="posts"><h2>${T('From the community|大家的投稿')}</h2><p>${T('Open a post to comment or vote on GitHub. Posts are unreviewed.|点标题去 GitHub 评论或点赞。投稿未经审核。')}</p>
+ <div class="actions"><button id="latest">${T('Latest|最新')}</button><button id="popular">${T('Most liked|最多赞')}</button>${action(L('All posts ↗|全部投稿 ↗'),gh+'/issues?q=is%3Aissue+is%3Aopen+%22%5BShare%5D%22+in%3Atitle','link')}</div><div id="feed" role="status">${T('Loading…|正在读取投稿…')}</div></section>
+ <section class="reading" id="publish"><h2>${T('Share a skill|分享方法')}</h2><p>${T('Share a tip, prompt or link. Preview here and publish on GitHub. Keep private and unauthorized material out.|写下方法、提示词或链接。先预览，再去 GitHub 发布。请勿包含隐私或未经授权的内容。')}</p>
  <form id="draft"><label>${T('Title|方法名称')}<input id="postTitle" required maxlength="65" placeholder="${T('How I pack a carry-on|我怎么只带一个背包出门')}"></label>
  <label>${T('Format|适用方式')}<select id="format">${['Personal routine|手动方法','Reusable prompt|通用提示词','Agent skill|智能体技能'].map(n=>'<option>'+T(n)+'</option>').join('')}</select></label>
- <label>${T('Steps, tools and a worked example|适合谁、具体步骤、例子和适用限制')}<textarea required id="bodyText" maxlength="500" minlength="12"></textarea></label>
- <div class="actions"><button class="primary">${T('Preview public draft|预览公开内容')}</button>${action(L('Open blank GitHub form ↗|直接用 GitHub 表单 ↗'),post,'link')}</div></form>
+ <label>${T('Steps and example|步骤和例子')}<textarea required id="bodyText" maxlength="500" minlength="12"></textarea></label>
+ <div class="actions"><button class="primary">${T('Preview|预览')}</button>${action(L('Open blank GitHub form ↗|直接用 GitHub 表单 ↗'),post,'link')}</div></form>
  <div id="previewPost" hidden><pre class="notice" id="previewText"></pre><div class="actions"><button id="saveDraft">${T('Save Markdown locally|保存 Markdown 到本机')}</button><button id="publishBtn" class="primary">${T('Continue to GitHub ↗|带到 GitHub 确认 ↗')}</button></div><p class="muted">${T('Opening GitHub sends the draft in the URL. It may appear in browser history. Only submit public content.|点击后草稿会通过网址传给 GitHub，并可能出现在浏览历史。只有在 GitHub 点击提交后才会公开。')}</p></div></section>`,
  {'@type':'CollectionPage'},scripts(['studio/community']));
  for(const m of methods){
   const simple=['scale-recipe','pack-light','chore-turns'].includes(m.id);
   const title=L(m.title),prompt=L(m.example)+'\n'+m.steps.map((s,i)=>(i+1)+'. '+L(s)).join('\n')+'\n'+L('Ask me for missing details. Leave all external actions to me.|缺少信息先问我，涉及外部操作请留给我确认。');
   page(l=>method(l,m.id),title+L(' · Steps and prompt|的做法和通用提示词'),L(m.desc)+' '+L(m.example),
-  `${head('WORKSKILLS &nbsp; / &nbsp; '+T(topics[m.group]+'|'+m.group),m.title,m.desc)}
-  <div class="actions">${action(L('All routines|生活与工作方法'),site+community(lang))}${share}${action(L('Get the agent pack ↓|下载智能体技能包 ↓'),bundle)}${action(L('Share your version ↗|分享你的版本 ↗'),site+community(lang)+'#publish','link')}</div>
-  ${simple?`<section class="reading" id="practice" data-method="${m.id}"><h2>${T('Try it here|动手试一下')}</h2><div id="mini"></div></section>`:''}
-  <div class="grid2"><section class="panel"><h2>${T('Try it yourself|跟着这三步做')}</h2><ol class="manual">${m.steps.map(s=>'<li>'+T(s)+'</li>').join('')}</ol>
+  `<div class="methodView"><a class="link" href="../../workbench/">← ${T('All tasks|换个任务')}</a>
+  <h1>${svg(m.id)}${T(({'pack-light':'Packing list|行李清单','chore-turns':'Split chores|分家务','scale-recipe':'Scale a recipe|算食材用量'})[m.id]||m.title)}</h1>
+  ${simple?`<section class="reading" id="practice" data-method="${m.id}"><h2>${T(m.id==='pack-light'?'Tick what you packed|带了就打勾':'Edit numbers to recalculate|改数字，自动算')}</h2><div id="mini"></div></section>`:''}
+  <div class="grid2"><section class="panel"><h2>${T('Steps|怎么做')}</h2><ol class="manual">${m.steps.map(s=>'<li>'+T(s)+'</li>').join('')}</ol>
   <h3>${T('A situation to try|举个例子')}</h3><p>${T(m.example)}</p></section>
-  <section class="taskbox"><h2>${T('Try with your assistant|交给 AI 试试')}</h2><p class="portable" id="prompt">${esc(prompt)}</p>
+  <section class="taskbox"><h2>${T('Ask AI|让 AI 帮忙')}</h2><p class="portable" id="prompt">${esc(prompt)}</p>
   <div class="actions"><button data-copy="prompt">${T('Copy prompt|复制提示词')}</button>${action(L('Markdown ↓|下载方法卡 ↓'),'/workskills-ai/methods/'+lang+'/'+m.id+'.md','button dl')}</div></section></div>
-  <p class="muted">${T('WorkSkills editorial guide. Use as plain text in any assistant that accepts prompts. No agent-specific integration or model score is implied.|由 WorkSkills 编写。可手动使用，或复制给支持文字输入的助手。没有测试特定智能体的安装兼容性或模型成绩。')}</p>`,
+  <div class="actions">${share}${action(L('Share yours|分享方法'),site+community(lang)+'#publish','link')}${action(L('Download agent pack ↓|下载技能包 ↓'),bundle,'link')}</div></div>`,
   {'@type':'WebPage'},scripts(simple?['studio/practice']:[]));
  }
  const sc=team.scores;

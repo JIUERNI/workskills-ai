@@ -24,7 +24,7 @@
  function reset(example=false){
   clearRun();
   const def=choices[active],isPO=active===po,blank=userTask&&!example&&!custom;
-  $('values').replaceChildren();$('inputName').textContent=t(isPO?'Compare two CSVs|对照两份 CSV':'Try your numbers|换成你的数字');
+  $('values').replaceChildren();
   $('second').hidden=!isPO;$('bulk').open=isPO;
   $('csvLabel').textContent=t(isPO?'Purchase order|采购单':'Keep the header. Use integer values and unique row IDs.|保留表头。每行用不同的英文或数字编号，数值填非负整数。');
   $('chooseRaw').value='';$('chooseReply').value='';
@@ -34,7 +34,12 @@
    nums.forEach((v,i)=>{
     const l=add($('values'),'label',t(def[i+1])),el=add(l,'input','');el.id='n'+i;
     el.inputMode='numeric';el.value=v;el.maxLength=7;el.autocomplete='off';
-    el.oninput=()=>{writeFields();$('bulk').open=false;source='own';hint();clearRun()};
+    el.onfocus=()=>{if(source==='example')el.select()};
+    el.oninput=()=>{
+     writeFields();$('bulk').open=false;source='own';hint();
+     if([0,1,2].every(n=>field(n).value.trim()))compute();
+     else clearRun();
+    };
    });
    writeFields();
   }
@@ -42,14 +47,16 @@
  }
  function writeFields(){$('raw').value=db.fields[active][0]+'\nA,'+[0,1,2].map(i=>field(i).value.trim()).join(',')}
  function hint(){
-  const note=source==='blank'?'Please enter your data or restore the example. No calculation yet.|还没拿到完整数据。请填入数字或选择恢复示例。':source==='example'?'Example data|示例数据':source==='match'?'From your description. Check the fields.|从描述提取，请核对字段。':source==='bulk'?'Using pasted CSV|正在使用 CSV':'Your input|你的输入';
+  const note=source==='blank'?'Enter values below.|填入数据即可。':source==='example'?'Sample · Edit to recalculate|示例数据，改数字就能算。':source==='match'?'Check the numbers we found.|已提取数字，请核对。':source==='bulk'?'Using CSV|已切换到表格': 'Auto-calculated|填好自动算。';
   const unit=active==='quote-math'?' · Prices in cents| · 金额统一填分':active==='reply-deadline'?' · Minutes from the same starting point| · 收到和回复时间从同一时刻起算，单位为分钟':active==='click-target'?' · Integer percent| · 填整数百分比':'';
-  $('dataHint').textContent=t(note)+t(unit);
+  $('dataHint').textContent=active===po?t(source==='example'?'Sample · Replace both tables.|示例数据，请替换两份表格。':'Paste both tables below.|请填入两份表格。'):t(note)+t(unit);
+  $('resetData').disabled=source==='example';
+  $('compute').hidden=active!==po&&source!=='bulk';
  }
  function pasted(){
   source='bulk';hint();clearRun();
   if(active!==po)for(const i of [0,1,2])field(i).value='';
-  $('inputName').textContent=t('Check your CSV|核对 CSV');
+
  }
  for(const [input,file] of [['raw','chooseRaw'],['reply','chooseReply']]){
   $(input).oninput=pasted;
@@ -77,6 +84,7 @@
  }
  function compute(){
   clearRun();
+
   const raw=$('raw').value.trim().replace(/\r\n/g,'\n'),reply=$('reply').value.trim(),box=$('out');
   try{
    let rows,claim,expected,rawText,checked,description;
@@ -100,14 +108,31 @@
     claim='For row A, '+q[0].toLowerCase()+q.slice(1);
     expected=rows[0].yes?'Y':'N';
    }
-   add(box,'strong',description);
-   for(const x of rows.slice(0,30))add(box,'div',(x.yes?'✓ ':'! ')+x.id+' · '+x.detail,x.yes?'right':'wrong');
+   const single=rows.length===1&&active!==po,ok=rows.every(x=>x.yes);
+   if(single){
+    const outcome={
+     'stock-gap':['Not enough stock|库存不够','Enough stock|库存充足'],
+     'quote-math':['Totals differ|报价合计有误','Totals match|报价合计正确'],
+     'click-target':['Below target|点击率未达标','On target|点击率达标'],
+     'reply-deadline':['Late reply|回复超时','Replied on time|按时回复']
+    };
+    description=t(outcome[active][+ok]);
+    if(active==='stock-gap'){
+     const [,a,b,c]=raw.split('\n')[1].split(',').map(Number),delta=a-b-c;
+     description+=delta===0?t(' · Exact fit|，刚好够用'):t(ok?' · Spare |，剩余 ':' · Short |，还缺 ')+Math.abs(delta)+t(' units| 件');
+     rows[0].detail=a+' − '+b+' = '+(a-b)+t(' available · Requested | 件可用，订单需要 ')+c+t(' units| 件');
+    }
+   }
+   box.dataset.state=ok?'good':'warn';
+   add(box,'strong',(source==='example'?t('Example · |示例 · '):'')+description);
+   for(const x of rows.slice(0,30))add(box,'div',(single&&source!=='bulk'?'':(x.yes?'✓ ':'! ')+x.id+' · ')+x.detail,x.yes?'right':'wrong');
    if(rows.length>30)add(box,'p',t('Showing 30 rows. Save to see all.|只展示前 30 行，保存结果可看全部。'));
    const prompts=[rawText,checked].map(x=>'Use the supplied records. Answer Yes or No.\n'+x+'\n'+claim+'\nAnswer:');
    last={rows,expected,prompts,claim,source};$('saveResult').disabled=false;
    $('infer').disabled=!!controller;
   }catch(e){
-   add(box,'p',t('Check the input. |请核对输入。')+e.message,'wrong');
+   box.dataset.state='warn';
+   add(box,'p',active!==po&&source!=='bulk'?t('Fill in all three fields with non-negative integers. Check the units.|请填满三项，使用非负整数，注意单位。')+(active==='click-target'?t(' Impressions must exceed zero.|展示次数必须大于零。'):''):t('Check the input. |请核对输入。')+e.message,'wrong');
   }
  }
  $('saveResult').onclick=()=>{
@@ -126,8 +151,9 @@
  function advice(){
   const cap=Number($('cap').value),opts=Planner.options(db,active,cap,$('priority').value),top=opts[0],box=$('advice');
   $('pick').replaceChildren();box.replaceChildren();$('live').hidden=!top;
+  $('modelHint').textContent=top?fname(top)+' · '+t('Optional download|可选下载')+' '+Math.ceil(top.ref.size/1e6)+' MB':t('Off|已关闭');
   if(!top){add(box,'h3',t('Local checks only|只运行本地脚本'));add(box,'p',t('No model needed. You can still check every row.|无须下载模型，仍能逐行核算。'));return}
-  add(box,'p',t(top.recommended?'Suggested pairing|达到试用推荐条件':'Best available here · below threshold|当前排序第一 · 未达到推荐条件'));
+  add(box,'p',t(top.recommended?'Recommended|推荐搭配':'Top result · below threshold|得分最高，未达推荐标准'));
   add(box,'h3',fname(top));
   for(const [label,count] of [['Raw data|读原表',top.raw],['With skill|用技能',top.correct]]){
    const lane=add(box,'div','','metric');
@@ -140,7 +166,8 @@
  function activate(job){
   active=job;
   $('station').hidden=false;
-  $('jobName').textContent=t(db.skills[job].name);
+  $('advanced').open=false;
+  $('jobName').textContent=t(({'stock-gap':'Check stock|查库存','quote-math':'Verify a quote|核对报价','click-target':'Check CTR|算点击率','reply-deadline':'Check reply time|查回复时限',[po]:'Compare orders|比对采购单'})[job]);
   $('guide').href='../skills/'+job+'/';
   $('evidence').href='../results/?job='+job;
   for(const b of $('pathway').children)b.setAttribute('aria-pressed',b.dataset.job===job);
@@ -149,20 +176,22 @@
  }
  function routeTask(initial){
   const q=$('task').value.trim(),box=$('alternatives');
+  showResults(true);
   userTask=!initial&&!!q;clearRun();box.replaceChildren();$('pathway').replaceChildren();
   route=initial?[initial]:Planner.jobs(q);
   const methods=Planner.human(Methods,q).slice(0,3);
   const steps=planFor([...catalog,...feed],q,-1,false).filter(s=>s.item&&!route.includes(s.item.id));
   $('station').hidden=$('live').hidden=!route.length;active='';
   if(!route.length){
-   add(box,'h2',t(methods.length?'Methods to try|可以试试这些方法':steps.length?'Skills to explore|可以先试试这些技能':'No tested match yet|还没有找到合适的实测方案'));
-   add(box,'p',t('We have no benchmark for this task yet. Try the examples or suggest a method.|我们还没有这个任务的模型实测成绩。可以先照着示例做，或分享你的方法。'));
+   add(box,'h2',t(methods.length?'Try this|试试这些':steps.length?'Related skills|相关技能':'No tested match yet|还没有找到合适的实测方案'));
+   add(box,'p',t(methods.length||steps.length?'Pick one to start.|点开就能用。':'Try “packing” or “stock”.|试试“打包”或“库存”。'));
   }
+  if(route.length&&(methods.length||steps.length))add(box,'h3',t('Related guides|相关方法'));
   const links=add(box,'div','','flow');
   for(const m of methods)link(links,t(m.title)+' ↗','../methods/'+m.id+'/');
   for(const s of steps)link(links,t(s.item.title)+t(' · guide| · 指南'),'../skills/'+s.item.id+'/');
   if(!route.length){
-   link(links,t('Share a method →|分享方法 →'),'../community/#publish');return;
+   if(!links.children.length)link(links,t('Explore all guides →|浏览全部方法 →'),'../community/');return;
   }
   if(route.length>1)for(const [i,id] of route.entries()){
    const b=add($('pathway'),'button',(i+1)+' · '+t(db.skills[id].name));b.dataset.job=id;b.onclick=()=>activate(id);
@@ -170,10 +199,47 @@
   if(/xlsx|excel|pdf|扫描|图片|screenshot/i.test(q))add(box,'p',t('Convert your source to the required CSV columns or enter the numbers below first.|试算只读指定格式的 CSV，请先转换文件，或在下方填入数字。'),'wrong');
   activate(route[0]);
  }
- $('ask').onsubmit=e=>{e.preventDefault();routeTask()};
- for(const [id,def] of Object.entries(choices)){
-  const btn=add($('starters'),'button',t(def[0]));btn.onclick=()=>{$('task').value=t(def[5]);routeTask(id)};
+ function showResults(on){
+  $('desk').classList.toggle('hasResult',on);
+  $('start').hidden=$('welcome').hidden=on;
+  $('back').hidden=!on;
+  if(!on){
+   clearRun();active='';$('station').hidden=true;
+   $('alternatives').replaceChildren();$('pathway').replaceChildren();
+   $('task').value='';
+  }
  }
+ function openTask(id){
+  if(!id&&!$('task').value.trim())return;
+  if($('back').hidden)history.pushState({workspace:true},'',location.pathname);
+  else if(location.search)history.replaceState(null,'',location.pathname);
+  currentRequest={text:$('task').value,id};
+  routeTask(id);
+  window.scrollTo({top:0,behavior:'instant'});
+  $('task').blur();
+  const heading=active?$('jobName'):$('alternatives').querySelector('h2');
+  heading.tabIndex=-1;heading.focus({preventScroll:true});
+ }
+ $('back').onclick=()=>{
+  if(history.state?.workspace)history.back();
+  else{history.replaceState(null,'',location.pathname);showResults(false);$('task').focus()}
+ };
+ let currentRequest;
+ window.addEventListener('popstate',e=>{
+  if(e.state?.workspace&&currentRequest){
+   $('task').value=currentRequest.text;routeTask(currentRequest.id);
+  }else{showResults(false);$('task').focus()}
+ });
+ $('ask').onsubmit=e=>{e.preventDefault();openTask()};
+ for(const btn of $('starters').querySelectorAll('[data-job]')){
+  btn.onclick=()=>{const id=btn.dataset.job;$('task').value=t(choices[id][5]);openTask(id)};
+ }
+ [...$('categories').children].forEach((tab,i)=>{
+  tab.onclick=()=>{
+   for(const b of $('categories').children)b.setAttribute('aria-pressed',b===tab);
+   [...$('starters').children].forEach((item,j)=>item.hidden=i?Number(item.dataset.kind)!==i:j>=6);
+  };
+ });
  for(const key of ['priority','cap'])$(key).onchange=()=>{controller?.abort();$('verdict').replaceChildren();advice()};
  $('weights').onchange=picked;
  $('pick').onchange=()=>{$('weights').value='';$('verdict').replaceChildren();picked()};
@@ -207,9 +273,14 @@
  async function start(){
   let handoff='';
   try{const item=JSON.parse(sessionStorage.getItem('ws-once'));sessionStorage.removeItem('ws-once');if(item&&Date.now()-item.time<60000)handoff=item.task}catch{}
-  const preset=Object.hasOwn(choices,params.get('job'))?params.get('job'):'stock-gap';
-  $('task').value=handoff||t(choices[preset][5]);
-  routeTask(handoff?null:preset);
+  const compact=matchMedia('(max-width:580px)'),example=$('task').placeholder;
+  const resize=()=>$('task').placeholder=compact.matches?t('Try “check stock”|输入问题，如查库存'):example;
+  compact.addEventListener('change',resize);resize();
+  const preset=Object.hasOwn(choices,params.get('job'))?params.get('job'):null;
+  if(handoff||preset){
+   $('task').value=handoff||t(choices[preset][5]);
+   routeTask(handoff?null:preset);
+  }else showResults(false);
   try{const r=await fetch('../../discovery.json');feed=(await r.json()).skills;if(handoff&&!active&&$('task').value===handoff)routeTask()}catch{}
  }
  start();

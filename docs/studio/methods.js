@@ -30,7 +30,7 @@ const Methods=[
   "id": "scale-recipe",
   "group": "居家",
   "title": "Scale a recipe|按人数换算食谱",
-  "terms": "食谱 配方 换算 人份 烘焙 菜谱 人数 recipe scale servings",
+  "terms": "食谱 食材用量 算菜量 配方 换算 人份 烘焙 菜谱 人数 recipe scale servings",
   "desc": "Compare original and adjusted quantities side by side.|换人数时，把原用量和新用量放在一起核对。",
   "steps": [
    "Divide desired servings by the original servings.|用目标人数除以原人数，记下倍数。",

@@ -21,18 +21,11 @@ const chosen=new Set(),t=s=>s.split('|')[zh?1:0]??s;
 const groups=['Trade & sourcing|采购外贸','Data & docs|数据文档','Support|客户服务','Marketing|营销销售','Design & dev|设计开发'];
 const demo=()=>'order-check.html?lang='+(zh?'zh':'en');
 const panel=el('panel');
-const customIcons={
- 'po-confirmation-check':'M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 14l3 3 5-6',
- 'quote-audit':'M5 3h14v18l-3-2-4 2-4-2-3 2z M9 8h6M9 12h6M9 16h2',
- 'supplier-quote-request':'M3 7h18l-5-5M21 17H3l5 5M3 7v4M21 17v-4',
- 'pdf-review':'M13 3H5v18h14V9l-6-6v6h6M9 13h6M9 17h4',
- 'draft-response':'M9 5 2 12l7 7v-4c6 0 10 1 13 5-1-8-4-11-13-11z'
-};
-const icons=[
-'M4 4h16v16H4z M8 9h8M8 14l2 2 5-5',
-'M3 21h18M6 17V9M12 17V3M18 17v-5',
-'M4 4h16v13H9l-5 4z M8 9h8M8 12h5',
-'M4 9h4l12-5v16L8 15H4z M8 9v6l2 6H7l-2-6','M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21'];
+const customIcons=new Map(Object.entries({
+ 'po-confirmation-check':4,'quote-audit':2,'stock-gap':0,'quote-math':2,'supplier-quote-request':8,
+ 'reply-deadline':6,'click-target':7,'pdf-review':4,'draft-response':8,'slides':7
+}));
+const icons=[0,4,8,7,10];
 function tag(p,name,text='',cls=''){
   const n=document.createElement(name);n.textContent=text;n.className=cls;p.append(n);return n;
 }
@@ -108,7 +101,8 @@ function draw(){
     const selected=chosen.has(item);
     const card=tag(el('cards'),'article','','g'+item.group+(selected?' selected':''));
     const row=tag(card,'div','','flex'),icon=tag(row,'span','','icon');
-    icon.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+(customIcons[item.id]||icons[item.group])+'"/></svg>';
+    const pic=customIcons.get(item.id)??icons[item.group]??4;
+    icon.innerHTML='<svg aria-hidden="true" width="38" height="38"><use href="studio/icons.svg#i'+pic+'"/></svg>';
     const choose=button(row,selected?'✓ Selected|✓ 已选择':'+ Compare|＋ 对比',()=>{
       if(selected)chosen.delete(item);
       else if(chosen.size<3)chosen.add(item);
@@ -124,15 +118,18 @@ function draw(){
     const m=metadataFor(item);
     const badge=tag(card,m.tested?'a':'div',Ranking.reason(m,t),'rating r'+m.rec);
     if(m.tested)badge.href=(zh?'zh/':'en/')+'results/?skill='+item.id;
-    tag(card,'div',metadata(item),'meta stats');
+    const stats=tag(card,'details','','statsMore');
+    tag(stats,'summary',t('Stats|详细数据'));
+    stats.open=!['match','rec'].includes(sort);
+    tag(stats,'div',metadata(item),'meta stats');
     if(warning)tag(card,'div',t(warning),'caution');
     if(similarity>=.53)tag(card,'div',t('AI semantic match|AI 语义相关'),'hit');
     if(matched.length)tag(card,'div',t('Matched · |命中 · ')+matched.slice(0,4).join(' / '),'hit');
     const foot=tag(card,'div','','foot');
-    button(foot,'Quick view|用法速览',()=>show(item),'link');
-    link(foot,'Example →|看示例 →',guideURL(item),'link');
-    if(item===catalog[0])link(foot,'Try now ↗|在线试用 ↗',demo(),'button primary');
-    else if(ownSkill(item))link(foot,'Try now ↗|在线试算 ↗',guideURL(item)+'#try','button primary');
+    button(foot,'Preview|预览',()=>show(item),'link');
+    link(foot,'Example|示例',guideURL(item),'link');
+    if(item===catalog[0])link(foot,'Try now|试用',demo(),'button primary');
+    else if(ownSkill(item))link(foot,'Try now|试用',guideURL(item)+'#try','button primary');
     else link(foot,'Source ↗|查看来源 ↗',source(item),'button');
   }
   if(!hits.length&&!humanCount){
@@ -168,7 +165,7 @@ function language(){
   el('publish').href=base+'community/#publish';
   if(el('guideLink'))el('guideLink').href=zh?'zh/':'en/';
   if(el('benchLink'))el('benchLink').href=(zh?'zh/':'en/')+'order-check-benchmark/';
-  el('q').placeholder=t('Try inventory or packing|比如，查库存、整理行李或安排晚餐');
+  el('q').placeholder=t('Try “packing”|输入技能名或你想做的事');
   el('q').setAttribute('aria-label',el('q').placeholder);
   el('examples').replaceChildren();tag(el('examples'),'span',t('Try|试试'));
   for(const q of ['Stock check|查库存','Pack for a trip|旅行打包','Plan dinner|安排晚餐','Meeting minutes|会议纪要']){

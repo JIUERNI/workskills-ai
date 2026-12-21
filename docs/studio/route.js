@@ -1,9 +1,9 @@
 'use strict';
 const Planner=(()=>{
  const rules={
-  'stock-gap':/库存|预留(?:量|货|了?\s*\d)|够发|备货|缺货|缺口|补货|接单|现货|\bstock\b(?! market| price| trading)|inventory|on.hand|reserved stock|fulfi[l]+ (?:this |an? )?order/i,
-  'quote-math':/核算报价|核对报价金额|报价.{0,12}(合计|总价|金额|复算|算错|小计|核对)|单价.{0,8}(数量|件)|报价核算|报价复算|复算.{0,8}报价|quote.{0,12}(total|math|amount)|unit.cents|quoted.cents|line total/i,
-  'reply-deadline':/超时|响应时间|响应时限|首次回复|回复.{0,8}(晚|迟|分钟|按时)|回复时限|首响|首次响应|\bsla\b|reply.{0,10}(time|late|deadline)|first response|replied.min/i,
+  'stock-gap':/库存|够发货|预留(?:量|货|了?\s*\d)|够发|备货|缺货|缺口|补货|接单|现货|\bstock\b(?! market| price| trading)|inventory|on.hand|reserved stock|fulfi[l]+ (?:this |an? )?order/i,
+  'quote-math':/核算报价|核对报价(?:金额)?|总价算对|算总价|报价对吗|报价.{0,12}(合计|总价|金额|复算|算错|小计|核对)|单价.{0,8}(数量|件)|报价核算|报价复算|复算.{0,8}报价|quote.{0,12}(total|math|amount)|unit.cents|quoted.cents|line total/i,
+  'reply-deadline':/超时|响应时间|响应时限|回复时间|首次回复|回复.{0,8}(晚|迟|分钟|按时)|回复时限|首响|首次响应|\bsla\b|reply.{0,10}(time|late|deadline)|first response|replied.min/i,
   'click-target':/点击率|广告点击|点击.{0,8}(达标|目标)|\bctr\b|click.through|click.{0,8}target|impressions/i,
   'po-confirmation-check':/采购单|供应商.{0,4}回单|采购订单|回单|比对交期|订单核对|purchase order|\bpo\b|supplier confirmation/i
  };
