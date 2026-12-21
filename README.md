@@ -110,7 +110,7 @@ The [expanded index](docs/data/atlas.json) is a separate, pinned v0.6.0 collecti
 
 - Run `python scripts/check-atlas.py` to compare pinned source files to the index. Fetches public archives and recipe files, without extracting executable files. To use cached archives pass a folder containing `OWNER_REPO.tgz` as the first argument.
 - Run `node scripts/offline.js <output-directory>` for the searchable HTML and CSV. The offline edition includes the agent directory only.
-- Distinct GitHub account IDs self-reporting via the trial form count toward 100. The counter skips author, bot, duplicate, rejected or malformed submissions. It does not verify a person’s identity. No queries, files, bookmarks or project data are sent by the feedback form. Public feedback requires confirming on GitHub.
+- Distinct GitHub account IDs self-reporting via the trial form count toward 100. The counter skips author, bot, duplicate, rejected or malformed submissions. It does not verify a person’s identity. No queries, files, bookmarks or project data are sent by the feedback form. Public feedback requires confirming on GitHub. The daily discovery command also runs `node scripts/trials.js` for a dated aggregate fallback when anonymous GitHub API access is unavailable.
 
 ### Daily discovery
 

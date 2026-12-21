@@ -46,7 +46,14 @@ else (()=>{
     }
    }
    throw Error();
-  })().catch(()=>$('testerCount').textContent=t('Count unavailable. Feedback is still open.','人数暂不可用，仍可反馈。'));
+  })().catch(async()=>{
+   try{
+    const res=await fetch('../../data/trials.json',{cache:'no-cache',signal:AbortSignal.timeout(5000)});
+    const x=await res.json();
+    if(!res.ok||!Number.isSafeInteger(x.accounts)||x.accounts<0||!/^\d{4}-\d\d-\d\d$/.test(x.date))throw Error();
+    $('testerCount').textContent=x.accounts+t(' / 100 · reporting GitHub accounts as of ',' / 100 · 已反馈的 GitHub 账号，统计截至 ')+x.date;
+   }catch{$('testerCount').textContent=t('Count unavailable. Feedback is still open.','人数暂不可用，仍可反馈。')}
+  });
   return;
  }
  const inputs=[

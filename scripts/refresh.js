@@ -118,6 +118,7 @@ async function issues(){
   return rankRequests(all);
 }
 async function refresh(){
+  try{require('./trials')()}catch{console.warn('Trial snapshot unchanged')}
   const now=Date.now(),date=new Date(now).toISOString().slice(0,10);
   const last=fs.existsSync(dest)?JSON.parse(fs.readFileSync(dest,'utf8')):{skills:[]};
   const search=async(topic,sort)=>api('search/repositories?'+new URLSearchParams({
