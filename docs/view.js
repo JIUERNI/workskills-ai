@@ -2,7 +2,7 @@
 const el=id=>document.getElementById(id);
 const param=new URLSearchParams(location.search);
 let zh=param.has('lang')?param.get('lang')==='zh':navigator.language.startsWith('zh');
-let group=-1,signals=null,db=null;
+let group=Atlas.topics.findIndex(x=>x[0]===param.get("topic")),signals=null,db=null;
 const sortKeys={match:'Relevant|综合',activity:'Hot|最热',updated:'Latest|最新',downloads:'Downloads|下载量',stars:'Stars|Star 数',rec:'Recommended|推荐优先'};
 let sort=Object.hasOwn(sortKeys,param.get('sort'))?param.get('sort'):'match';
 const ownSkill=item=>['JIUERNI/order-check','JIUERNI/workskills-ai'].includes(item.repo);
@@ -115,18 +115,31 @@ function compare(){
   }
   button(body,'Clear selection|清空选择',()=>{chosen.clear();panel.close();draw()},'link');
 }
+const spaces=createSpaces(),linkMatches=createBookmarks(spaces),discovery=setupDiscovery();
 function draw(){
   const q=el('q').value.trim();
-  const humanCount=directoryMatches(q);
-  const key=[q,group,bookmarksOnly,sort,el('automatic').checked,el('ours').checked].join('|');
+  el('showcase').hidden=!!q||bookmarksOnly;
+  const humanCount=directoryMatches(q)+linkMatches(q);
+  const key=[spaces.mode,q,group,bookmarksOnly,sort,el('automatic').checked,el('ours').checked].join('|');
   if(key!==previous){visibleCount=24;previous=key}
   el('saved').setAttribute('aria-pressed',bookmarksOnly);
-  el('saved').textContent=(bookmarksOnly?'♥ ':'♡ ')+t('Saved|收藏')+(saved.size?' '+saved.size:'');
-  const all=catalog.filter(x=>(!bookmarksOnly||saved.has(x.id))&&(!el('automatic').checked||x.auto));
+  const pool=spaces.pool(),savedCount=pool.filter(x=>saved.has(x.id)).length;
+  el('saved').textContent=(bookmarksOnly?'♥ ':'♡ ')+t('Saved|收藏')+(savedCount?' '+savedCount:'');
+  const all=pool.filter(x=>(!bookmarksOnly||saved.has(x.id))&&(!el('automatic').checked||x.auto));
   const ours=el('ours').checked;
   const scores=semanticResults(q);
   const combined=scores.length?Object.fromEntries(catalog.map(x=>[x.id,Math.max(...scores.map(s=>s[x.id]||0))])):null;
   const hits=Ranking.sort(rankSkills(all,q,group,ours,combined),sort,signals,db);
+  const interests=spaces.choices();
+  if(!q&&group<0&&sort==='match'&&interests.length)hits.sort((a,b)=>+interests.includes(b.item.group)-+interests.includes(a.item.group));
+  const cross=el('otherSpace');cross.replaceChildren();cross.hidden=true;
+  if(q&&!bookmarksOnly){
+   const outside=rankSkills(catalog.filter(x=>!spaces.own(x)),q);
+   if(outside.length&&(!hits.length||outside[0].score>hits[0].score)){
+    cross.hidden=false;
+    button(cross,spaces.life?'Search Work instead →|切到办公查看结果 →':'Search Life instead →|切到生活查看结果 →',()=>{spaces.change(spaces.life?'work':'life',q);jump()},'primary');
+   }
+  }
   for(const b of el('sorts').children)b.setAttribute('aria-pressed',b.dataset.sort===sort);
   renderPlan(q&&splitTasks(q).length>1?planFor(all,q,group,ours,scores):[]);
   el('cards').replaceChildren();
@@ -134,8 +147,8 @@ function draw(){
   el('compare').disabled=!chosen.size;
   el('compare').className=chosen.size?'primary':'';
   const agents=hits.filter(h=>!h.item.food&&!h.item.manual).length;
-  el('count').textContent=agents+t(' skills| 个技能')+(hits.length>agents?' · '+(hits.length-agents)+t(' guides| 份生活指南'):'');
-  [...el('tabs').children].forEach((btn,i)=>{btn.className=i-1===group?'on':'';btn.setAttribute('aria-pressed',i-1===group)});
+  el('count').textContent=agents+t(' skills| 个技能')+(hits.length>agents?' · '+(hits.length-agents)+t(' guides| 份指南'):'');
+  [...el('tabs').children].forEach(btn=>{const on=+btn.dataset.group===group;btn.className=on?'on':'';btn.setAttribute('aria-pressed',on)});
   el('more').hidden=hits.length<=visibleCount;
   for(const {item,matched,warning,similarity} of hits.slice(0,visibleCount)){
     const selected=chosen.has(item);
@@ -158,7 +171,7 @@ function draw(){
     if(item.atlas)guide.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();show(item)}};
     const by=tag(card,'div','','by');
     tag(by,ownSkill(item)?'b':'span',author(item));by.append('  ·  '+t(groups[item.group]));
-    tag(card,'p',item.atlas&&item.desc.endsWith(' · '+item.id)?(zh?item.id:t(item.needs)):t(item.desc));
+    tag(card,'p',item.atlas&&item.desc.endsWith(' · '+item.id)?t(item.prompt):t(item.desc));
     if(item.manual){link(card,'Open →|打开 →',guideURL(item),'button');continue}
     const m=metadataFor(item);
     const badge=tag(card,m.tested?'a':'div',item.atlas?t(item.food?'Recipe · Chinese|中文菜谱':'SKILL.md · Not tested|SKILL.md · 未实测'):Ranking.reason(m,t),'rating r'+m.rec);
@@ -180,7 +193,7 @@ function draw(){
   }
   if(!hits.length){
     const box=tag(el('cards'),'div','','empty');
-    const others=q?rankSkills(catalog,q):[];
+    const others=q?rankSkills(pool,q):[];if(!cross.hidden&&!others.length){box.remove();return}
     if(others.length){
      tag(box,'h3',others.length+t(' matches outside these filters| 个结果在其他分类或筛选里'));
      button(box,'Show all matches →|查看全部结果 →',()=>{bookmarksOnly=false;search(q)},'primary');
@@ -189,7 +202,7 @@ function draw(){
      button(box,'Browse|浏览全部',()=>{bookmarksOnly=false;search('')});
     }else if(!humanCount){
      tag(box,'h3',t('What did you need?|还想找什么？'));
-     for(const term of ['Anime|动漫','Resume|简历','Breakfast|早餐'])button(box,term,()=>search(t(term)));
+     for(const term of spaces.terms().slice(0,3))button(box,term,()=>search(t(term)));
      link(box,'Request a skill ↗|告诉我们 ↗','https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md');
     }else box.remove();
   }
@@ -201,8 +214,8 @@ function studioLink(task){
 }
 function directoryMatches(q){
  const box=el('relatedMethods');box.replaceChildren();
- const methods=Planner.human(Methods,q).slice(0,4),jobs=Planner.jobs(q);
- if(Atlas.anime.test(q)){
+ const methods=Planner.human(Methods,q).filter(m=>(m.group==='工作')!==spaces.life).slice(0,4),jobs=spaces.life?[]:Planner.jobs(q);
+ if(spaces.life&&Atlas.anime.test(q)){
   const a=tag(box,'a',t('Anime studio →|动漫工具箱 →'),'button primary');a.href=(zh?'zh':'en')+'/anime/'+(/追番|番剧|episode/i.test(q)?'?mode=3':/人设|角色/.test(q)?'?mode=1':/分镜/.test(q)?'?mode=2':'');
  }
  if(jobs.length)button(box,'Match models & try this task →|匹配模型并现场试算 →',()=>studioLink(q),'primary');
@@ -224,26 +237,18 @@ function language(){
   el('publish').href=base+'community/#publish';
   if(el('guideLink'))el('guideLink').href=zh?'zh/':'en/';
   if(el('benchLink'))el('benchLink').href=(zh?'zh/':'en/')+'order-check-benchmark/';
-  el('q').placeholder=t('Try “packing”|输入技能名或你想做的事');
-  el('q').setAttribute('aria-label',el('q').placeholder);
-  el('examples').replaceChildren();tag(el('examples'),'span',t('Try|试试'));
-  for(const q of ['Anime|动漫','Resume|简历','Stock check|查库存','Packing|旅行打包','Breakfast|早餐']){
-    button(el('examples'),q,()=>{bookmarksOnly=false;search(t(q));find()});
-  }
-  info();board();el('tabs').replaceChildren();
-  ['All skills|全部技能',...groups].forEach((name,i)=>button(el('tabs'),name,()=>{group=i-1;draw()}));
-  draw();
+  spaces.refresh();discovery.greet();discovery.popular();info();board();draw();
 }
 function find(){
  const q=el('q').value.trim();
- if(Planner.jobs(q).length)studioLink(q);
+ if(!spaces.life&&Planner.jobs(q).length)studioLink(q);
  else{draw();jump()}
 }
 el('q').oninput=draw;el('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)find()};
 el('go').onclick=find;
 el('compare').onclick=compare;
 for(const k of ['ours','automatic'])el(k).onchange=()=>{if(el(k).checked)el(k==='ours'?'automatic':'ours').checked=false;draw()};
-el('lang').onclick=()=>{zh=!zh;language()};
+el('lang').onclick=()=>{zh=!zh;const u=new URL(location.href);u.searchParams.set('lang',zh?'zh':'en');history.replaceState(null,'',u);language()};
 
 let report=null,failed=false,requests=[],live=false;
 let worker=null,ready=false,loading='',semanticError=false,timer,job=0,requested='',vectors=[];
@@ -321,8 +326,8 @@ async function loadCatalog(){
     catalog.push(...Atlas.expand(await res.json(),catalog));
   }catch{atlasError=true}
   const item=catalog.find(x=>x.id===param.get('skill'));
-  if(item?.atlas)show(item);
-  info();board();draw();el('ai').disabled=false;
+  if(item?.atlas){if(!spaces.own(item))spaces.change(Atlas.space(item),'',false);show(item)}
+  discovery.popular();info();board();draw();el('ai').disabled=false;
 }
 function semanticResults(q){
   if(!ready)return [];
@@ -362,8 +367,7 @@ el('ai').onclick=()=>{
   }catch{stopModel(true)}
 };
 el('ai').disabled=true;
-if(Atlas.topics.some(x=>x[0]===param.get('topic')))group=Atlas.topics.findIndex(x=>x[0]===param.get('topic'));
 language();loadCatalog();updateBoard();
 Promise.all(['signals.json','data/summary.json'].map(async file=>{
  try{const response=await fetch('./'+file,{cache:'no-cache'});return response.ok?await response.json():null}catch{return null}
-})).then(values=>{[signals,db]=values;draw()});
+})).then(values=>{[signals,db]=values;discovery.popular();draw()});

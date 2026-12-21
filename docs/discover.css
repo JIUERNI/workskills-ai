@@ -1,0 +1,294 @@
+#detail .bookmarkForm button{font-size:.95rem;padding:9px 15px}
+@media(min-width:701px) and (max-width:960px){
+ html:is([data-scale="115"],[data-scale="130"]) .showcase{grid-template-columns:1fr}
+}
+#bookmarks{font-size:.84rem}
+#detail .bookmarkForm{display:block;position:static;float:none;margin:14px 0}
+.bookmarkForm label,.bookmarkForm input{display:block;width:100%}
+.bookmarkForm input{padding:12px;font:inherit;border:1px solid var(--line);border-radius:10px;margin:5px 0 14px}
+.savedSource{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:12px;overflow-wrap:anywhere}
+.savedSource a{flex:1;white-space:normal}
+.savedSource button{font-size:.8rem}
+#linkResults{margin:15px 0}
+.libraryPage #modes button:hover{background:transparent}
+.libraryPage .discoverHero .lead{width:56%}
+.libraryPage .editorial{max-height:none}
+.libraryPage .editorial>div{width:62%}
+.libraryPage .editorial.train>div{width:56%}
+.libraryPage .editorial.train img{width:48%}
+@media(max-width:1060px){.libraryPage .discoverHero .lead{width:60%}}
+@media(max-width:780px){.libraryPage .discoverHero .lead{width:63%}}
+@media(max-width:700px){
+ .libraryPage header .wrap{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:6px}
+ .libraryPage header nav.topnav{display:contents}
+ .libraryPage header .topnav #goStudio,.libraryPage header .topnav #community,.libraryPage header .topnav #database{display:inline!important;grid-row:2;font-size:.84rem;padding:3px 0}
+ .libraryPage header .topnav #goStudio{grid-column:1}
+ .libraryPage header .topnav #community{grid-column:2 / span 2;text-align:center}
+ .libraryPage header .topnav #database{grid-column:4 / span 2;text-align:right}
+ .libraryPage header nav.topnav #database[hidden]{display:none!important}
+ .libraryPage header #getSkill{grid-column:3;grid-row:1}
+ .libraryPage header #lang{grid-column:4;grid-row:1}
+ .libraryPage header #settings{grid-column:5;grid-row:1}
+ .libraryPage header nav.topnav a:first-child{display:none!important}
+}
+@media(max-width:580px){
+ .libraryPage .discoverHero .lead{width:100%}
+ .libraryPage .discoverHero .lead h1{letter-spacing:-.04em}
+ .libraryPage .discoverHero:lang(en) .lead h1{width:60%}
+}
+@media(max-width:365px){
+ .libraryPage header .brand{font-size:.83rem!important}
+ .libraryPage header .brand img{width:24px;height:24px}
+ .libraryPage header .wrap{gap:3px}
+ .libraryPage header #getSkill{padding:6px 4px}
+}
+@media(max-width:455px){
+ html:is([data-scale="115"],[data-scale="130"]) .libraryPage header #getSkill{font-size:0;padding:8px}
+ html:is([data-scale="115"],[data-scale="130"]) .libraryPage header #getSkill svg{display:block}
+}
+body.libraryPage{background:#f8f8fc}
+.libraryPage header .wrap,.libraryPage main,.libraryPage footer{max-width:1160px}
+.libraryPage .topnav{gap:22px}
+#getSkill{border:1px solid #dcd3fb;background:#f1edff;color:#5136ad;padding:8px 14px;gap:7px;border-radius:12px;font-size:.875rem}
+.libraryPage .discoverHero{margin:24px auto;display:flex;position:relative;isolation:isolate;align-items:center;border:1px solid #e6dff6;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse 45% 110% at 95% 4%,#ffe6ce,transparent),linear-gradient(112deg,#f0edff,#efeafa 56%,#ebe3ff)}
+.discoverHero .companion{position:absolute;right:1.5%;width:41%;height:96%;object-fit:contain;pointer-events:none;z-index:-1}
+.libraryPage .discoverHero .lead{padding:30px 0 31px 4%;width:59%;text-align:left}
+.libraryPage .discoverHero .lead:before{content:none}
+.greet{display:flex;gap:8px;align-items:center;color:#615192;font-weight:600;font-size:.93rem}
+#timeIcon{font:700 1.45rem/1.2 Georgia;color:#8955d9;transform:rotate(-20deg)}
+.libraryPage .discoverHero .lead h1{max-width:none;margin:6px 0 10px;font-size:clamp(2rem,3.4vw,2.8rem);letter-spacing:-.05rem;line-height:1.3}
+.libraryPage .discoverHero .lead em{font-style:normal;color:#6942d6;letter-spacing:inherit}
+.libraryPage .discoverHero .lead em:after{bottom:-4%;left:4%;width:90%;border-top-width:3px;transform:rotate(-3deg)}
+.libraryPage .discoverHero .lead p{font-size:1rem;color:#534e6a;margin:14px 0 0;text-wrap:pretty}
+.libraryPage .discoverHero .find{margin:23px 0 0;border-radius:17px;padding:7px 7px 7px 18px;box-shadow:0 4px 18px #6449ae12,0 0 0 4px #cfbfff50}
+.libraryPage .discoverHero .find #q{font-size:1rem;min-width:0}
+.libraryPage .discoverHero .find #go{padding:12px 21px;font-size:.98rem}
+.libraryPage .discoverHero #examples{margin:16px 0 0;justify-content:flex-start;gap:7px}
+#examples button{background:#ffffffbc;border-color:#e2dcf1;color:#524873;padding:4px 11px}
+#examples button:hover{color:#6036cf;background:white;border-color:#ab8ff6}
+.showcase{display:grid;grid-template-columns:1.13fr 1fr;gap:20px;align-items:start}
+.rack,.taskTile{padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:22px;min-width:0;box-shadow:0 4px 12px #25134704}
+.trendTitle,.trendTitle h2,.browseTitle,.flip{display:flex;align-items:center;gap:10px}
+.browseTitle h2,.trendTitle h2{font-size:1.28rem;letter-spacing:-.04rem;line-height:1.4}
+.trendTitle h2{gap:7px}
+.trendTitle{min-height:34px}
+.trendTitle .link,.flip{margin-left:auto}
+.trendTitle .link{font-size:.84rem}
+.period,.subline,.caption{font-size:.8rem;font-weight:400;color:#6c697e}
+.period{font-variant-numeric:tabular-nums}
+#projects{margin:8px 0 6px}
+#projects .trendRow{padding:8px 2px;display:flex;gap:14px;text-align:left;border:0;width:100%;border-radius:0;font-size:1rem;min-height:61px;font-weight:500;background:transparent;white-space:normal;align-items:center}
+.trendRow+.trendRow{border-top:1px solid #eeedf5!important}
+#projects .trendRow:hover{color:#6140cf;background:#faf9ff}
+.trendRow svg{flex:none}
+.pos{font:italic 800 1.15rem/1 Arial;color:#988cb6}
+.trendRow:nth-child(1) .pos{color:#ed5d32}
+.trendRow:nth-child(2) .pos{color:#df8329}
+.trendRow:nth-child(3) .pos{color:#8a65de}
+.trendCopy{flex:1;min-width:0;line-height:1.38;overflow-wrap:anywhere}
+.trendCopy b{display:block;font-size:1rem}
+.trendCopy .caption{display:block;margin-top:2px}
+.trendRow em{font-style:normal;color:#554579;font-size:1rem;font-weight:650}
+.arrow{font-size:1.45rem;line-height:1;color:#968eac}
+.subline{margin-top:10px;font-size:.77rem}
+.twink{font-size:1.45rem;line-height:1;color:#7f51dd}
+.flip{gap:7px}
+.flip button{width:32px;height:31px;border-radius:50%;padding:0 0 3px;font:1.44rem/1.1 Arial}
+.taskTile{display:flex;flex-direction:column;align-self:stretch}
+#postcard{flex:1;display:flex;flex-direction:column}
+.editorial{display:flex;align-items:center;isolation:isolate;overflow:hidden;position:relative;border-radius:16px;background:linear-gradient(115deg,#fff1dd,#fde0bf);margin-top:14px;padding:20px;min-height:180px;flex:1;max-height:325px;color:#32233f}
+.editorial.train{background:#eae7ff}
+.editorial.trip{background:#deefff}
+.editorial.stock{background:#dcf5ef}
+.editorial>div{width:59%;position:relative;z-index:1}
+.editorial h3{font-size:1.23rem;letter-spacing:-.02rem;text-wrap:balance;line-height:1.45}
+.editorial p{color:#5c526f;font-size:.91rem;margin:7px 0 16px;line-height:1.6}
+.editorial b{display:inline-block;border-radius:10px;background:#fff;color:#5834b9;font-size:.86rem;box-shadow:0 2px 7px #40386f14;padding:7px 13px}
+.editorial img,.tileImage{position:absolute;right:0;width:51%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,black 31%);object-fit:cover;object-position:62% center;transition:transform .24s}
+.tileImage{mask-image:none;width:30%;right:6%;transform:rotate(8deg);filter:drop-shadow(0 7px 5px #4d40752b)}
+.editorial:hover img{transform:scale(1.045)}
+.editorial:hover b{background:#6544cf;color:white}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.dots i{width:6px;height:6px;border-radius:4px;background:#d4cee8}
+.dots .current{width:17px;background:#8263dc}
+#browse{margin-top:26px}
+#browse .browseTitle{margin-bottom:13px;gap:12px;flex-wrap:wrap}
+.browseTitle #count{font-size:.84rem;color:#6f6785}
+.libraryPage .browseTitle .smart{margin:0 2px 0 auto}
+#browse .smart[open]{flex-basis:100%}
+#browse .smart[open] #aiLine{margin:6px 0;justify-content:start}
+.libraryPage #browse #tabs{gap:2px}
+.libraryPage #browse #tabs button{font-size:.89rem;padding:7px 10px}
+#browse .line{margin-top:12px}
+#browse #sync{margin:0}
+.installExample{font-family:inherit;white-space:pre-wrap;padding:12px 16px;border-radius:12px;background:#f3f0ff}
+#detail .actions,#detail .infoSmall{margin:16px 0}
+#detail .infoSmall{font-size:.88rem}
+#detail p{overflow-wrap:anywhere}
+#panel{max-width:740px}
+#panel:has(table){max-width:960px}
+@media(max-width:1060px){
+ .libraryPage .topnav{gap:14px}
+ .showcase{gap:14px}
+ .rack,.taskTile{padding:16px}
+ #projects .trendRow{gap:9px}
+ .editorial{padding:16px}
+ .editorial>div{width:65%}
+ .editorial img{width:44%}
+ .libraryPage .discoverHero .lead{width:62%;padding-left:3.4%}
+ .discoverHero .companion{width:39%;right:0}
+ .libraryPage .discoverHero .lead p{font-size:.95rem}
+}
+@media(max-width:920px){
+ .libraryPage .discoverHero .lead h1{font-size:2rem}
+ .libraryPage .topnav a:nth-child(4){display:none}
+ .trendTitle .period{display:none}
+ .showcase{grid-template-columns:1.08fr 1fr}
+ .editorial h3{font-size:1.13rem}
+ .editorial p{font-size:.88rem}
+ #projects .trendRow .arrow{display:none}
+ .trendCopy b{font-size:.9rem}
+ .trendRow svg{width:29px;height:29px}
+ #browse .libraryFilters #tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:thin;padding:2px 0 6px}
+ #tabs button{flex-shrink:0}
+}
+@media(max-width:780px){
+ .libraryPage header nav.topnav a:nth-child(2),.libraryPage header nav.topnav a:nth-child(3){display:inline}
+ .libraryPage .discoverHero .lead{padding:21px 0 22px 3.4%;width:66%}
+ .libraryPage .discoverHero{margin:16px 0}
+ .discoverHero .companion{width:35%;top:1%;height:77%}
+ .libraryPage .discoverHero .lead .find{width:125%;max-width:none;margin-top:17px}
+ .libraryPage .discoverHero #examples{width:142%;gap:5px}
+ .libraryPage .discoverHero .lead h1{font-size:1.9rem}
+ .libraryPage .discoverHero .lead p{line-height:1.6}
+ .trendTitle h2,.browseTitle h2{font-size:1.13rem}
+ .rack,.taskTile{padding:13px 14px}
+ .editorial>div{width:71%}
+ .editorial{padding:15px 12px}
+ .editorial img{width:41%}
+ .editorial b{padding:6px 9px}
+ .trendRow .pos{font-size:1rem}
+ #projects .trendRow{gap:7px}
+ .trendCopy b{font-size:.87rem}
+ .flip button{width:29px;height:29px}
+ .subline{font-size:.72rem}
+}
+@media(max-width:700px){
+ .showcase{grid-template-columns:1fr}
+ .editorial>div{width:57%}
+ .editorial img{width:52%}
+ .trendTitle .period{display:inline}
+ .trendCopy b{font-size:1rem}
+ .trendRow svg{width:34px;height:34px}
+ #projects .trendRow{gap:11px}
+ .libraryPage .discoverHero .lead h1{font-size:1.7rem}
+ .libraryPage .topnav a:nth-child(3){display:none!important}
+}
+@media(max-width:580px){
+ .libraryPage .discoverHero .lead{width:100%;padding:20px 16px}
+ .libraryPage .discoverHero .lead p{font-size:.86rem;width:65%;margin-top:8px}
+ .libraryPage .discoverHero .lead h1{font-size:clamp(1.25rem,5.65vw,1.8rem);width:67%;margin:5px 0}
+ .libraryPage .discoverHero .lead .find{width:100%;margin-top:20px;padding:5px 5px 5px 10px}
+ .discoverHero .companion{width:42%;height:124px;top:7px;right:-2.2%}
+ .libraryPage .discoverHero .find #q{font-size:.9rem}
+ .libraryPage .discoverHero .find #go{font-size:.85rem;padding:10px 11px!important}
+ .libraryPage .discoverHero #examples{width:100%;margin-top:12px;gap:5px}
+ .libraryPage .discoverHero #examples button{font-size:.77rem;padding:4px 8px}
+ #examples>span{display:none}
+ .greet{font-size:.8rem}
+ .libraryPage header nav.topnav a:nth-child(2){display:none}
+ .libraryPage #getSkill{font-size:.76rem;padding:6px 8px;gap:3px}
+ .libraryPage .topnav{gap:7px}
+ .period{font-size:.72rem}
+ .editorial h3{font-size:1.1rem}
+ .editorial p{font-size:.84rem}
+ .libraryPage #browse .browseTitle{gap:6px}
+ .browseTitle #count{font-size:.75rem}
+ #browse .line{gap:8px}
+ #browse .line .status{max-width:100%}
+ .libraryPage .browseTitle .smart{font-size:.78rem}
+}
+@media(max-width:380px){
+ .libraryPage #getSkill svg,.trendTitle .period{display:none}
+ .trendRow svg{width:28px}
+ .trendCopy b{font-size:.88rem}
+}
+.libraryPage{--accent:#6742d4;--soft:#f0eaff}
+.libraryPage[data-mode=life]{--accent:#08735a;--soft:#e0f4e9;--purple:#08735a;background:#f6faf5;--line:#dae7df}
+.modeBar,.modeBar button,.libraryPage #modes{display:flex;align-items:center}
+.modeBar{justify-content:space-between;margin-top:18px;gap:4px}
+.libraryPage #modes{padding:4px;border:1px solid var(--line);border-radius:16px;position:relative;isolation:isolate;background:white}
+.libraryPage #modes:before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--accent);border-radius:12px;z-index:-1;transition:transform .28s ease,background-color .28s;box-shadow:0 3px 8px #2923431a}
+[data-mode=life] #modes:before{transform:translateX(100%)}
+.modeBar svg{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.modeBar button{background:transparent;border:0;font-weight:600;font-size:.98rem;padding:8px 15px;gap:8px;color:#55506b;border-radius:12px}
+.libraryPage #modes button{width:7rem;justify-content:center}
+.libraryPage #modes button[aria-pressed=true]{color:white}
+.modeBar #customize{font-size:.92rem;color:var(--accent);padding-inline:10px}
+.modeBar #customize:hover{background:var(--soft)}
+.libraryPage .discoverHero{margin-top:13px}
+.libraryPage[data-mode=life] .discoverHero{background:radial-gradient(ellipse 55% 108% at 92% 12%,#ffebbc,transparent),linear-gradient(111deg,#e2f7eb,#e0f4de);border-color:#cee7d9}
+.libraryPage[data-mode=life] .discoverHero .lead em,[data-mode=life] :is(.greet,#timeIcon,.twink,#examples button,.trendRow em,.find>svg,#getSkill,.editorial b,.trendTitle button.link){color:var(--accent)}
+.libraryPage[data-mode=life] .discoverHero .lead em:after{border-color:#efad43}
+.libraryPage[data-mode=life] .discoverHero .find{box-shadow:0 0 0 4px #5ece9d30,0 4px 19px #35322912;border-color:#93d8bb}
+[data-mode=life] #examples button,[data-mode=life] #getSkill{border-color:#c2e8d2}
+[data-mode=life] #getSkill{background:#e4f7ef}
+[data-mode=life] .dots .current,[data-mode=life] .find #go,[data-mode=life] #tabs button.on,[data-mode=life] .editorial:hover b{background:var(--accent);color:white}
+.editorial.notes{background:linear-gradient(112deg,#eeebff,#ded5ff)}
+.showcase.solo{grid-template-columns:1fr}
+.solo .editorial{min-height:140px}
+.solo .editorial img{width:38%}
+.tune fieldset{border:0;padding:0;margin:18px 0;min-width:0}
+.tune legend{font-weight:650;margin-bottom:9px}
+.tune fieldset div{display:flex;flex-wrap:wrap;gap:8px}
+.tune fieldset button{font-size:.91rem;padding:8px 14px}
+.tune fieldset button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+.tune p{font-size:.87rem;color:var(--muted);margin-top:10px}
+.tune small{display:block;color:var(--accent)}
+.tune label input{accent-color:var(--accent)}
+.tune .actions{justify-content:flex-end}
+#otherSpace{margin:12px 0}
+#otherSpace button{background:var(--accent)}
+html[data-theme=paper] body[data-mode=life] .discoverHero{background:#f4edcb}
+html[data-theme=night] body.libraryPage{background:#191825;--line:#494560;--purple:#c4b3ff}
+html[data-theme=night] body[data-mode=life] .discoverHero{background:#183e3b}
+html[data-theme=night] body.libraryPage #modes{background:#2b2941}
+html[data-theme=night] body.libraryPage #modes button{background:transparent!important}
+html[data-theme=night] body.libraryPage .tune button[aria-pressed=true]{background:var(--accent)!important}
+html[data-theme=night] .libraryPage :is(#browse .browseTitle #count,.period,#timeIcon){color:#d0c7eb}
+html[data-theme=night] body.libraryPage .editorial{color:#281e49!important}
+html[data-theme=night] .editorial p{color:#4f415f!important}
+html[data-theme=night] body.libraryPage .editorial:hover b{color:#fff!important}
+@media(min-width:581px) and (max-width:780px){
+ .libraryPage .discoverHero .lead .find{width:100%}
+ .libraryPage .discoverHero .lead p{max-width:96%}
+ .discoverHero .companion{top:7%;height:74%;width:36%}
+}
+@media(max-width:700px){
+ .libraryPage header .wrap{flex-wrap:wrap}
+ .modeBar{margin-top:12px}
+ .libraryPage #modes button{width:5.4rem}
+ .modeBar button,.modeBar #customize{font-size:.88rem;padding:7px;gap:5px}
+ .libraryPage .discoverHero{margin-top:10px}
+}
+@media(max-width:580px){
+ .libraryPage .discoverHero .lead p{width:59%}
+ .libraryPage .discoverHero .lead h1{width:65%}
+ .libraryPage .discoverHero .lead .find{margin-top:16px}
+ .libraryPage .topnav #getSkill{white-space:nowrap}
+ .libraryPage .modeBar{flex-wrap:wrap}
+ .libraryPage .modeBar button{padding-inline:4px}
+ .libraryPage #modes button{width:4.8rem}
+ .libraryPage .modeBar #customize{padding-inline:5px}
+ .libraryPage .editorial>div{width:66%}
+ .libraryPage .editorial img{width:45%}
+ .libraryPage .editorial{max-height:none}
+}
+@media(max-width:380px){
+ .libraryPage #modes button{width:4.25rem}
+ .modeBar svg{width:1em}
+ .modeBar #customize svg{display:none}
+ .libraryPage .discoverHero .lead h1{font-size:1.14rem}
+ .libraryPage .discoverHero .lead p{font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){.libraryPage *,.libraryPage *:before{transition:none!important;animation:none!important}}

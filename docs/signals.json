@@ -2,14 +2,32 @@
   "date": "2026-12-21",
   "since": "2026-12-15",
   "repos": {
+    "AgriciDaniel/claude-obsidian": {
+      "stars": 17267,
+      "activity": 3,
+      "release": "v3.1.1",
+      "releaseDownloads": 53
+    },
+    "Anduin2017/HowToCook": {
+      "stars": 104972,
+      "activity": 2,
+      "release": "1.6.0",
+      "releaseDownloads": null
+    },
+    "ConardLi/garden-skills": {
+      "stars": 17019,
+      "activity": 4,
+      "release": "sound-studio-v0.1.0",
+      "releaseDownloads": 276
+    },
     "Dodaios/ste80-humanizer": {
       "stars": 1431,
       "activity": 1,
       "release": "v4.2.0",
-      "releaseDownloads": 6
+      "releaseDownloads": 8
     },
     "GanyuanRan/Aegis": {
-      "stars": 1469,
+      "stars": 1470,
       "activity": 2,
       "release": "v2.17.0",
       "releaseDownloads": null
@@ -23,35 +41,59 @@
     "JIUERNI/workskills-ai": {
       "stars": 0,
       "activity": 0,
-      "release": "v0.4.0",
-      "releaseDownloads": 6
+      "release": "v0.6.0",
+      "releaseDownloads": 0
+    },
+    "JimLiu/baoyu-skills": {
+      "stars": 28596,
+      "activity": 1,
+      "release": "v2.5.2",
+      "releaseDownloads": null
+    },
+    "JuneYaooo/rea-video": {
+      "stars": 20812,
+      "activity": 4,
+      "release": "v0.1.0",
+      "releaseDownloads": null
     },
     "K-Dense-AI/scientific-agent-skills": {
-      "stars": 61200,
+      "stars": 61207,
       "activity": 15,
       "release": "v2.72.0",
       "releaseDownloads": null
     },
+    "KKKKhazix/khazix-skills": {
+      "stars": 24393,
+      "activity": 6,
+      "release": "v1.4.3",
+      "releaseDownloads": 850
+    },
     "TencentCloudBase/CloudBase-AI-Toolkit": {
       "stars": 1179,
-      "activity": 23,
+      "activity": 24,
       "release": "v2.39.2",
       "releaseDownloads": 16
     },
+    "Vincentwei1021/video-shotcraft": {
+      "stars": 28219,
+      "activity": 10,
+      "release": "showcase-media",
+      "releaseDownloads": 21304
+    },
     "addyosmani/agent-skills": {
-      "stars": 126031,
+      "stars": 126037,
       "activity": 30,
       "release": "0.6.20",
       "releaseDownloads": null
     },
     "alibaba/open-code-review": {
-      "stars": 59744,
+      "stars": 59745,
       "activity": 67,
       "release": "v1.14.17",
-      "releaseDownloads": 199
+      "releaseDownloads": 250
     },
     "alirezarezvani/claude-skills": {
-      "stars": 31510,
+      "stars": 31512,
       "activity": 11,
       "release": "v2.14.20",
       "releaseDownloads": null
@@ -63,7 +105,7 @@
       "releaseDownloads": null
     },
     "anthropics/claude-plugins-official": {
-      "stars": 50340,
+      "stars": 50342,
       "activity": 32,
       "release": null,
       "releaseDownloads": null
@@ -75,31 +117,31 @@
       "releaseDownloads": null
     },
     "blader/humanizer": {
-      "stars": 83140,
+      "stars": 83155,
       "activity": 8,
       "release": "v5.0.2",
       "releaseDownloads": null
     },
     "cathrynlavery/diagram-design": {
-      "stars": 83347,
+      "stars": 83363,
       "activity": 24,
       "release": null,
       "releaseDownloads": null
     },
     "coreyhaines31/marketingskills": {
-      "stars": 67537,
+      "stars": 67553,
       "activity": 33,
       "release": "v2.14.64",
       "releaseDownloads": null
     },
     "emilkowalski/skills": {
-      "stars": 67111,
+      "stars": 67121,
       "activity": 8,
       "release": null,
       "releaseDownloads": null
     },
     "everyinfra/seo-skills": {
-      "stars": 1900,
+      "stars": 1904,
       "activity": 1,
       "release": "v0.48.5",
       "releaseDownloads": null
@@ -110,11 +152,23 @@
       "release": null,
       "releaseDownloads": null
     },
+    "gamedev-skills/awesome-gamedev-agent-skills": {
+      "stars": 17020,
+      "activity": 19,
+      "release": "v3.1.0",
+      "releaseDownloads": 159
+    },
     "github/awesome-copilot": {
       "stars": 42312,
-      "activity": 206,
+      "activity": 208,
       "release": null,
       "releaseDownloads": null
+    },
+    "googleworkspace/cli": {
+      "stars": 32852,
+      "activity": 10,
+      "release": "v0.22.5",
+      "releaseDownloads": 3945709
     },
     "jeremylongshore/tons-of-skills-marketplace": {
       "stars": 3004,
@@ -135,32 +189,38 @@
       "releaseDownloads": null
     },
     "nextlevelbuilder/ui-ux-pro-max-skill": {
-      "stars": 166322,
+      "stars": 166360,
       "activity": 40,
       "release": "v2.15.0",
       "releaseDownloads": null
     },
     "obra/superpowers": {
-      "stars": 341611,
+      "stars": 341647,
       "activity": 24,
       "release": "v7.1.0",
       "releaseDownloads": null
     },
     "openai/skills": {
-      "stars": 30633,
+      "stars": 30640,
       "activity": 4,
       "release": null,
       "releaseDownloads": null
     },
     "pbakaus/impeccable": {
-      "stars": 129118,
-      "activity": 114,
+      "stars": 129138,
+      "activity": 115,
       "release": "engine-v0.1.55",
-      "releaseDownloads": 129
+      "releaseDownloads": 152
+    },
+    "phuryn/pm-skills": {
+      "stars": 28884,
+      "activity": 0,
+      "release": "v2.3.0",
+      "releaseDownloads": null
     },
     "sickn33/agentic-awesome-skills": {
-      "stars": 53278,
-      "activity": 223,
+      "stars": 53319,
+      "activity": 227,
       "release": "v22.9.0",
       "releaseDownloads": null
     },
@@ -171,7 +231,7 @@
       "releaseDownloads": null
     },
     "wshobson/agents": {
-      "stars": 44000,
+      "stars": 44002,
       "activity": 19,
       "release": null,
       "releaseDownloads": null

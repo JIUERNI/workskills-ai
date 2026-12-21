@@ -44,6 +44,7 @@ const Atlas=(()=>{
  };
  const recipeLabels={'semi-finished':'Quick meals|快手菜 速食',aquatic:'Seafood|海鲜 水产',breakfast:'Breakfast|早饭 早餐',condiment:'Sauces|酱料 调料',dessert:'Dessert|甜品 烘焙 甜点',drink:'Drinks|饮品 饮料',meat_dish:'Meat|肉菜 荤菜',soup:'Soup|汤粥 煲汤',staple:'Staples|主食 面食',vegetable_dish:'Vegetables|蔬菜 素菜'};
  function classify(id,z,repo){
+  if(/营销配图|营销视频|产品宣传片|PPT视觉素材|演示视频|视频演示|网页滚动动画/.test(z))return /营销|宣传/.test(z)?3:/网页/.test(z)?4:1;
   if(/采购|供应商|投标/.test(z))return 0;
   if(/客服|客户服务|客户体验|客户成功/.test(z))return 2;
   if(/漫画|分镜|动画|游戏|画图|绘图|美术|音效|配图|插画|视频|异形|角色|世界观|视觉小说|图像创作|图片生成|生成图片|演示视频|摄影|视觉素材|音频|剪辑|3D打印/.test(z)||repo.startsWith('gamedev-skills/'))return 5;
@@ -70,7 +71,13 @@ const Atlas=(()=>{
    const idioms=zh==='西红柿炒鸡蛋'?'番茄炒蛋 西红柿炒蛋 番茄炒鸡蛋':zh==='简易红烧肉'?'红烧肉':zh==='手工水饺'?'饺子 包饺子':'';
    const keywords=zh.match(/漫画|分镜|游戏|动画|插画|视频|音效|图片|测试|编程|写作|简历|求职|网站|绘图|博客|配图|翻译|论文|复习|分析|学习|会议|面试|笔记|客户|产品|运营|调研|营销|报告|文档|表格|开发|设计|代码|创意|投放|脚本|日程|数据|建模|复盘|编写|绩效|沟通|增长|发版|团队|计划|股票|项目|管理|总结|飞书|邮件|图表|短视频/g)||[];
    const enLabel=label.split('|')[0],cnLabel=label.split('|')[1].split(' ')[0];
-   const examples={'baoyu-comic':'Plan an educational comic panel by panel.|把一段知识画成漫画，逐格安排画面和对白。','visual-novel':'Plan an interactive story with choices.|为原创角色设计对白、选择和分支结局。','video-animatic':'Preview the timing of storyboard shots.|把静态分镜排成动态草稿，检查镜头节奏。','video-beat-board':'Map story beats before production.|拍之前先把每段剧情和镜头排好。'};
+   const examples={
+    'review-resume':'Check which parts of your résumé need clearer examples.|对着岗位要求读一遍简历，找找哪些经历还可以写得更具体。',
+    'exam-ready':'Plan practice sessions around the exam date.|圈出还没弄懂的地方，给考前几天排个复习计划。',
+    'weekly-review':'Turn a week of notes into next steps.|翻翻这周的记录，挑出下周最值得做的事。',
+    'baoyu-image-gen':'Try a first illustration from a short description.|把脑海里的场景说出来，先画一版看看。',
+    'baoyu-article-illustrator':'Choose where a picture would help the reader.|看看文章里哪几段加张图更容易懂。',
+    'baoyu-comic':'Plan an educational comic panel by panel.|把一段知识画成漫画，逐格安排画面和对白。','visual-novel':'Plan an interactive story with choices.|为原创角色设计对白、选择和分支结局。','video-animatic':'Preview the timing of storyboard shots.|把静态分镜排成动态草稿，检查镜头节奏。','video-beat-board':'Map story beats before production.|拍之前先把每段剧情和镜头排好。'};
    const desc=examples[id]||(food?enLabel+' · Ingredients and steps in Chinese|'+cnLabel+' · 查看食材、用量和步骤':enLabel+' · '+code+'|'+cnLabel+' · '+code);
    result.push({id,group,repo:ref.repo,sha:ref.sha,stars:ref.stars,license:ref.license,path,title:en+'|'+zh,terms:[zh,keywords.join(' '),tags,ingredients,idioms,additions[id]||''].join(' '),desc,
     prompt:topic[3],input:topic[2],needs:food?'See the original ingredient list.|食材和工具见原菜谱。':'Check setup and permissions with '+owner+'.|依赖和权限请查看 '+owner+' 的原始说明。',
@@ -83,11 +90,12 @@ const Atlas=(()=>{
   return result;
  }
  function manuals(list){
-  return list.map(m=>({...m,group:7,repo:'JIUERNI/workskills-ai',manual:true,
+  return list.map(m=>({...m,group:m.group==='工作'?6:7,repo:'JIUERNI/workskills-ai',manual:true,
    input:m.example,needs:'Follow the guide or copy the prompt.|跟着步骤做，或复制提示词。',
    prompt:m.example,limit:'Use with your own data.|请自行核对结果。'}));
  }
  function url(s){return 'https://github.com/'+s.repo+'/blob/'+s.sha+'/'+s.path.split('/').map(encodeURIComponent).join('/')}
- return {expand,manuals,anime,topics,url};
+ const space=x=>[5,7,8].includes(x.group)?'life':'work';
+ return {expand,manuals,anime,topics,url,space};
 })();
 if(typeof module!=='undefined')module.exports=Atlas;

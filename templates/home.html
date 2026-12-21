@@ -6,33 +6,45 @@
 <meta name="referrer" content="no-referrer">
 <title>WorkSkills AI · Skill directory</title>
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio/app.css"><link rel="stylesheet" href="studio/desk.css">
-<script src="catalog.js" defer></script><script src="match.js" defer></script><script src="demand.js" defer></script><script defer src="ranking.js"></script><script src="studio/route.js" defer></script><script src="studio/methods.js" defer></script><script src="atlas.js" defer></script><script src="view.js" defer></script>
+<link rel="stylesheet" href="discover.css"><link rel="stylesheet" href="display.css"><script src="display.js"></script>
+<script src="notebook.js" defer></script><script src="bookmarks.js" defer></script><script src="spaces.js" defer></script><script src="discover.js" defer></script><script src="trends.js" defer></script><script src="catalog.js" defer></script><script src="match.js" defer></script><script src="demand.js" defer></script><script defer src="ranking.js"></script><script src="studio/route.js" defer></script><script src="studio/methods.js" defer></script><script src="atlas.js" defer></script><script src="view.js" defer></script>
 </head>
 <body class="libraryPage">
 <header><div class="wrap flex"><a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a>
-<nav class="topnav"><a href="#browse" aria-current="page" data-i="Skills|技能库"></a><a id="goStudio" href="zh/workbench/" data-i="Workbench|工作台">工作台</a><a id="community" href="zh/community/" data-i="Community|社区">社区</a><a id="database" href="zh/results/" data-i="Tests|评测">评测数据库</a><button id="lang">EN</button></nav></div></header>
+<nav class="topnav"><a href="#browse" aria-current="page" data-i="Skills|技能库"></a><a id="goStudio" href="zh/workbench/" data-i="Workbench|工作台">工作台</a><a id="community" href="zh/community/" data-i="Community|社区">社区</a><a id="database" href="zh/results/" data-i="Tests|评测">评测数据库</a><button id="getSkill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i="Get Skill|获取 Skill">获取 Skill</span></button><button id="lang">EN</button></nav></div></header>
 <main class="wrap">
-<section class="intro">
-<div class="lead"><h1 data-i="Find a skill|找技能">你想找什么技能？</h1>
-
-<div class="find"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="q" autocomplete="off" maxlength="220"><button id="go" class="primary" data-i="Search →|搜索 →"></button></div>
-<div class="examples" id="examples"></div><a id="joinLink" href="zh/join/" data-i="Try a tool · First 100 →|首批 100 人免费试用 →">首批 100 人免费试用 →</a><details class="smart"><summary data-i="AI search|AI 搜索"></summary><div id="aiLine"><button id="ai" class="link"></button><span id="aiInfo" role="status"></span></div></details></div>
-</section>
-<section id="browse"><div id="relatedMethods" hidden></div><div id="plan" hidden></div><div class="flex"><div id="tabs"></div><button id="saved" aria-pressed="false" data-i="♡ Saved|♡ 收藏"></button><button id="compare" disabled></button></div>
+<div class="modeBar">
+<div id="modes" role="group" aria-label="Work / Life · 办公 / 生活">
+<button id="workMode" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3"/></svg><span data-i="Work|办公">办公</span></button>
+<button id="lifeMode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20q3-10 14-13M6 15C1 4 15 5 21 2c0 14-6 20-15 13Z"/></svg><span data-i="Life|生活">生活</span></button>
+</div>
+<button id="customize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span data-i="Customize|定制首页">定制首页</span></button></div>
+<section class="discoverHero">
+<div class="lead">
+<div class="greet"><span id="timeIcon" aria-hidden="true"></span><span id="hello"></span></div>
+<h1 id="welcomeLine"></h1>
+<p id="invite"></p>
+<div class="find"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="q" autocomplete="off" maxlength="220"><button id="go" class="primary" data-i="Search →|帮我找 →"></button></div>
+<div class="examples" id="examples"></div></div><img class="companion" src="studio/companion.svg" alt="" width="500" height="312"></section>
+<section class="showcase" id="showcase"><div class="rack"><div class="trendTitle"><h2><svg viewBox="0 0 24 26" fill="none" width="24" height="27" aria-hidden="true"><path fill="#ff7249" d="M11 1q8 4 6 12 3-1 4-5C29 27 1 32 2 16 2 12 5 9 8 7q-1 5 1 6c4-4 4-8 2-12"/><path fill="#ffd061" d="M12 13c1 4 5 4 4 8-1 5-10 3-8-2l4-6"/></svg><span id="trendHeading"></span></h2><span class="period" id="period"></span><button class="link" id="toggleTrends" aria-expanded="false" aria-controls="projects"></button></div>
+<div id="projects" aria-live="polite"></div><div class="subline" id="trendNote"></div></div>
+<div class="taskTile" id="feature"><div class="trendTitle"><h2><span class="twink">✦</span><span id="chosenTitle"></span></h2><div class="flip"><button id="prevPick">‹</button><button id="nextPick">›</button></div></div><div id="postcard" aria-live="polite"></div></div></section>
+<section id="browse"><div class="browseTitle"><h2 id="browseLabel"></h2><span id="count" role="status"></span><button id="bookmarks" class="link" data-i="My links|我的原帖"></button><details class="smart"><summary data-i="AI search|AI 搜索"></summary><div id="aiLine"><button id="ai" class="link"></button><span id="aiInfo" role="status"></span></div></details></div>
+<div id="linkResults" hidden></div><div id="otherSpace" hidden></div><div id="relatedMethods" hidden></div><div id="plan" hidden></div><div class="flex libraryFilters"><div id="tabs"></div><button id="saved" aria-pressed="false" data-i="♡ Saved|♡ 收藏"></button><button id="compare" disabled></button></div>
 <div class="sorting"><div id="sorts" role="group" aria-label="Sort / 排序"></div><details id="method"><summary data-i="How rankings work|榜单怎么算？"></summary>
 <p data-i="Hot counts new issues and pull requests in the last seven UTC calendar days, including today. Stars and activity belong to the whole repository. Latest uses the upstream skill file’s last change.|最热按 GitHub 仓库近 7 个 UTC 自然日（含今天）新增的 Issue 和 PR 数排序。Star 和活跃度属于整个仓库。最新按上游技能文件的修改日期排序。"></p>
 <p data-i="Downloads count ZIPs named after a skill in the latest release or the linked WorkSkills release. A separate project total includes all release assets, never used for sorting. A dash means unknown. Downloads include repeat visits.|下载量只统计与技能同名的 ZIP。本站技能按下载链接对应的发行版统计，其他技能按最新版统计。另列的仓库下载量涵盖该版全部附件，不参与技能下载排序。横线表示未知，重复下载也会计数。"></p>
 <p data-i="A test pick needs at least 16 questions, 75% accuracy, at least two additional correct answers over raw input and no invalid answers. Editor picks are based on documented usefulness. Untested means we have no scores.|实测推荐要求同一模型至少做 16 题，正确率达到 75%，比直接读表多答对至少 2 题且没有无效回答。编辑推荐依据文档中的具体用途。未测技能没有实测分。"></p></details></div>
-<div class="flex line"><div class="status"><div id="count" role="status"></div><div id="sync"></div></div><div class="actions"><label><input id="automatic" type="checkbox"><span data-i="From GitHub scans|GitHub 自动收录"></span></label><label><input id="ours" type="checkbox"><span data-i="By WorkSkills|我们做的"></span></label></div></div>
+<div class="flex line"><div class="status"><div id="sync"></div></div><div class="actions"><label><input id="automatic" type="checkbox"><span data-i="From GitHub scans|GitHub 自动收录"></span></label><label><input id="ours" type="checkbox"><span data-i="By WorkSkills|我们做的"></span></label></div></div>
 <div id="cards"></div><div class="pageMore"><button id="more" hidden data-i="Show more ↓|再看 24 个 ↓"></button></div></section>
-<details class="extras"><summary data-i="Model tests, challenges and community links|查看模型实测、挑战和社区入口"></summary><!-- lab-preview -->
+<details class="extras" id="extraTools"><summary data-i="Model tests, challenges and community links|查看模型实测、挑战和社区入口"></summary><!-- lab-preview -->
 
 <div class="doors">
 <a id="enterStudio" href="zh/workbench/"><b data-i="Try your data →|用自己的数据试试 →"></b><span data-i="Match a model and check your numbers|匹配模型、选择技能、当场核算"></span></a>
-<a id="life" href="zh/community/"><b data-i="Everyday skills →|生活与工作方法 →"></b><span data-i="Packing, study, meals, handoffs and more|收拾行李、安排晚餐、交接工作"></span></a>
+<a id="life" href="zh/community/"><b data-i="Office tips →|办公方法 →"></b><span data-i="Meetings, handoffs and reviews|开会、交接班、项目复盘"></span></a>
 <a id="publish" href="zh/community/#publish"><b data-i="Share your method →|分享你的拿手方法 →"></b><span data-i="Share a routine, a prompt or a skill for any agent|日常窍门、提示词、各类智能体技能"></span></a></div>
 <!-- resources --></details>
-<section id="requests"><div class="flex"><h2 data-i="What should we build next?|下一个技能，你想要什么？"></h2><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md" data-i="Request a skill ↗|提交新需求 ↗"></a></div>
+<section id="requests"><a class="link" id="joinLink" href="zh/join/" data-i="Be one of our first 100 testers →|加入首批 100 人试用 →"></a><div class="flex"><h2 data-i="What should we build next?|下一个技能，你想要什么？"></h2><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md" data-i="Request a skill ↗|提交新需求 ↗"></a></div>
 <p data-i="Vote with a 👍 on GitHub or tell us about a task you keep repeating.|去 GitHub 给感兴趣的需求点个赞，或者聊聊你每天都要重复做的事。"></p><div id="board"></div><div id="boardTime"></div></section>
 <section class="suggest flex"><div><h2 data-i="Know a useful skill?|用过好用的技能？"></h2><p data-i="Share its public link on GitHub. Leave out private information.|把公开链接发到 GitHub 就行，记得删掉私人信息。"></p></div>
 <div class="actions"><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=submit.md" data-i="Suggest a skill ↗|推荐技能 ↗"></a><a class="button primary" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md" data-i="Request a skill ↗|提交需求 ↗"></a></div></section>

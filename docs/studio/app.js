@@ -179,22 +179,22 @@
   const q=$('task').value.trim(),box=$('alternatives');
   showResults(true);
   userTask=!initial&&!!q;clearRun();box.replaceChildren();$('pathway').replaceChildren();
-  route=initial?[initial]:Planner.jobs(q);
-  const methods=Planner.human(Methods,q).slice(0,3);
-  const pool=[...catalog,...feed];
+  route=life?[]:initial?[initial]:Planner.jobs(q);
+  const methods=Planner.human(Methods,q).filter(m=>(m.group==='工作')!==life).slice(0,3);
+  const pool=[...catalog,...feed].filter(x=>(Atlas.space(x)==='life')===life);
   const steps=(splitTasks(q).length>1?planFor(pool,q,-1,false):q?rankSkills(pool,q).slice(0,3):[]).filter(s=>s.item&&!route.includes(s.item.id));
   $('station').hidden=$('live').hidden=!route.length;active='';
   if(!route.length){
-   add(box,'h2',t(Atlas.anime.test(q)?'Anime tools|动漫工具':methods.length?'Try this|试试这些':steps.length?'Related skills|相关技能':'No tested match yet|还没有找到合适的实测方案'));
-   add(box,'p',t(methods.length||steps.length?'Pick one to start.|点开就能用。':'Try “packing” or “stock”.|试试“打包”或“库存”。'));
+   add(box,'h2',t(life&&Atlas.anime.test(q)?'Anime tools|动漫工具':methods.length?'Try this|试试这些':steps.length?'Related skills|相关技能':'No tested match yet|还没有找到合适的实测方案'));
+   add(box,'p',t(methods.length||steps.length?'Pick one to start.|点开就能用。':life?'Try packing.|试试“打包”。':'Try checking stock.|试试“查库存”。'));
   }
   if(route.length&&(methods.length||steps.length))add(box,'h3',t('Related guides|相关方法'));
   const links=add(box,'div','','flow');
-  if(Atlas.anime.test(q))link(links,t('Open anime studio →|打开动漫工具箱 →'),'../anime/').classList.add('primary');
+  if(life&&Atlas.anime.test(q))link(links,t('Open anime studio →|打开动漫工具箱 →'),'../anime/').classList.add('primary');
   for(const m of methods)link(links,t(m.title)+' ↗','../methods/'+m.id+'/');
   for(const {item} of steps)link(links,t(item.title),item.atlas?'../../?lang='+(cn?'zh':'en')+'&skill='+item.id:'../skills/'+item.id+'/');
   if(!route.length){
-   if(!links.children.length)link(links,t('Explore all guides →|浏览全部方法 →'),'../community/');return;
+   if(!links.children.length)link(links,t('Explore all guides →|浏览全部方法 →'),'../community/?mode='+(life?'life':'work'));return;
   }
   if(route.length>1)for(const [i,id] of route.entries()){
    const b=add($('pathway'),'button',(i+1)+' · '+t(db.skills[id].name));b.dataset.job=id;b.onclick=()=>activate(id);
@@ -204,6 +204,7 @@
  }
  function showResults(on){
   $('desk').classList.toggle('hasResult',on);
+  document.querySelector('.areaSwitch').hidden=on;
   $('start').hidden=$('welcome').hidden=on;
   $('back').hidden=!on;
   if(!on){
@@ -237,12 +238,7 @@
  for(const btn of $('starters').querySelectorAll('[data-job]')){
   btn.onclick=()=>{const id=btn.dataset.job;$('task').value=t(choices[id][5]);openTask(id)};
  }
- [...$('categories').children].forEach((tab,i)=>{
-  tab.onclick=()=>{
-   for(const b of $('categories').children)b.setAttribute('aria-pressed',b===tab);
-   [...$('starters').children].forEach((item,j)=>item.hidden=i?Number(item.dataset.kind)!==i:j>=6);
-  };
- });
+ let life=false;
  for(const key of ['priority','cap'])$(key).onchange=()=>{controller?.abort();$('verdict').replaceChildren();advice()};
  $('weights').onchange=picked;
  $('pick').onchange=()=>{$('weights').value='';$('verdict').replaceChildren();picked()};
@@ -277,9 +273,17 @@
   let handoff='';
   try{const item=JSON.parse(sessionStorage.getItem('ws-once'));sessionStorage.removeItem('ws-once');if(item&&Date.now()-item.time<60000)handoff=item.task}catch{}
   const compact=matchMedia('(max-width:580px)'),example=$('task').placeholder;
-  const resize=()=>$('task').placeholder=compact.matches?t('Try “check stock”|输入问题，如查库存'):example;
+  const resize=()=>$('task').placeholder=life?t('Try “packing”|比如，周末旅行带什么？'):compact.matches?t('Try “check stock”|输入问题，如查库存'):example;
   compact.addEventListener('change',resize);resize();
   const preset=Object.hasOwn(choices,params.get('job'))?params.get('job'):null;
+  areaSwitch($('welcome'),(value,changed)=>{
+   life=value;
+   $('welcome').querySelector('h1').textContent=t(life?'A moment for yourself|给自己留点时间吧':'What’s on your desk?|手头哪件事需要帮忙？');
+   document.querySelector('.moreTasks a').hidden=!life;
+   for(const b of $('starters').children)b.hidden=(b.dataset.kind==='2')!==life;
+   if(changed)showResults(false);
+   resize();
+  },handoff||preset?'work':null);
   if(handoff||preset){
    $('task').value=handoff||t(choices[preset][5]);
    routeTask(handoff?null:preset);

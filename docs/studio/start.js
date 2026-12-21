@@ -21,7 +21,7 @@ else (()=>{
  }
  $('shareTool').onclick=()=>{
   const url=new URL(location.pathname,location.origin);
-  if($('modes'))url.searchParams.set('mode',mode);
+  if($('modes'))url.searchParams.set('mode',mode);else url.searchParams.set('mode',document.body.dataset.mode);
   copy($('shareTool'),url.href);
  };
  if($('tried')){
@@ -32,7 +32,14 @@ else (()=>{
    $('giveFeedback').href=gh+'/issues/new?'+new URLSearchParams({title,body});
   };
   const pre=tasks.indexOf(new URL(location.href).searchParams.get('task'));
-  if(pre>=0)$('tried').selectedIndex=pre;
+  areaSwitch($('trials'),(life,changed)=>{
+   const area=life?'life':'work';
+   [...$('trials').children].forEach((a,i)=>a.hidden=(i===1)===life);
+   for(const a of document.querySelectorAll('.toc a[data-area]'))a.hidden=a.dataset.area!==area;
+   for(const opt of $('tried').options)opt.hidden=opt.index!==4&&(opt.index===1)===life;
+   $('tried').selectedIndex=!changed&&pre>=0?pre:life?0:1;
+   change();
+  },pre===1?'work':pre>=0&&pre<4?'life':null);
   $('tried').onchange=$('outcome').onchange=change;change();
   $('testerCount').textContent=t('Checking public feedback…','读取公开反馈中…');
   (async()=>{

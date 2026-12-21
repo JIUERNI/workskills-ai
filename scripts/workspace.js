@@ -26,12 +26,12 @@ module.exports=T=>`<div id="desk">
 <div id="start">
 <p class="private">${icon('M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3')}${T('Private to this device|仅在本机处理')}</p>
 <div class="flex sampleHead"><h2>${T('Pick a task|点一个试试')}</h2>
-<div id="categories" role="group" aria-label="${T('Examples|示例分类')}">${['Top|常用','Work|工作','Life|生活'].map((x,i)=>'<button aria-pressed="'+(!i)+'">'+T(x)+'</button>').join('')}</div></div>
+</div>
 <div id="starters">${samples.map(([id,title,desc],i)=>{
  const job=tools.includes(id),tag=job?'button':'a';
- return '<'+tag+' '+(job?'data-job="'+id+'"':'href="../methods/'+id+'/"')+' data-kind="'+(job||id==='meeting-actions'?1:2)+'" class="example tone'+i%6+'"'+(i>5?' hidden':'')+'><span><svg aria-hidden="true"><use href="../../studio/icons.svg#i'+i+'"/></svg></span><span><b>'+T(title)+'</b><small>'+T(desc)+'</small></span>'+icon('M9 6l6 6-6 6')+'</'+tag+'>';
+ return '<'+tag+' '+(job?'data-job="'+id+'"':'href="../methods/'+id+'/"')+' data-kind="'+(job||id==='meeting-actions'?1:2)+'" class="example tone'+i%6+'"'+(!job&&id!=='meeting-actions'?' hidden':'')+'><span><svg aria-hidden="true"><use href="../../studio/icons.svg#i'+i+'"/></svg></span><span><b>'+T(title)+'</b><small>'+T(desc)+'</small></span>'+icon('M9 6l6 6-6 6')+'</'+tag+'>';
 }).join('')}</div>
-<div class="moreTasks"><a href="../anime/">${T('Anime studio|动漫工具箱')}</a>　<a href="../community/">${T('More tasks →|更多任务 →')}</a></div></div>
+<div class="moreTasks"><a href="../anime/" hidden>${T('Anime studio|动漫工具箱')}</a>　<a href="../community/">${T('More tasks →|更多任务 →')}</a></div></div>
 <div id="pathway" class="flow"></div>
 <div id="station" hidden>
 <div class="panel console">

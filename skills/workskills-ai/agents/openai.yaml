@@ -1,0 +1,4 @@
+interface:
+  display_name: "WorkSkills AI"
+  short_description: "Find, compare and combine work and everyday skills"
+  default_prompt: "Use $workskills-ai to find and compare skills for my task."

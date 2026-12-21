@@ -1,6 +1,8 @@
 'use strict';
 // Independent of browser state so a request can be tested in Node.
 const intents={
+ 'pack-light':/\bpacking\b(?! list for (?:an? )?(?:invoice|shipment))|\bpack (?:my |a )?bag\b|行李打包/,
+ 'pptx-visual-assets':/做\s*ppt|幻灯片配图/,
  'po-confirmation-check':/回单|采购单|采购订单|核对订单|交货期|交期|少发|订单.{0,6}(核对|确认|差异)|\bpo\b|order confirmation|purchase order/,
  'quote-audit':/报价(单|表).{0,10}(合计|检查|错误|核对|算错)|审查报价|excel quote|audit.{0,8}quot/,
  'supplier-quote-request':/比价|供应商.{0,5}(报价|询价)|哪家便宜|多家报价|supplier (bids|quotes)|compare quotes/,
@@ -41,6 +43,10 @@ function restriction(item,q){
 }
 function rankSkills(items,query,group=-1,own=false,semantic=null){
   const q=query.normalize('NFKC').toLowerCase().trim();
+  if(/^[-.\w]+\/[-.\w]+$/.test(q)&&items.some(x=>x.repo.toLowerCase()===q)){
+    return items.filter(x=>x.repo.toLowerCase()===q&&(group===-1||x.group===group)&&(!own||/^JIUERNI\//.test(x.repo)))
+      .map(item=>({item,score:100,matched:[],warning:'',similarity:0}));
+  }
   const words=new Set(q.match(/[a-z0-9]+/g)||[]);
   const hits=[];
   const anime=/动漫|二次元|番剧|日漫|漫画|漫剧|国漫|アニメ|\b(?:anime|manga|comics?|donghua)\b/i.test(q);
@@ -78,4 +84,4 @@ function planFor(items,query,group,ours,scores=[]){
   }
   return steps;
 }
-if(typeof module!=='undefined')module.exports=Object.assign(rankSkills,{splitTasks,restriction,planFor});
+if(typeof module!=='undefined')module.exports=Object.assign(rankSkills,{splitTasks,restriction,planFor,intents});

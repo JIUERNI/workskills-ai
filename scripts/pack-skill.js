@@ -1,0 +1,26 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const dir=path.join(__dirname,'../skills/workskills-ai');
+const out=(name,s)=>fs.writeFileSync(path.join(dir,name),s);
+function pack(){
+ const base=[...require('../docs/catalog'),...require('../docs/discovery.json').skills];
+ const atlas=require('../docs/atlas');
+ const full=[...base,...atlas.manuals(require('../docs/studio/methods')),...atlas.expand(require('../docs/data/atlas.json'),base)];
+ const data=full.map(x=>[x.id,x.title,x.terms,x.group,x.repo,x.manual?null:atlas.url(x),x.desc,x.atlas?null:x.input,x.atlas?null:x.needs,x.atlas?null:x.prompt,x.food?'recipe':x.manual?'method':x.auto?'indexed':'core']);
+ if(new Set(data.map(x=>x[0])).size!==data.length)throw Error('Duplicate skill ID');
+ out('references/catalog.json','[\n'+data.map(x=>JSON.stringify(x)).join(',\n')+'\n]\n');
+ const {since,date,repos}=require('../docs/signals.json');
+ const {results,through}=require('../docs/data/summary.json');
+ const sizes=[675710816,386404992,1117320736];
+ const files=require('../eval/models.json').map((m,i)=>({name:m.name,size:sizes[i]}));
+ out('references/snapshot.json',JSON.stringify({since,date,repos,results,through,files,methods:require('../docs/studio/methods')},null,1)+'\n');
+ for(const name of ['match','atlas','studio/route','trends','notebook']){
+  const src=fs.readFileSync(path.join(__dirname,'../docs/'+name+'.js'),'utf8');
+  out('scripts/'+path.basename(name)+'.js',src);
+ }
+ const index=require('../skills/workskills-ai/scripts/postings').build(data);
+ out('references/terms.json',JSON.stringify(index,null,0)+'\n');
+ console.log(data.length+' directory entries packed');
+}
+module.exports=pack;
+if(require.main===module)pack();

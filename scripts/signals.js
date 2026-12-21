@@ -21,7 +21,9 @@ async function signals(items){
  const since=new Date(Date.parse(date)-6*86400000).toISOString().slice(0,10);
  // Individual packages are linked to their release rather than the latest site snapshot.
  const packages=await gh('repos/JIUERNI/workskills-ai/releases/tags/v0.4.0');
- const names=[...new Set(items.map(x=>x.repo))].sort(),repos={},skills={};
+ const extra=require('../docs/data/atlas.json').refs.map(x=>x.repo);
+ const names=[...new Set([...items.map(x=>x.repo),...extra])].sort(),repos={},skills={};
+ if(names.some(n=>!/^[-.\w]+\/[-.\w]+$/.test(n)))throw Error('Invalid repository');
  for(let i=0;i<names.length;i+=8){
   const group=names.slice(i,i+8);
   const query='query { '+group.map((n,j)=>'s'+j+':search(type:ISSUE,first:1,query:'+JSON.stringify('repo:'+n+' created:'+since+'..'+date)+'){issueCount} r'+j+':repository(owner:'+JSON.stringify(n.split('/')[0])+',name:'+JSON.stringify(n.split('/')[1])+'){stargazerCount latestRelease{tagName releaseAssets(first:100){totalCount nodes{name downloadCount}}}}').join(' ')+' }';

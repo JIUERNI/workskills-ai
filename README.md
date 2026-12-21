@@ -1,5 +1,19 @@
 # WorkSkills AI
 
+[**办公**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**生活**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=life) · [**Download WorkSkills AI Skill · 下载技能包**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.7.0/workskills-ai.zip)
+
+用「定制首页」选常用任务和兴趣。两区分别保存偏好。用「我的原帖」收藏贴吧、知乎原文链接，写下自己的关键词。偏好和收藏仅保存在当前浏览器，本站不抓取原文。榜单按来源仓库 7 个 UTC 自然日新增的 Issue 和 PR 数排序。
+
+Unzip the `workskills-ai` folder into your assistant’s skills directory (for Codex, `~/.codex/skills/`) and start a new session. The [Skill](skills/workskills-ai/SKILL.md) uses Node.js 18+ to look up the bundled snapshot offline. Third-party tools require separate setup. Export a personal link index from **My links** to search it alongside the directory.
+
+```sh
+node scripts/find.js index --lang zh
+node scripts/find.js search "查库存" --mode work --mb 700
+node scripts/find.js search "旅行" --mode life --links workskills-life.json
+```
+
+Run these commands from the extracted folder. The last example requires your own bookmark export.
+
 [**试用一个工具**](https://jiuerni.github.io/workskills-ai/zh/join/) · [**Try a free tool**](https://jiuerni.github.io/workskills-ai/en/join/) · [**离线版 / Offline search**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.6.0/workskills-offline.html) · [**CSV**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.6.0/workskills.csv)
 
 找首批 **100 位试用者**。用一分钟[写四格漫画](https://jiuerni.github.io/workskills-ai/zh/anime/)、[算追番进度](https://jiuerni.github.io/workskills-ai/zh/anime/?mode=3)或[核算库存](https://jiuerni.github.io/workskills-ai/zh/workbench/?job=stock-gap)。工具免登录。[告诉我们哪里卡住了](https://jiuerni.github.io/workskills-ai/zh/join/#feedback)，或者[提一个还搜不到的需求](https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md)。

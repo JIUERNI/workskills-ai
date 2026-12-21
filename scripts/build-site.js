@@ -78,7 +78,8 @@ ${canonical(url)}
 ${alternates(addr)}
 ${social(url,full,description)}
 <link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
-${desk?'<link rel="stylesheet" href="/workskills-ai/studio/desk.css">':''}${jsonLD({'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))})}
+${desk?'<link rel="stylesheet" href="/workskills-ai/studio/desk.css">':''}<link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+${jsonLD({'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))})}
 ${jsonLD({name:title,description,url:site+url,inLanguage:zh?'zh-Hans':'en',...schema})}
 <script defer src="/workskills-ai/guide.js"></script>${scripts}</head>
 <body class="guidePage${desk?' workspace':''}"><header><div class="wrap flex guide"><a class="brand" href="${home}"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
@@ -164,6 +165,7 @@ const home=template.replace('<!-- lab-preview -->',lab.preview()).replace(/<titl
 .replace('<!-- resources -->','<div class="shelf flex"><a id="matrixLink" href="zh/results/" data-i="Compare '+db.count+' answers across 5 tasks →|5 种工作场景 · 对比 '+db.count+' 次实测回答 →">评测数据库</a><a id="benchLink" href="zh/order-check-benchmark/" data-i="30-second challenge · Spot three changes →|30 秒挑战 · 总额没变，哪三处改了？ →">采购核对挑战 · Purchase order challenge</a><a id="guideLink" href="zh/" data-i="All skill guides ↗|全部技能指南 ↗">技能指南 · Skill guides</a></div>')
 .replace('</main>','<details class="directory"><summary data-i="Browse static guides|按名称浏览所有指南">Skill guides · 技能指南</summary><p>'+action('English','en/')+' '+action('简体中文','zh/')+' '+action('PO Bench','en/order-check-benchmark/')+'</p><ul>'+items.map(s=>'<li>'+languages.map((l,i)=>action(s.title.split('|')[i],detail(l,s),'bodylink')).join(' · ')+'</li>').join('')+'</ul></details></main>');
 html('',home);
+require('./pack-skill')();
 const map='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'  <url><loc>'+site+u+'</loc></url>').join('\n')+'\n</urlset>';
 write('sitemap.xml',map);
 console.log(items.length+' bilingual skill guides, '+urls.size+' sitemap URLs. PO Bench '+scores.passed+'/'+scores.total);
