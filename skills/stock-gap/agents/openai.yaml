@@ -1,0 +1,3 @@
+interface:
+  display_name: "Stock gaps"
+  short_description: "扣掉已经预留的货，再看现有库存能不能满足新订单。"

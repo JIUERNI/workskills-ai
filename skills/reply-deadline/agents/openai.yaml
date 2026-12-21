@@ -1,0 +1,3 @@
+interface:
+  display_name: "First reply"
+  short_description: "按实际经过的分钟数，找出首次回复超时的工单。"

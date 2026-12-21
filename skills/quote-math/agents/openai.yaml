@@ -1,0 +1,3 @@
+interface:
+  display_name: "Quote math"
+  short_description: "按件数和单价复算每一行，找出报价单里算错的金额。"

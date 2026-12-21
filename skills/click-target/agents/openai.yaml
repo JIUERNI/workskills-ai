@@ -1,0 +1,3 @@
+interface:
+  display_name: "Click targets"
+  short_description: "用未四舍五入的点击率判断每条广告是否达标。"

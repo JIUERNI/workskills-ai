@@ -1,0 +1,3 @@
+interface:
+  display_name: "Row brief"
+  short_description: "把三列数字按行整理成带字段名的短句，保留原始编号。"
