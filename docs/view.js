@@ -147,12 +147,28 @@ function cardSummary(card,m,item){
   tag(details,'div',metadata(item),'meta stats');
  }
 }
+function codexMatches(q,kind){
+  const box=el('cxMatches'),bar=el('cxBar');
+  const work=!spaces.life&&!bookmarksOnly&&!el('automatic').checked&&!el('ours').checked;
+  bar.hidden=!work||!!q||group!==-1||kind!=='all';
+  box.replaceChildren();box.hidden=true;
+  if(!q||!work||!['all','skills'].includes(kind))return 0;
+  const picks=CodexPicks.search(q).filter(x=>(kind==='all'||x.type==='skill')&&(group===-1||x.groups.includes(group)));
+  if(!picks.length)return 0;
+  box.hidden=false;
+  const base=(zh?'zh/':'en/')+'codex/';
+  tag(box,'b','Codex · '+picks.length+t(' picks| 项精选'));
+  for(const x of picks)tag(box,'a',t(x.headline)+' · '+(x.type==='skill'?'Skill':t('Plugin|插件'))).href=base+'#'+x.id;
+  tag(box,'a',t('All extensions →|全部扩展 →')).href=base;
+  return picks.length;
+}
 function draw(){
   const q=el('q').value.trim();
   el('profileStart').hidden=spaces.life||!el('profileStart').childElementCount||!!q||bookmarksOnly||workflowUI.active()||group!==-1||(!spaces.settings.job.role&&!spaces.settings.job.task&&spaces.settings.job.dismissed);
   el('tryDaily').hidden=el('showcase').hidden=!!q||bookmarksOnly||workflowUI.active();
   if(!q&&!bookmarksOnly&&!workflowUI.active())daily();
   const kind=workflowUI.kind(),flowOnly=workflowUI.active();
+  const picks=codexMatches(q,kind);
   const humanCount=directoryMatches(q)+linkMatches(q);
   if(kind!=='all'){el('relatedMethods').hidden=true;el('linkResults').hidden=true}
   const key=[spaces.mode,kind,q,group,bookmarksOnly,sort,el('automatic').checked,el('ours').checked].join('|');
@@ -274,7 +290,11 @@ function draw(){
     else if(ownSkill(item))link(foot,'Try now|试用',guideURL(item)+'#try','button primary');
     else link(foot,'Source ↗|查看来源 ↗',source(item),'button');
   }
-  if(!hits.length&&!suggested){
+  if(picks){
+   cross.hidden=true;
+   el('count').textContent=(hits.length||suggested?el('count').textContent+' · ':'')+picks+t(' Codex picks| 项 Codex 精选');
+  }
+  if(!hits.length&&!suggested&&!picks){
     const box=tag(el('cards'),'div','','empty');
     const others=q?rankSkills(pool,q):[];if(!cross.hidden&&!others.length){box.remove();return}
     if(others.length){
@@ -318,6 +338,7 @@ function language(){
   el('lang').textContent=t('中文|EN');
   ranks();el('matrixLink').href=el('database').href=(zh?'zh/':'en/')+'results/';
   const base=zh?'zh/':'en/';
+  for(const a of el('cxBar').querySelectorAll('a'))a.href=base+'codex/'+a.hash;
   el('joinLink').href=base+'join/';
   el('lab').href=base+'model-benchmark/';
   el('community').href=el('life').href=base+'community/';
@@ -329,7 +350,7 @@ function language(){
 }
 function find(){
  const q=el('q').value.trim();
- if(workflowUI.kind()==='all'&&!spaces.life&&Planner.jobs(q).length===1&&splitTasks(q).length===1&&!/工作流|流程|组合|自动|workflow/i.test(q))studioLink(q);
+ if(el('cxMatches').hidden&&workflowUI.kind()==='all'&&!spaces.life&&Planner.jobs(q).length===1&&splitTasks(q).length===1&&!/工作流|流程|组合|自动|workflow/i.test(q))studioLink(q);
  else{draw();jump()}
 }
 el('q').oninput=draw;el('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)find()};

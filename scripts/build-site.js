@@ -68,7 +68,7 @@ for(const lang of languages){
  const row=(s)=>'<a href="'+site+detail(lang,s)+'"><b>'+T(s.title)+' ↗</b><p>'+T(s.desc)+'</p></a>';
  const page=(addr,title,description,body,schema,scripts='')=>{
    const url=addr(lang),other=addr(zh?'en':'zh');
-   const desk=/\/(workbench|field-test|purchase-check|tools|community|methods|topics|join|anime|experience)\//.test(url);
+   const desk=/\/(workbench|field-test|purchase-check|codex|tools|community|methods|topics|join|anime|experience)\//.test(url);
    const navLink=(label,slug)=>'<a class="bodylink"'+(url===lang+slug?' aria-current="page"':'')+' href="'+site+lang+slug+'">'+T(label)+'</a>';
    const crumbs=[{name:'WorkSkills AI',item:site},{name:L('Skill guides|技能指南'),item:site+base(lang)}];
    if(url!==base(lang))crumbs.push({name:title,item:site+url});
@@ -101,6 +101,7 @@ ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</sp
  require('./field-page')({page,T,L,lang});
  require('./quick-tools')({page,T,L,lang});
  require('./purchase-page')({page,T,L,lang});
+ require('./codex-page')({page,T,L,lang});
  require('./run-pages')({page,T,L,lang,site,esc});
  studio.pages({page,T,L,lang,action,share,site,esc});
  page(results,L('Agent skill benchmark database by model and task|按模型和工作场景对比 AI 技能的实测数据库'),L('Compare local models on purchase orders, stock, quote totals, support deadlines and ad clicks. Inspect each prompt and answer.|比较本地模型在采购、库存、报价、客服、广告五种场景下使用不同技能前后的表现，逐题查看输入和答案。'),require('./results')(db,L),{'@type':'CollectionPage'},'<script defer src="/workskills-ai/results.js"></script>');

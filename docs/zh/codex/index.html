@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex 技能和插件 · WorkSkills AI</title><meta name="description" content="找中文去 AI 味、长篇写作、跨对话接续和开发调试工具，查看使用条件、原项目和示例。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/codex/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/codex/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/codex/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/codex/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/codex/"><meta property="og:title" content="Codex 技能和插件 · WorkSkills AI"><meta property="og:description" content="找中文去 AI 味、长篇写作、跨对话接续和开发调试工具，查看使用条件、原项目和示例。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"Codex 技能和插件","item":"https://jiuerni.github.io/workskills-ai/zh/codex/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Codex 技能和插件","description":"找中文去 AI 味、长篇写作、跨对话接续和开发调试工具，查看使用条件、原项目和示例。","url":"https://jiuerni.github.io/workskills-ai/zh/codex/","inLanguage":"zh-Hans","@type":"CollectionPage"}</script>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/codex.css"><script defer src="/workskills-ai/codex-page.js"></script></head>
+<body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">技能库</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/results/">评测</a>
+
+<a class="button" href="https://jiuerni.github.io/workskills-ai/en/codex/">English</a></nav></div></header>
+<main class="wrap guide">
+
+
+ <div id="cxPage">
+  <a href="../../?mode=work&amp;lang=zh">← 返回技能库</a>
+  <h1>Codex 技能和插件</h1>
+  <p>先找你想做的事。把安装请求粘贴给 Codex，核对权限后再安装。装好后展开“怎么用”试一下。</p>
+  <p class="cxNote">这些示例可以先用本地材料试。Codex 用量和外接服务可能收费。按公开资料选编，未逐项实测。</p>
+  <div class="cxTabs" role="group" aria-label="类型">
+  <button data-kind="all" aria-pressed="true">全部 11</button>
+  <button data-kind="skill" aria-pressed="false">Skill 6</button>
+  <button data-kind="plugin" aria-pressed="false">插件 5</button></div>
+  <div class="cxGrid"><article id="humanizer-zh" data-type="skill">
+   <div class="cxBy"><span>Skill</span> Humanizer-ZH</div>
+   <h2>中文去 AI 味</h2><p>删掉套话，让邮件、报告读起来像你自己写的。</p>
+   <div class="cxNeeds">只需原稿。附上自己写过的一段话，方便对照语气。</div>
+   <details><summary>怎么用</summary>
+    <p id="ask-0">用 $humanizer-zh 改这封邮件。保留报价、日期和我的语气，只给我改好的正文。</p>
+    <button data-copy="ask-0">复制示例</button>
+   </details>
+   <div class="cxEnd"><a href="https://github.com/syw2039/humanizer-zh/tree/72d73f9c8132817e21f66369de6925a659f9a6a6" target="_blank" rel="noopener noreferrer">查看原项目 ↗</a><span id="install-0" hidden>请检查这个 Skill 的来源 https://github.com/syw2039/humanizer-zh/tree/72d73f9c8132817e21f66369de6925a659f9a6a6 以仓库根目录为技能目录。安装名称为 humanizer-zh，保留已有文件，不启用自动钩子。</span>
+    <button data-copy="install-0">复制安装请求</button></div>
+  </article><article id="planning-with-files" data-type="skill">
+   <div class="cxBy"><span>Skill</span> Planning with Files</div>
+   <h2>长任务接着做</h2><p>分开记计划、发现和进度，隔几天也能接着做。</p>
+   <div class="cxNeeds">会在项目里写文件。自动提醒需要另行配置。</div>
+   <details><summary>怎么用</summary>
+    <p id="ask-1">用 $planning-with-files 跟进这次改版。先看项目现状，再按阶段记录改动和已通过的测试。</p>
+    <button data-copy="ask-1">复制示例</button>
+   </details>
+   <div class="cxEnd"><a href="https://github.com/OthmanAdi/planning-with-files/tree/c4f7d19c38c5459c7e37c4ac66399a403963338a/.codex/skills/planning-with-files" target="_blank" rel="noopener noreferrer">查看原项目 ↗</a><span id="install-1" hidden>请检查这个 Skill 的来源 https://github.com/OthmanAdi/planning-with-files/tree/c4f7d19c38c5459c7e37c4ac66399a403963338a/.codex/skills/planning-with-files 安装名称为 planning-with-files，保留已有文件，不启用自动钩子。</span>
+    <button data-copy="install-1">复制安装请求</button></div>
+  </article><article id="writing-workbench" data-type="skill">
+   <div class="cxBy"><span>Skill</span> Writing Workbench</div>
+   <h2>分章写长文</h2><p>把素材分给各章，续写时能回查出处和前文。</p>
+   <div class="cxNeeds">需要项目文件夹。自动建目录用到 Python。</div>
+   <details><summary>怎么用</summary>
+    <p id="ask-2">用 $writing-workbench 把现有材料整理成五章报告。列清楚每章用哪些材料，哪里还缺证据。</p>
+    <button data-copy="ask-2">复制示例</button>
+   </details>
+   <div class="cxEnd"><a href="https://github.com/Vertin2000/writing-workbench/tree/99ec496f8d99e947af21aef600a6039996f8967f/writing-workbench" target="_blank" rel="noopener noreferrer">查看原项目 ↗</a><span id="install-2" hidden>请检查这个 Skill 的来源 https://github.com/Vertin2000/writing-workbench/tree/99ec496f8d99e947af21aef600a6039996f8967f/writing-workbench 安装名称为 writing-workbench，保留已有文件，不启用自动钩子。</span>
+    <button data-copy="install-2">复制安装请求</button></div>
+  </article><article id="superpowers" data-type="plugin">
+   <div class="cxBy"><span>插件</span> Superpowers</div>
+   <h2>定位程序故障</h2><p>先复现问题，找出原因，再用同一案例验证修复。</p>
+   <div class="cxNeeds">需要项目代码和测试环境。建议先在副本上试。</div>
+   <details><summary>怎么用</summary>
+    <p id="ask-3">用 Superpowers 复现筛选按钮失灵的问题，先找原因、写回归测试，再修复。</p>
+    <button data-copy="ask-3">复制示例</button>
+   </details>
+   <div class="cxEnd"><a href="https://github.com/openai/plugins/tree/84267b5457bcc380c35113b68caf6599099c31b5/plugins/superpowers" target="_blank" rel="noopener noreferrer">查看原项目 ↗</a><span id="install-3" hidden>请在 Codex 插件目录中查找 Superpowers，安装前核对发布者和所需权限，不连接外部账号。</span>
+    <button data-copy="install-3">复制安装请求</button></div>
+  </article><article id="product-design" data-type="plugin">
+   <div class="cxBy"><span>插件</span> Product Design</div>
+   <h2>检查界面好不好用</h2><p>从新用户的视角看截图，找出下一步最难找的地方。</p>
+   <div class="cxNeeds">一张截图就能开始。外部设计平台按需连接。</div>
+   <details><summary>怎么用</summary>
+    <p id="ask-4">用 Product Design 看这张截图。第一次来的用户可能在哪儿犹豫？按影响大小给三条修改建议。</p>
+    <button data-copy="ask-4">复制示例</button>
+   </details>
+   <div class="cxEnd"><a href="https://github.com/openai/plugins/tree/84267b5457bcc380c35113b68caf6599099c31b5/plugins/product-design" target="_blank" rel="noopener noreferrer">查看原项目 ↗</a><span id="install-4" hidden>请在 Codex 插件目录中查找 Product Design，安装前核对发布者和所需权限，不连接外部账号。</span>
+    <button data-copy="install-4">复制安装请求</button></div>
+  </article><article id="build-web-apps" data-type="plugin">
+   <div class="cxBy"><span>插件</span> Build Web Apps</div>
+   <h2>搭网页原型</h2><p>按需求做一个能点的页面，检查电脑和手机上的操作。</p>
+   <div class="cxNeeds">做本地原型无需付费后端。托管、支付等服务可能收费。</div>
+   <details><summary>怎么用</summary>
+    <p id="ask-5">用 Build Web Apps 做个订单列表原型，带筛选和无结果提示。先用本地示例数据。</p>
+    <button data-copy="ask-5">复制示例</button>
+   </details>
+   <div class="cxEnd"><a href="https://github.com/openai/plugins/tree/84267b5457bcc380c35113b68caf6599099c31b5/plugins/build-web-apps" target="_blank" rel="noopener noreferrer">查看原项目 ↗</a><span id="install-5" hidden>请在 Codex 插件目录中查找 Build Web Apps，安装前核对发布者和所需权限，不连接外部账号。</span>
+    <button data-copy="install-5">复制安装请求</button></div>
+  </article><article id="data-analytics" data-type="plugin">
+   <div class="cxBy"><span>插件</span> Data Analytics</div>
+   <h2>查数据异常</h2><p>做报表之前，先找重复记录、空值和口径不一致的指标。</p>
+   <div class="cxNeeds">用脱敏文件就能开始。连接外部数据源需要授权。</div>
+   <details><summary>怎么用</summary>
+    <p id="ask-6">用 Data Analytics 检查这份表，列出重复、缺失数据的行号，保留原表。</p>
+    <button data-copy="ask-6">复制示例</button>
+   </details>
+   <div class="cxEnd"><a href="https://github.com/openai/plugins/tree/84267b5457bcc380c35113b68caf6599099c31b5/plugins/data-analytics" target="_blank" rel="noopener noreferrer">查看原项目 ↗</a><span id="install-6" hidden>请在 Codex 插件目录中查找 Data Analytics，安装前核对发布者和所需权限，不连接外部账号。</span>
+    <button data-copy="install-6">复制安装请求</button></div>
+  </article><article id="build-web-data-visualization" data-type="plugin">
+   <div class="cxBy"><span>插件</span> Build Web Data Visualization</div>
+   <h2>做交互图表</h2><p>从一张表开始，做出手机上也看得清的趋势图。</p>
+   <div class="cxNeeds">本地数据和浏览器即可试做原型。</div>
+   <details><summary>怎么用</summary>
+    <p id="ask-7">用 Build Web Data Visualization 画每周订单趋势，标出数据缺失的周，并检查 375 像素宽的手机布局。</p>
+    <button data-copy="ask-7">复制示例</button>
+   </details>
+   <div class="cxEnd"><a href="https://github.com/openai/plugins/tree/84267b5457bcc380c35113b68caf6599099c31b5/plugins/build-web-data-visualization" target="_blank" rel="noopener noreferrer">查看原项目 ↗</a><span id="install-7" hidden>请在 Codex 插件目录中查找 Build Web Data Visualization，安装前核对发布者和所需权限，不连接外部账号。</span>
+    <button data-copy="install-7">复制安装请求</button></div>
+  </article><article id="memory" data-type="skill">
+   <div class="cxBy"><span>Skill</span> Codex Memory</div>
+   <h2>换对话继续做</h2><p>把做到了哪一步、验证过什么、下一步做什么写成一页交接。</p>
+   <div class="cxNeeds">会更新工作目录的 handoff.md。分享前检查内容。</div>
+   <details><summary>怎么用</summary>
+    <p id="ask-8">用 $memory 保存已验证的进度、待确认的问题和下一步，从交接文档中排除隐私数据。</p>
+    <button data-copy="ask-8">复制示例</button>
+   </details>
+   <div class="cxEnd"><a href="https://github.com/lwp659/codex-memory-skill/tree/2a5d6ec068e71fc4fd23043683739d3e58868430/memory" target="_blank" rel="noopener noreferrer">查看原项目 ↗</a><span id="install-8" hidden>请检查这个 Skill 的来源 https://github.com/lwp659/codex-memory-skill/tree/2a5d6ec068e71fc4fd23043683739d3e58868430/memory 安装名称为 memory，保留已有文件，不启用自动钩子。</span>
+    <button data-copy="install-8">复制安装请求</button></div>
+  </article><article id="execplans" data-type="skill">
+   <div class="cxBy"><span>Skill</span> ExecPlans</div>
+   <h2>拆解复杂改版</h2><p>把改版拆成几步，每步写明怎么验收，保留选方案的理由。</p>
+   <div class="cxNeeds">会在本地写计划文件，可以指定保存位置。</div>
+   <details><summary>怎么用</summary>
+    <p id="ask-9">用 $execplans 给搜索功能迁移做计划。每步写清验收条件和回退点，先不改代码。</p>
+    <button data-copy="ask-9">复制示例</button>
+   </details>
+   <div class="cxEnd"><a href="https://github.com/friel-openai/plans.md/tree/4b657bfd5c0a5f6f4658d781d1e2c8615093099c/.codex/skills/execplans" target="_blank" rel="noopener noreferrer">查看原项目 ↗</a><span id="install-9" hidden>请检查这个 Skill 的来源 https://github.com/friel-openai/plans.md/tree/4b657bfd5c0a5f6f4658d781d1e2c8615093099c/.codex/skills/execplans 安装名称为 execplans，保留已有文件，不启用自动钩子。</span>
+    <button data-copy="install-9">复制安装请求</button></div>
+  </article><article id="quill" data-type="skill">
+   <div class="cxBy"><span>Skill</span> Quill</div>
+   <h2>理清文章主线</h2><p>把零散笔记变成有论点、有证据的文章提纲。</p>
+   <div class="cxNeeds">适合非虚构写作。原项目标注非商业许可 CC BY-NC-SA 4.0。</div>
+   <details><summary>怎么用</summary>
+    <p id="ask-10">用 $quill 从我的笔记里提炼一个中心论点，给每条主张配上依据，缺的地方标出来。</p>
+    <button data-copy="ask-10">复制示例</button>
+   </details>
+   <div class="cxEnd"><a href="https://github.com/cgartlab/quill/tree/856d0e6f8d8a7af1672cdc4281f62bb20e1e4df9" target="_blank" rel="noopener noreferrer">查看原项目 ↗</a><span id="install-10" hidden>请检查这个 Skill 的来源 https://github.com/cgartlab/quill/tree/856d0e6f8d8a7af1672cdc4281f62bb20e1e4df9 以仓库根目录为技能目录。安装名称为 quill，保留已有文件，不启用自动钩子。</span>
+    <button data-copy="install-10">复制安装请求</button></div>
+  </article></div>
+ </div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

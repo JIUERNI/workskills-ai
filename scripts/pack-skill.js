@@ -15,7 +15,7 @@ function pack(){
  const files=require('../eval/models.json').map((m,i)=>({name:m.name,size:sizes[i]}));
  out('references/snapshot.json',JSON.stringify({since,date,repos,results,through,files,methods:require('../docs/studio/methods')},null,1)+'\n');
  out('references/posts.json',JSON.stringify(require('../docs/data/posts.json'),null,2)+'\n');
- for(const name of ['experience-data','studio/methods','match','atlas','studio/route','trends','notebook','workflows','pairing']){
+ for(const name of ['experience-data','studio/methods','match','atlas','studio/route','trends','notebook','workflows','pairing','codex-picks']){
   const src=fs.readFileSync(path.join(__dirname,'../docs/'+name+'.js'),'utf8');
   out('scripts/'+path.basename(name)+'.js',src.replace("require('./studio/methods')","require('./methods')"));
  }

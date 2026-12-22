@@ -8,7 +8,7 @@
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio/app.css"><link rel="stylesheet" href="studio/desk.css">
 <link rel="stylesheet" href="discover.css?v=15"><link rel="stylesheet" href="display.css"><link rel="stylesheet" href="workflows.css?v=16"><script src="display.js"></script>
 <script src="studio/methods.js?v=13" defer></script><script src="experience-data.js" defer></script><script src="notebook.js" defer></script><script src="bookmarks.js" defer></script><script src="work-profile.js?v=15" defer></script><script src="spaces.js?v=15" defer></script><script src="discover.js?v=13" defer></script><script src="trends.js" defer></script><script src="catalog.js" defer></script><script src="match.js?v=16" defer></script><script src="demand.js" defer></script><script defer src="ranking.js"></script><script src="studio/route.js" defer></script><script src="atlas.js?v=13" defer></script><script src="workflows.js?v=13" defer></script><script src="pairing.js?v=16" defer></script><script src="flow-trials.js?v=13" defer></script><script src="workflow-ui.js?v=17" defer></script>
-<link rel="stylesheet" href="runs.css?v=14"><script defer src="runs.js?v=15"></script><script defer src="run-ui.js?v=15"></script><script src="view.js?v=15" defer></script>
+<link rel="stylesheet" href="runs.css?v=14"><script defer src="runs.js?v=15"></script><script defer src="run-ui.js?v=15"></script><link rel="stylesheet" href="codex.css"><script src="codex-picks.js" defer></script><script src="view.js?v=16" defer></script>
 </head>
 <body class="libraryPage">
 <header><div class="wrap flex"><a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a>
@@ -25,6 +25,7 @@
 <p id="invite"></p>
 <div class="find"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="q" autocomplete="off" maxlength="220"><button id="go" class="primary" data-i="Search →|帮我找 →"></button></div>
 <div class="examples" id="examples"></div></div><img class="companion" src="studio/companion.svg" alt="" width="500" height="312"></section>
+<div id="cxBar" hidden><b>Codex</b><a href="zh/codex/#humanizer-zh" data-i="Natural Chinese|去 AI 味">去 AI 味</a><a href="zh/codex/#writing-workbench" data-i="Long writing|写长文">写长文</a><a href="zh/codex/#planning-with-files" data-i="Long tasks|长任务">长任务</a><a href="zh/codex/" data-i="Skills &amp; plugins →|技能与插件 →">技能与插件 →</a></div>
 <div id="profileStart" hidden></div>
 <div id="tryDaily" class="tryDaily"><a id="continueTask" href="zh/experience/"><span id="suggestReason"></span><strong id="suggestTask"></strong><b id="tryIt"></b></a><button class="link" id="shuffleTask" data-i="Another|换一个"></button><a id="trialGoal" href="zh/join/" data-i="First 100 →|首批 100 人试用 →"></a></div>
 <section class="showcase" id="showcase"><div class="rack"><div class="trendTitle"><h2><svg viewBox="0 0 24 26" fill="none" width="24" height="27" aria-hidden="true"><path fill="#ff7249" d="M11 1q8 4 6 12 3-1 4-5C29 27 1 32 2 16 2 12 5 9 8 7q-1 5 1 6c4-4 4-8 2-12"/><path fill="#ffd061" d="M12 13c1 4 5 4 4 8-1 5-10 3-8-2l4-6"/></svg><span id="trendHeading"></span></h2><span class="period" id="period"></span><button class="link" id="toggleTrends" aria-expanded="false" aria-controls="projects"></button></div>
@@ -33,6 +34,7 @@
 <section id="browse"><div class="browseTitle"><h2 id="browseLabel"></h2><span id="count" role="status"></span><button id="bookmarks" class="link" data-i="My links|我的原帖"></button><details class="smart"><summary data-i="AI search|AI 搜索"></summary><div id="aiLine"><button id="ai" class="link"></button><span id="aiInfo" role="status"></span></div></details></div>
 <div class="flowMenu"><div id="typeStrip" role="group" aria-label="内容类型 / Content type"></div><button id="agentShortcut"></button></div>
 <div class="runLinks"><a id="runPrice" href="zh/price-check/" data-i="Compare supplier prices free →|免费算到手价 →"></a><a id="fieldTest" href="zh/field-test/" data-i="Field 100 →|行业百题实测 →">行业百题实测 →</a><a id="runBoard" href="zh/runs/" data-i="Results & history →|组合实测与记录 →"></a></div>
+<div id="cxMatches" hidden></div>
 <div id="directTool" hidden></div><div id="combo" hidden></div>
 <div id="linkResults" hidden></div><div id="otherSpace" hidden></div><div id="relatedMethods" hidden></div><div id="plan" hidden></div><div class="flex libraryFilters"><div id="tabs"></div><button id="saved" aria-pressed="false" data-i="♡ Saved|♡ 收藏"></button><button id="compare" disabled></button></div>
 <div class="sorting"><div id="sorts" role="group" aria-label="Sort / 排序"></div><details id="method"><summary data-i="How rankings work|榜单怎么算？"></summary>

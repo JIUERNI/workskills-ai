@@ -4,6 +4,8 @@
 
 [**找技能**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**浏览工作流**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work&kind=flows#browse) · [**下载离线 Skill**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.11.0/workskills-ai.zip)
 
+[**Codex 技能和插件**](https://jiuerni.github.io/workskills-ai/zh/codex/) · [中文去 AI 味](https://jiuerni.github.io/workskills-ai/zh/codex/#humanizer-zh) · [分章写长文](https://jiuerni.github.io/workskills-ai/zh/codex/#writing-workbench) · [长任务接续](https://jiuerni.github.io/workskills-ai/zh/codex/#planning-with-files) · [English](https://jiuerni.github.io/workskills-ai/en/codex/)
+
 [**快捷工具中心**](https://jiuerni.github.io/workskills-ai/zh/tools/) · [算涨幅](https://jiuerni.github.io/workskills-ai/zh/tools/#change) · [核对交期，起草回复](https://jiuerni.github.io/workskills-ai/zh/tools/#delivery) · [Quick tools](https://jiuerni.github.io/workskills-ai/en/tools/)
 
 [**Excel 批量核对采购单**](https://jiuerni.github.io/workskills-ai/zh/purchase-check/) · [下载示例模板](docs/purchase/template.xlsx) · [English](https://jiuerni.github.io/workskills-ai/en/purchase-check/)
