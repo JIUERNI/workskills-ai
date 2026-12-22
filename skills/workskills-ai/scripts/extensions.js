@@ -5,6 +5,9 @@ const Extensions=(()=>{
  const platforms={deepseek:'DeepSeek',claudeCode:'Claude Code',claude:'Claude',codex:'Codex',chatgpt:'ChatGPT',gemini:'Gemini',copilot:'GitHub Copilot',openclaw:'OpenClaw',cursor:'Cursor',kimi:'Kimi',qwen:'Qwen Code',workbuddy:'WorkBuddy',trae:'TRAE',doubao:'Doubao|豆包',coze:'Coze|扣子'};
  const types={skill:'Skill|技能',plugin:'Plugin|插件',integration:'Integration|接入教程',guide:'Directory guide|平台指南'};
  const needs={
+  oai:'Use Codex with plugins enabled. Check account and project access.|需要启用插件的 Codex，先检查账号与项目权限。',
+  cpPlugin:'Requires GitHub Copilot with plugin support. Check tool permissions.|需要支持插件的 GitHub Copilot，先检查工具权限。',
+  kimiProject:'From the Kimi Code project. Check local Kimi Code CLI access.|来自新版 Kimi Code 项目，需本机 Kimi Code CLI 权限。',
   wb:'Third-party prompt hook for WorkBuddy. It can read submitted prompts. Review data access first.|第三方插件可读取提交给 WorkBuddy 的提示词。先核对数据去向，避免输入敏感信息。',
   tr:'Community example for TRAE. Check project paths, requirements and licensing.|TRAE 社区项目技能，使用前检查项目路径、依赖与授权。',
   cz:'Coze Studio plugin definition. Configure the service and credentials in your deployment. Service costs may apply.|扣子开源版的插件配置，需要部署环境、对应服务及授权，可能收费。',
@@ -18,7 +21,7 @@ const Extensions=(()=>{
   claw:'Requires OpenClaw. Check the linked skill for local programs, credentials and service costs.|需 OpenClaw，按原文检查所需本地程序、账号和外部服务费用。',
   cp:'Community skill for an editor with GitHub Copilot Agent Skills support.|社区技能，需支持 GitHub Copilot Agent Skills 的编辑器。',
   cursor:'Check the plugin in Cursor and review its workspace access.|在 Cursor 核对插件和工作区访问权限。',
-  kimi:'For Kimi Code CLI. Check your installed version.|适用于 Kimi Code CLI，请核对本机版本。',
+  kimi:'Legacy Kimi CLI was archived. Check migration to Kimi Code before use.|旧版 Kimi CLI 已归档，先核对迁移到 Kimi Code 的要求。',
   qwen:'Project-level example from the Qwen Code repository. Adapt paths and dependencies first.|Qwen Code 仓库内的项目技能示例，复用前检查工程路径和依赖。',
   app:'Search this name in the ChatGPT plugin directory. Availability and access depend on your account.|在 ChatGPT 插件目录搜索原名。可用性和连接权限以当前账号为准。',
   guide:'Provider documentation. Follow the instructions for your client and account.|官方使用说明，具体入口和权限以账号及客户端为准。'
@@ -179,6 +182,15 @@ const Extensions=(()=>{
  add('coze-plugins','coze','guide','guide','Coze','Find Coze plugins|认识扣子插件','9 15','工作流 插件 使用','https://docs.coze.cn/plugin');
  add('coze-node','coze','guide','guide','Coze','Add a plugin node|在工作流添加插件节点','9 15','节点 插件 工作流 workflow','https://docs.coze.cn/guides_plugin_node');
  for(const x of codex.list)list.push({...x,id:'cx-'+x.id,agents:['codex'],codexId:x.id});
+ const registry=typeof module!=='undefined'?require('../references/extension-registry.json'):JSON.parse(document.getElementById('extensionData')?.textContent||'{}');
+ const curated=list.slice();
+ for(const x of registry.items||[])add(x.id,x.agents,x.type,x.client,x.name,x.headline,x.groups,x.terms,x.url);
+ for(const x of list){
+  const check=registry.checks?.[x.id];
+  x.audit=check||{state:'manual',license:x.license||null};
+  x.billing=x.type==='guide'?'Check the provider’s current plans.|请到平台查看当前套餐。':x.agents.includes('deepseek')?'Check model usage and connected services.|核对模型用量和外部服务费用。':x.type==='plugin'?'Check plan limits and connected service charges.|核对助手套餐和外部服务费用。':'Check your model quota and any tool charges.|核对模型额度和工具费用。';
+  if(x.audit.state==='archived'||x.audit.state==='missing'||x.audit.state==='changed')x.review=true;
+ }
  const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s._，、？！-]/g,'');
  const aliases=[['claudeCode','claudecode'],['deepseek','deepseek'],['deepseek','深度求索'],['deepseek','dsh'],['copilot','githubcopilot'],['qwen','qwencode'],['qwen','通义千问'],['qwen','千问'],['doubao','豆包'],['coze','扣子'],...Object.keys(platforms).map(k=>[k,k.toLowerCase()])];
  function parse(q){
@@ -204,9 +216,9 @@ const Extensions=(()=>{
  }
  function recommend(prefs={},pool=list,limit=5){
   const {agents=[],topics=[],keywords=[]}=prefs;
-  const rank=x=>Number(x.type!=='guide')+Number(x.type!=='integration')+5*Number(x.groups.some(n=>topics.includes(n)))+
+  const rank=x=>(x.review?-30:0)+Number(x.type!=='guide')+Number(x.type!=='integration')+5*Number(x.groups.some(n=>topics.includes(n)))+
    10*Number(keywords.some(k=>[x.terms,x.headline,x.name].some(v=>norm(v).includes(norm(k)))));
-  const rows=[...pool].sort((a,b)=>rank(b)-rank(a));
+  const rows=pool.filter(x=>!x.review&&x.audit.state!=='stale').sort((a,b)=>rank(b)-rank(a));
   const order=agents.length?agents:[...new Set(rows.map(x=>x.agents[0]))];
   const out=[];
   for(let i=0;i<limit;i++){
@@ -222,6 +234,6 @@ const Extensions=(()=>{
   if(pool!==list)for(const x of rows)if(!out.includes(x)&&out.length<limit)out.push(x);
   return out;
  }
- return {platforms,types,list,search,recommend,parse};
+ return {platforms,types,list,curated,registry,search,recommend,parse};
 })();
 if(typeof module!=='undefined')module.exports=Extensions;

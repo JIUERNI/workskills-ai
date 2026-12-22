@@ -64,3 +64,18 @@ html[data-theme=night] :is(#cxPage,#cxBar,#cxMatches){--cxInk:#f5f1ff;--cxText:#
 
 #cxBar a small{letter-spacing:normal;text-wrap:balance}
 #cxBar a span{text-wrap:pretty}
+#cxPage .extWatch{background:var(--cxTint);border-radius:14px;padding:13px 16px}
+#cxPage .extWatch ul,#cxPage .extLedger ol{padding:0;list-style:none}
+#cxPage .extWatch li,#cxPage .extLedger li{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;border-top:1px solid var(--cxLine);padding:6px 0;font-size:.91rem}
+#cxPage .extAudit{font-size:.9rem;line-height:1.8;color:var(--cxText);margin-bottom:12px}
+#cxPage .extAudit span{color:var(--cxTeal);font-weight:650}
+#cxPage .extAudit span.extWarn{color:var(--cxBrand);background:var(--cxTint);padding:4px 8px;border-radius:8px}
+#cxPage .extLedger{padding:10px 12px;margin:0 0 16px;background:var(--cxTint);border-radius:12px}
+#cxPage .extLedger small{font-weight:500;color:var(--cxText);margin-left:6px}
+#cxPage .extLedger p{font-size:.9rem}
+#cxPage .extLedger form{display:flex;flex-wrap:wrap;gap:6px}
+#cxPage .extLedger :is(input,select){min-width:0;flex:1 1 40%;max-width:100%;padding:8px;border-radius:9px;background:var(--cxBg);color:var(--cxInk);font:inherit;border:1px solid var(--cxLine)}
+#cxPage .extLedger form button{width:100%;background:var(--cxBrand);color:var(--cxBg)}
+#cxPage .extLedger button{cursor:pointer}
+#cxPage.extDirectory .cxGrid{align-items:stretch}
+@media(max-width:700px){#cxPage.extDirectory .cxTabs #extFilter{width:100%}}

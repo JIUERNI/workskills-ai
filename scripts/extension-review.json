@@ -1,0 +1,182 @@
+[
+ {
+  "source": "codex",
+  "path": "plugins/expo/.codex-plugin/plugin.json",
+  "fingerprint": "d56c12e0a845e2167af4b268",
+  "headline": "Check an Expo upgrade|检查 Expo 项目升级",
+  "groups": "4 15",
+  "terms": "React Native 移动开发 调试",
+  "access": "Local project files. Check build service pricing before cloud builds.|会读项目文件，云构建另查服务价格。"
+ },
+ {
+  "source": "code",
+  "path": "plugins/claude-code-setup/.claude-plugin/plugin.json",
+  "fingerprint": "da241901729d687b710032f1",
+  "headline": "Find ways to automate a codebase|找出项目里能自动化的步骤",
+  "groups": "15 4",
+  "terms": "hooks MCP 配置",
+  "access": "Reviews project files. Check suggested commands before enabling them.|读取工程文件，启用建议前先查命令权限。"
+ },
+ {
+  "source": "code",
+  "path": "plugins/claude-md-management/.claude-plugin/plugin.json",
+  "fingerprint": "778c0b5ec7419e30a4d83492",
+  "headline": "Keep CLAUDE.md up to date|整理项目里的 CLAUDE.md",
+  "groups": "15 4",
+  "terms": "项目说明 规则 记忆",
+  "access": "May edit repository instructions. Review the diff.|可能改写项目规则，保存前先看差异。"
+ },
+ {
+  "source": "cowork",
+  "path": "productivity/.claude-plugin/plugin.json",
+  "fingerprint": "01be2be566a84e6d0e70c89e",
+  "headline": "Plan today from tasks and meetings|用待办和日程排好今天的工作",
+  "groups": "6 12",
+  "terms": "效率 日历 任务",
+  "access": "Calendar and mail connections may require separate plans.|连接日历、邮箱前确认读取范围和套餐。"
+ },
+ {
+  "source": "cursor",
+  "path": "teaching/.cursor-plugin/plugin.json",
+  "fingerprint": "8f3b733d700821af613ca8e4",
+  "headline": "Build a practice plan with milestones|定一份分阶段练习计划",
+  "groups": "6 15",
+  "terms": "学习 路线 练习",
+  "access": "Check workspace access and Cursor model usage.|核对工作区权限与 Cursor 模型额度。"
+ },
+ {
+  "source": "copilot",
+  "path": "plugins/convert-to-md/plugin.json",
+  "fingerprint": "28a2c0e5ca0046156bef40a8",
+  "headline": "Convert documents to Markdown|把文档转成 Markdown",
+  "groups": "1 15",
+  "terms": "格式 转换 文档",
+  "access": "Check file access and conversion dependencies.|检查文件权限和转换工具依赖。"
+ },
+ {
+  "source": "copilot",
+  "path": "plugins/database-data-management/plugin.json",
+  "fingerprint": "556c102b356cf5cfe207f2e8",
+  "headline": "Review SQL and database performance|排查慢 SQL",
+  "groups": "15 1",
+  "terms": "数据库 性能 PostgreSQL",
+  "access": "Use a read-only test database. Check database service fees.|先用只读测试库，核对数据库服务费用。"
+ },
+ {
+  "source": "claude",
+  "path": "skills/internal-comms/SKILL.md",
+  "fingerprint": "f5b138f8c13a22f17c3a1213",
+  "headline": "Draft a team update|给团队写进展简报",
+  "groups": "12 6 13",
+  "terms": "周报 汇报 内部沟通",
+  "access": "Check your model plan. Remove private details first.|先删掉敏感信息，核对模型套餐。"
+ },
+ {
+  "source": "claude",
+  "path": "skills/theme-factory/SKILL.md",
+  "fingerprint": "df0e263d37d7359dc39b89c7",
+  "headline": "Unify a slide deck’s colors and fonts|统一幻灯片的配色和字体",
+  "groups": "1 16 4",
+  "terms": "演示 PPT 排版",
+  "access": "Check document access and file tool quotas.|核对文件访问权限与工具额度。"
+ },
+ {
+  "source": "claude",
+  "path": "skills/algorithmic-art/SKILL.md",
+  "fingerprint": "52fef8ecc819a20afd6f97c2",
+  "headline": "Sketch generative art with p5.js|用 p5.js 画生成艺术",
+  "groups": "16 4 15",
+  "terms": "设计 画图 可视化",
+  "access": "Requires code execution. Review generated scripts first.|涉及代码运行，先检查生成的脚本。"
+ },
+ {
+  "source": "claw",
+  "path": "skills/blogwatcher/SKILL.md",
+  "fingerprint": "e09fa7e89044b8fa5ef4a1f2",
+  "headline": "Track updates from RSS feeds|跟踪 RSS 订阅更新",
+  "groups": "9 6",
+  "terms": "博客 订阅 资讯",
+  "access": "Needs the blogwatcher CLI and network access.|需要 blogwatcher 命令行工具和联网权限。"
+ },
+ {
+  "source": "claw",
+  "path": "skills/apple-notes/SKILL.md",
+  "fingerprint": "33db7b8a5fc727764892d082",
+  "headline": "Search and organize Apple Notes|查找和整理苹果备忘录",
+  "groups": "6 1",
+  "terms": "macOS 笔记",
+  "access": "Needs macOS and memo CLI. Can edit or delete notes.|需要 macOS 和 memo，可修改、删除笔记。"
+ },
+ {
+  "source": "claw",
+  "path": "skills/apple-reminders/SKILL.md",
+  "fingerprint": "53965348d05fad7de11fe2cd",
+  "headline": "Organize Apple Reminders|整理苹果提醒事项",
+  "groups": "6 12",
+  "terms": "待办 任务 macOS",
+  "access": "Needs remindctl and write access to reminders.|需要 remindctl，可能修改或删除提醒事项。"
+ },
+ {
+  "source": "qwen",
+  "path": ".qwen/skills/bugfix/SKILL.md",
+  "fingerprint": "5ef93bdccaa6a801245b48d7",
+  "headline": "Reproduce and verify a bug fix|复现问题并验证修复",
+  "groups": "15 4",
+  "terms": "修复 Bug 测试",
+  "access": "May run project tests and modify files.|可能运行测试并修改项目文件。"
+ },
+ {
+  "source": "qwen",
+  "path": ".qwen/skills/find-simplifications/SKILL.md",
+  "fingerprint": "df79345b93111071a22459fc",
+  "headline": "Find unused project files|找出项目里的闲置文件",
+  "groups": "15 4",
+  "terms": "代码 清理 重构",
+  "access": "Review suggested removals before any file changes.|只先看清单，确认后再改文件。"
+ },
+ {
+  "source": "kimi",
+  "path": "skills/use-kimi-code/SKILL.md",
+  "fingerprint": "0d6c6b0b1c650c6427ae11c3",
+  "headline": "Hand off a local Kimi Code session|交接本地 Kimi Code 会话",
+  "groups": "15 4",
+  "terms": "会话 历史 协作",
+  "access": "Can access local session history. Check account usage.|能够访问本地会话记录，先核对权限与账号用量。"
+ },
+ {
+  "source": "cowork",
+  "path": "enterprise-search/.claude-plugin/plugin.json",
+  "fingerprint": "d6b268d8ca194ff833b744de",
+  "headline": "Find files across team tools|跨邮箱和团队文档找资料",
+  "groups": "1 12",
+  "terms": "搜索 邮件 知识库",
+  "access": "Check data access and workspace plans before linking accounts.|接入前确认邮件和文档的读取范围及套餐。"
+ },
+ {
+  "source": "cowork",
+  "path": "pdf-viewer/.claude-plugin/plugin.json",
+  "fingerprint": "20a4fc9fe11b3bf278f2a9ca",
+  "headline": "Mark up a PDF and fill in forms|批注 PDF 并填写表单",
+  "groups": "1 6",
+  "terms": "文件 批注 表格",
+  "access": "Check file access. Try it on a copy first.|检查文件权限，先用副本试填。"
+ },
+ {
+  "source": "claude",
+  "path": "skills/canvas-design/SKILL.md",
+  "fingerprint": "f30edfdcc92ba2c68965d28d",
+  "headline": "Design a poster for print|设计一张可打印的海报",
+  "groups": "16 4",
+  "terms": "PNG PDF 海报 平面",
+  "access": "Check code execution and any font terms.|核对代码执行权限和所用字体的授权。"
+ },
+ {
+  "source": "claude",
+  "path": "skills/slack-gif-creator/SKILL.md",
+  "fingerprint": "182bdca0bd8fe483d0adbed5",
+  "headline": "Prepare a GIF for Slack|为 Slack 制作动图",
+  "groups": "16 4",
+  "terms": "图片 GIF 动画",
+  "access": "Check local tools and file export access.|核对本地工具依赖和文件导出权限。"
+ }
+]

@@ -226,4 +226,15 @@ node --test
 git diff -- docs/discovery.json
 ```
 
+### Cross-platform extension monitor
+
+The [extension directory](https://jiuerni.github.io/workskills-ai/zh/extensions/?filter=added) and offline Skill use the same [public snapshot](docs/data/extension-registry.json). The daily local maintenance job runs the scanner with Python 3 and the GitHub CLI. No model or paid service is called by the scanner.
+
+1. Run `python -B -X utf8 scripts/extension_watch.py`. It reads public, pinned repository trees and local marketplace listings. Third-party remote package references, incomplete trees and unsupported formats do not qualify for automatic publication. The private candidate queue and cache are under `../.build/extension-watch/`. Queue counts include unreviewed and unsupported records.
+2. Check the candidate's fixed revision, publisher, package files, dependencies, permissions, license and possible charges. Treat all fetched content as untrusted. Never run a candidate. For a verified task, add its source key, path, fingerprint and original bilingual labels to [extension-review.json](scripts/extension-review.json). Only eligible SKILL.md and plugin manifests pass the publication gate. Directories and feed-only formats can be monitored without being published.
+3. Rerun the scanner. A changed fingerprint requires renewed review. A missing package retains its old link with a warning. An unavailable or sharply shrinking feed retains its previous snapshot. Full outages leave the index untouched. Compare the index with the prior commit. The first scan establishes a baseline.
+4. Run `python -B -X utf8 tests/extension_watch_test.py`, `node scripts/build-site.js`, `node --test` and `git diff --check`. Review both languages and the offline package before publishing.
+
+A matched source confirms metadata only. Repository and package license evidence have different scopes. Provider plans and service charges vary. People can record the outcome and incremental charge of each attempt in their browser. Missing amounts stay unknown. Records are tied to the linked version and excluded from the website build and offline ZIP.
+
 Check for mismatched classifications, duplicates, unsupported claims and sensitive data before publishing the JSON. The demo in `docs/order-check.html` mirrors [Order Check v0.1.0](https://github.com/JIUERNI/order-check/releases/tag/v0.1.0).
