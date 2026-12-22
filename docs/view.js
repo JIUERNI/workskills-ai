@@ -489,7 +489,7 @@ if(param.get('customize')==='1'){
  const url=new URL(location.href);
  url.searchParams.delete('customize');history.replaceState(null,'',url);
  el('customize').click();
-}
+}else spaces.welcome();
 Promise.all(['signals.json','data/summary.json'].map(async file=>{
  try{const response=await fetch('./'+file,{cache:'no-cache'});return response.ok?await response.json():null}catch{return null}
 })).then(values=>{[signals,db]=values;discovery.popular();draw()});

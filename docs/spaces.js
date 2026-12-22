@@ -232,18 +232,33 @@ function indexTasks(items){
   }
  }
 }
-if(typeof module!=='undefined')module.exports={starters,indexTasks};
+function shouldWelcome(params,hash,known){
+ // A shared result or explicit directory view takes priority over onboarding.
+ return !known&&!hash&&!['skill','workflow','kind','topic','sort','pair','agent','customize'].some(k=>params.has(k));
+}
+if(typeof module!=='undefined')module.exports={starters,indexTasks,shouldWelcome};
 function createSpaces(){
  const topics={
   work:[0,1,2,3,4,6,9,10,11,12,13,14,15],
   life:[5,7,8,16,17,18,19,20]
  };
  const pinLimit=10;
- const key='workskills:home-v1';
+ const key='workskills:home-v1',welcomeKey='workskills:welcome-v1';
+ let hasHome=false;
+ function welcomeSeen(mark=false){
+  for(const storage of ['localStorage','sessionStorage']){
+   try{
+    if(mark){window[storage].setItem(welcomeKey,'1');return true}
+    if(window[storage].getItem(welcomeKey)==='1')return true;
+   }catch{}
+  }
+  return false;
+ }
  function defaults(){return {job:WorkProfile.clean(),agents:[],topics:[],quick:[],hot:true,format:'all',learn:true,hidden:[],keywords:[]}}
  let prefs={start:'work',last:'work',work:defaults(),life:defaults()};
  try{
   const p=JSON.parse(localStorage.getItem(key));
+  hasHome=!!(p?.work||p?.life);
   if(['work','life','last'].includes(p?.start))prefs.start=p.start;
   if(p?.last==='life')prefs.last='life';
   for(const id of ['work','life']){
@@ -439,13 +454,20 @@ function createSpaces(){
    if(!el('q').value.trim()&&group===-1)jump();
   },'primary').id='saveJob';
  }
- function customize(){
-  const body=openPanel(t(mode==='life'?'Your life page|定制生活首页':'Your work page|定制办公首页'));
+ function welcome(){
+  if(!panel.open&&shouldWelcome(param,location.hash,hasHome||saved.size>0||welcomeSeen()))customize(true);
+ }
+ function customize(first=false){
+  const title=mode==='life'?'Your life page|定制生活首页':'Your work page|定制办公首页';
+  const body=openPanel(t(first?'Make this homepage yours|先定制你的首页':title));
+  // Remember the prompt separately. Skipping, Esc and × must not save the draft.
+  welcomeSeen(true);
   const draft={...prefs[mode],agents:[...prefs[mode].agents],topics:[...choices()],quick:[...prefs[mode].quick],hidden:[...prefs[mode].hidden]};
   let start=prefs.start;
   function render(){
-   body.replaceChildren();const form=tag(body,'div','','tune');
-   if(mode==='work')button(form,'Work preferences →|岗位与耗时任务 →',()=>{
+   body.replaceChildren();const form=tag(body,'div','',first?'tune welcomeHome':'tune');
+   if(first)tag(form,'p',t('Pick your interests. Change them later in Customize.|选你常做的事，随时可以改。'),'welcomeIntro');
+   if(!first&&mode==='work')button(form,'Work preferences →|岗位与耗时任务 →',()=>{
     if(!describe()){keywords.focus();return}
     draft.keywords=parsed();draft.hot=show.checked;
     profile(draft,start);
@@ -475,6 +497,7 @@ function createSpaces(){
    function count(){total.textContent=draft.quick.length+' / '+pinLimit}
    function renderTasks(){
     note.textContent='';count();sub.replaceChildren();
+    if(first)head.hidden=sub.hidden=!draft.topics.length;
     if(!draft.topics.length)tag(sub,'p',t('Select a category above to see its tasks.|选好大类，这里就会出现对应的小项。'));
     for(const group of draft.topics){
      const items=starters[mode].flatMap(([name,g],i)=>g===group?[[i,name]]:[]);
@@ -485,21 +508,23 @@ function createSpaces(){
     }
    }
    renderTasks();
-   row('3 · What would you prefer?|③ 你更想看到什么？',[['all','A mix|都看看'],['ready','Ready to try|直接能用'],['agent','Agent skills|AI 技能'],['tested','Model tested|有模型实测']],id=>draft.format===id,id=>{draft.format=id;describeFormat()},form,'formatOptions');
-   const hint=tag(form,'p','','formatHint');hint.setAttribute('role','status');
+   const options=first?tag(form,'details','','welcomeOptions'):form;
+   if(first)tag(options,'summary',t('AI assistants and more preferences|常用 AI 助手和更多偏好'));
+   row('3 · What would you prefer?|③ 你更想看到什么？',[['all','A mix|都看看'],['ready','Ready to try|直接能用'],['agent','Agent skills|AI 技能'],['tested','Model tested|有模型实测']],id=>draft.format===id,id=>{draft.format=id;describeFormat()},options,'formatOptions');
+   const hint=tag(options,'p','','formatHint');hint.setAttribute('role','status');
    function describeFormat(){
     const labels={all:'Mix skills and guides|技能和指南都推荐',ready:'Show tools and guides first|优先看工具和操作指南',agent:'Show AI skills first|优先看 AI 技能',tested:'Show skills with model results first|优先看有实测结果的技能'};
     const none=draft.format==='tested'&&db&&!pool().some(x=>metadataFor(x).tested);
     hint.textContent=none?t('No model results here yet. Showing a mix for now.|这里暂时没有实测结果，先为你综合推荐。'):t(labels[draft.format])+t(' · Applies to the default sort| · 在综合排序中生效');
    }
    describeFormat();
-   row('4 · Assistants you use|④ 常用 Agent（可多选）',Object.entries(Pairing.agents).map(([id,[name]])=>[id,name]),id=>draft.agents.includes(id),id=>toggle(draft.agents,id),form,'multi').id='agentChoices';
-   tag(form,'p',t('Choose your favorites in order. We suggest matching tasks. This does not connect your accounts.|先选最常用的助手。只影响组合推荐，不连接账号。'),'formatHint');
-   const labelWords=tag(form,'label',t('Topics I follow · up to three|我还想看（选填，最多三个关键词）'),'wordLabel');
+   row('4 · Assistants you use|④ 常用 Agent（可多选）',Object.entries(Pairing.agents).map(([id,[name]])=>[id,name]),id=>draft.agents.includes(id),id=>toggle(draft.agents,id),options,'multi').id='agentChoices';
+   tag(options,'p',t('Choose your favorites in order. We suggest matching tasks. This does not connect your accounts.|先选最常用的助手。只影响组合推荐，不连接账号。'),'formatHint');
+   const labelWords=tag(options,'label',t('Topics I follow · up to three|我还想看（选填，最多三个关键词）'),'wordLabel');
    const keywords=tag(labelWords,'input');keywords.type='text';keywords.id='myKeywords';keywords.maxLength=90;keywords.autocomplete='off';
    keywords.placeholder=t(mode==='work'?'Excel, translation, PDF|例如 Excel、翻译、周报':'Photos, anime, dinner|例如 动漫、旅行、番茄炒蛋');
    keywords.value=draft.keywords.join(zh?'、':', ');
-   const wordHelp=tag(form,'small');wordHelp.setAttribute('role','status');
+   const wordHelp=tag(options,'small');wordHelp.setAttribute('role','status');
    function parsed(){return [...new Set(keywords.value.split(/[，、,；;\n]/).map(x=>x.trim()).filter(Boolean))]}
    function describe(){
     const words=parsed();
@@ -510,23 +535,24 @@ function createSpaces(){
     return true;
    }
    keywords.oninput=describe;describe();
-   const learnLabel=tag(form,'label','','learnChoice'),learn=tag(learnLabel,'input');learn.type='checkbox';learn.checked=draft.learn;
+   const learnLabel=tag(options,'label','','learnChoice'),learn=tag(learnLabel,'input');learn.type='checkbox';learn.checked=draft.learn;
    learn.onchange=()=>draft.learn=learn.checked;
    learnLabel.append(t(' Suggest more like my saves| 根据我的收藏推荐相似内容'));
    if(draft.hidden.length){
-    const restore=button(form,'',()=>{draft.hidden=[];restore.remove()},'link restoreHidden');
+    const restore=button(options,'',()=>{draft.hidden=[];restore.remove()},'link restoreHidden');
     restore.textContent=t('Restore hidden items · |恢复已隐藏的内容 · ')+draft.hidden.length;
    }
-   const display=tag(form,'details');
+   const display=tag(options,'details');
    tag(display,'summary',t('Startup preferences|启动偏好'));
    row('Open on|每次打开先看',[['last','Last used|上次浏览'],['work','Work|办公'],['life','Life|生活']],id=>start===id,id=>start=id,display);
-   const label=tag(form,'label'),show=tag(label,'input');show.type='checkbox';show.checked=draft.hot;
+   const label=tag(options,'label'),show=tag(label,'input');show.type='checkbox';show.checked=draft.hot;
    label.append(t(' Show trending projects| 显示热门榜单'));
-   tag(form,'p',t('Your preferences stay in this browser.|偏好只保存在当前浏览器。'));
+   tag(form,'p',t(first?'Saved only in this browser. Edit later under Customize.|仅保存在此浏览器，可在「定制首页」修改。':'Your preferences stay in this browser.|偏好只保存在当前浏览器。'));
    const actions=tag(form,'div','','actions');
-   button(actions,'Reset this page|恢复本页默认',()=>{Object.assign(draft,defaults());start='work';render()});
-   button(actions,'Save|保存设置',()=>{
-    if(!describe()){keywords.focus();return}
+   if(first)button(actions,'Skip for now|先跳过',()=>panel.close(),'link').id='skipWelcome';
+   else button(actions,'Reset this page|恢复本页默认',()=>{Object.assign(draft,defaults());start='work';render()});
+   button(actions,first?'Show my homepage|进入我的首页':'Save|保存设置',()=>{
+    if(!describe()){if(first)options.open=true;keywords.focus();return}
     draft.keywords=parsed();draft.hot=show.checked;prefs[mode]=draft;prefs.start=start;prefs.last=mode;persist();panel.close();
     if(!workflowUI.active()&&!el('q').value.trim()){bookmarksOnly=false;search('')}
     const url=new URL(location.href);
@@ -537,11 +563,11 @@ function createSpaces(){
   }
   render();
  }
- el('customize').onclick=customize;
+ el('customize').onclick=()=>customize();
  for(const id of ['work','life'])el(id+'Mode').onclick=()=>{
   el('extraTools').open=false;change(id);
   el('q').focus({preventScroll:true});window.scrollTo(0,0);
  };
  const pins=()=>prefs[mode].quick.flatMap(i=>{const v=starters[mode][i][2];return typeof v==='string'?v.split(' '):[]});
- return {pins,get settings(){return prefs[mode]},refresh,change,personalize,muted,hide,practice,pool,own,choices,terms,get mode(){return mode},get life(){return mode==='life'}};
+ return {pins,welcome,get settings(){return prefs[mode]},refresh,change,personalize,muted,hide,practice,pool,own,choices,terms,get mode(){return mode},get life(){return mode==='life'}};
 }

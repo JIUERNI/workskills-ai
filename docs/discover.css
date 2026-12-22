@@ -381,3 +381,22 @@ html[data-theme=night] #continueTask :is(b,span),html[data-theme=night] #trialGo
 .learnChoice{margin-top:12px}
 .libraryPage #examples .myTerm{max-width:100%;text-overflow:ellipsis;overflow:hidden;background:white;border-color:var(--accent);color:var(--accent);font-weight:650}
 @media(max-width:540px){.libraryPage #examples .myTerm{white-space:normal;overflow-wrap:anywhere}}
+
+/* First visit uses the same choices, draft and save action as Customize. */
+#panel:has(.welcomeHome){max-width:650px;max-height:90dvh;overscroll-behavior:contain}
+#panel:has(.welcomeHome) #heading{margin:0 0 6px;line-height:1.35}
+#panel .welcomeHome .welcomeIntro{margin:0 0 20px;font-size:.95rem}
+#panel .welcomeHome .welcomeOptions{margin-top:12px}
+#panel .welcomeHome .welcomeOptions>summary{color:var(--accent);font-weight:600;cursor:pointer;padding:9px 0}
+#panel .welcomeHome .actions{justify-content:space-between;flex-wrap:wrap;gap:8px}
+#panel .welcomeHome #saveHome{min-height:44px;padding-inline:20px}
+#panel .welcomeHome #skipWelcome{min-height:44px;color:var(--muted)}
+#panel .welcomeHome .taskHead[hidden]{display:none}
+#panel .welcomeHome .multi button{border-radius:12px}
+@media(max-width:520px){
+ #panel .welcomeHome>fieldset.multi button{min-height:39px;font-size:.88rem;padding:6px 8px}
+ #panel .welcomeHome>fieldset.multi div{gap:6px}
+ #panel:has(.welcomeHome) #heading{font-size:1.32rem}
+ #panel .welcomeHome .welcomeIntro{margin-bottom:14px;font-size:.88rem}
+ #panel .welcomeHome #saveHome{padding-inline:13px}
+}

@@ -1,7 +1,18 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {starters,indexTasks}=require('../docs/spaces');
+const {starters,indexTasks,shouldWelcome}=require('../docs/spaces');
+test('Welcome only on a first homepage visit, never over a shared destination',()=>{
+ const show=(link,known=false)=>{
+  const url=new URL(link,'https://example.org/');
+  return shouldWelcome(url.searchParams,url.hash,known);
+ };
+ for(const url of ['/','?lang=zh&mode=work','?lang=en&utm_source=demo','?mode=life']){
+  assert.equal(show(url),true,url);
+  assert.equal(show(url,true),false,url);
+ }
+ for(const url of ['?customize=1','?skill=anti-ui-slop','?topic=design','?kind=flows','?workflow=rfq','?sort=stars','#browse','#requests','?agent=codex&pair=example'])assert.equal(show(url),false,url);
+});
 const Atlas=require('../docs/atlas'),rank=require('../docs/match');
 const base=[...require('../docs/catalog'),...require('../docs/discovery.json').skills];
 const all=[...base,...Atlas.manuals(require('../docs/studio/methods')),...Atlas.expand(require('../docs/data/atlas.json'),base)];
