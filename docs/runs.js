@@ -2,6 +2,7 @@
 // Public metrics are self-reports. Local histories stay separate.
 const PairRuns=(()=>{
  const P=typeof module!=='undefined'?require('./pairing'):Pairing;
+ const profiles=typeof module!=='undefined'?require('./work-profile'):WorkProfile;
  const native={id:'pack-price',title:'Compare delivered prices|整箱与单件比价',skills:['quote-units'],platform:'WorkSkills',group:0};
  const flows=[native,...P.flows];
  const key=r=>r.flow+'~'+r.skill;
@@ -11,7 +12,7 @@ const PairRuns=(()=>{
   if(!f||!f.skills.includes(r.skill)||typeof r.agent!=='string'||(r.agent!==''&&(f===native||!Object.hasOwn(P.agents,r.agent))))return null;
   if(!['worked','stuck'].includes(r.outcome)||!safe(r.seconds,604800)||!r.seconds)return null;
   if(!['CNY','USD'].includes(r.unit)||!(r.cents===null||safe(r.cents,999999999)))return null;
-  return {flow:r.flow,skill:r.skill,agent:r.agent,outcome:r.outcome,seconds:r.seconds,unit:r.unit,cents:r.cents};
+  return {flow:r.flow,skill:r.skill,agent:r.agent,outcome:r.outcome,seconds:r.seconds,unit:r.unit,cents:r.cents,...(profiles.valid(r.role)&&(f===native||Object.hasOwn(profiles.tasks,f.id))?{role:r.role}:{})};
  }
  function draft(r){
   const row=clean(r);if(!row)throw Error('Invalid record');
@@ -40,6 +41,23 @@ const PairRuns=(()=>{
    if(parse(i)||(m&&typeof i.body==='string'&&i.body.includes('WS-TRIAL-1 · '+m[1]+' / '+m[2])))users.add(i.user.id);
   }
   return users.size;
+ }
+ // Count distinct accounts by their latest voluntary role, and separate feedback days.
+ function audience(issues){
+  const users=new Map();
+  for(const i of issues){
+   const r=parse(i);if(!r?.role)continue;
+   const user=users.get(i.user.id)||{number:0,days:new Set()};
+   if(r.number>user.number){user.role=r.role;user.number=r.number}
+   if(typeof i.created_at==='string'&&Number.isFinite(Date.parse(i.created_at)))user.days.add(new Date(i.created_at).toISOString().slice(0,10));
+   users.set(i.user.id,user);
+  }
+  const counts=new Map();
+  for(const {role,days} of users.values()){
+   const row=counts.get(role)||{role,count:0,repeat:0};
+   row.count++;if(days.size>1)row.repeat++;counts.set(role,row);
+  }
+  return [...counts.values()].sort((a,b)=>b.count-a.count);
  }
  function published(issues){
   const latest=new Map();
@@ -80,6 +98,6 @@ const PairRuns=(()=>{
   }
   throw Error('Incomplete');
  }
- return {native,flows,key,clean,draft,eligible,parse,accounts,published,stats,history,save,issues};
+ return {native,flows,key,clean,draft,eligible,parse,accounts,audience,published,stats,history,save,issues};
 })();
 if(typeof module!=='undefined')module.exports=PairRuns;

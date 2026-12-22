@@ -3,8 +3,8 @@ const runs=require('../docs/runs');
 const atlas=require('../docs/atlas');
 const sources=[...require('../docs/catalog'),...require('../docs/discovery.json').skills];
 const catalog=[...sources,...atlas.manuals(require('../docs/studio/methods')),...atlas.expand(require('../docs/data/atlas.json'),sources)].map(x=>[x.id,x.title]);
-const script=name=>'<script defer src="/workskills-ai/'+name+'.js?v=14"></script>';
-const assets=['atlas','workflows','pairing','runs'].map(script).join('');
+const script=name=>'<script defer src="/workskills-ai/'+name+'.js?v=15"></script>';
+const assets=['atlas','workflows','pairing','work-profile','runs'].map(script).join('');
 const common=assets+'<link rel="stylesheet" href="/workskills-ai/runs.css?v=14">'+script('run-ui');
 function pages({page,T,L,lang,site,esc}){
  const title='Box or single units? Compare supplier quotes|整箱买还是按件买？采购比价计算器';
@@ -41,6 +41,7 @@ function pages({page,T,L,lang,site,esc}){
  <select id="agentRuns" aria-label="${T('Filter by assistant|按助手筛选')}"></select></div>
  <div id="runRows" aria-live="polite"></div>
  <div class="actions"><a class="button primary" id="runBrowse" href="${site}?lang=${lang}&amp;mode=work&amp;kind=flows#browse">${T('Choose a workflow →|挑一个工作流 →')}</a><a id="tryPrice" class="button" href="../price-check/">${T('Compare quotes free|免费比价')}</a></div>
+ <details id="runJobs" class="reading" hidden><summary>${T('Who has tried these workflows?|哪些岗位在用？')}</summary><p class="muted">${T('Only voluntary disclosures. Each GitHub account counts once under its latest shared role. Repeat feedback means submissions on different UTC dates, not verified usage.|仅统计主动公开岗位的账号。每个 GitHub 账号按最后一次公开的岗位计一次。跨日反馈指在不同 UTC 日期提交过岗位反馈，不能据此确认复用。')}</p></details>
  <details class="reading"><summary>${T('What counts?|怎么算？')}</summary>
  <p>${T('Report a real attempt after checking the output. Success rate is passed checks divided by all recorded attempts including failures. Median time includes preparation and review. Report incremental tool fees in CNY or USD separately. Zero counts. Missing expenses do not.|仅记录实际任务。成功率为验收成功数除以记录总数，包含失败。耗时从准备到验收，取中位数。费用仅含本次工具支出，按币种分别取中位数，计入零费用，排除未填项。')}</p>
  <p>${T('One latest valid GitHub issue per account per skill and workflow, then filtered by assistant. Bots, pull requests, the owner and reports closed as not planned are excluded. These are self-reports, not independent checks. This browser keeps up to 500 attempts, including retries.|同一 GitHub 账号对同一技能和工作流只取最新有效反馈，再按助手筛选。排除机器人、拉取请求、站主和标记为不计划处理的反馈。公开结果未经独立验证。本机保留最近 500 次，包含重试。')}</p></details>

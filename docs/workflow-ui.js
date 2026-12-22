@@ -59,11 +59,17 @@ function createWorkflows(){
  function rank(q,hits){
   const p=spaces.settings;
   const ids=active()&&agentFilter&&agentFilter!=='mine'?[agentFilter]:p.agents;
-  return Pairing.rank(spaces.pool(),q,{
+  const matches=Pairing.rank(spaces.pool(),q,{
    mode:spaces.mode,group,topics:p.topics,keywords:p.keywords,pins:spaces.pins(),
    agents:ids,only:active()&&!!agentFilter,hidden:q?[]:p.hidden,saved:p.learn?[...saved]:[],
    platform:active()?filter:'',cost:active()?cost:'',scores:Object.fromEntries(hits.map(h=>[h.item.id,h.score]))
   });
+  if(!q&&!spaces.life){
+   const picks=WorkProfile.picks(p.job);
+   const order=r=>picks.includes(r.flow.id)?picks.indexOf(r.flow.id):Infinity;
+   if(picks.length)matches.sort((a,b)=>order(a)-order(b));
+  }
+  return matches;
  }
  function drawFlows(q,hits){
   prepare();
@@ -82,7 +88,7 @@ function createWorkflows(){
     if(q)button(empty,'Search skills too|也搜搜技能',()=>changeKind('all'));
    }
   }else if(results.length){
-   const key=[q,spaces.mode,group].join('/');
+   const key=[q,spaces.mode,group,spaces.settings.job.role,spaces.settings.job.task].join('/');
    if(key!==last){offset=0;last=key}
    box.hidden=false;
    const r=results[offset%results.length],f=r.flow;

@@ -149,6 +149,7 @@ function cardSummary(card,m,item){
 }
 function draw(){
   const q=el('q').value.trim();
+  el('profileStart').hidden=spaces.life||!el('profileStart').childElementCount||!!q||bookmarksOnly||workflowUI.active()||group!==-1||(!spaces.settings.job.role&&!spaces.settings.job.task&&spaces.settings.job.dismissed);
   el('tryDaily').hidden=el('showcase').hidden=!!q||bookmarksOnly||workflowUI.active();
   if(!q&&!bookmarksOnly&&!workflowUI.active())daily();
   const kind=workflowUI.kind(),flowOnly=workflowUI.active();

@@ -51,9 +51,20 @@ const RunUI=(()=>{
   const d=node(p,'details','','runShare');
   node(d,'summary',tr('Join the first 100 · preview a public report|参加首批 100 人试用 · 预览公开反馈'));
   node(d,'p',tr('Optional. GitHub will show your account and the fields below. Check the draft and submit there. Never add business data. Deleting a local record does not delete an issue.|自愿参加。GitHub 将公开你的账号和下列字段。请在 GitHub 确认后提交，勿添加业务数据。本机删除不影响已发布的反馈。'));
-  const draft=R.draft(row);
-  node(d,'pre',draft.body);
-  link(d,'Review on GitHub ↗|去 GitHub 确认 ↗',draft.url);
+  let consent;
+  const role=WorkProfile.get().role;
+  if(role&&(row.flow===R.native.id||Object.hasOwn(WorkProfile.tasks,row.flow))){
+   const label=node(d,'label','','runConfirm');
+   consent=node(label,'input');consent.type='checkbox';
+   label.append(tr(' Also share my current role · | 同时公开我的当前岗位 · ')+tr(WorkProfile.roles[role][0]));
+  }
+  const preview=node(d,'pre'),a=link(d,'Review on GitHub ↗|去 GitHub 确认 ↗','#');
+  function update(){
+   const draft=R.draft({...row,role:consent?.checked?role:undefined});
+   preview.textContent=draft.body;a.href=draft.url;
+  }
+  if(consent)consent.onchange=update;
+  update();
  }
  function mount(p,record,options={}){
   const meta={flow:record.flow,skill:record.skill,agent:record.agent||''};
@@ -119,6 +130,13 @@ const RunUI=(()=>{
   try{
    const issues=await R.issues();
    el.textContent=R.accounts(issues)+tr(' / 100 reporting accounts| / 100 个反馈账号');
+   const jobs=document.getElementById('runJobs');
+   if(jobs&&new URLSearchParams(location.search).get('mode')!=='life'){
+    jobs.hidden=false;
+    const stats=R.audience(issues);
+    if(!stats.length)node(jobs,'p',tr('No voluntary role reports yet.|还没有人自愿公开岗位。'));
+    for(const x of stats)node(jobs,'p',tr(WorkProfile.roles[x.role][0])+' · '+x.count+tr(' accounts, returning on another day · | 个账号，跨日反馈 ')+x.repeat);
+   }
    const rows=R.published(issues);setPublic(rows);return rows;
   }catch{el.textContent=tr('Count unavailable|人数暂不可用');setPublic(false);return false}
  }

@@ -240,7 +240,7 @@ function createSpaces(){
  };
  const pinLimit=10;
  const key='workskills:home-v1';
- function defaults(){return {agents:[],topics:[],quick:[],hot:true,format:'all',learn:true,hidden:[],keywords:[]}}
+ function defaults(){return {job:WorkProfile.clean(),agents:[],topics:[],quick:[],hot:true,format:'all',learn:true,hidden:[],keywords:[]}}
  let prefs={start:'work',last:'work',work:defaults(),life:defaults()};
  try{
   const p=JSON.parse(localStorage.getItem(key));
@@ -250,7 +250,7 @@ function createSpaces(){
    const v=p?.[id];if(!v)continue;
    const quick=[...new Set(Array.isArray(v.quick)?v.quick:[])].filter(i=>Number.isInteger(i)&&starters[id][i]).slice(0,pinLimit);
    const selected=topics[id].filter(n=>Array.isArray(v.topics)&&v.topics.includes(n));
-   prefs[id]={agents:Pairing.cleanAgents(v.agents),topics:[...new Set([...selected,...quick.map(i=>starters[id][i][1])])],quick,keywords:Array.isArray(v.keywords)?v.keywords.filter(x=>typeof x==='string'&&x.length>0&&x.length<=24&&!x.includes('|')).slice(0,3):[],hot:v.hot!==false,learn:v.learn!==false,format:['all','ready','agent','tested'].includes(v.format)?v.format:'all',hidden:Array.isArray(v.hidden)?v.hidden.filter(id=>typeof id==='string').slice(-300):[]};
+   prefs[id]={job:WorkProfile.clean(id==='work'?v.job:null),agents:Pairing.cleanAgents(v.agents),topics:[...new Set([...selected,...quick.map(i=>starters[id][i][1])])],quick,keywords:Array.isArray(v.keywords)?v.keywords.filter(x=>typeof x==='string'&&x.length>0&&x.length<=24&&!x.includes('|')).slice(0,3):[],hot:v.hot!==false,learn:v.learn!==false,format:['all','ready','agent','tested'].includes(v.format)?v.format:'all',hidden:Array.isArray(v.hidden)?v.hidden.filter(id=>typeof id==='string').slice(-300):[]};
   }
  }catch{}
  const forced=param.get('mode');
@@ -279,6 +279,13 @@ function createSpaces(){
    if((boost.get(item.id)||0)>=score)return;
    boost.set(item.id,score);reasons.set(item.id,why);
   }
+  if(mode==='work')WorkProfile.picks(settings.job).forEach((id,i)=>{
+   const [name,skills]=WorkProfile.tasks[id];
+   skills.split(' ').forEach((skill,j)=>{
+    const hit=hits.find(h=>h.item.id===skill);
+    if(hit)offer(hit.item,(id===settings.job.task?26:9-i)-j,t('Your work · |岗位推荐 · ')+t(name));
+   });
+  });
   for(const word of settings.keywords){
    const results=rankSkills(hits.map(h=>h.item),word);
    results.slice(0,8).forEach(({item},j)=>offer(item,18-j,t('Your keyword · |你关注的 · ')+word));
@@ -338,6 +345,19 @@ function createSpaces(){
    const names=interests.slice(0,2).map(i=>t(groups[i])).join(zh?'、':' & ');
    el('invite').textContent=zh?'把你喜欢的「'+names+'」放在了前面，看看有没有用得上的。':'Your picks in '+names+' come first. What would you like to try?';
   }
+  const entry=el('profileStart'),job=prefs.work.job;
+  if(!life&&job.task)el('invite').textContent=zh?'把「'+t(WorkProfile.tasks[job.task][0])+'」放在前面了。今天还想做什么？':t(WorkProfile.tasks[job.task][0])+' comes first. What else can we help with?';
+  entry.replaceChildren();
+  if(!life){
+   if(job.task||job.role){
+    const label=job.task?WorkProfile.tasks[job.task][0]:WorkProfile.roles[job.role][0];
+    tag(entry,'b',t('My work · |我的工作 · ')+t(label));
+    button(entry,'Edit|修改',profile,'link');
+   }else if(!job.dismissed){
+    button(entry,'What takes the most time? Get job-specific picks →|哪件事最费时间？按岗位找工具 →',profile,'link');
+    button(entry,'Skip|跳过',()=>{job.dismissed=true;persist();entry.hidden=true},'link');
+   }
+  }
   const cat=document.querySelector('.companion');cat.src='studio/'+(life?'holiday':'companion')+'.svg';
   el('q').placeholder=t(life?'Try “plan a comic”|比如，想画个四格漫画':'Try “tidy my meeting notes”|比如，帮我整理会议纪要');
   el('q').setAttribute('aria-label',el('q').placeholder);
@@ -378,12 +398,58 @@ function createSpaces(){
    }
   }
  }
+ function profile(custom,start){
+  const prev=el('detail').querySelector('#editJob')?{content:[...el('detail').childNodes],title:el('heading').textContent}:null;
+  const body=openPanel(t('Recommendations for your work|按岗位找工具'));
+  const form=tag(body,'div','','tune');
+  const prefsDraft=prev?custom:prefs.work;
+  let {role,task}=prefsDraft.job;
+  const agents=[...prefsDraft.agents];
+  tag(form,'p',t('All optional. Saved in this browser only. No account connection.|都可以跳过。仅保存在当前浏览器，不连接账号。'));
+  function choices(label,id,values,selected,change,multi=false){
+   const field=tag(form,'fieldset','',multi?'multi':'');field.id=id;
+   tag(field,'legend',t(label));const wrap=tag(field,'div');
+   const update=()=>{for(const b of wrap.children)b.setAttribute('aria-pressed',selected(b.dataset.choice))};
+   function fill(){
+    wrap.replaceChildren();
+    for(const [key,name] of values()){
+     const b=button(wrap,name,()=>{change(key);update()});b.dataset.choice=key;
+    }
+    update();
+   }
+   fill();return fill;
+  }
+  choices('1 · What do you do?|① 你从事什么工作？','jobRoles',()=>Object.entries(WorkProfile.roles).map(([k,[v]])=>[k,v]),id=>role===id,id=>{
+   role=role===id?'':id;if(!WorkProfile.options(role).includes(task))task='';fillTasks();
+  });
+  const fillTasks=choices('2 · What takes the most time?|② 哪件事最费时间？','jobTasks',()=>WorkProfile.options(role).map(k=>[k,WorkProfile.tasks[k][0]]),id=>task===id,id=>{task=task===id?'':id});
+  choices('3 · Which assistants do you use?|③ 常用哪些 AI 工具？（可多选）','jobAgents',()=>Object.entries(Pairing.agents).map(([k,[v]])=>[k,v]),id=>agents.includes(id),id=>{if(agents.includes(id))agents.splice(agents.indexOf(id),1);else agents.push(id)},true);
+  const actions=tag(form,'div','','actions');
+  button(actions,'Cancel|取消',()=>{
+   if(prev){body.replaceChildren(...prev.content);el('heading').textContent=prev.title}
+   else panel.close();
+  });
+  button(actions,prev?'Save all & view|保存全部并查看':'Show recommendations|查看推荐',()=>{
+   if(prev){prefs.work=custom;prefs.start=start}
+   prefs.work.job=WorkProfile.clean({role,task,dismissed:true});prefs.work.agents=agents;
+   if(!el('q').value.trim()&&group===-1&&!workflowUI.active()&&workflowUI.kind()==='all'){
+    sort='match';bookmarksOnly=false;el('ours').checked=el('automatic').checked=false;
+   }
+   persist();panel.close();language();
+   if(!el('q').value.trim()&&group===-1)jump();
+  },'primary').id='saveJob';
+ }
  function customize(){
   const body=openPanel(t(mode==='life'?'Your life page|定制生活首页':'Your work page|定制办公首页'));
   const draft={...prefs[mode],agents:[...prefs[mode].agents],topics:[...choices()],quick:[...prefs[mode].quick],hidden:[...prefs[mode].hidden]};
   let start=prefs.start;
   function render(){
    body.replaceChildren();const form=tag(body,'div','','tune');
+   if(mode==='work')button(form,'Work preferences →|岗位与耗时任务 →',()=>{
+    if(!describe()){keywords.focus();return}
+    draft.keywords=parsed();draft.hot=show.checked;
+    profile(draft,start);
+   },'link').id='editJob';
    function row(label,values,pressed,set,parent=form,kind=''){
     const field=tag(parent,'fieldset','',kind);tag(field,'legend',t(label));
     const wrap=tag(field,'div');

@@ -219,6 +219,12 @@ body.libraryPage{background:#f8f8fc}
 .modeBar .goFlows,.modeBar #workMode{font-weight:650;color:var(--accent);font-size:.92rem;text-decoration:none;padding:6px 0}
 .modeBar .goFlows:hover,.modeBar #workMode:hover{text-decoration:underline}
 @media(max-width:480px){.modeBar .goFlows,.modeBar #workMode{font-size:.8rem}}
+#profileStart:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 0;padding:6px 15px;border-radius:15px;background:var(--soft);color:var(--accent)}
+#profileStart:not([hidden]) + .tryDaily{margin-top:12px}
+#profileStart .link,#profileStart b{font-size:.91rem;text-align:left;padding:6px 0;font-weight:650;white-space:normal}
+#profileStart .link:last-child{flex:none;color:var(--muted);font-weight:500}
+#profileStart button.link:hover{color:var(--accent);text-decoration:underline}
+#jobRoles,#jobTasks,#jobAgents{scroll-margin:30px}
 .modeBar{justify-content:space-between;margin-top:18px;gap:4px}
 .modeBar svg{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
 .modeBar button{background:transparent;border:0;font-weight:600;font-size:.98rem;padding:8px 15px;gap:8px;color:#55506b;border-radius:12px}
