@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"100 个行业案例 · 跨平台对照评测","item":"https://jiuerni.github.io/workskills-ai/zh/field-test/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","name":"WorkSkills AI Field 100 v1","description":"100 个成对判断的模拟业务案例","url":"https://jiuerni.github.io/workskills-ai/zh/field-test/","inLanguage":"zh-Hans","@type":"Dataset"}</script>
-<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/field/lab.css?v=5"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=5"></script><script defer src="/workskills-ai/field/task-score.js"></script><script defer src="/workskills-ai/field/task-lab.js"></script></head>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/field/lab.css?v=5"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=6"></script><script defer src="/workskills-ai/field/task-score.js"></script><script defer src="/workskills-ai/field/task-lab.js"></script><link rel="stylesheet" href="/workskills-ai/audit/app.css"><script defer src="/workskills-ai/audit/tools.js"></script><script defer src="/workskills-ai/audit/core.js"></script><script defer src="/workskills-ai/audit/read.js"></script><script defer src="/workskills-ai/audit/prompts.js"></script><script defer src="/workskills-ai/audit/app.js"></script></head>
 <body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">技能库</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
@@ -29,7 +29,7 @@
  <div class="flStat"><strong>1,600</strong><span>次本地判断</span><small>3 个模型 · 2 种推理环境</small></div></section>
  <section class="flStart" id="start" aria-labelledby="startTitle">
  <div class="flStartHead"><h2 id="startTitle">第一次用？先测一组题</h2>
- <div class="flPaths"><a href="#skill-test">Skill 前后对比</a><a href="#doubao">豆包和 DeepSeek</a><a href="#scores">看成绩</a><a href="#flImport">批量判分</a><a href="#workbuddy">WorkBuddy 教程</a></div></div>
+ <div class="flPaths"><a href="#audit">文件核算</a><a href="#paired">Skill 前后对比</a><a href="#skill-test">首轮实测</a><a href="#doubao">豆包和 DeepSeek</a><a href="#scores">看成绩</a><a href="#flImport">批量判分</a><a href="#workbuddy">WorkBuddy 教程</a></div></div>
  <ol class="flSteps">
  <li><b>复制题目</b><span>不用下载文件，也不用注册。</span></li>
  <li><b>发给常用的 AI</b><span>每题都在同一个 AI 里新开对话。</span></li>
@@ -48,8 +48,68 @@
  <p id="flLoading" role="status">正在加载题目…</p>
  <noscript>开启 JavaScript 即可试答，也可直接下载下方题本。</noscript>
  </section>
+
+ <section id="audit" class="flStart au" aria-labelledby="auTitle">
+ <div class="flStartHead"><h2 id="auTitle">AI 算得对吗？用文件核一下</h2>
+ <a href="#paired">看豆包和 DeepSeek 实测 ↓</a></div>
+ <p>选好文件，Skill 自动复算。把 AI 的回答贴回来，哪一行算错了，一眼就能看到。</p>
+ <div class="auActions">
+ <input type="file" multiple hidden accept=".json,.csv,.pdf,.xlsx" id="auFile">
+ <button class="auMain" id="auPick">选择文件</button>
+ <button data-sample="stock">试试补货</button>
+ <button data-sample="bid">试试比价</button>
+ <button data-sample="files">试试对账</button>
+ <button id="auClear" hidden>清空</button></div>
+ <small>文件只在本页处理，每份限 4 MB。请按下方模板准备文件。</small>
+ <details><summary>支持哪些文件？下载模板</summary>
+ <p>表头请保留原样，编号不能重复。数量用整数，金额用分。</p>
+ <p>比价 · 需求量不重复，含供应商报价和交期上限　<a href="../../audit/bids.json" download>bids.json ↓</a></p>
+ <p>补货 · 9 列，含三项增减量。每单满 5000 免运费，否则收 375，空单免运费。审批上限 5500。　<a href="../../audit/stock.csv" download>stock.csv ↓</a></p>
+ <p>对账 · 同时选择两份文件。Excel 只留一张名为 PO-数字 的表，不含公式。PDF 限示例英文版式，单号一致，含扫描改价页最多 6 页。</p>
+ <div class="flLinks"><a href="../../audit/PO-926.xlsx" download>PO-926.xlsx ↓</a><a href="../../audit/INV-926.pdf" download>INV-926.pdf ↓</a><a href="../../field/tasks/INV-814.pdf" target="_blank" rel="noopener">扫描原件 ↗</a><button data-sample="scan">试试扫描改价单</button></div></details>
+ <div id="auStatus" role="status"></div>
+ <div id="auReview" hidden><pre id="auScan"></pre><button id="auConfirm">已和原件核对，继续</button></div>
+ <div id="auReady" hidden>
+ <div class="auGrid">
+ <div>
+ <h3>1 · 看核算结果</h3>
+ <details><summary>查看原始数据和计算过程</summary><pre id="auSource"></pre></details>
+ <p id="auHeader"></p><div id="auTable" tabindex="0" role="region" aria-label="核算结果"></div>
+ <details><summary>查看逗号分隔的答案</summary><pre id="auRef"></pre></details>
+ <details id="auPrompts"><summary>想自己测？复制题目给 AI</summary>
+ <p>题目可能含文件数据，外发前请先脱敏。两种问法各开一个新对话。对账要附两份文件，补货要在同一对话里依次发送两轮。</p>
+ <div id="auCopies"></div></details></div>
+ <div><h3><label for="auAnswer">2 · 粘贴 AI 最终答案</label></h3>
+ <div id="auExamples" hidden><small>也可以选一份实测原答</small>
+ <div class="auActions"><select id="auModel" aria-label="模型"><option value="deepseek">DeepSeek</option><option value="doubao">豆包</option></select>
+ <button data-arm="direct">直接问</button><button data-arm="assisted">加 Skill</button></div></div>
+ <textarea spellcheck="false" autocomplete="off" id="auAnswer" rows="5" placeholder="每个编号一行，用英文逗号隔开，不带表头或解释。"></textarea>
+ <div id="auResult" role="status"></div></div></div></div></section>
+ <section id="paired" class="flStart au" aria-labelledby="auPairTitle">
+ <div class="flStartHead"><h2 id="auPairTitle">12 道难题，直接问 → 加 Skill</h2><small>2026-12-23</small></div>
+ <p>两组用同一份材料，加 Skill 的一组多了中间计算记录。每行所有字段都对才得分。</p>
+ <div class="auGrid">
+ <article>
+ <div class="flStartHead"><h3>豆包</h3>
+ <strong>7/12 → <em>8/12</em></strong></div>
+ <div class="auRow"><span>整箱比价</span><b>0/4 → 1/4</b></div><div class="auRow"><span>两轮补货</span><b>3/4 → 3/4</b></div><div class="auRow"><span>跨文件对账</span><b>4/4 → 4/4</b></div>
+ <small>本次改对 P4　改错 0</small>
+ </article>
+ <article>
+ <div class="flStartHead"><h3>DeepSeek</h3>
+ <strong>2/12 → <em>5/12</em></strong></div>
+ <div class="auRow"><span>整箱比价</span><b>0/4 → 0/4</b></div><div class="auRow"><span>两轮补货</span><b>1/4 → 3/4</b></div><div class="auRow"><span>跨文件对账</span><b>1/4 → 2/4</b></div>
+ <small>本次改对 S2 · S4 · F4　改错 0</small>
+ </article></div>
+ <p>S1 的货款 5193 分，已经免邮。DeepSeek 拿到计算记录后仍多收了 375 分运费，把通过写成了暂缓。</p>
+ <button id="auReplay">查看这笔错账 ↑</button>
+ <details><summary>怎么测的？查看题目和原答</summary>
+ <p>豆包网页版快速模式，DeepSeek 网页版关闭深度思考和搜索。允许平台自带工具。每个平台 6 个独立对话，每组 4 个模拟案例，补货两轮都要正确。每种条件只跑一次，同组答案可能互相影响。</p>
+ <p>本地运行 Skill 后把中间结果附在问题里，平台没有原生安装。漏行、重复、列数不符均算错。DeepSeek 加 Skill 后的 4 条比价回答都写成 7 列，要求是 6 列。小样本不能代表平台总体表现。</p>
+ <div class="flLinks"><a href="../../audit/trial.json" download>trial.json ↓</a><a href="../../audit/observed.json" download>observed.json ↓</a><a href="https://github.com/JIUERNI/workskills-ai/tree/main/eval/paired">复算成绩 ↗</a></div>
+ </details></section>
  <section class="flStart" id="skill-test" aria-labelledby="ftTitle">
-  <div class="flStartHead"><h2 id="ftTitle">使用 Skill 前后对比</h2><small>DeepSeek · 2026-12-23</small></div>
+  <div class="flStartHead"><h2 id="ftTitle">首轮实测 · 使用 Skill 前后对比</h2><small>DeepSeek · 2026-12-23</small></div>
   <p class="ftHeadline">整项通过 <strong>0/3 → 1/3</strong>　加 Skill 后，只有补货任务全部做对。</p>
   <p class="flNote">网页普通模式，每组各测一次。我们在本地运行脚本，把核算结果附在同一道题后面。DeepSeek 没有自行调用工具。</p>
   <div class="ftGrid"><article><small>bid-review</small><h3>复杂比价</h3>

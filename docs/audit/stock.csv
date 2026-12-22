@@ -1,0 +1,5 @@
+id,on_hand,reserved,demand,pack,price,stock_delta,reserved_delta,demand_delta
+S1,4837,912,3954,12,1731,-9,-17,5
+S2,8293,1836,6410,15,2967,-78,12,3
+S3,3107,721,2446,8,1419,63,-8,11
+S4,5734,1073,4698,21,2237,16,7,13

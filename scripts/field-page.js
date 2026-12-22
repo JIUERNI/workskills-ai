@@ -12,7 +12,7 @@ module.exports=({page,T,L,lang})=>{
  <div class="flStat"><strong>1,600</strong><span>${T('local judgments|次本地判断')}</span><small>${T('3 models · 2 engines|3 个模型 · 2 种推理环境')}</small></div></section>
  <section class="flStart" id="start" aria-labelledby="startTitle">
  <div class="flStartHead"><h2 id="startTitle">${T('Try one case with your AI|第一次用？先测一组题')}</h2>
- <div class="flPaths"><a href="#skill-test">${T('Skill comparison|Skill 前后对比')}</a><a href="#doubao">${T('Doubao & DeepSeek|豆包和 DeepSeek')}</a><a href="#scores">${T('Results|看成绩')}</a><a href="#flImport">${T('Batch grading|批量判分')}</a><a href="#workbuddy">${T('WorkBuddy guide|WorkBuddy 教程')}</a></div></div>
+ <div class="flPaths"><a href="#audit">${T('Check files|文件核算')}</a><a href="#paired">${T('Skill comparison|Skill 前后对比')}</a><a href="#skill-test">${T('First trial|首轮实测')}</a><a href="#doubao">${T('Doubao & DeepSeek|豆包和 DeepSeek')}</a><a href="#scores">${T('Results|看成绩')}</a><a href="#flImport">${T('Batch grading|批量判分')}</a><a href="#workbuddy">${T('WorkBuddy guide|WorkBuddy 教程')}</a></div></div>
  <ol class="flSteps">
  <li><b>${T('Copy the prompt|复制题目')}</b><span>${T('No download or account needed here.|不用下载文件，也不用注册。')}</span></li>
  <li><b>${T('Ask your AI|发给常用的 AI')}</b><span>${T('Start a new chat for each question.|每题都在同一个 AI 里新开对话。')}</span></li>
@@ -31,6 +31,7 @@ module.exports=({page,T,L,lang})=>{
  <p id="flLoading" role="status">${T('Loading the questions…|正在加载题目…')}</p>
  <noscript>${T('Enable JavaScript to try an example. The download section below works without it.|开启 JavaScript 即可试答，也可直接下载下方题本。')}</noscript>
  </section>
+ ${require('./audit-page')(T)}
  ${require('./field-tasks')(T,file)}
  ${require('./field-pilot')(T,file)}
  <details id="flImport"><summary>${T('Batch grading · test your model or try a sample file|批量判分 · 测自己的模型，或先导入示例答卷')}</summary>
@@ -70,5 +71,5 @@ module.exports=({page,T,L,lang})=>{
  <div id="flCases" aria-live="polite"></div><button id="flMore" hidden>${T('Show more|查看更多')}</button>
  <p id="flError" role="alert"></p></div>`,
  {'@type':'Dataset',name:'WorkSkills AI Field 100 v1',inLanguage:'zh-Hans',description:L('100 synthetic business cases with paired decisions|100 个成对判断的模拟业务案例')},
- '<link rel="stylesheet" href="/workskills-ai/field/lab.css?v=5"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=5"></script><script defer src="/workskills-ai/field/task-score.js"></script><script defer src="/workskills-ai/field/task-lab.js"></script>');
+ '<link rel="stylesheet" href="/workskills-ai/field/lab.css?v=5"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=6"></script><script defer src="/workskills-ai/field/task-score.js"></script><script defer src="/workskills-ai/field/task-lab.js"></script><link rel="stylesheet" href="/workskills-ai/audit/app.css"><script defer src="/workskills-ai/audit/tools.js"></script><script defer src="/workskills-ai/audit/core.js"></script><script defer src="/workskills-ai/audit/read.js"></script><script defer src="/workskills-ai/audit/prompts.js"></script><script defer src="/workskills-ai/audit/app.js"></script>');
 };

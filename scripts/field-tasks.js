@@ -45,7 +45,7 @@ module.exports=(T,file)=>{
    ${steps}<div class="flLinks"><a href="https://github.com/JIUERNI/workskills-ai/tree/main/skills/${skill}">${esc(skill)} ↗</a></div></details>`;
  });
  return `<section class="flStart" id="skill-test" aria-labelledby="ftTitle">
-  <div class="flStartHead"><h2 id="ftTitle">${T('Does a Skill improve the result?|使用 Skill 前后对比')}</h2><small>DeepSeek · ${data.date}</small></div>
+  <div class="flStartHead"><h2 id="ftTitle">${T('First trial · Does a Skill improve the result?|首轮实测 · 使用 Skill 前后对比')}</h2><small>DeepSeek · ${data.date}</small></div>
   <p class="ftHeadline">${T('Tasks fully correct|整项通过')} <strong>${counts[0]}/3 → ${counts[1]}/3</strong>　${T('Only the restocking task passed with a Skill.|加 Skill 后，只有补货任务全部做对。')}</p>
   <p class="flNote">${T('One trial per arm in standard web mode. We ran local scripts and added their output to the same prompts. DeepSeek did not call the tools itself.|网页普通模式，每组各测一次。我们在本地运行脚本，把核算结果附在同一道题后面。DeepSeek 没有自行调用工具。')}</p>
   <div class="ftGrid">${cards.join('')}</div>

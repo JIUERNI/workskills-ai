@@ -106,7 +106,7 @@
  }
  function openGuide(){
   const id=location.hash.slice(1);
-  if(!['skill-test','doubao','workbuddy','flImport','scores','start'].includes(id))return;
+  if(!['audit','paired','skill-test','doubao','workbuddy','flImport','scores','start'].includes(id))return;
   const target=document.getElementById(id);
   if(target.tagName==='DETAILS')target.open=true;
   target.scrollIntoView({block:'start'});

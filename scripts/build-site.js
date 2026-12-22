@@ -9,6 +9,7 @@ const items=[...curated,...feed.skills];
 const site='https://jiuerni.github.io/workskills-ai/',gh='https://github.com/JIUERNI/workskills-ai';
 const urls=new Set();
 require('../eval/field/export')();
+write('audit/tools.js',require('./audit-tools')());
 const db=require('../eval/database').build(),ranking=require('../docs/ranking'),signals=require('../docs/signals.json');
 const results=l=>l+'/results/';
 const samples={"quote-math":"id,units,unit_cents,quoted_cents\nA,12,850,9600","stock-gap":"id,on_hand,reserved,demand\nB,42,9,34","reply-deadline":"id,received_min,replied_min,limit_min\nC,625,655,30","click-target":"id,clicks,impressions,target_pct\nD,29,1000,3","row-brief":"id,field_one,field_two,field_three\nE,7,9,12"};

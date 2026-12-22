@@ -6,6 +6,12 @@
 
 [**快捷工具中心**](https://jiuerni.github.io/workskills-ai/zh/tools/) · [算涨幅](https://jiuerni.github.io/workskills-ai/zh/tools/#change) · [核对交期，起草回复](https://jiuerni.github.io/workskills-ai/zh/tools/#delivery) · [Quick tools](https://jiuerni.github.io/workskills-ai/en/tools/)
 
+### AI 帮你算完，怎么检查？
+
+[选文件自动复算](https://jiuerni.github.io/workskills-ai/zh/field-test/#audit) · [豆包和 DeepSeek 同题对照](https://jiuerni.github.io/workskills-ai/zh/field-test/#paired) · [复现方法](eval/paired/README.md)
+
+试试补货、比价或对账，选一份实测原答，或粘贴按题目格式生成的 AI 回答。核算在浏览器内完成。模板、题目、原答均可下载。
+
 ### 同一道题，只改一个条件，AI 会改答案吗？
 
 [新手试一组](https://jiuerni.github.io/workskills-ai/zh/field-test/#start) · [批量判分教程](https://jiuerni.github.io/workskills-ai/zh/field-test/#flImport) · [WorkBuddy 导入步骤](https://jiuerni.github.io/workskills-ai/zh/field-test/#workbuddy)

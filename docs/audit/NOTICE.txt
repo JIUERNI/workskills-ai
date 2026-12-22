@@ -1,0 +1,15 @@
+Local browser dependencies
+
+fflate 0.8.2 (fflate.js) from https://github.com/101arrowz/fflate
+See vendor/fflate-LICENSE.txt.
+
+PDF.js (pdfjs-dist 5.6.205) from https://github.com/mozilla/pdf.js
+See vendor/pdfjs-dist-LICENSE.txt.
+
+Tesseract.js 7.0.0 and tesseract.js-core 7.0.0 from https://github.com/naptha/tesseract.js and https://github.com/naptha/tesseract.js-core
+See vendor/tesseract.js-LICENSE.txt, vendor/tesseract.js-core-LICENSE.txt and the accompanying min.js.LICENSE.txt files.
+
+English OCR data from https://github.com/tesseract-ocr/tessdata_fast/blob/main/eng.traineddata
+See vendor/eng-LICENSE.txt.
+
+These notices and licenses apply to the respective third-party components.

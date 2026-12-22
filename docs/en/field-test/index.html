@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"100 business scenarios across two local inference engines","item":"https://jiuerni.github.io/workskills-ai/en/field-test/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","name":"WorkSkills AI Field 100 v1","description":"100 synthetic business cases with paired decisions","url":"https://jiuerni.github.io/workskills-ai/en/field-test/","inLanguage":"zh-Hans","@type":"Dataset"}</script>
-<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/field/lab.css?v=5"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=5"></script><script defer src="/workskills-ai/field/task-score.js"></script><script defer src="/workskills-ai/field/task-lab.js"></script></head>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/field/lab.css?v=5"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=6"></script><script defer src="/workskills-ai/field/task-score.js"></script><script defer src="/workskills-ai/field/task-lab.js"></script><link rel="stylesheet" href="/workskills-ai/audit/app.css"><script defer src="/workskills-ai/audit/tools.js"></script><script defer src="/workskills-ai/audit/core.js"></script><script defer src="/workskills-ai/audit/read.js"></script><script defer src="/workskills-ai/audit/prompts.js"></script><script defer src="/workskills-ai/audit/app.js"></script></head>
 <body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Skills</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
@@ -29,7 +29,7 @@
  <div class="flStat"><strong>1,600</strong><span>local judgments</span><small>3 models · 2 engines</small></div></section>
  <section class="flStart" id="start" aria-labelledby="startTitle">
  <div class="flStartHead"><h2 id="startTitle">Try one case with your AI</h2>
- <div class="flPaths"><a href="#skill-test">Skill comparison</a><a href="#doubao">Doubao &amp; DeepSeek</a><a href="#scores">Results</a><a href="#flImport">Batch grading</a><a href="#workbuddy">WorkBuddy guide</a></div></div>
+ <div class="flPaths"><a href="#audit">Check files</a><a href="#paired">Skill comparison</a><a href="#skill-test">First trial</a><a href="#doubao">Doubao &amp; DeepSeek</a><a href="#scores">Results</a><a href="#flImport">Batch grading</a><a href="#workbuddy">WorkBuddy guide</a></div></div>
  <ol class="flSteps">
  <li><b>Copy the prompt</b><span>No download or account needed here.</span></li>
  <li><b>Ask your AI</b><span>Start a new chat for each question.</span></li>
@@ -48,8 +48,68 @@
  <p id="flLoading" role="status">Loading the questions…</p>
  <noscript>Enable JavaScript to try an example. The download section below works without it.</noscript>
  </section>
+
+ <section id="audit" class="flStart au" aria-labelledby="auTitle">
+ <div class="flStartHead"><h2 id="auTitle">Check an AI answer against your files</h2>
+ <a href="#paired">See both models ↓</a></div>
+ <p>Choose a template or a sample. A local Skill runs the numbers. Paste the AI reply to see where it differs.</p>
+ <div class="auActions">
+ <input type="file" multiple hidden accept=".json,.csv,.pdf,.xlsx" id="auFile">
+ <button class="auMain" id="auPick">Choose files</button>
+ <button data-sample="stock">Try stock changes</button>
+ <button data-sample="bid">Try bids</button>
+ <button data-sample="files">Try Excel + PDF</button>
+ <button id="auClear" hidden>Clear</button></div>
+ <small>Processed in this tab only. Use the templates below. 4 MB per file.</small>
+ <details><summary>Formats and sample downloads</summary>
+ <p>Money in integer fen. Keep all headers. Use unique IDs and whole numbers.</p>
+ <p>Bids · distinct quantities, suppliers and deadlines　<a href="../../audit/bids.json" download>bids.json ↓</a></p>
+ <p>Stock · nine columns including signed changes. Free freight from 5000, otherwise 375 per nonempty order. Approval cap 5500.　<a href="../../audit/stock.csv" download>stock.csv ↓</a></p>
+ <p>Match both files together. One worksheet named PO-number, no formulas. Use the sample English invoice layout, up to six pages, including any scanned amendment.</p>
+ <div class="flLinks"><a href="../../audit/PO-926.xlsx" download>PO-926.xlsx ↓</a><a href="../../audit/INV-926.pdf" download>INV-926.pdf ↓</a><a href="../../field/tasks/INV-814.pdf" target="_blank" rel="noopener">Scan original ↗</a><button data-sample="scan">Try a scanned amendment</button></div></details>
+ <div id="auStatus" role="status"></div>
+ <div id="auReview" hidden><pre id="auScan"></pre><button id="auConfirm">I checked the scan against the original</button></div>
+ <div id="auReady" hidden>
+ <div class="auGrid">
+ <div>
+ <h3>1 · Check the calculation</h3>
+ <details><summary>Parsed rows and calculation log</summary><pre id="auSource"></pre></details>
+ <p id="auHeader"></p><div id="auTable" tabindex="0" role="region" aria-label="Calculated values"></div>
+ <details><summary>Plain text</summary><pre id="auRef"></pre></details>
+ <details id="auPrompts"><summary>Send this task to an AI</summary>
+ <p>These Chinese prompts include your data. Remove sensitive information before sharing. Start a new chat for each version. For invoices attach both files. Send stock turns in order within one chat.</p>
+ <div id="auCopies"></div></details></div>
+ <div><h3><label for="auAnswer">2 · Paste the final reply</label></h3>
+ <div id="auExamples" hidden><small>Or check an actual reply</small>
+ <div class="auActions"><select id="auModel" aria-label="Model"><option value="deepseek">DeepSeek</option><option value="doubao">Doubao</option></select>
+ <button data-arm="direct">Direct</button><button data-arm="assisted">With Skill</button></div></div>
+ <textarea spellcheck="false" autocomplete="off" id="auAnswer" rows="5" placeholder="One row per ID, commas only. No header or explanation."></textarea>
+ <div id="auResult" role="status"></div></div></div></div></section>
+ <section id="paired" class="flStart au" aria-labelledby="auPairTitle">
+ <div class="flStartHead"><h2 id="auPairTitle">12 tasks · direct → with Skill</h2><small>2026-12-23</small></div>
+ <p>Same inputs on both runs. The second condition adds intermediate calculations. Each row needs every field right.</p>
+ <div class="auGrid">
+ <article>
+ <div class="flStartHead"><h3>Doubao</h3>
+ <strong>7/12 → <em>8/12</em></strong></div>
+ <div class="auRow"><span>Compare bids</span><b>0/4 → 1/4</b></div><div class="auRow"><span>Stock changes</span><b>3/4 → 3/4</b></div><div class="auRow"><span>Match invoices</span><b>4/4 → 4/4</b></div>
+ <small>Now correct P4　Now wrong 0</small>
+ </article>
+ <article>
+ <div class="flStartHead"><h3>DeepSeek</h3>
+ <strong>2/12 → <em>5/12</em></strong></div>
+ <div class="auRow"><span>Compare bids</span><b>0/4 → 0/4</b></div><div class="auRow"><span>Stock changes</span><b>1/4 → 3/4</b></div><div class="auRow"><span>Match invoices</span><b>1/4 → 2/4</b></div>
+ <small>Now correct S2 · S4 · F4　Now wrong 0</small>
+ </article></div>
+ <p>S1 qualified for free shipping. DeepSeek added 375 to 5193 even with the calculation log, changing PASS to HOLD.</p>
+ <button id="auReplay">Inspect the S1 mistake ↑</button>
+ <details><summary>How we scored · prompts and original replies</summary>
+ <p>Doubao Fast and DeepSeek web with search and deep thinking off for DeepSeek. Built-in tools allowed. Each platform ran six chats, four synthetic cases per batch. Stock required two correct turns. One trial per condition. Cases in the same chat are correlated.</p>
+ <p>The web apps received local Skill output, with no native installation. Missing, duplicate and malformed rows fail. All four assisted DeepSeek bid replies had seven fields instead of six. This sample cannot establish a platform ranking.</p>
+ <div class="flLinks"><a href="../../audit/trial.json" download>trial.json ↓</a><a href="../../audit/observed.json" download>observed.json ↓</a><a href="https://github.com/JIUERNI/workskills-ai/tree/main/eval/paired">Reproduce scores ↗</a></div>
+ </details></section>
  <section class="flStart" id="skill-test" aria-labelledby="ftTitle">
-  <div class="flStartHead"><h2 id="ftTitle">Does a Skill improve the result?</h2><small>DeepSeek · 2026-12-23</small></div>
+  <div class="flStartHead"><h2 id="ftTitle">First trial · Does a Skill improve the result?</h2><small>DeepSeek · 2026-12-23</small></div>
   <p class="ftHeadline">Tasks fully correct <strong>0/3 → 1/3</strong>　Only the restocking task passed with a Skill.</p>
   <p class="flNote">One trial per arm in standard web mode. We ran local scripts and added their output to the same prompts. DeepSeek did not call the tools itself.</p>
   <div class="ftGrid"><article><small>bid-review</small><h3>Compare delivered prices</h3>

@@ -1,0 +1,29 @@
+#fieldLab .au{scroll-margin-top:94px;overflow-wrap:anywhere}
+#fieldLab .au [hidden]{display:none}
+#fieldLab .au h3{font-size:1.08rem;line-height:1.4;margin:0}
+#fieldLab .au p{line-height:1.65;color:var(--sub);margin:10px 0}
+#fieldLab .au a,#fieldLab .au summary{color:var(--purple);font-weight:650}
+.au details{margin:12px 0 0}
+.auActions,.auRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+#fieldLab .au :is(button,select){border-radius:11px;padding:9px 14px;font:inherit;font-weight:600;font-size:.94rem;min-height:42px;max-width:100%}
+#fieldLab .au :is(button.auMain,button[aria-pressed=true]){background:#5736c7;color:white;border-color:#5736c7}
+#fieldLab .au button:hover{background:#44229f;color:white;border-color:#44229f}
+.auGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 0}
+.auGrid>div,.auGrid>article{min-width:0;border-radius:16px;padding:clamp(12px,1.6vw,22px);background:var(--shade);border:1px solid var(--border)}
+.auRow{justify-content:space-between;border-bottom:1px solid var(--border);padding:7px 0 11px}
+.auGrid strong{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.auGrid em,.auOk{color:var(--green);font-style:normal}
+.auBad,#auTable{overflow:auto;max-height:310px;border-radius:10px;background:var(--panel);border:1px solid var(--border)}
+#auTable table{width:100%;font-size:.88rem;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#auTable :is(th,td){min-width:0;text-align:right;white-space:nowrap;padding:9px 6px;border-bottom:1px solid var(--border);background:var(--panel)}
+#auTable th{position:sticky;top:0;color:var(--sub);z-index:1}
+#auTable tr>:first-child{position:sticky;left:0;text-align:left;font-weight:bold}
+#auTable th:first-child{z-index:2}
+#fieldLab #auTable td.auWrong{color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--panel));font-weight:700;text-decoration:underline;text-underline-offset:3px}
+[data-theme=night] #fieldLab .au :is(button.auMain,button[aria-pressed=true]){background-color:#6243cd!important;color:white!important}
+.auIssue{color:var(--red)}
+#fieldLab .au pre,#fieldLab .au textarea{display:block;box-sizing:border-box;max-width:100%;width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.75 ui-monospace,monospace;background:var(--panel);color:inherit;max-height:310px;overflow:auto;padding:12px;border:1px solid var(--border);border-radius:10px;margin:10px 0}
+.auIssue{border-left:3px solid currentColor;padding-left:12px;margin-top:12px;line-height:1.65;font-weight:600}
+#auStatus:not(:empty){margin-top:14px;font-weight:600}
+#fieldLab #auHeader{font-size:.87rem}
+@media(max-width:800px){.auGrid{grid-template-columns:minmax(0,1fr)}#fieldLab .au :is(button,select){padding:8px 10px}}
