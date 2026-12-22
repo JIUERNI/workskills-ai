@@ -1,1 +1,17 @@
-["mvschwarz/openrig"]
+[
+  "mvschwarz/openrig",
+  "thu-maic/openmaic/pptx-import",
+  "mvanhorn/printing-press-library/pp-emailoctopus",
+  "mvanhorn/printing-press-library/pp-google-analytics",
+  "mvanhorn/printing-press-library/pp-outlook-email",
+  "mvanhorn/printing-press-library/pp-vistasocial",
+  "pedrohcgs/claude-code-my-workflow/translate-to-quarto",
+  "ericrisco/rsc-harness/clickhouse-analytics",
+  "ericrisco/rsc-harness/game-design",
+  "googleworkspace/cli/recipe-save-email-attachments",
+  "phuryn/pm-skills/code-review",
+  "thu-maic/openmaic/social-emotional-learning",
+  "thu-maic/openmaic/stage-design",
+  "luongnv89/claude-howto/code-review-specialist",
+  "briiirussell/cybersecurity-skills/native-code-review"
+]

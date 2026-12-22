@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory Demand Planning — example and test · WorkSkills AI</title><meta name="description" content="Estimate reorder thresholds per store and distinguish promotional demand from ordinary sales. Both stores have a three-day lead time and five units of safety stock. East sells 8 a day and has 29 available. West sells 5 and has 21. No inbound orders.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/en/skills/inventory-demand-planning/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/skills/inventory-demand-planning/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/skills/inventory-demand-planning/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/skills/inventory-demand-planning/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/en/skills/inventory-demand-planning/"><meta property="og:title" content="Inventory Demand Planning — example and test · WorkSkills AI"><meta property="og:description" content="Estimate reorder thresholds per store and distinguish promotional demand from ordinary sales. Both stores have a three-day lead time and five units of safety stock. East sells 8 a day and has 29 available. West sells 5 and has 21. No inbound orders."><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"Inventory Demand Planning — example and test","item":"https://jiuerni.github.io/workskills-ai/en/skills/inventory-demand-planning/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Inventory Demand Planning — example and test","description":"Estimate reorder thresholds per store and distinguish promotional demand from ordinary sales. Both stores have a three-day lead time and five units of safety stock. East sells 8 a day and has 29 available. West sells 5 and has 21. No inbound orders.","url":"https://jiuerni.github.io/workskills-ai/en/skills/inventory-demand-planning/","inLanguage":"en","@type":"WebPage","about":{"@type":"SoftwareSourceCode","name":"inventory-demand-planning","codeRepository":"https://github.com/affaan-m/ECC","url":"https://github.com/affaan-m/ECC/blob/40de59afeb0e345d880c9847ee7e4abaf77a918e/docs/zh-CN/skills/inventory-demand-planning/SKILL.md"}}</script>
+<script defer src="/workskills-ai/guide.js"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/results/">Test database</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">Guides</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/zh/skills/inventory-demand-planning/">简体中文</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Find skills</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">All guides</a></div>
+<div class="kicker">Trade &amp; sourcing &nbsp; / &nbsp; THIRD-PARTY SKILL</div>
+  <h1>Inventory Demand Planning</h1><p class="introtext">Estimate reorder thresholds per store and distinguish promotional demand from ordinary sales.</p>
+  <div class="guideStats"><span>Repo ★ 326615</span><span>7d activity 125</span><span>ZIP downloads —</span><span>Upstream update 2026-10-01</span><b class="r0">Unrated · no model tests yet</b></div>
+  <div class="actions"><a class="button primary" href="https://github.com/affaan-m/ECC/blob/40de59afeb0e345d880c9847ee7e4abaf77a918e/docs/zh-CN/skills/inventory-demand-planning/SKILL.md">Read the original guide ↗</a><a class="button" href="https://jiuerni.github.io/workskills-ai/en/">All skills</a><button data-copy="url">Copy page link</button></div>
+
+  <div class="grid2"><div class="stack">
+  <div class="taskbox"><div class="kicker">TRY IT   /   01</div><h2>Try this example</h2>
+  <p>Both stores have a three-day lead time and five units of safety stock. East sells 8 a day and has 29 available. West sells 5 and has 21. No inbound orders.</p><h3>What to check</h3><p>East reaches its threshold of 29. West is one unit above its threshold of 20. Flag East only.</p></div>
+  <div class="panel"><h2>Sample prompt</h2><p class="copytext" id="prompt">Use inventory-demand-planning. Both stores have a three-day lead time and five units of safety stock. East sells 8 a day and has 29 available. West sells 5 and has 21. No inbound orders. Ask for missing inputs before proceeding. Do not invent facts or send data externally.</p>
+  <button data-copy="prompt" class="primary">Copy prompt</button>
+  <p class="muted">Use in an agent with this skill installed. Use synthetic inputs for your first test.</p></div>
+  </div><div class="stack"><div class="panel">
+  <h2>Before you start</h2>
+  <dl><dt>Input</dt><dd>Daily sales, lead time, safety stock and inventory position per store</dd><dt>Setup</dt><dd>See upstream setup and permissions.</dd><dt>Limits</dt><dd>Automatically indexed, not run or audited.</dd>
+  <dt>Project and revision</dt><dd><a class="bodylink" href="https://github.com/affaan-m/ECC">affaan-m/ECC</a> · <a class="bodylink" href="https://github.com/affaan-m/ECC/blob/40de59afeb0e345d880c9847ee7e4abaf77a918e/docs/zh-CN/skills/inventory-demand-planning/SKILL.md">40de59af</a></dd></dl></div>
+  <div class="panel"><h2>Test notes</h2>
+  <p>Example designed by WorkSkills AI. We have not tested this third-party skill. Check its permissions and license at the source.</p>
+  <div class="actions"><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md&amp;title=%5BTrial%5D%20inventory-demand-planning%20%40%2040de59af">Report a test result ↗</a></div><p class="muted">Public GitHub issue. Use fictional data only.</p></div></div></div>
+  <h2>Related tasks</h2><div class="related"><a href="https://jiuerni.github.io/workskills-ai/en/skills/inventory-planner/"><b>Inventory Planner ↗</b><p>Compare recent sales windows and identify items for a restock review.</p></a><a href="https://jiuerni.github.io/workskills-ai/en/skills/vendor-review/"><b>Vendor Review ↗</b><p>Compare vendor costs on the same term and surface missing charges.</p></a><a href="https://jiuerni.github.io/workskills-ai/en/skills/vendor-evaluation/"><b>Vendor Evaluation ↗</b><p>Rank comparable vendor proposals with explicit weights and unknowns.</p></a></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">Request a skill ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

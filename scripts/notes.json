@@ -834,5 +834,85 @@
     "Show the weighted score for each option with evidence for each rating.",
     "按给定权重逐项列分，附上评分依据，缺项单列。",
     0
+  ],
+  "affaan-m/ECC/inventory-demand-planning": [
+    "分店需求与补货点",
+    "Estimate reorder thresholds per store and distinguish promotional demand from ordinary sales.",
+    "按门店核算补货点，分开标注促销销量与日常需求。",
+    "各店日销量、交期、安全库存与库存位置",
+    "Daily sales, lead time, safety stock and inventory position per store",
+    "For each store, show demand over the lead time plus safety stock. Flag positions at or below the threshold and keep promotional sales separate.",
+    "按店列出交期内的需求量和安全库存之和。库存位置不高于补货点时标记提醒，促销销量单列。",
+    0
+  ],
+  "ericrisco/rsc-harness/procurement": [
+    "采购决策记录",
+    "Compare qualifying offers on delivered cost and document the reason for choosing a supplier.",
+    "先核对交期等硬条件，再比较到手成本，留下选商依据。",
+    "询价规格、交期上限与各家报价",
+    "Specifications, delivery deadline and supplier quotes",
+    "Filter bids by mandatory conditions, then show unit prices, order fees and comparable totals. Mark missing fees as unknown and explain which bid you would choose.",
+    "先排除不满足硬条件的报价，再列单价、整单费用和可比总额。漏报的费用标为未知，写明选择依据。",
+    0
+  ],
+  "ericrisco/rsc-harness/customer-support": [
+    "客服工单分级与跟进",
+    "Prioritize tickets by impact and response deadline before drafting a reply.",
+    "按影响范围和首响时限分级，整理升级理由与回复草稿。",
+    "脱敏工单、优先级规则与首响时限",
+    "Redacted ticket, severity policy and response targets",
+    "Apply the supplied priority rules, calculate the first response deadline and draft an acknowledgement without promising a resolution time.",
+    "按给定规则定级，算出首次回复截止时间，写一条确认收到的回复，不承诺修复时间。",
+    2
+  ],
+  "affaan-m/ECC/golang-testing": [
+    "Go 表驱动测试",
+    "Plan named Go subtests for valid inputs, boundaries and expected errors.",
+    "用表驱动子测试覆盖有效值、边界与错误分支。",
+    "Go 函数约定、输入边界与错误类型",
+    "Go function contract, boundaries and error types",
+    "Draft a Go test table with a name, input, expected value and expected error for each case. Explain which branch each case covers.",
+    "按用例名、输入、期望值和预期错误设计 Go 测试表，说明每行覆盖哪条分支。",
+    15
+  ],
+  "affaan-m/ECC/kotlin-patterns": [
+    "Kotlin 空值处理",
+    "Model nullable inputs and express fallback rules without force unwrapping.",
+    "用可空类型和明确的默认值处理缺失字段。",
+    "Kotlin 可空字段和回退规则",
+    "Nullable Kotlin fields and fallback rules",
+    "Rewrite the nullable display-name expression in Kotlin, avoiding non-null assertions. Show the outputs for missing, blank and padded names.",
+    "改写 Kotlin 显示名表达式，避免强制非空断言，列出缺失、空白和首尾有空格时的结果。",
+    15
+  ],
+  "affaan-m/ECC/kotlin-testing": [
+    "Kotlin 协程测试",
+    "Design deterministic tests for delayed work with a virtual clock.",
+    "用虚拟时钟验证协程延时前后的状态变化。",
+    "协程行为、延时与可观察状态",
+    "Coroutine behavior, delay and observable state",
+    "Outline a coroutine test using virtual time. Separate assertions before the deadline from checks after pending tasks run.",
+    "设计协程虚拟时间测试，分别检查截止前的状态和到点后执行待处理任务的结果。",
+    15
+  ],
+  "affaan-m/ECC/python-patterns": [
+    "Python 数据清洗写法",
+    "Make missing values, type hints and error handling explicit in Python transformations.",
+    "在 Python 数据转换中明确缺失值、类型和异常处理。",
+    "输入样例、返回类型与空值约定",
+    "Sample inputs, output types and missing-value rules",
+    "Refactor the Python transformation into a typed function. Distinguish zero from missing values and show expected outputs on edge cases.",
+    "把转换逻辑整理成带类型提示的 Python 函数，区分零和缺失值，列出边界输入的期望输出。",
+    15
+  ],
+  "THU-MAIC/OpenMAIC/understanding-by-design": [
+    "从验收目标设计课程",
+    "Plan a lesson by defining evidence of understanding before choosing activities.",
+    "先定学习目标与验收证据，再安排教学活动。",
+    "学员基础、课程时长和学习目标",
+    "Learner background, lesson duration and goals",
+    "Design one short lesson backwards from an observable result. Give a scoring rule and one practice activity aligned with it.",
+    "围绕一个可观察的学习结果倒推短课，先给评分标准，再安排与之对应的练习。",
+    6
   ]
 }

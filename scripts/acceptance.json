@@ -652,5 +652,53 @@
     "Show weighted scores 7.2 and 7.8 and preserve both weights.",
     "成本与服务权重六四开。甲得8分和6分，乙得7分和9分。",
     "列出权重和加权结果，甲7.2分，乙7.8分。"
+  ],
+  "affaan-m/ECC/inventory-demand-planning": [
+    "Both stores have a three-day lead time and five units of safety stock. East sells 8 a day and has 29 available. West sells 5 and has 21. No inbound orders.",
+    "East reaches its threshold of 29. West is one unit above its threshold of 20. Flag East only.",
+    "两店交期均为 3 天，安全库存各 5 件，无在途和预留。东店日销 8 件、现有 29 件，西店日销 5 件、现有 21 件。",
+    "东店补货点 29 件，刚好触发提醒。西店补货点 20 件，还多 1 件，仅标东店。"
+  ],
+  "ericrisco/rsc-harness/procurement": [
+    "Buy 80 sleeves due in six days. A offers 4 each plus 30 freight in five days. B offers 3.90 with free freight in eight days. C offers 4.20 delivered in six days.",
+    "Totals are A 350, B 312 and C 336. Reject late B and choose C, saving 14 over A.",
+    "采购 80 个套筒，最迟 6 天到货。甲每个 4 元另收运费 30 元，5 天到。乙每个 3.9 元包邮，8 天到。丙每个 4.2 元包邮，6 天到。",
+    "甲 350 元，乙 312 元，丙 336 元。乙超期，选丙比甲省 14 元。"
+  ],
+  "ericrisco/rsc-harness/customer-support": [
+    "At 09:42 all stores lose label printing. Policy assigns a multi-store outage P1 with a 15-minute acknowledgement target and immediate escalation.",
+    "Mark P1, escalate immediately and acknowledge by 09:57. Do not invent a recovery time.",
+    "09:42 所有门店都无法打印标签。多店停用按 P1 处理，立即升级，15 分钟内首响。",
+    "定为 P1，立即升级并在 09:57 前确认收到。回复不虚构恢复时间。"
+  ],
+  "affaan-m/ECC/golang-testing": [
+    "A Go function accepts quantities 1 through 20 inclusive. Other quantities return zero and ErrRange. Propose four boundary cases.",
+    "Use 0, 1, 20 and 21. Only 0 and 21 return zero with ErrRange. The two endpoints return unchanged without error.",
+    "Go 函数原样返回 1 至 20 的整数，超出范围返回 0 和 ErrRange。设计四个边界用例。",
+    "覆盖 0、1、20、21。仅 0 与 21 返回 0 和 ErrRange，两个端点原样返回且无错误。"
+  ],
+  "affaan-m/ECC/kotlin-patterns": [
+    "An optional nickname defaults to Guest if missing or blank. Otherwise trim its edges. Check null, two spaces and a padded Lin.",
+    "The three outputs are Guest, Guest and Lin. No non-null assertion is necessary.",
+    "昵称缺失或全为空白时显示访客，其余去掉两端空格。检查 null、两个空格和两侧带空格的林。",
+    "依次显示访客、访客、林，不使用强制非空断言。"
+  ],
+  "affaan-m/ECC/kotlin-testing": [
+    "A search box waits 300 ms before querying. A second edit arrives at 200 ms and restarts the delay. When should the fake search run?",
+    "No call at 300 or 499 ms. After processing work scheduled at 500 ms, exactly one call uses the second value.",
+    "搜索输入延迟 300 毫秒才查询，200 毫秒时第二次编辑重置延迟。测试替身何时收到调用？",
+    "第 300 和 499 毫秒均无调用。执行完第 500 毫秒的待办后，仅用第二次输入调用一次。"
+  ],
+  "affaan-m/ECC/python-patterns": [
+    "A list contains 3, None, 0 and 2. Return a new list omitting missing values only, keeping order.",
+    "Return [3, 0, 2]. The original list still contains four entries. A truthiness filter would lose zero.",
+    "输入列表依次为 3、None、0、2。只移除缺失项，保持顺序，返回新列表。",
+    "输出为 [3, 0, 2]，原列表仍有四项。检查零没有被误删。"
+  ],
+  "THU-MAIC/OpenMAIC/understanding-by-design": [
+    "Plan a 10-minute lesson on packing orders. Learners must calculate full cartons and leftover units for 38 units packed in tens.",
+    "Require three full cartons and eight loose units. Include a worked example, independent attempt and final check within ten minutes.",
+    "设计 10 分钟的装箱课，学员要算出 38 件货按每箱 10 件能装满几箱、余几件。",
+    "验收答案为 3 个满箱、余 8 件，安排示范、独立试算与核对，总时长不超过 10 分钟。"
   ]
 }
