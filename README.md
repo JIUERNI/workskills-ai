@@ -6,6 +6,10 @@
 
 [**快捷工具中心**](https://jiuerni.github.io/workskills-ai/zh/tools/) · [算涨幅](https://jiuerni.github.io/workskills-ai/zh/tools/#change) · [核对交期，起草回复](https://jiuerni.github.io/workskills-ai/zh/tools/#delivery) · [Quick tools](https://jiuerni.github.io/workskills-ai/en/tools/)
 
+[**Excel 批量核对采购单**](https://jiuerni.github.io/workskills-ai/zh/purchase-check/) · [下载示例模板](docs/purchase/template.xlsx) · [English](https://jiuerni.github.io/workskills-ai/en/purchase-check/)
+
+每行一单，按箱价、免邮门槛、固定运费和预算复算。可按原行号下载差异和待补充清单。文件仅在浏览器中处理。
+
 ### 100 笔采购，重测两轮还答得对吗？
 
 [核对豆包与 DeepSeek 的两轮判断](https://jiuerni.github.io/workskills-ai/zh/field-test/#decision100) · [查看复现方法](eval/decision100/README.md)

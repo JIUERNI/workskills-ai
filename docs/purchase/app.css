@@ -1,0 +1,57 @@
+#pc{--paper:#fff;--bg:#f8f8ff;--edge:#dedeef;--sub:#5f6077;--brand:#583ace;--on:#e9e4ff;--good:#077256;max-width:890px;margin:26px auto 0;padding-bottom:12px;overflow-wrap:anywhere;color:#24223e}
+#pc h1{font-size:clamp(2rem,5vw,2.75rem);letter-spacing:-1px;text-align:center;margin:10px auto}
+#pc .pcIntro{text-align:center;margin:0 auto 22px;color:var(--sub);font-size:1.08rem}
+#pc .pcBack,#pc .pcLink{color:var(--brand);font-weight:650;text-decoration:none}
+#pc a:hover{text-decoration:underline}
+#pc button{border:1px solid var(--edge);border-radius:11px;font-size:.96rem;background:var(--paper);color:inherit;line-height:1.45;padding:10px 17px;white-space:normal}
+#pc button:hover{border-color:var(--brand);color:var(--brand)}
+#pc button.pcPrimary{color:white!important;background:#6142d6!important;border-color:transparent;box-shadow:0 3px 10px #593dcd22}
+#pc button.pcPrimary:hover{background:#482cab!important}
+#pc .pcModes{display:flex;width:fit-content;max-width:100%;margin:0 auto 20px;background:var(--on);padding:4px;border-radius:14px}
+#pc .pcModes button{background:transparent;border-color:transparent;flex:1 1 auto;padding:9px 21px;color:var(--sub)}
+#pc .pcModes [aria-pressed=true]{background:var(--paper);box-shadow:0 2px 6px #26204e17;color:var(--brand)}
+#pc .pcPanel{padding:22px;background:var(--paper);border:1px solid var(--edge);border-radius:22px;box-shadow:0 12px 32px #33275e09}
+#pcDrop{text-align:center;padding:26px 12px 21px;background:var(--bg);border:2px dashed #b6aae9;border-radius:16px}
+#pcDrop.over{background:var(--on);border-color:var(--brand)}
+#pc h2{margin:6px 0;font-size:1.38rem;line-height:1.45;letter-spacing:0}
+#pcDrop p{margin:6px 0 20px;color:var(--sub)}
+#pc .pcActions,#pc .pcTemplate,#pc .pcLine,#pcFilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+#pc .pcTemplate{margin:19px 0 0;color:var(--sub)}
+#pc .pcNote{color:var(--sub);font-size:.9rem;line-height:1.65}
+#pcDrop span{color:var(--good);display:block;margin-top:15px}
+#pc .pcLine{justify-content:space-between}
+#pcSource{padding-bottom:12px;border-bottom:1px solid var(--edge);margin-bottom:14px}
+#pcMsg:not(:empty){margin-top:16px;color:#a03f20;font-weight:bold;background:#fff2dd;padding:12px;border-radius:12px}
+#pc .pcHelp{margin:22px 0 10px;padding:0 4px;color:inherit}
+#pc .pcHelp summary{font-weight:650;cursor:pointer;color:inherit;font-size:1rem}
+#pc .pcHelp p{color:var(--sub);font-size:.95rem}
+#pcFields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+#pcFields label{font-size:.92rem;font-weight:600}
+#pcFields input,#pcFields select{display:block;width:100%;height:44px;border:1px solid var(--edge);border-radius:9px;background:var(--bg);color:inherit;font:inherit;font-size:1rem;margin-top:6px;padding:6px 10px}
+#pcFilters{margin:14px 0;justify-content:flex-start;gap:6px}
+#pcFilters button,#pcClear,#pcRestore{padding:6px 11px;font-size:.9rem}
+#pcFilters [aria-pressed=true]{background:var(--on);color:var(--brand);border-color:transparent}
+#pc .pcRow{--accent:var(--good);padding:15px 18px;border-radius:12px;background:var(--bg);border-left:4px solid var(--accent);margin:12px 0;font-variant-numeric:tabular-nums}
+#pc .error{--accent:#b23832}
+#pc .pending{--accent:#955405}
+#pc .pcBadge,#pc .pcRow strong{color:var(--accent);font-weight:650}
+#pc .pcRow strong{display:block;margin-top:6px}
+#pcTitle:focus{outline:none}
+#pc .pcRow strong.pcOver{color:#955405}
+html[data-theme=night] #pc .pcRow strong.pcOver{color:#ffcb76}
+#pc .pcTotals{margin:5px 0;white-space:pre-wrap}
+#pcReport>p{margin:16px 0 0}
+html[data-theme=night] #pc{--paper:#28263b;--bg:#211f33;--sub:#c5c4db;--edge:#514e6a;--on:#433967;--brand:#c4baff;--good:#74dfbd;color:#f6f4ff}
+html[data-theme=night] #pc .error{--accent:#ff9e96}
+html[data-theme=night] #pc .pending{--accent:#ffcb76}
+@media(max-width:720px){
+ #pc{margin-top:16px}
+ #pcFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #pc .pcPanel{padding:13px}
+ #pc .pcModes button,#pc button{padding:9px 12px}
+ #pc .pcTemplate{text-align:center;gap:6px}
+ #pc .pcIntro{font-size:1rem}
+ #pc .pcRow{padding:12px}
+ #pcDrop{padding:20px 8px}
+ #pc .pcLine h2{font-size:1.2rem}
+}

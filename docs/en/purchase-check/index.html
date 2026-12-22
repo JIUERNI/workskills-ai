@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel purchase order checker · WorkSkills AI</title><meta name="description" content="Check freight, totals and budget decisions locally. Download a row-by-row report.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/en/purchase-check/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/purchase-check/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/purchase-check/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/purchase-check/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/en/purchase-check/"><meta property="og:title" content="Excel purchase order checker · WorkSkills AI"><meta property="og:description" content="Check freight, totals and budget decisions locally. Download a row-by-row report."><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"Excel purchase order checker","item":"https://jiuerni.github.io/workskills-ai/en/purchase-check/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Excel purchase order checker","description":"Check freight, totals and budget decisions locally. Download a row-by-row report.","url":"https://jiuerni.github.io/workskills-ai/en/purchase-check/","inLanguage":"en","@type":"WebApplication","applicationCategory":"BusinessApplication","operatingSystem":"Web"}</script>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/purchase/app.css"><script defer src="/workskills-ai/audit/vendor/fflate.js"></script><script defer src="/workskills-ai/purchase/check.js"></script><script defer src="/workskills-ai/purchase/read.js"></script><script defer src="/workskills-ai/purchase/app.js"></script></head>
+<body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Skills</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/results/">Tests</a>
+
+<a class="button" href="https://jiuerni.github.io/workskills-ai/zh/purchase-check/">简体中文</a></nav></div></header>
+<main class="wrap guide">
+
+
+ <div id="pc">
+  <a class="pcBack" href="../tools/">← Quick tools</a>
+  <h1>Check purchase orders</h1>
+  <p class="pcIntro">Spot wrong totals, missed free shipping and budget decisions that need a second look.</p>
+  <div class="pcModes" role="group" aria-label="Input mode">
+   <button id="pcBatch" aria-pressed="true">Excel batch</button>
+   <button id="pcSingle" aria-pressed="false">One order</button>
+  </div>
+  <div class="pcPanel">
+   <div id="pcImport">
+    <div id="pcDrop">
+     <svg width="65" height="64" viewBox="0 0 70 68" fill="none" aria-hidden="true"><rect x="19" y="9" width="43" height="54" rx="8" fill="#c4b4ff" transform="rotate(10 41 36)"/><rect x="12" y="5" width="43" height="54" rx="7" fill="white" stroke="#6350c9" stroke-width="2.5"/><path d="M20 16h27M20 25h27m-27 9h27m-17-18v18m8 0V16" stroke="#9b8dee" stroke-width="2.6" stroke-linecap="round"/><circle cx="49" cy="47" r="16" fill="#148568"/><path d="m42 47 5 5 9-10" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     <h2>Drop your Excel file here</h2>
+     <p>One .xlsx sheet · Up to 2,000 orders · 4 MB</p>
+     <input id="pcFile" type="file" accept=".xlsx" hidden>
+     <div class="pcActions"><button class="pcPrimary" id="pcPick">Choose Excel file</button>
+     <button id="pcDemo">Try 4 examples</button></div>
+     <span class="pcNote">Processed on this device. No file is sent.</span>
+    </div>
+    <div class="pcTemplate"><a class="pcLink" href="/workskills-ai/purchase/template.xlsx" download="orders.xlsx">↓ Download template</a>
+     <span>Keep the headers. Replace or delete all four example rows.</span></div>
+   </div>
+   <div id="pcManual" hidden>
+    <div class="pcLine"><b>Edit the example to recalculate</b><button id="pcRestore">Reset example</button></div>
+    <div id="pcFields"><label>Order ID<input type="text" maxlength="80" inputmode="text"></label><label>Boxes<input type="text" maxlength="14" inputmode="numeric"></label><label>Price per box (¥)<input type="text" maxlength="14" inputmode="decimal"></label><label>Free shipping threshold (¥)<input type="text" maxlength="14" inputmode="decimal"></label><label>Shipping fee (¥)<input type="text" maxlength="14" inputmode="decimal"></label><label>Budget (¥)<input type="text" maxlength="14" inputmode="decimal"></label><label>Submitted total (¥)<input type="text" maxlength="14" inputmode="decimal"></label><label>Submitted decision<select><option>Approve</option><option>Hold</option></select></label></div>
+   </div>
+   <div id="pcMsg" role="status"></div>
+   <div id="pcReport" hidden>
+    <div id="pcSource" class="pcLine"><b id="pcName"></b><button id="pcClear">Clear and start over</button></div>
+    <div class="pcLine"><h2 id="pcTitle" tabindex="-1" role="status"></h2><div class="pcActions">
+     <button class="pcPrimary" id="pcErrors">Download issues</button>
+     <button id="pcAll">All results</button>
+    </div></div>
+    <div id="pcFilters" role="group" aria-label="Filter results"></div>
+    <div id="pcRows"></div>
+    <button id="pcMore" hidden>Show more</button>
+    <p class="pcNote">A match can still be over budget. The issues CSV lists mismatches and incomplete rows by Excel row number.</p>
+   </div>
+  </div>
+  <details class="pcHelp"><summary>Required columns and calculation rules</summary>
+   <p>Use these eight headers in row 1, in any order.</p>
+   <b>Order ID · Boxes · Price per box · Free shipping threshold · Shipping fee · Budget · Submitted total · Submitted decision</b>
+   <p>One unique order per row, one box price per order. Use 1–99,999 boxes and non-negative CNY amounts with up to 8 whole digits and 2 decimals. Use Approve or Hold for the submitted decision. Paste values only, without formulas or merged cells. Hidden rows are checked too.</p>
+   <p>Goods = boxes × box price. At or above the threshold, shipping is free. Otherwise add the fixed fee. A total within budget passes the budget check. For free shipping on every order set the threshold to 0.</p>
+  </details>
+  <p class="pcNote">Only checks these rules. Verify tax, discounts and other conditions before approving.</p>
+ </div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">Request a skill ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

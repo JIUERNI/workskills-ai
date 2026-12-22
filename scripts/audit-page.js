@@ -14,7 +14,8 @@ module.exports=T=>{
  <section id="audit" class="flStart au" aria-labelledby="auTitle">
  <div class="flStartHead"><h2 id="auTitle">${T('Check an AI answer against your files|AI 算得对吗？用文件核一下')}</h2>
  <a href="#paired">${T('See both models|看豆包和 DeepSeek 实测')} ↓</a></div>
- <p>${T('Choose a template or a sample. A local Skill runs the numbers. Paste the AI reply to see where it differs.|选好文件，Skill 自动复算。把 AI 的回答贴回来，哪一行算错了，一眼就能看到。')}</p>
+ <p><a href="../purchase-check/">${T('Check your own Excel orders and download a report|核对自己的 Excel 采购单，下载错误报告')} →</a></p>
+   <p>${T('Choose a template or a sample. A local Skill runs the numbers. Paste the AI reply to see where it differs.|选好文件，Skill 自动复算。把 AI 的回答贴回来，哪一行算错了，一眼就能看到。')}</p>
  <div class="auActions">
  <input type="file" multiple hidden accept=".json,.csv,.pdf,.xlsx" id="auFile">
  <button class="auMain" id="auPick">${T('Choose files|选择文件')}</button>

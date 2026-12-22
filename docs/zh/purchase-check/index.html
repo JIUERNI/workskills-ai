@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel 采购核对 · WorkSkills AI</title><meta name="description" content="批量核对 Excel 采购单的运费、送审金额和预算判断，按原行号下载错误报告。文件留在本机。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/purchase-check/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/purchase-check/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/purchase-check/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/purchase-check/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/purchase-check/"><meta property="og:title" content="Excel 采购核对 · WorkSkills AI"><meta property="og:description" content="批量核对 Excel 采购单的运费、送审金额和预算判断，按原行号下载错误报告。文件留在本机。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"Excel 采购核对","item":"https://jiuerni.github.io/workskills-ai/zh/purchase-check/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Excel 采购核对","description":"批量核对 Excel 采购单的运费、送审金额和预算判断，按原行号下载错误报告。文件留在本机。","url":"https://jiuerni.github.io/workskills-ai/zh/purchase-check/","inLanguage":"zh-Hans","@type":"WebApplication","applicationCategory":"BusinessApplication","operatingSystem":"Web"}</script>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/purchase/app.css"><script defer src="/workskills-ai/audit/vendor/fflate.js"></script><script defer src="/workskills-ai/purchase/check.js"></script><script defer src="/workskills-ai/purchase/read.js"></script><script defer src="/workskills-ai/purchase/app.js"></script></head>
+<body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">技能库</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/results/">评测</a>
+
+<a class="button" href="https://jiuerni.github.io/workskills-ai/en/purchase-check/">English</a></nav></div></header>
+<main class="wrap guide">
+
+
+ <div id="pc">
+  <a class="pcBack" href="../tools/">← 快捷工具</a>
+  <h1>采购单核对</h1>
+  <p class="pcIntro">运费多算了吗？总额对不对？哪些单子超了预算？</p>
+  <div class="pcModes" role="group" aria-label="核对方式">
+   <button id="pcBatch" aria-pressed="true">Excel 批量核对</button>
+   <button id="pcSingle" aria-pressed="false">手填一单</button>
+  </div>
+  <div class="pcPanel">
+   <div id="pcImport">
+    <div id="pcDrop">
+     <svg width="65" height="64" viewBox="0 0 70 68" fill="none" aria-hidden="true"><rect x="19" y="9" width="43" height="54" rx="8" fill="#c4b4ff" transform="rotate(10 41 36)"/><rect x="12" y="5" width="43" height="54" rx="7" fill="white" stroke="#6350c9" stroke-width="2.5"/><path d="M20 16h27M20 25h27m-27 9h27m-17-18v18m8 0V16" stroke="#9b8dee" stroke-width="2.6" stroke-linecap="round"/><circle cx="49" cy="47" r="16" fill="#148568"/><path d="m42 47 5 5 9-10" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     <h2>把采购表拖到这里</h2>
+     <p>仅限 .xlsx · 一张工作表 · 最多 2,000 单 · 4 MB 以内</p>
+     <input id="pcFile" type="file" accept=".xlsx" hidden>
+     <div class="pcActions"><button class="pcPrimary" id="pcPick">选择 Excel 文件</button>
+     <button id="pcDemo">试试 4 笔示例</button></div>
+     <span class="pcNote">只在本机核对，文件不会上传。</span>
+    </div>
+    <div class="pcTemplate"><a class="pcLink" href="/workskills-ai/purchase/template.xlsx" download="采购核对模板.xlsx">↓ 下载 Excel 模板</a>
+     <span>保留表头，把 4 行示例全部替换或删除。</span></div>
+   </div>
+   <div id="pcManual" hidden>
+    <div class="pcLine"><b>改动示例，立即复算</b><button id="pcRestore">恢复示例</button></div>
+    <div id="pcFields"><label>订单号<input type="text" maxlength="80" inputmode="text"></label><label>箱数<input type="text" maxlength="14" inputmode="numeric"></label><label>每箱价格 (¥)<input type="text" maxlength="14" inputmode="decimal"></label><label>免邮门槛 (¥)<input type="text" maxlength="14" inputmode="decimal"></label><label>未满时运费 (¥)<input type="text" maxlength="14" inputmode="decimal"></label><label>预算上限 (¥)<input type="text" maxlength="14" inputmode="decimal"></label><label>送审总额 (¥)<input type="text" maxlength="14" inputmode="decimal"></label><label>送审建议<select><option>通过</option><option>暂缓</option></select></label></div>
+   </div>
+   <div id="pcMsg" role="status"></div>
+   <div id="pcReport" hidden>
+    <div id="pcSource" class="pcLine"><b id="pcName"></b><button id="pcClear">清除并重新选择</button></div>
+    <div class="pcLine"><h2 id="pcTitle" tabindex="-1" role="status"></h2><div class="pcActions">
+     <button class="pcPrimary" id="pcErrors">下载错误报告</button>
+     <button id="pcAll">下载全部结果</button>
+    </div></div>
+    <div id="pcFilters" role="group" aria-label="筛选结果"></div>
+    <div id="pcRows"></div>
+    <button id="pcMore" hidden>加载更多</button>
+    <p class="pcNote">“一致”也可能超预算。错误报告只列有差异和待补充的行，保留原行号，可用 Excel 打开 CSV。</p>
+   </div>
+  </div>
+  <details class="pcHelp"><summary>表格怎么填？金额怎么算？</summary>
+   <p>第 1 行填以下 8 个表头，顺序不限。</p>
+   <b>订单号 · 箱数 · 每箱价格 · 免邮门槛 · 未满时运费 · 预算上限 · 送审总额 · 送审建议</b>
+   <p>每行一单，订单号不能重复，每单只有一种箱价。箱数填 1 至 99,999 的整数。金额用元，不能为负，整数最多 8 位，小数最多 2 位。送审建议填“通过”或“暂缓”。请粘贴为值，取消合并单元格。隐藏行也会核对。</p>
+   <p>货款等于箱数乘以箱价。货款达到门槛就免邮，没达到才加固定运费。应付不超过预算就符合预算条件。一直免邮时，门槛填 0。</p>
+  </details>
+  <p class="pcNote">这里只核对金额、运费和预算。涉及税费、折扣或其他审批条件时，请另行核实。</p>
+ </div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>
