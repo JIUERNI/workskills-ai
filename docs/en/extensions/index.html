@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI skills, plugins and integrations · WorkSkills AI</title><meta name="description" content="Find skills and plugins by assistant, from DeepSeek and Claude Code to ChatGPT and Codex. Check requirements before using them.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/en/extensions/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/extensions/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/extensions/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/extensions/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/en/extensions/"><meta property="og:title" content="AI skills, plugins and integrations · WorkSkills AI"><meta property="og:description" content="Find skills and plugins by assistant, from DeepSeek and Claude Code to ChatGPT and Codex. Check requirements before using them."><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"AI skills, plugins and integrations","item":"https://jiuerni.github.io/workskills-ai/en/extensions/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"AI skills, plugins and integrations","description":"Find skills and plugins by assistant, from DeepSeek and Claude Code to ChatGPT and Codex. Check requirements before using them.","url":"https://jiuerni.github.io/workskills-ai/en/extensions/","inLanguage":"en","@type":"CollectionPage"}</script>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/codex.css?v=3"><script defer src="/workskills-ai/codex-picks.js?v=2"></script><script defer src="/workskills-ai/extensions.js?v=1"></script><script defer src="/workskills-ai/extensions-page.js?v=1"></script></head>
+<body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Skills</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/results/">Tests</a>
+
+<a class="button" href="https://jiuerni.github.io/workskills-ai/zh/extensions/">简体中文</a></nav></div></header>
+<main class="wrap guide">
+
+<div id="cxPage" class="extDirectory">
+ <a href="../../?lang=en&amp;mode=work">← Back to home</a>
+ <h1>Skills and plugins</h1>
+ <p>Choose an assistant or enter a task. Check which client you need before opening the source.</p>
+ <div class="cxTabs">
+ <select id="extAgent" aria-label="Assistant"><option value="">All assistants</option><option value="deepseek">DeepSeek</option><option value="claudeCode">Claude Code</option><option value="claude">Claude</option><option value="codex">Codex</option><option value="chatgpt">ChatGPT</option><option value="gemini">Gemini</option><option value="copilot">GitHub Copilot</option><option value="openclaw">OpenClaw</option><option value="cursor">Cursor</option><option value="kimi">Kimi</option><option value="qwen">Qwen Code</option><option value="workbuddy">WorkBuddy</option><option value="trae">TRAE</option><option value="doubao">Doubao</option><option value="coze">Coze</option></select>
+ <select id="extType" aria-label="Type"><option value="">All types</option><option value="skill">Skill</option><option value="plugin">Plugin</option><option value="integration">Integration</option><option value="guide">Directory guide</option></select>
+ <input id="cxQuery" type="search" maxlength="120" aria-label="Find extensions" placeholder="Try code review or PDF">
+ <button id="extReset">Reset</button></div>
+ <strong id="extCount" role="status"></strong>
+ <p class="cxNote">Source links only. Guides are listed separately. Check access, licensing and costs. Entries have not all been run here.</p>
+ <p id="cxEmpty" hidden>No matches. Change the filters or reset to see all assistants.</p>
+ <div class="cxGrid"><article id="ds-office" data-type="skill">
+   <div class="cxBy"><span>Skill</span>DeepSeek</div>
+   <h2>Check Office documents</h2><b>Office</b>
+   <p class="cxNeeds">Requires the DeepSeek Harness (DSH) client and its tools. Not a web chat upload.</p>
+   <div class="cxLicense">deepseek-ai/deepseek-harness · 9e7a0955</div>
+   <div class="cxEnd"><a href="https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/skill/skill-office/assets/office/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="ds-office" type="button">Copy link</button></div>
+  </article>
+<article id="ds-dsh-docs" data-type="skill">
+   <div class="cxBy"><span>Skill</span>DeepSeek</div>
+   <h2>Look up DSH settings</h2><b>DSH Docs</b>
+   <p class="cxNeeds">Requires the DeepSeek Harness (DSH) client and its tools. Not a web chat upload.</p>
+   <div class="cxLicense">deepseek-ai/deepseek-harness · 9e7a0955</div>
+   <div class="cxEnd"><a href="https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/preset/agent-preset/skills/dsh-doc/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="ds-dsh-docs" type="button">Copy link</button></div>
+  </article>
+<article id="ds-dsh-upgrade-plugin" data-type="skill">
+   <div class="cxBy"><span>Skill</span>DeepSeek</div>
+   <h2>Check plugin compatibility</h2><b>DSH Upgrade Plugin</b>
+   <p class="cxNeeds">Requires the DeepSeek Harness (DSH) client and its tools. Not a web chat upload.</p>
+   <div class="cxLicense">deepseek-ai/deepseek-harness · 9e7a0955</div>
+   <div class="cxEnd"><a href="https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/preset/agent-preset/skills/dsh-upgrade-plugin/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="ds-dsh-upgrade-plugin" type="button">Copy link</button></div>
+  </article>
+<article id="ds-feishu" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>DeepSeek</div>
+   <h2>Organize Lark docs</h2><b>Feishu</b>
+   <p class="cxNeeds">Use the plugin in DeepSeek Harness (DSH). Check your organization’s permissions before signing in.</p>
+   <div class="cxLicense">deepseek-ai/deepseek-harness · 9e7a0955</div>
+   <div class="cxEnd"><a href="https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/connector/feishu/skills/feishu/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="ds-feishu" type="button">Copy link</button></div>
+  </article>
+<article id="ds-tencent-meeting" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>DeepSeek</div>
+   <h2>Find meeting notes</h2><b>Tencent Meeting</b>
+   <p class="cxNeeds">Use the plugin in DeepSeek Harness (DSH). Check your organization’s permissions before signing in.</p>
+   <div class="cxLicense">deepseek-ai/deepseek-harness · 9e7a0955</div>
+   <div class="cxEnd"><a href="https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/connector/tencent-meeting/skills/tencent-meeting/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="ds-tencent-meeting" type="button">Copy link</button></div>
+  </article>
+<article id="ds-wecom" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>DeepSeek</div>
+   <h2>Review WeCom tasks</h2><b>WeCom</b>
+   <p class="cxNeeds">Use the plugin in DeepSeek Harness (DSH). Check your organization’s permissions before signing in.</p>
+   <div class="cxLicense">deepseek-ai/deepseek-harness · 9e7a0955</div>
+   <div class="cxEnd"><a href="https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/connector/wecom/skills/wecom/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="ds-wecom" type="button">Copy link</button></div>
+  </article>
+<article id="ds-dingtalk" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>DeepSeek</div>
+   <h2>Look up DingTalk work items</h2><b>DingTalk</b>
+   <p class="cxNeeds">Use the plugin in DeepSeek Harness (DSH). Check your organization’s permissions before signing in.</p>
+   <div class="cxLicense">deepseek-ai/deepseek-harness · 9e7a0955</div>
+   <div class="cxEnd"><a href="https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/connector/dingtalk/skills/dingtalk/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="ds-dingtalk" type="button">Copy link</button></div>
+  </article>
+<article id="da-cherry-studio" data-type="integration">
+   <div class="cxBy"><span>Integration</span>DeepSeek</div>
+   <h2>Connect a desktop assistant</h2><b>Cherry Studio</b>
+   <p class="cxNeeds">Requires another client and DeepSeek API credentials. API usage may cost extra.</p>
+   <div class="cxLicense">deepseek-ai/awesome-deepseek-agent · 9546b8f5</div>
+   <div class="cxEnd"><a href="https://github.com/deepseek-ai/awesome-deepseek-agent/blob/9546b8f5c3ed668ec12fce083e32c5b16f1523cb/docs/cherry_studio.md" target="_blank" rel="noopener noreferrer">Read guide ↗</a><button data-anchor="da-cherry-studio" type="button">Copy link</button></div>
+  </article>
+<article id="da-claude-code" data-type="integration">
+   <div class="cxBy"><span>Integration</span>DeepSeek</div>
+   <h2>Use DeepSeek in Claude Code</h2><b>Claude Code</b>
+   <p class="cxNeeds">Requires another client and DeepSeek API credentials. API usage may cost extra.</p>
+   <div class="cxLicense">deepseek-ai/awesome-deepseek-agent · 9546b8f5</div>
+   <div class="cxEnd"><a href="https://github.com/deepseek-ai/awesome-deepseek-agent/blob/9546b8f5c3ed668ec12fce083e32c5b16f1523cb/docs/claude_code.md" target="_blank" rel="noopener noreferrer">Read guide ↗</a><button data-anchor="da-claude-code" type="button">Copy link</button></div>
+  </article>
+<article id="da-cline" data-type="integration">
+   <div class="cxBy"><span>Integration</span>DeepSeek</div>
+   <h2>Use DeepSeek in Cline</h2><b>Cline</b>
+   <p class="cxNeeds">Requires another client and DeepSeek API credentials. API usage may cost extra.</p>
+   <div class="cxLicense">deepseek-ai/awesome-deepseek-agent · 9546b8f5</div>
+   <div class="cxEnd"><a href="https://github.com/deepseek-ai/awesome-deepseek-agent/blob/9546b8f5c3ed668ec12fce083e32c5b16f1523cb/docs/cline.md" target="_blank" rel="noopener noreferrer">Read guide ↗</a><button data-anchor="da-cline" type="button">Copy link</button></div>
+  </article>
+<article id="di-immersive-translate" data-type="integration">
+   <div class="cxBy"><span>Integration</span>DeepSeek</div>
+   <h2>Translate web pages</h2><b>Immersive Translate</b>
+   <p class="cxNeeds">Requires another client and DeepSeek API credentials. API usage may cost extra.</p>
+   <div class="cxLicense">deepseek-ai/awesome-deepseek-integration · 172dc8b7</div>
+   <div class="cxEnd"><a href="https://github.com/deepseek-ai/awesome-deepseek-integration/blob/172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7/docs/immersive_translate/README_cn.md" target="_blank" rel="noopener noreferrer">Read guide ↗</a><button data-anchor="di-immersive-translate" type="button">Copy link</button></div>
+  </article>
+<article id="cc-code-review" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude Code</div>
+   <h2>Review a pull request</h2><b>Code Review</b>
+   <p class="cxNeeds">Look up the plugin in Claude Code. Review file, command and account permissions.</p>
+   <div class="cxLicense">anthropics/claude-plugins-official · c9308d8f</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/claude-plugins-official/tree/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/code-review">Plugin folder ↗</a><a href="https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/code-review/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cc-code-review" type="button">Copy link</button></div>
+  </article>
+<article id="cc-feature-dev" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude Code</div>
+   <h2>Plan a new feature</h2><b>Feature Dev</b>
+   <p class="cxNeeds">Look up the plugin in Claude Code. Review file, command and account permissions.</p>
+   <div class="cxLicense">anthropics/claude-plugins-official · c9308d8f</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/claude-plugins-official/tree/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/feature-dev">Plugin folder ↗</a><a href="https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/feature-dev/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cc-feature-dev" type="button">Copy link</button></div>
+  </article>
+<article id="cc-frontend-design" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude Code</div>
+   <h2>Design a web interface</h2><b>Frontend Design</b>
+   <p class="cxNeeds">Look up the plugin in Claude Code. Review file, command and account permissions.</p>
+   <div class="cxLicense">anthropics/claude-plugins-official · c9308d8f</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/claude-plugins-official/tree/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/frontend-design">Plugin folder ↗</a><a href="https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/frontend-design/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cc-frontend-design" type="button">Copy link</button></div>
+  </article>
+<article id="cc-code-simplifier" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude Code</div>
+   <h2>Simplify code</h2><b>Code Simplifier</b>
+   <p class="cxNeeds">Look up the plugin in Claude Code. Review file, command and account permissions.</p>
+   <div class="cxLicense">anthropics/claude-plugins-official · c9308d8f</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/claude-plugins-official/tree/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/code-simplifier">Plugin folder ↗</a><a href="https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/code-simplifier/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cc-code-simplifier" type="button">Copy link</button></div>
+  </article>
+<article id="cc-commit-commands" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude Code</div>
+   <h2>Prepare a Git commit</h2><b>Commit Commands</b>
+   <p class="cxNeeds">Look up the plugin in Claude Code. Review file, command and account permissions.</p>
+   <div class="cxLicense">anthropics/claude-plugins-official · c9308d8f</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/claude-plugins-official/tree/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/commit-commands">Plugin folder ↗</a><a href="https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/commit-commands/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cc-commit-commands" type="button">Copy link</button></div>
+  </article>
+<article id="cc-skill-creator" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude Code</div>
+   <h2>Create and test skills</h2><b>Skill Creator</b>
+   <p class="cxNeeds">Look up the plugin in Claude Code. Review file, command and account permissions.</p>
+   <div class="cxLicense">anthropics/claude-plugins-official · c9308d8f</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/claude-plugins-official/tree/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/skill-creator">Plugin folder ↗</a><a href="https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/skill-creator/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cc-skill-creator" type="button">Copy link</button></div>
+  </article>
+<article id="cc-claude-for-manufacturing" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude Code</div>
+   <h2>Prepare supplier inquiries</h2><b>Claude for Manufacturing</b>
+   <p class="cxNeeds">Look up the plugin in Claude Code. Review file, command and account permissions.</p>
+   <div class="cxLicense">anthropics/claude-plugins-official · c9308d8f</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/claude-plugins-official/tree/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/claude-for-manufacturing">Plugin folder ↗</a><a href="https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/claude-for-manufacturing/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cc-claude-for-manufacturing" type="button">Copy link</button></div>
+  </article>
+<article id="cc-pr-review-toolkit" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude Code</div>
+   <h2>Inspect changes and tests</h2><b>PR Review Toolkit</b>
+   <p class="cxNeeds">Look up the plugin in Claude Code. Review file, command and account permissions.</p>
+   <div class="cxLicense">anthropics/claude-plugins-official · c9308d8f</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/claude-plugins-official/tree/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/pr-review-toolkit">Plugin folder ↗</a><a href="https://github.com/anthropics/claude-plugins-official/blob/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/pr-review-toolkit/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cc-pr-review-toolkit" type="button">Copy link</button></div>
+  </article>
+<article id="as-doc-coauthoring" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Claude Code / Claude</div>
+   <h2>Co-write a document</h2><b>Doc Coauthoring</b>
+   <p class="cxNeeds">Check Skills support in your Claude client or Claude Code. File tools may require code execution.</p>
+   <div class="cxLicense">anthropics/skills · c82f95bc</div>
+   <div class="cxEnd"><a href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/doc-coauthoring/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="as-doc-coauthoring" type="button">Copy link</button></div>
+  </article>
+<article id="as-webapp-testing" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Claude Code / Claude</div>
+   <h2>Test a local web app</h2><b>Webapp Testing</b>
+   <p class="cxNeeds">Check Skills support in your Claude client or Claude Code. File tools may require code execution.</p>
+   <div class="cxLicense">anthropics/skills · c82f95bc</div>
+   <div class="cxEnd"><a href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="as-webapp-testing" type="button">Copy link</button></div>
+  </article>
+<article id="as-brand-guidelines" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Claude Code / Claude</div>
+   <h2>Apply Anthropic brand styles</h2><b>Brand Guidelines</b>
+   <p class="cxNeeds">Check Skills support in your Claude client or Claude Code. File tools may require code execution.</p>
+   <div class="cxLicense">anthropics/skills · c82f95bc</div>
+   <div class="cxEnd"><a href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/brand-guidelines/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="as-brand-guidelines" type="button">Copy link</button></div>
+  </article>
+<article id="as-xlsx" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Claude Code / Claude</div>
+   <h2>Work with spreadsheets</h2><b>XLSX</b>
+   <p class="cxNeeds">Check Skills support in your Claude client or Claude Code. File tools may require code execution.</p>
+   <div class="cxLicense">anthropics/skills · c82f95bc</div>
+   <div class="cxEnd"><a href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/xlsx/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="as-xlsx" type="button">Copy link</button></div>
+  </article>
+<article id="as-pptx" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Claude Code / Claude</div>
+   <h2>Edit presentations</h2><b>PPTX</b>
+   <p class="cxNeeds">Check Skills support in your Claude client or Claude Code. File tools may require code execution.</p>
+   <div class="cxLicense">anthropics/skills · c82f95bc</div>
+   <div class="cxEnd"><a href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pptx/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="as-pptx" type="button">Copy link</button></div>
+  </article>
+<article id="as-pdf" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Claude Code / Claude</div>
+   <h2>Process PDF files</h2><b>PDF</b>
+   <p class="cxNeeds">Check Skills support in your Claude client or Claude Code. File tools may require code execution.</p>
+   <div class="cxLicense">anthropics/skills · c82f95bc</div>
+   <div class="cxEnd"><a href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/pdf/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="as-pdf" type="button">Copy link</button></div>
+  </article>
+<article id="as-mcp-builder" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Claude Code / Claude</div>
+   <h2>Build an MCP server</h2><b>MCP Builder</b>
+   <p class="cxNeeds">Check Skills support in your Claude client or Claude Code. File tools may require code execution.</p>
+   <div class="cxLicense">anthropics/skills · c82f95bc</div>
+   <div class="cxEnd"><a href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="as-mcp-builder" type="button">Copy link</button></div>
+  </article>
+<article id="as-skill-creator" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Claude Code / Claude</div>
+   <h2>Evaluate a new skill</h2><b>Skill Creator</b>
+   <p class="cxNeeds">Check Skills support in your Claude client or Claude Code. File tools may require code execution.</p>
+   <div class="cxLicense">anthropics/skills · c82f95bc</div>
+   <div class="cxEnd"><a href="https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="as-skill-creator" type="button">Copy link</button></div>
+  </article>
+<article id="kw-customer-support" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude</div>
+   <h2>Sort support tickets</h2><b>Customer Support</b>
+   <p class="cxNeeds">Claude Cowork plugin. Check your plan and connected services.</p>
+   <div class="cxLicense">anthropics/knowledge-work-plugins · cda82fc8</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/customer-support">Plugin folder ↗</a><a href="https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/customer-support/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="kw-customer-support" type="button">Copy link</button></div>
+  </article>
+<article id="kw-sales" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude</div>
+   <h2>Prepare a sales call</h2><b>Sales</b>
+   <p class="cxNeeds">Claude Cowork plugin. Check your plan and connected services.</p>
+   <div class="cxLicense">anthropics/knowledge-work-plugins · cda82fc8</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/sales">Plugin folder ↗</a><a href="https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/sales/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="kw-sales" type="button">Copy link</button></div>
+  </article>
+<article id="kw-finance" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude</div>
+   <h2>Review finance reports</h2><b>Finance</b>
+   <p class="cxNeeds">Claude Cowork plugin. Check your plan and connected services.</p>
+   <div class="cxLicense">anthropics/knowledge-work-plugins · cda82fc8</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/finance">Plugin folder ↗</a><a href="https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/finance/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="kw-finance" type="button">Copy link</button></div>
+  </article>
+<article id="kw-legal" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude</div>
+   <h2>Organize contract review</h2><b>Legal</b>
+   <p class="cxNeeds">Claude Cowork plugin. Check your plan and connected services.</p>
+   <div class="cxLicense">anthropics/knowledge-work-plugins · cda82fc8</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/legal">Plugin folder ↗</a><a href="https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/legal/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="kw-legal" type="button">Copy link</button></div>
+  </article>
+<article id="kw-marketing" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude</div>
+   <h2>Draft campaign copy</h2><b>Marketing</b>
+   <p class="cxNeeds">Claude Cowork plugin. Check your plan and connected services.</p>
+   <div class="cxLicense">anthropics/knowledge-work-plugins · cda82fc8</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/marketing">Plugin folder ↗</a><a href="https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/marketing/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="kw-marketing" type="button">Copy link</button></div>
+  </article>
+<article id="kw-product-management" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude</div>
+   <h2>Outline a product spec</h2><b>Product Management</b>
+   <p class="cxNeeds">Claude Cowork plugin. Check your plan and connected services.</p>
+   <div class="cxLicense">anthropics/knowledge-work-plugins · cda82fc8</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/product-management">Plugin folder ↗</a><a href="https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/product-management/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="kw-product-management" type="button">Copy link</button></div>
+  </article>
+<article id="kw-data" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude</div>
+   <h2>Explore a dataset</h2><b>Data</b>
+   <p class="cxNeeds">Claude Cowork plugin. Check your plan and connected services.</p>
+   <div class="cxLicense">anthropics/knowledge-work-plugins · cda82fc8</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/data">Plugin folder ↗</a><a href="https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/data/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="kw-data" type="button">Copy link</button></div>
+  </article>
+<article id="kw-design" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Claude</div>
+   <h2>Review a design</h2><b>Design</b>
+   <p class="cxNeeds">Claude Cowork plugin. Check your plan and connected services.</p>
+   <div class="cxLicense">anthropics/knowledge-work-plugins · cda82fc8</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/anthropics/knowledge-work-plugins/tree/cda82fc853026cda5cfac488ea6d931cf5c89859/design">Plugin folder ↗</a><a href="https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/design/.claude-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="kw-design" type="button">Copy link</button></div>
+  </article>
+<article id="gw-google-sheets" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Gemini</div>
+   <h2>Work with Google Sheets</h2><b>Google Sheets</b>
+   <p class="cxNeeds">Requires the Workspace extension in Gemini CLI and Google account access.</p>
+   <div class="cxLicense">gemini-cli-extensions/workspace · 089927ea</div>
+   <div class="cxEnd"><a href="https://github.com/gemini-cli-extensions/workspace/blob/089927ead01433f38c65c12cdcd2ed9a18165277/skills/google-sheets/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="gw-google-sheets" type="button">Copy link</button></div>
+  </article>
+<article id="gw-google-docs" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Gemini</div>
+   <h2>Edit shared documents</h2><b>Google Docs</b>
+   <p class="cxNeeds">Requires the Workspace extension in Gemini CLI and Google account access.</p>
+   <div class="cxLicense">gemini-cli-extensions/workspace · 089927ea</div>
+   <div class="cxEnd"><a href="https://github.com/gemini-cli-extensions/workspace/blob/089927ead01433f38c65c12cdcd2ed9a18165277/skills/google-docs/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="gw-google-docs" type="button">Copy link</button></div>
+  </article>
+<article id="gw-gmail" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Gemini</div>
+   <h2>Organize email</h2><b>Gmail</b>
+   <p class="cxNeeds">Requires the Workspace extension in Gemini CLI and Google account access.</p>
+   <div class="cxLicense">gemini-cli-extensions/workspace · 089927ea</div>
+   <div class="cxEnd"><a href="https://github.com/gemini-cli-extensions/workspace/blob/089927ead01433f38c65c12cdcd2ed9a18165277/skills/gmail/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="gw-gmail" type="button">Copy link</button></div>
+  </article>
+<article id="gw-google-calendar" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Gemini</div>
+   <h2>Look up events</h2><b>Google Calendar</b>
+   <p class="cxNeeds">Requires the Workspace extension in Gemini CLI and Google account access.</p>
+   <div class="cxLicense">gemini-cli-extensions/workspace · 089927ea</div>
+   <div class="cxEnd"><a href="https://github.com/gemini-cli-extensions/workspace/blob/089927ead01433f38c65c12cdcd2ed9a18165277/skills/google-calendar/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="gw-google-calendar" type="button">Copy link</button></div>
+  </article>
+<article id="gw-google-slides" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Gemini</div>
+   <h2>Read slide contents</h2><b>Google Slides</b>
+   <p class="cxNeeds">Requires the Workspace extension in Gemini CLI and Google account access.</p>
+   <div class="cxLicense">gemini-cli-extensions/workspace · 089927ea</div>
+   <div class="cxEnd"><a href="https://github.com/gemini-cli-extensions/workspace/blob/089927ead01433f38c65c12cdcd2ed9a18165277/skills/google-slides/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="gw-google-slides" type="button">Copy link</button></div>
+  </article>
+<article id="gw-google-chat" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Gemini</div>
+   <h2>Find team messages</h2><b>Google Chat</b>
+   <p class="cxNeeds">Requires the Workspace extension in Gemini CLI and Google account access.</p>
+   <div class="cxLicense">gemini-cli-extensions/workspace · 089927ea</div>
+   <div class="cxEnd"><a href="https://github.com/gemini-cli-extensions/workspace/blob/089927ead01433f38c65c12cdcd2ed9a18165277/skills/google-chat/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="gw-google-chat" type="button">Copy link</button></div>
+  </article>
+<article id="oc-summarize" data-type="skill">
+   <div class="cxBy"><span>Skill</span>OpenClaw</div>
+   <h2>Summarize a link</h2><b>Summarize</b>
+   <p class="cxNeeds">Requires OpenClaw. Check the linked skill for local programs, credentials and service costs.</p>
+   <div class="cxLicense">openclaw/openclaw · 061cd163</div>
+   <div class="cxEnd"><a href="https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/skills/summarize/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="oc-summarize" type="button">Copy link</button></div>
+  </article>
+<article id="oc-notion" data-type="skill">
+   <div class="cxBy"><span>Skill</span>OpenClaw</div>
+   <h2>Organize Notion pages</h2><b>Notion</b>
+   <p class="cxNeeds">Requires OpenClaw. Check the linked skill for local programs, credentials and service costs.</p>
+   <div class="cxLicense">openclaw/openclaw · 061cd163</div>
+   <div class="cxEnd"><a href="https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/skills/notion/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="oc-notion" type="button">Copy link</button></div>
+  </article>
+<article id="oc-obsidian" data-type="skill">
+   <div class="cxBy"><span>Skill</span>OpenClaw</div>
+   <h2>Organize a notes vault</h2><b>Obsidian</b>
+   <p class="cxNeeds">Requires OpenClaw. Check the linked skill for local programs, credentials and service costs.</p>
+   <div class="cxLicense">openclaw/openclaw · 061cd163</div>
+   <div class="cxEnd"><a href="https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/skills/obsidian/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="oc-obsidian" type="button">Copy link</button></div>
+  </article>
+<article id="oc-github" data-type="skill">
+   <div class="cxBy"><span>Skill</span>OpenClaw</div>
+   <h2>Track issues and PRs</h2><b>GitHub</b>
+   <p class="cxNeeds">Requires OpenClaw. Check the linked skill for local programs, credentials and service costs.</p>
+   <div class="cxLicense">openclaw/openclaw · 061cd163</div>
+   <div class="cxEnd"><a href="https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/skills/github/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="oc-github" type="button">Copy link</button></div>
+  </article>
+<article id="oc-whisper" data-type="skill">
+   <div class="cxBy"><span>Skill</span>OpenClaw</div>
+   <h2>Transcribe audio locally</h2><b>Whisper</b>
+   <p class="cxNeeds">Requires OpenClaw. Check the linked skill for local programs, credentials and service costs.</p>
+   <div class="cxLicense">openclaw/openclaw · 061cd163</div>
+   <div class="cxEnd"><a href="https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/skills/openai-whisper/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="oc-whisper" type="button">Copy link</button></div>
+  </article>
+<article id="oc-trello" data-type="skill">
+   <div class="cxBy"><span>Skill</span>OpenClaw</div>
+   <h2>Organize a project board</h2><b>Trello</b>
+   <p class="cxNeeds">Requires OpenClaw. Check the linked skill for local programs, credentials and service costs.</p>
+   <div class="cxLicense">openclaw/openclaw · 061cd163</div>
+   <div class="cxEnd"><a href="https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/skills/trello/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="oc-trello" type="button">Copy link</button></div>
+  </article>
+<article id="oc-diagram-maker" data-type="skill">
+   <div class="cxBy"><span>Skill</span>OpenClaw</div>
+   <h2>Create diagrams</h2><b>Diagram Maker</b>
+   <p class="cxNeeds">Requires OpenClaw. Check the linked skill for local programs, credentials and service costs.</p>
+   <div class="cxLicense">openclaw/openclaw · 061cd163</div>
+   <div class="cxEnd"><a href="https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/skills/diagram-maker/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="oc-diagram-maker" type="button">Copy link</button></div>
+  </article>
+<article id="oc-nano-pdf" data-type="skill">
+   <div class="cxBy"><span>Skill</span>OpenClaw</div>
+   <h2>Edit a PDF</h2><b>Nano PDF</b>
+   <p class="cxNeeds">Requires OpenClaw. Check the linked skill for local programs, credentials and service costs.</p>
+   <div class="cxLicense">openclaw/openclaw · 061cd163</div>
+   <div class="cxEnd"><a href="https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/skills/nano-pdf/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="oc-nano-pdf" type="button">Copy link</button></div>
+  </article>
+<article id="cp-create-readme" data-type="skill">
+   <div class="cxBy"><span>Skill</span>GitHub Copilot</div>
+   <h2>Write a project README</h2><b>Create README</b>
+   <p class="cxNeeds">Community skill for an editor with GitHub Copilot Agent Skills support.</p>
+   <div class="cxLicense">github/awesome-copilot · 162f673b</div>
+   <div class="cxEnd"><a href="https://github.com/github/awesome-copilot/blob/162f673bfd07588d9b5ae48517b5327cbe93dc54/skills/create-readme/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cp-create-readme" type="button">Copy link</button></div>
+  </article>
+<article id="cp-refactor-plan" data-type="skill">
+   <div class="cxBy"><span>Skill</span>GitHub Copilot</div>
+   <h2>Plan a refactor</h2><b>Refactor Plan</b>
+   <p class="cxNeeds">Community skill for an editor with GitHub Copilot Agent Skills support.</p>
+   <div class="cxLicense">github/awesome-copilot · 162f673b</div>
+   <div class="cxEnd"><a href="https://github.com/github/awesome-copilot/blob/162f673bfd07588d9b5ae48517b5327cbe93dc54/skills/refactor-plan/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cp-refactor-plan" type="button">Copy link</button></div>
+  </article>
+<article id="cp-architecture-blueprint" data-type="skill">
+   <div class="cxBy"><span>Skill</span>GitHub Copilot</div>
+   <h2>Map a codebase</h2><b>Architecture Blueprint</b>
+   <p class="cxNeeds">Community skill for an editor with GitHub Copilot Agent Skills support.</p>
+   <div class="cxLicense">github/awesome-copilot · 162f673b</div>
+   <div class="cxEnd"><a href="https://github.com/github/awesome-copilot/blob/162f673bfd07588d9b5ae48517b5327cbe93dc54/skills/architecture-blueprint-generator/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cp-architecture-blueprint" type="button">Copy link</button></div>
+  </article>
+<article id="cp-ad-campaign-analyzer" data-type="skill">
+   <div class="cxBy"><span>Skill</span>GitHub Copilot</div>
+   <h2>Evaluate an ad campaign</h2><b>Ad Campaign Analyzer</b>
+   <p class="cxNeeds">Community skill for an editor with GitHub Copilot Agent Skills support.</p>
+   <div class="cxLicense">github/awesome-copilot · 162f673b</div>
+   <div class="cxEnd"><a href="https://github.com/github/awesome-copilot/blob/162f673bfd07588d9b5ae48517b5327cbe93dc54/skills/ad-campaign-analyzer/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cp-ad-campaign-analyzer" type="button">Copy link</button></div>
+  </article>
+<article id="cp-markdown-to-word" data-type="skill">
+   <div class="cxBy"><span>Skill</span>GitHub Copilot</div>
+   <h2>Convert Mermaid documents</h2><b>Markdown to Word</b>
+   <p class="cxNeeds">Community skill for an editor with GitHub Copilot Agent Skills support.</p>
+   <div class="cxLicense">github/awesome-copilot · 162f673b</div>
+   <div class="cxEnd"><a href="https://github.com/github/awesome-copilot/blob/162f673bfd07588d9b5ae48517b5327cbe93dc54/skills/markdown-to-word-mermaid/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cp-markdown-to-word" type="button">Copy link</button></div>
+  </article>
+<article id="cu-pr-review-canvas" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Cursor</div>
+   <h2>Review PRs visually</h2><b>PR Review Canvas</b>
+   <p class="cxNeeds">Check the plugin in Cursor and review its workspace access.</p>
+   <div class="cxLicense">cursor/plugins · 559923e0</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/cursor/plugins/tree/559923e0c8236ab1ca43d0ccf56a634248053548/pr-review-canvas">Plugin folder ↗</a><a href="https://github.com/cursor/plugins/blob/559923e0c8236ab1ca43d0ccf56a634248053548/pr-review-canvas/.cursor-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cu-pr-review-canvas" type="button">Copy link</button></div>
+  </article>
+<article id="cu-docs-canvas" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Cursor</div>
+   <h2>Explore documentation</h2><b>Docs Canvas</b>
+   <p class="cxNeeds">Check the plugin in Cursor and review its workspace access.</p>
+   <div class="cxLicense">cursor/plugins · 559923e0</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/cursor/plugins/tree/559923e0c8236ab1ca43d0ccf56a634248053548/docs-canvas">Plugin folder ↗</a><a href="https://github.com/cursor/plugins/blob/559923e0c8236ab1ca43d0ccf56a634248053548/docs-canvas/.cursor-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cu-docs-canvas" type="button">Copy link</button></div>
+  </article>
+<article id="cu-create-plugin" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Cursor</div>
+   <h2>Scaffold a plugin</h2><b>Create Plugin</b>
+   <p class="cxNeeds">Check the plugin in Cursor and review its workspace access.</p>
+   <div class="cxLicense">cursor/plugins · 559923e0</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/cursor/plugins/tree/559923e0c8236ab1ca43d0ccf56a634248053548/create-plugin">Plugin folder ↗</a><a href="https://github.com/cursor/plugins/blob/559923e0c8236ab1ca43d0ccf56a634248053548/create-plugin/.cursor-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cu-create-plugin" type="button">Copy link</button></div>
+  </article>
+<article id="cu-continual-learning" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Cursor</div>
+   <h2>Capture recurring preferences</h2><b>Continual Learning</b>
+   <p class="cxNeeds">Check the plugin in Cursor and review its workspace access.</p>
+   <div class="cxLicense">cursor/plugins · 559923e0</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/cursor/plugins/tree/559923e0c8236ab1ca43d0ccf56a634248053548/continual-learning">Plugin folder ↗</a><a href="https://github.com/cursor/plugins/blob/559923e0c8236ab1ca43d0ccf56a634248053548/continual-learning/.cursor-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cu-continual-learning" type="button">Copy link</button></div>
+  </article>
+<article id="cu-agent-compatibility" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Cursor</div>
+   <h2>Check project compatibility</h2><b>Agent Compatibility</b>
+   <p class="cxNeeds">Check the plugin in Cursor and review its workspace access.</p>
+   <div class="cxLicense">cursor/plugins · 559923e0</div>
+   <div class="cxEnd"><a target="_blank" rel="noopener noreferrer" href="https://github.com/cursor/plugins/tree/559923e0c8236ab1ca43d0ccf56a634248053548/agent-compatibility">Plugin folder ↗</a><a href="https://github.com/cursor/plugins/blob/559923e0c8236ab1ca43d0ccf56a634248053548/agent-compatibility/.cursor-plugin/plugin.json" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cu-agent-compatibility" type="button">Copy link</button></div>
+  </article>
+<article id="ki-skill-creator" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Kimi</div>
+   <h2>Create a Kimi skill</h2><b>Skill Creator</b>
+   <p class="cxNeeds">For Kimi Code CLI. Check your installed version.</p>
+   <div class="cxLicense">MoonshotAI/kimi-cli · 9ab1286b</div>
+   <div class="cxEnd"><a href="https://github.com/MoonshotAI/kimi-cli/blob/9ab1286b8fe4e6bcd116949a27ce5e0ac3389c82/src/kimi_cli/skills/skill-creator/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="ki-skill-creator" type="button">Copy link</button></div>
+  </article>
+<article id="ki-kimi-cli-help" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Kimi</div>
+   <h2>Look up CLI usage</h2><b>Kimi CLI Help</b>
+   <p class="cxNeeds">For Kimi Code CLI. Check your installed version.</p>
+   <div class="cxLicense">MoonshotAI/kimi-cli · 9ab1286b</div>
+   <div class="cxEnd"><a href="https://github.com/MoonshotAI/kimi-cli/blob/9ab1286b8fe4e6bcd116949a27ce5e0ac3389c82/src/kimi_cli/skills/kimi-cli-help/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="ki-kimi-cli-help" type="button">Copy link</button></div>
+  </article>
+<article id="qw-structured-debugging" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Qwen Code</div>
+   <h2>Trace a bug</h2><b>Structured Debugging</b>
+   <p class="cxNeeds">Project-level example from the Qwen Code repository. Adapt paths and dependencies first.</p>
+   <div class="cxLicense">QwenLM/qwen-code · 6d03f7a7</div>
+   <div class="cxEnd"><a href="https://github.com/QwenLM/qwen-code/blob/6d03f7a7465f70c2ac9cc2a5ff5f545256877c6e/.qwen/skills/structured-debugging/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="qw-structured-debugging" type="button">Copy link</button></div>
+  </article>
+<article id="qw-docs-update" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Qwen Code</div>
+   <h2>Update docs from changes</h2><b>Docs Update</b>
+   <p class="cxNeeds">Project-level example from the Qwen Code repository. Adapt paths and dependencies first.</p>
+   <div class="cxLicense">QwenLM/qwen-code · 6d03f7a7</div>
+   <div class="cxEnd"><a href="https://github.com/QwenLM/qwen-code/blob/6d03f7a7465f70c2ac9cc2a5ff5f545256877c6e/.qwen/skills/docs-update-from-diff/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="qw-docs-update" type="button">Copy link</button></div>
+  </article>
+<article id="qw-e2e-testing" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Qwen Code</div>
+   <h2>Plan end-to-end tests</h2><b>E2E Testing</b>
+   <p class="cxNeeds">Project-level example from the Qwen Code repository. Adapt paths and dependencies first.</p>
+   <div class="cxLicense">QwenLM/qwen-code · 6d03f7a7</div>
+   <div class="cxEnd"><a href="https://github.com/QwenLM/qwen-code/blob/6d03f7a7465f70c2ac9cc2a5ff5f545256877c6e/.qwen/skills/e2e-testing/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="qw-e2e-testing" type="button">Copy link</button></div>
+  </article>
+<article id="wb-skillcorpus" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>WorkBuddy</div>
+   <h2>Retrieve skills for a prompt</h2><b>SkillCorpus</b>
+   <p class="cxNeeds">Third-party prompt hook for WorkBuddy. It can read submitted prompts. Review data access first.</p>
+   <div class="cxLicense">EverMind-AI/SkillCorpus · dcdc9bfb</div>
+   <div class="cxEnd"><a href="https://github.com/EverMind-AI/SkillCorpus/blob/dcdc9bfbd03ddd50ef10d662eae309fa7cfae815/skillcorpus_plugin/plugin-workbuddy/README.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="wb-skillcorpus" type="button">Copy link</button></div>
+  </article>
+<article id="tr-pm-research" data-type="skill">
+   <div class="cxBy"><span>Skill</span>TRAE</div>
+   <h2>Plan product research</h2><b>PM Research</b>
+   <p class="cxNeeds">Community example for TRAE. Check project paths, requirements and licensing.</p>
+   <div class="cxLicense">boshi-xixixi/traeskill · cf94e95d</div>
+   <div class="cxEnd"><a href="https://github.com/boshi-xixixi/traeskill/blob/cf94e95da78f2a7808c694101d4ef576e6cb931f/.trae/Skills/01_PM_Research/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="tr-pm-research" type="button">Copy link</button></div>
+  </article>
+<article id="tr-api-design" data-type="skill">
+   <div class="cxBy"><span>Skill</span>TRAE</div>
+   <h2>Design an API</h2><b>API Design</b>
+   <p class="cxNeeds">Community example for TRAE. Check project paths, requirements and licensing.</p>
+   <div class="cxLicense">boshi-xixixi/traeskill · cf94e95d</div>
+   <div class="cxEnd"><a href="https://github.com/boshi-xixixi/traeskill/blob/cf94e95da78f2a7808c694101d4ef576e6cb931f/.trae/Skills/02_Architect_APIDesign/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="tr-api-design" type="button">Copy link</button></div>
+  </article>
+<article id="tr-brainstorming" data-type="skill">
+   <div class="cxBy"><span>Skill</span>TRAE</div>
+   <h2>Explore product ideas</h2><b>Brainstorming</b>
+   <p class="cxNeeds">Community example for TRAE. Check project paths, requirements and licensing.</p>
+   <div class="cxLicense">boshi-xixixi/traeskill · cf94e95d</div>
+   <div class="cxEnd"><a href="https://github.com/boshi-xixixi/traeskill/blob/cf94e95da78f2a7808c694101d4ef576e6cb931f/.trae/Skills/01_ProductManager_Brainstorming/SKILL.md" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="tr-brainstorming" type="button">Copy link</button></div>
+  </article>
+<article id="cz-lark-sheets" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Coze</div>
+   <h2>Read Lark spreadsheets</h2><b>Lark Sheets</b>
+   <p class="cxNeeds">Coze Studio plugin definition. Configure the service and credentials in your deployment. Service costs may apply.</p>
+   <div class="cxLicense">coze-dev/coze-studio · fefb05ff</div>
+   <div class="cxEnd"><a href="https://github.com/coze-dev/coze-studio/blob/fefb05ff27be1da939612fbf9faf5db62583b8ae/backend/conf/plugin/pluginproduct/lark_sheet.yaml" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cz-lark-sheets" type="button">Copy link</button></div>
+  </article>
+<article id="cz-lark-calendar" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Coze</div>
+   <h2>Check the team calendar</h2><b>Lark Calendar</b>
+   <p class="cxNeeds">Coze Studio plugin definition. Configure the service and credentials in your deployment. Service costs may apply.</p>
+   <div class="cxLicense">coze-dev/coze-studio · fefb05ff</div>
+   <div class="cxEnd"><a href="https://github.com/coze-dev/coze-studio/blob/fefb05ff27be1da939612fbf9faf5db62583b8ae/backend/conf/plugin/pluginproduct/lark_calendar.yaml" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cz-lark-calendar" type="button">Copy link</button></div>
+  </article>
+<article id="cz-lark-wiki" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Coze</div>
+   <h2>Search Lark Wiki</h2><b>Lark Wiki</b>
+   <p class="cxNeeds">Coze Studio plugin definition. Configure the service and credentials in your deployment. Service costs may apply.</p>
+   <div class="cxLicense">coze-dev/coze-studio · fefb05ff</div>
+   <div class="cxEnd"><a href="https://github.com/coze-dev/coze-studio/blob/fefb05ff27be1da939612fbf9faf5db62583b8ae/backend/conf/plugin/pluginproduct/lark_wiki.yaml" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cz-lark-wiki" type="button">Copy link</button></div>
+  </article>
+<article id="cz-lark-tasks" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Coze</div>
+   <h2>List team tasks</h2><b>Lark Tasks</b>
+   <p class="cxNeeds">Coze Studio plugin definition. Configure the service and credentials in your deployment. Service costs may apply.</p>
+   <div class="cxLicense">coze-dev/coze-studio · fefb05ff</div>
+   <div class="cxEnd"><a href="https://github.com/coze-dev/coze-studio/blob/fefb05ff27be1da939612fbf9faf5db62583b8ae/backend/conf/plugin/pluginproduct/lark_task.yaml" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cz-lark-tasks" type="button">Copy link</button></div>
+  </article>
+<article id="cz-image-compression" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Coze</div>
+   <h2>Compress a public image</h2><b>Image Compression</b>
+   <p class="cxNeeds">Coze Studio plugin definition. Configure the service and credentials in your deployment. Service costs may apply.</p>
+   <div class="cxLicense">coze-dev/coze-studio · fefb05ff</div>
+   <div class="cxEnd"><a href="https://github.com/coze-dev/coze-studio/blob/fefb05ff27be1da939612fbf9faf5db62583b8ae/backend/conf/plugin/pluginproduct/image_compression.yaml" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cz-image-compression" type="button">Copy link</button></div>
+  </article>
+<article id="cz-bocha-search" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Coze</div>
+   <h2>Search the web</h2><b>Bocha Search</b>
+   <p class="cxNeeds">Coze Studio plugin definition. Configure the service and credentials in your deployment. Service costs may apply.</p>
+   <div class="cxLicense">coze-dev/coze-studio · fefb05ff</div>
+   <div class="cxEnd"><a href="https://github.com/coze-dev/coze-studio/blob/fefb05ff27be1da939612fbf9faf5db62583b8ae/backend/conf/plugin/pluginproduct/bocha_search.yaml" target="_blank" rel="noopener noreferrer">View source ↗</a><button data-anchor="cz-bocha-search" type="button">Copy link</button></div>
+  </article>
+<article id="chat-github" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>ChatGPT</div>
+   <h2>Explore a repository</h2><b>GitHub</b>
+   <p class="cxNeeds">Search this name in the ChatGPT plugin directory. Availability and access depend on your account.</p>
+   <div class="cxLicense">chatgpt.com</div>
+   <div class="cxEnd"><a href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">Search directory ↗</a><button data-anchor="chat-github" type="button">Copy link</button></div>
+  </article>
+<article id="chat-notion" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>ChatGPT</div>
+   <h2>Organize project notes</h2><b>Notion</b>
+   <p class="cxNeeds">Search this name in the ChatGPT plugin directory. Availability and access depend on your account.</p>
+   <div class="cxLicense">chatgpt.com</div>
+   <div class="cxEnd"><a href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">Search directory ↗</a><button data-anchor="chat-notion" type="button">Copy link</button></div>
+  </article>
+<article id="chat-figma" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>ChatGPT</div>
+   <h2>Work with design files</h2><b>Figma</b>
+   <p class="cxNeeds">Search this name in the ChatGPT plugin directory. Availability and access depend on your account.</p>
+   <div class="cxLicense">chatgpt.com</div>
+   <div class="cxEnd"><a href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">Search directory ↗</a><button data-anchor="chat-figma" type="button">Copy link</button></div>
+  </article>
+<article id="chat-canva" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>ChatGPT</div>
+   <h2>Design a presentation</h2><b>Canva</b>
+   <p class="cxNeeds">Search this name in the ChatGPT plugin directory. Availability and access depend on your account.</p>
+   <div class="cxLicense">chatgpt.com</div>
+   <div class="cxEnd"><a href="https://chatgpt.com/plugins" target="_blank" rel="noopener noreferrer">Search directory ↗</a><button data-anchor="chat-canva" type="button">Copy link</button></div>
+  </article>
+<article id="wb-market" data-type="guide">
+   <div class="cxBy"><span>Directory guide</span>WorkBuddy</div>
+   <h2>Find and import skills</h2><b>WorkBuddy</b>
+   <p class="cxNeeds">Provider documentation. Follow the instructions for your client and account.</p>
+   <div class="cxLicense">www.workbuddy.cn</div>
+   <div class="cxEnd"><a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market" target="_blank" rel="noopener noreferrer">Read guide ↗</a><button data-anchor="wb-market" type="button">Copy link</button></div>
+  </article>
+<article id="wb-plugin" data-type="guide">
+   <div class="cxBy"><span>Directory guide</span>WorkBuddy</div>
+   <h2>Browse the plugin market</h2><b>WorkBuddy</b>
+   <p class="cxNeeds">Provider documentation. Follow the instructions for your client and account.</p>
+   <div class="cxLicense">www.workbuddy.cn</div>
+   <div class="cxEnd"><a href="https://www.workbuddy.cn/docs/workbuddy/Plugins" target="_blank" rel="noopener noreferrer">Read guide ↗</a><button data-anchor="wb-plugin" type="button">Copy link</button></div>
+  </article>
+<article id="trae-skills" data-type="guide">
+   <div class="cxBy"><span>Directory guide</span>TRAE</div>
+   <h2>Configure IDE skills</h2><b>TRAE IDE</b>
+   <p class="cxNeeds">Provider documentation. Follow the instructions for your client and account.</p>
+   <div class="cxLicense">docs.trae.cn</div>
+   <div class="cxEnd"><a href="https://docs.trae.cn/ide_skills" target="_blank" rel="noopener noreferrer">Read guide ↗</a><button data-anchor="trae-skills" type="button">Copy link</button></div>
+  </article>
+<article id="trae-plugins" data-type="guide">
+   <div class="cxBy"><span>Directory guide</span>TRAE</div>
+   <h2>Locate plugins and connectors</h2><b>TRAE CLI</b>
+   <p class="cxNeeds">Provider documentation. Follow the instructions for your client and account.</p>
+   <div class="cxLicense">docs.trae.cn</div>
+   <div class="cxEnd"><a href="https://docs.trae.cn/cli_plugins" target="_blank" rel="noopener noreferrer">Read guide ↗</a><button data-anchor="trae-plugins" type="button">Copy link</button></div>
+  </article>
+<article id="doubao-plugins" data-type="guide">
+   <div class="cxBy"><span>Directory guide</span>Doubao</div>
+   <h2>Develop an app plugin</h2><b>Doubao</b>
+   <p class="cxNeeds">Provider documentation. Follow the instructions for your client and account.</p>
+   <div class="cxLicense">open.doubao.com</div>
+   <div class="cxEnd"><a href="https://open.doubao.com/document/plugin-docs-center/getting-started/what-is-plugin" target="_blank" rel="noopener noreferrer">Read guide ↗</a><button data-anchor="doubao-plugins" type="button">Copy link</button></div>
+  </article>
+<article id="coze-plugins" data-type="guide">
+   <div class="cxBy"><span>Directory guide</span>Coze</div>
+   <h2>Find Coze plugins</h2><b>Coze</b>
+   <p class="cxNeeds">Provider documentation. Follow the instructions for your client and account.</p>
+   <div class="cxLicense">docs.coze.cn</div>
+   <div class="cxEnd"><a href="https://docs.coze.cn/plugin" target="_blank" rel="noopener noreferrer">Read guide ↗</a><button data-anchor="coze-plugins" type="button">Copy link</button></div>
+  </article>
+<article id="coze-node" data-type="guide">
+   <div class="cxBy"><span>Directory guide</span>Coze</div>
+   <h2>Add a plugin node</h2><b>Coze</b>
+   <p class="cxNeeds">Provider documentation. Follow the instructions for your client and account.</p>
+   <div class="cxLicense">docs.coze.cn</div>
+   <div class="cxEnd"><a href="https://docs.coze.cn/guides_plugin_node" target="_blank" rel="noopener noreferrer">Read guide ↗</a><button data-anchor="coze-node" type="button">Copy link</button></div>
+  </article>
+<article id="cx-humanizer-zh" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Natural Chinese</h2><b>Humanizer-ZH</b>
+   <p class="cxNeeds">Text only. Give it a sample of your writing if you have one.</p>
+   <div class="cxLicense">syw2039/humanizer-zh · 72d73f9c</div>
+   <div class="cxEnd"><a href="../codex/#humanizer-zh">Example &amp; terms</a><a href="https://github.com/syw2039/humanizer-zh/tree/72d73f9c8132817e21f66369de6925a659f9a6a6" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-humanizer-zh" type="button">Copy link</button></div>
+  </article>
+<article id="cx-planning-with-files" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Resume a long task</h2><b>Planning with Files</b>
+   <p class="cxNeeds">Writes local files. Automatic reminders need separate setup.</p>
+   <div class="cxLicense">OthmanAdi/planning-with-files · c4f7d19c</div>
+   <div class="cxEnd"><a href="../codex/#planning-with-files">Example &amp; terms</a><a href="https://github.com/OthmanAdi/planning-with-files/tree/c4f7d19c38c5459c7e37c4ac66399a403963338a/.codex/skills/planning-with-files" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-planning-with-files" type="button">Copy link</button></div>
+  </article>
+<article id="cx-writing-workbench" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Write across chapters</h2><b>Writing Workbench</b>
+   <p class="cxNeeds">Uses a project folder. The optional setup script uses Python.</p>
+   <div class="cxLicense">Vertin2000/writing-workbench · 99ec496f</div>
+   <div class="cxEnd"><a href="../codex/#writing-workbench">Example &amp; terms</a><a href="https://github.com/Vertin2000/writing-workbench/tree/99ec496f8d99e947af21aef600a6039996f8967f/writing-workbench" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-writing-workbench" type="button">Copy link</button></div>
+  </article>
+<article id="cx-first-principles-thinking" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Question an assumption</h2><b>First Principles Thinking</b>
+   <p class="cxNeeds">Use a decision with concrete constraints. No extra service required.</p>
+   <div class="cxLicense">swapnildahiphale/first-principles-thinking-skill · d36a0d4e</div>
+   <div class="cxEnd"><a href="../codex/#first-principles-thinking">Example &amp; terms</a><a href="https://github.com/swapnildahiphale/first-principles-thinking-skill/tree/d36a0d4eaac9a2cc734fbd4b0a21ca6bd226bd8e/skills/first-principles-thinking" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-first-principles-thinking" type="button">Copy link</button></div>
+  </article>
+<article id="cx-devils-advocate" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Challenge a proposal</h2><b>Devil’s Advocate</b>
+   <p class="cxNeeds">Works from a proposal and goal. No extra service required.</p>
+   <div class="cxLicense">wtfzambo/devils-advocate · b1ad242a</div>
+   <div class="cxEnd"><a href="../codex/#devils-advocate">Example &amp; terms</a><a href="https://github.com/wtfzambo/devils-advocate/tree/b1ad242a7fdcf58c1521a23be9fd2d68a5165e9d/skills/devils-advocate" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-devils-advocate" type="button">Copy link</button></div>
+  </article>
+<article id="cx-deep-research" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Investigate a market</h2><b>Deep Research</b>
+   <p class="cxNeeds">Web access required. The original saves reports locally by default. Account integrations are optional.</p>
+   <div class="cxLicense">coreyhaines31/makerskills · d1ca17e6</div>
+   <div class="cxEnd"><a href="../codex/#deep-research">Example &amp; terms</a><a href="https://github.com/coreyhaines31/makerskills/tree/d1ca17e61d017b2c68570e7b5261546efcda88d2/skills/deep-research" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-deep-research" type="button">Copy link</button></div>
+  </article>
+<article id="cx-codex-research" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Check a paper’s evidence</h2><b>Codex Research</b>
+   <p class="cxNeeds">Start with public papers or your own copies. Some full texts require access.</p>
+   <div class="cxLicense">LIU-31415/codex-research · f01289b8</div>
+   <div class="cxEnd"><a href="../codex/#codex-research">Example &amp; terms</a><a href="https://github.com/LIU-31415/codex-research/tree/f01289b8b11ae2370d1f666e0bc8fb6c64a739c3" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-codex-research" type="button">Copy link</button></div>
+  </article>
+<article id="cx-frontend-design" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Give a page a visual identity</h2><b>Frontend Design</b>
+   <p class="cxNeeds">Start with a brief or screenshot. Check the rights to any fonts or assets you add.</p>
+   <div class="cxLicense">anthropics/skills · c82f95bc</div>
+   <div class="cxEnd"><a href="../codex/#frontend-design">Example &amp; terms</a><a href="https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-frontend-design" type="button">Copy link</button></div>
+  </article>
+<article id="cx-systematic-debugging" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Trace the cause of a bug</h2><b>Systematic Debugging</b>
+   <p class="cxNeeds">Use a test environment. One optional helper requires Bash and runs project tests.</p>
+   <div class="cxLicense">obra/superpowers · 522986da</div>
+   <div class="cxEnd"><a href="../codex/#systematic-debugging">Example &amp; terms</a><a href="https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-systematic-debugging" type="button">Copy link</button></div>
+  </article>
+<article id="cx-verification-before-completion" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Verify before reporting success</h2><b>Verification Before Completion</b>
+   <p class="cxNeeds">Needs a reproducible check. No background monitoring.</p>
+   <div class="cxLicense">obra/superpowers · 522986da</div>
+   <div class="cxEnd"><a href="../codex/#verification-before-completion">Example &amp; terms</a><a href="https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-verification-before-completion" type="button">Copy link</button></div>
+  </article>
+<article id="cx-superpowers" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Codex</div>
+   <h2>Debug with evidence</h2><b>Superpowers</b>
+   <p class="cxNeeds">Works with local code. Run tests in a safe project copy.</p>
+   <div class="cxLicense">openai/plugins · 84267b54</div>
+   <div class="cxEnd"><a href="../codex/#superpowers">Example &amp; terms</a><a href="https://github.com/openai/plugins/tree/84267b5457bcc380c35113b68caf6599099c31b5/plugins/superpowers" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-superpowers" type="button">Copy link</button></div>
+  </article>
+<article id="cx-product-design" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Codex</div>
+   <h2>Review a screen</h2><b>Product Design</b>
+   <p class="cxNeeds">A screenshot is enough to start. Design services are optional.</p>
+   <div class="cxLicense">openai/plugins · 84267b54</div>
+   <div class="cxEnd"><a href="../codex/#product-design">Example &amp; terms</a><a href="https://github.com/openai/plugins/tree/84267b5457bcc380c35113b68caf6599099c31b5/plugins/product-design" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-product-design" type="button">Copy link</button></div>
+  </article>
+<article id="cx-build-web-apps" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Codex</div>
+   <h2>Build a web page</h2><b>Build Web Apps</b>
+   <p class="cxNeeds">Local prototypes need no paid backend. Hosting and services vary.</p>
+   <div class="cxLicense">openai/plugins · 84267b54</div>
+   <div class="cxEnd"><a href="../codex/#build-web-apps">Example &amp; terms</a><a href="https://github.com/openai/plugins/tree/84267b5457bcc380c35113b68caf6599099c31b5/plugins/build-web-apps" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-build-web-apps" type="button">Copy link</button></div>
+  </article>
+<article id="cx-data-analytics" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Codex</div>
+   <h2>Check a dataset</h2><b>Data Analytics</b>
+   <p class="cxNeeds">Start with a redacted file. External data connections require permission.</p>
+   <div class="cxLicense">openai/plugins · 84267b54</div>
+   <div class="cxEnd"><a href="../codex/#data-analytics">Example &amp; terms</a><a href="https://github.com/openai/plugins/tree/84267b5457bcc380c35113b68caf6599099c31b5/plugins/data-analytics" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-data-analytics" type="button">Copy link</button></div>
+  </article>
+<article id="cx-build-web-data-visualization" data-type="plugin">
+   <div class="cxBy"><span>Plugin</span>Codex</div>
+   <h2>Make an interactive chart</h2><b>Build Web Data Visualization</b>
+   <p class="cxNeeds">Use local data and a browser. No dashboard account needed for a prototype.</p>
+   <div class="cxLicense">openai/plugins · 84267b54</div>
+   <div class="cxEnd"><a href="../codex/#build-web-data-visualization">Example &amp; terms</a><a href="https://github.com/openai/plugins/tree/84267b5457bcc380c35113b68caf6599099c31b5/plugins/build-web-data-visualization" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-build-web-data-visualization" type="button">Copy link</button></div>
+  </article>
+<article id="cx-memory" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Hand off a session</h2><b>Codex Memory</b>
+   <p class="cxNeeds">Updates handoff.md in the working folder. Review it before sharing.</p>
+   <div class="cxLicense">lwp659/codex-memory-skill · 2a5d6ec0</div>
+   <div class="cxEnd"><a href="../codex/#memory">Example &amp; terms</a><a href="https://github.com/lwp659/codex-memory-skill/tree/2a5d6ec068e71fc4fd23043683739d3e58868430/memory" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-memory" type="button">Copy link</button></div>
+  </article>
+<article id="cx-execplans" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Plan a complex change</h2><b>ExecPlans</b>
+   <p class="cxNeeds">No license found at this revision. Ask the author before copying or distributing.</p>
+   <div class="cxLicense">friel-openai/plans.md · 4b657bfd</div>
+   <div class="cxEnd"><a href="../codex/#execplans">Example &amp; terms</a><a href="https://github.com/friel-openai/plans.md/tree/4b657bfd5c0a5f6f4658d781d1e2c8615093099c/.codex/skills/execplans" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-execplans" type="button">Copy link</button></div>
+  </article>
+<article id="cx-quill" data-type="skill">
+   <div class="cxBy"><span>Skill</span>Codex</div>
+   <h2>Develop an argument</h2><b>Quill</b>
+   <p class="cxNeeds">For nonfiction. The project specifies a noncommercial license (CC BY-NC-SA 4.0).</p>
+   <div class="cxLicense">cgartlab/quill · 856d0e6f</div>
+   <div class="cxEnd"><a href="../codex/#quill">Example &amp; terms</a><a href="https://github.com/cgartlab/quill/tree/856d0e6f8d8a7af1672cdc4281f62bb20e1e4df9" target="_blank" rel="noopener noreferrer">Project ↗</a><button data-anchor="cx-quill" type="button">Copy link</button></div>
+  </article></div></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/rights/">Copyright &amp; corrections</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">Request a skill ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

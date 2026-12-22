@@ -277,7 +277,15 @@ function createSpaces(){
  const own=x=>Atlas.space(x)===mode;
  const pool=()=>catalog.filter(own);
  const choices=()=>prefs[mode].topics;
- const terms=()=>prefs[mode].quick.length?prefs[mode].quick.map(i=>starters[mode][i][0]):starters[mode].filter(([,n])=>!choices().length||choices().includes(n)).slice(0,5).map(x=>x[0]);
+ const terms=()=>{
+  if(prefs[mode].quick.length)return prefs[mode].quick.map(i=>starters[mode][i][0]);
+  if(mode==='work'&&!choices().length){
+   const jobs=WorkProfile.picks(prefs.work.job);
+   if(jobs.length)return jobs.map(id=>WorkProfile.tasks[id][0]);
+   return [1,12,3,0,4].map(i=>starters.work[i][0]);
+  }
+  return starters[mode].filter(([,n])=>!choices().length||choices().includes(n)).slice(0,5).map(x=>x[0]);
+ };
  const muted=item=>prefs[mode].hidden.includes(item.id);
  function hide(item){
   const setting=prefs[mode];setting.hidden=[...new Set([...setting.hidden,item.id])].slice(-300);
@@ -374,12 +382,16 @@ function createSpaces(){
    }
   }
   const cat=document.querySelector('.companion');cat.src='studio/'+(life?'holiday':'companion')+'.svg';
-  el('q').placeholder=t(life?'Try “plan a comic”|比如，想画个四格漫画':'Try “check my Excel orders”|比如，帮我核对 Excel 采购单');
+  el('q').placeholder=t(life?'Try “plan a comic”|比如，想画个四格漫画':'Try “organize my meeting notes”|比如，帮我整理会议纪要');
   el('q').setAttribute('aria-label',el('q').placeholder);
   el('browseLabel').textContent=t(life?'Life & hobbies|生活灵感':'Work skills|办公技能');
   el('examples').replaceChildren();tag(el('examples'),'span',t(prefs[mode].quick.length?'Pinned|常用':'Try|试试'));
   for(const word of prefs[mode].keywords)button(el('examples'),word,()=>{bookmarksOnly=false;search(word);jump()},'myTerm');
-  for(const term of terms().slice(0,prefs[mode].quick.length?pinLimit:5-prefs[mode].keywords.length))button(el('examples'),term,()=>{bookmarksOnly=false;search(t(term));find()});
+  for(const term of terms().slice(0,prefs[mode].quick.length?pinLimit:5-prefs[mode].keywords.length)){
+   const job=!life&&WorkProfile.picks(prefs.work.job).find(id=>WorkProfile.tasks[id][0]===term);
+   const tool=job&&Shortcuts.list.find(x=>x.id===job);
+   button(el('examples'),term,()=>{if(tool){location.assign(shortcutURL(tool));return}bookmarksOnly=false;search(t(term));find()});
+  }
   el('heroFlows').href='?mode='+mode+'&lang='+(zh?'zh':'en')+'&kind=flows#browse';
   el('tabs').replaceChildren();
   for(const n of [-1,...topics[mode]]){
@@ -451,7 +463,7 @@ function createSpaces(){
     sort='match';bookmarksOnly=false;el('ours').checked=el('automatic').checked=false;
    }
    persist();panel.close();language();
-   if(!el('q').value.trim()&&group===-1)jump();
+   if(!el('q').value.trim()&&group===-1)el('toolDock').scrollIntoView({block:'center'});
   },'primary').id='saveJob';
  }
  function welcome(){
@@ -467,6 +479,14 @@ function createSpaces(){
   function render(){
    body.replaceChildren();const form=tag(body,'div','',first?'tune welcomeHome':'tune');
    if(first)tag(form,'p',t('Pick your interests. Change them later in Customize.|选你常做的事，随时可以改。'),'welcomeIntro');
+   if(first&&mode==='work'){
+    const field=tag(form,'label',t('Your role (optional)|职业（选填）'),'welcomeRole');
+    const role=tag(field,'select');role.id='welcomeRole';
+    role.add(new Option(t('Choose a role|选择职业'),''));
+    for(const [id,[name]] of Object.entries(WorkProfile.roles))role.add(new Option(t(name),id));
+    role.value=draft.job.role;
+    role.onchange=()=>{draft.job=WorkProfile.clean({role:role.value})};
+   }
    if(!first&&mode==='work')button(form,'Work preferences →|岗位与耗时任务 →',()=>{
     if(!describe()){keywords.focus();return}
     draft.keywords=parsed();draft.hot=show.checked;

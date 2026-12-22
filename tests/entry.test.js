@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const rank=require('../docs/match'),find=require('../skills/workskills-ai/scripts/find');
 test('Published ZIP includes the current index, actions, and license evidence',()=>{
  const zip=require('../docs/audit/vendor/fflate').unzipSync(fs.readFileSync('docs/workskills-ai.zip'));
- for(const name of ['SKILL.md','scripts/codex-picks.js','scripts/source-rights.js','scripts/find.js','scripts/match.js','references/catalog.json']){
+ for(const name of ['SKILL.md','scripts/codex-picks.js','scripts/extensions.js','scripts/source-rights.js','scripts/find.js','scripts/match.js','references/catalog.json']){
   assert.ok(fs.readFileSync('skills/workskills-ai/'+name).equals(zip['workskills-ai/'+name]),name);
  }
  for(const file of Object.keys(zip))assert.match(file,/^workskills-ai\/[\w./-]+$/);

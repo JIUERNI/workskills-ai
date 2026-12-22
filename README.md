@@ -2,7 +2,7 @@
 
 按工作任务找 AI 技能，搭配工作流，用样例验证结果。
 
-[**找技能**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**浏览工作流**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work&kind=flows#browse) · [**下载离线 Skill**](https://jiuerni.github.io/workskills-ai/workskills-ai.zip) · [**版权与纠错**](https://jiuerni.github.io/workskills-ai/zh/rights/)
+[**按助手找技能与插件**](https://jiuerni.github.io/workskills-ai/zh/extensions/) · [**找技能**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**浏览工作流**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work&kind=flows#browse) · [**下载离线 Skill**](https://jiuerni.github.io/workskills-ai/workskills-ai.zip) · [**版权与纠错**](https://jiuerni.github.io/workskills-ai/zh/rights/)
 
 [**Codex 技能和插件**](https://jiuerni.github.io/workskills-ai/zh/codex/) · [中文去 AI 味](https://jiuerni.github.io/workskills-ai/zh/codex/#humanizer-zh) · [分章写长文](https://jiuerni.github.io/workskills-ai/zh/codex/#writing-workbench) · [长任务接续](https://jiuerni.github.io/workskills-ai/zh/codex/#planning-with-files) · [English](https://jiuerni.github.io/workskills-ai/en/codex/)
 

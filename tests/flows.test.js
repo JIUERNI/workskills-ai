@@ -25,7 +25,8 @@ test('match the task before assistant preference or generic skill popularity',()
  assert.equal(P.rank(pool,'',{pins:['run-splits']})[0].flow.id,'run-history');
 });
 test('assistant roles, cost and platform constraints',()=>{
- assert.equal(Object.keys(P.agents).length,14);
+ assert.equal(Object.keys(P.agents).length,15);
+ assert.ok(P.fits('workbuddy',{role:'data'}));
  assert.deepEqual(P.cleanAgents(['codex','__proto__','codex',5,'claude']),['codex','claude']);
  const rows=P.rank(pool,'有哪些免费的工作流？',{agents:['codex'],only:true,platform:'n8n'});
  assert(rows.length>0&&rows.every(r=>r.agent==='codex'&&r.flow.platform==='n8n'&&r.flow.cost==='local'));

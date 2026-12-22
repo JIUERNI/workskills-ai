@@ -23,10 +23,10 @@ function createWorkflows(){
   if(agentFilter&&(!spaces.settings.agents.length||agentFilter!=='mine'&&!spaces.settings.agents.includes(agentFilter)))agentFilter='';
   const flows=active();
   el('quickLink').hidden=spaces.life;
-  el('quickLink').href=lang()+'/tools/';
+  el('quickLink').href='#toolDock';
   el('fieldTest').hidden=spaces.life;
   el('fieldTest').href=lang()+'/field-test/';
-  el('runPrice').hidden=spaces.life;
+  el('runPrice').hidden=spaces.life||!el('toolDock').querySelector('[data-group="0"]');
   el('runPrice').href=RunUI.root()+'price-check/';
   el('runBoard').href=RunUI.root()+'runs/'+(spaces.life?'?mode=life':'');
   for(const b of el('tabs').children){

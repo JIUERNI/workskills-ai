@@ -43,3 +43,29 @@
  #directTool{padding:13px;gap:9px}
  #directTool a.primary{font-size:.94rem;padding:11px 12px}
 }
+
+#toolDock a{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+#toolDock .toolRow svg{width:39px}
+#toolDock .checkEntry svg{width:49px}
+#toolDock .checkEntry b{font-size:1.12rem}
+#toolDock .toolRow a small{font-weight:400}
+#toolDock .toolRow a b{font-size:.96rem}
+.welcomeRole{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600}
+.welcomeRole select{border:1px solid var(--line);border-radius:10px;max-width:60%;padding:9px 12px;font:inherit;color:inherit;background:inherit}
+.welcomeRole option{color:#252240;background:white}
+.allShortcuts details{padding:12px 0;border-top:1px solid var(--line)}
+.allShortcuts summary{font-weight:700;cursor:pointer;list-style:revert}
+.allShortcuts a{display:inline-flex;flex-direction:column;padding:10px 12px;font-weight:650;text-decoration:none}
+.allShortcuts a:hover{text-decoration:underline}
+.allShortcuts small{color:var(--muted);font-weight:400}
+@media(max-width:620px){
+ #toolDock .toolRow svg{width:30px}
+ #toolDock .checkEntry svg{width:34px}
+ #toolDock .toolRow a b{font-size:.87rem}
+ #toolDock .checkEntry a:first-child b{font-size:.95rem}
+ #toolDock .toolRow a{align-self:stretch;justify-content:flex-start}
+ #toolDock .toolRow a small{display:block;font-size:.72rem}
+}
+
+html[data-theme=night] #profileStart:not([hidden]){background:#343052;color:#e2dcff}
+html[data-theme=night] #profileStart .link{color:#e2dcff!important}

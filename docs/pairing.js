@@ -10,7 +10,7 @@ const Pairing=(()=>{
   claudeCode:['Claude Code','code data'],cursor:['Cursor','code data'],gemini:['Gemini','text data visual'],
   copilot:['Copilot','text data'],openclaw:['OpenClaw','code data'],deepseek:['DeepSeek','text code'],
   doubao:['Doubao|豆包','text visual'],kimi:['Kimi','text data'],qwen:['Qwen|通义千问','text code'],
-  trae:['Trae','code data'],coze:['Coze|扣子','text data']
+  workbuddy:['WorkBuddy','text data'],trae:['Trae','code data'],coze:['Coze|扣子','text data']
  };
  const costs={local:'Local option|可本地处理',demo:'Demo first|先用样例',account:'Account or key|需账号或密钥',model:'Model may cost extra|模型可能收费'};
  const roles={code:'Code and configuration|代码与配置',data:'Tables and data|表格与数据',visual:'Image review|看图与构图',text:'Text and planning|文字与规划'};

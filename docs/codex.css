@@ -43,3 +43,24 @@ html[data-theme=night] :is(#cxPage,#cxBar,#cxMatches){--cxInk:#f5f1ff;--cxText:#
  #cxBar b{order:-2;width:auto;flex:1 1 38%}
  #cxBar a:last-child{flex-basis:49%;text-align:right}
 }
+
+#cxBar select,.extDirectory select{color:var(--cxInk);font:inherit;font-size:.94rem;padding:8px;border-radius:10px;border:1px solid var(--cxLine);background:var(--cxBg);max-width:100%}
+#cxBar a:not(:last-child){display:flex;flex-direction:column;gap:3px;line-height:1.4}
+#cxBar a small{font-size:.76rem;font-weight:500;color:var(--cxText)}
+#cxBar a:not(:last-child):hover{background:var(--cxMint);color:var(--cxTeal)}
+#cxPage.extDirectory .cxGrid article{min-height:0}
+#cxPage.extDirectory .cxLicense{margin:0 0 16px}
+#cxPage.extDirectory .cxGrid h2{margin-bottom:5px}
+#cxPage.extDirectory .cxTabs{margin-bottom:12px}
+#cxPage.extDirectory #cxQuery{flex:1;min-width:160px}
+#cxPage.extDirectory [hidden]{display:none!important}
+@media(max-width:760px){
+ #cxBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cxBar b,#cxBar a:last-child{order:0;width:auto}
+ #cxBar a:last-child{grid-column:1/-1;justify-self:end;text-align:right}
+ #cxBar a:not(:last-child){align-self:stretch;justify-content:center;overflow-wrap:anywhere}
+ #cxPage.extDirectory .cxTabs select{width:calc(50% - 6px)}
+}
+
+#cxBar a small{letter-spacing:normal;text-wrap:balance}
+#cxBar a span{text-wrap:pretty}

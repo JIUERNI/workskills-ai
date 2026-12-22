@@ -29,6 +29,7 @@ module.exports=({page,L,T})=>{
  <div id="cxPage">
   <a href="../../?mode=work&amp;lang=${L('en|zh')}">← ${T('Skill library|返回技能库')}</a>
   <h1>${T('Codex skills and plugins|Codex 技能和插件')}</h1>
+  <a href="../extensions/">${T('Explore other assistants →|查看其他助手的技能与插件 →')}</a>
   <p>${T('Pick a task, check the source and try an example in Codex after installation.|选一件想做的事，核对来源和权限。安装后，展开“怎么用”就能复制示例。')}</p>
   <p class="cxNote">${T('This directory links to original projects. Check terms before commercial use. Model usage and external services may cost extra. Not individually benchmarked.|本站提供介绍和原项目链接。商用前请查看许可。模型和外部服务可能收费，条目未逐项实测。')}</p>
   <div class="cxTabs" role="group" aria-label="${T('Type|类型')}">
