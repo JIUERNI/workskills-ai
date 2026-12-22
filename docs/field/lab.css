@@ -1,0 +1,64 @@
+#fieldLab{padding:23px 0 52px;--border:#e1e0ef;--panel:#fff;--sub:#5d617a;--green:#087665;--red:#ae4123;--shade:#f3f1fc}
+#fieldLab .flBack,.flLinks a{font-weight:650;color:var(--purple);text-decoration:none}
+#fieldLab a:hover{text-decoration:underline}
+.flHero,.flHead,.flAnswer,.flLinks,#flFilters,.flLine,.flDelta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flHero{justify-content:space-between;margin:18px 0 27px;padding:clamp(20px,4vw,44px);border-radius:24px;color:#fff;background:radial-gradient(circle at 88% 150%,#7251d7 0%,#4b378b 37%,#272341 75%);gap:25px}
+.flHero>div:first-child{flex:1 1 440px}
+#fieldLab .flHero h1{font-size:clamp(1.65rem,3.3vw,2.5rem);letter-spacing:-.03em;line-height:1.3;margin:11px 0;color:white}
+#fieldLab .flHero small{color:#d6cbff!important;font-weight:650;letter-spacing:.04em}
+#fieldLab .flHero p{margin:0;max-width:640px;color:#f2efff!important;line-height:1.7}
+.flStat{display:grid;min-width:195px;grid-template-columns:auto 1fr;align-items:baseline;gap:0 9px}
+.flStat strong{color:#cdf78b;font-size:2.65rem;line-height:1.35;letter-spacing:-.04em}
+.flStat small{grid-column:1/-1}
+.flHead,.flLine,.flDelta{justify-content:space-between}
+.flHead{margin:20px 0 13px}
+#fieldLab h2{font-size:1.35rem;margin:0}
+#flScores{display:grid;align-items:stretch;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.flScore,#fieldLab>details,.flCase{padding:17px;min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:17px}
+.flScore>strong{display:block;font-size:1rem;letter-spacing:-.02em}
+#fieldLab small,#fieldLab .flNote,#flCount{font-size:.86rem;color:var(--sub);font-weight:400}
+.flScore small{display:block}
+.flScore>small:first-of-type{min-height:3.2em}
+#fieldLab .flScore{margin:0}
+.flLine{font-size:.92rem;margin-top:14px;gap:5px}
+.flLine b{font-size:1.14rem;margin-left:auto}
+.flBar{background:var(--shade);height:7px;margin:4px 0 6px;border-radius:10px;overflow:hidden}
+.flBar i{background:#896cee;display:block;height:100%;border-radius:10px}
+.flBar.checklist i{background:#14a68f}
+.flPass,.flDelta b:first-child{color:var(--green)}
+.flFail,.flDelta b:last-child{color:var(--red)}
+.flDelta{font-size:.94rem;padding:12px 0;margin-top:15px;border-top:1px solid var(--border)}
+#fieldLab summary{cursor:pointer;font-size:.94rem;font-weight:650}
+#fieldLab summary:hover{color:var(--purple)}
+#fieldLab>details,.flCase{padding:14px 18px;margin:9px 0}
+#fieldLab :is(select,input[type=search]){font:inherit;color:inherit;background:var(--panel);max-width:100%;padding:9px;border:1px solid var(--border);border-radius:12px;min-height:42px}
+#fieldLab #flRun{max-width:min(100%,390px)}
+#flFilters{gap:6px}
+#flFilters button,.flAnswer button{font-size:.88rem;padding:8px 12px}
+#flFilters [aria-pressed=true]{background:#5a3ac7;color:white}
+#fieldLab .flCase summary b{font-size:1.02rem;margin-left:15px}
+.flCase summary span{float:right;color:var(--purple);font-variant-numeric:tabular-nums}
+.flCase section{padding:12px 0;border-top:1px solid var(--border);margin-top:12px}
+#fieldLab .flCase p{margin:0 0 10px;font-size:1rem}
+.flAnswer{margin-top:6px}
+.flAnswer small{min-width:80px}
+.flAnswer button{margin-left:auto}
+.flRule{background:var(--shade);padding:12px;border-radius:9px}
+.flLinks{gap:16px}
+#flFile{width:100%;max-width:210px;padding:4px}
+#flError{color:var(--red)}
+@media(max-width:1050px){#flScores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .flHero{gap:10px}.flStat strong{font-size:2rem}
+ .flScore{padding:12px}#flScores{gap:8px}
+ .flScore>strong{font-size:.88rem;min-height:2.8em}
+ #fieldLab .flScore small{font-size:.79rem}
+ .flLine b{font-size:1rem}.flLine small{width:100%}
+ .flDelta{gap:4px;font-size:.84rem}
+ #fieldLab .flCase summary b{display:block;margin:4px 0 0}
+ .flCase summary span{display:block;float:none}
+ #fieldLab .flCase{padding:12px}
+ #flFilters button{padding:8px}
+}
+@media(max-width:370px){#flScores{grid-template-columns:1fr}.flScore>strong{min-height:unset}.flLine small{width:auto}}
+[data-theme=night] #fieldLab{--panel:#272439;--border:#47425c;--sub:#cfcae0;--green:#80e1c4;--red:#ffb197;--shade:#393451}

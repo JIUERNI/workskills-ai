@@ -19,6 +19,7 @@ module.exports=(info,t)=>{
  return `<div class="kicker">WORKSKILLS &nbsp; / &nbsp; BENCHMARKS &nbsp; · &nbsp; ${info.through}</div>
  <h1>${t('Which skill helps your model?|给你的模型加个技能，会更准吗？')}</h1>
  <p class="introtext">${t('Compare answers to identical questions with raw data and with a skill. Pick a task or model to see what changed.|同一道题，先看模型直接读表的成绩，再看它读完技能脚本的输出能答对多少。选个场景，就能逐题对照输入和回答。')}</p>
+ <div class="actions"><a class="button primary" href="../field-test/">${t('Field 100 · Compare two inference engines →|100 个行业案例 · 看跨平台对照 →')}</a></div>
  <div class="numbersDB">${[ [info.count,'Answers|次判断'],[info.models.length,'Local models|个本地模型'],[Object.keys(info.skills).length,'Skills tested|个已测技能'],[info.jobs.length,'Workflows|种工作场景'] ].map(([v,s])=>`<div><strong>${v}</strong> ${t(s)}</div>`).join('')}</div>
  <div class="filtersDB"><label>${t('Task|工作场景')}<select id="job"><option value="">${t('All tasks|全部场景')}</option>${opts(info.jobs,(_,i)=>t(names[i]))}</select></label>
  <label>${t('Model|模型')}<select id="model"><option value="">${t('All models|全部模型')}</option>${opts(info.models,short)}</select></label>

@@ -24,6 +24,8 @@ function createWorkflows(){
   const flows=active();
   el('quickLink').hidden=spaces.life;
   el('quickLink').href=lang()+'/tools/';
+  el('fieldTest').hidden=spaces.life;
+  el('fieldTest').href=lang()+'/field-test/';
   el('runPrice').hidden=spaces.life;
   el('runPrice').href=RunUI.root()+'price-check/';
   el('runBoard').href=RunUI.root()+'runs/'+(spaces.life?'?mode=life':'');

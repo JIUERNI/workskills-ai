@@ -6,6 +6,12 @@
 
 [**快捷工具中心**](https://jiuerni.github.io/workskills-ai/zh/tools/) · [算涨幅](https://jiuerni.github.io/workskills-ai/zh/tools/#change) · [核对交期，起草回复](https://jiuerni.github.io/workskills-ai/zh/tools/#delivery) · [Quick tools](https://jiuerni.github.io/workskills-ai/en/tools/)
 
+### 同一道题，只改一个条件，AI 会改答案吗？
+
+[行业百题实测](https://jiuerni.github.io/workskills-ai/zh/field-test/) · [Field 100](https://jiuerni.github.io/workskills-ai/en/field-test/) · [下载无答案题本](docs/field/questions.json) · [复测方法](eval/field/README.md)
+
+100 个中文模拟案例，覆盖 10 个业务方向。每例两题，正确答案相反。3 个小模型、2 种本地推理环境、4 套配置，共 1,600 次判断。可查看加清单后改对、改错的题目，并在浏览器本地对自己的结果判分。还没有 WorkBuddy、豆包或 DeepSeek 的实测结果。
+
 ### 要买 25 件，哪家更省？
 
 A 每箱 12 件，整箱 120 元，运费 8 元。B 每件 11 元，运费 20 元。
