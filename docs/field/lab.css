@@ -62,7 +62,20 @@
 }
 @media(max-width:370px){#flScores{grid-template-columns:1fr}.flScore>strong{min-height:unset}.flLine small{width:auto}}
 [data-theme=night] #fieldLab{--panel:#272439;--border:#47425c;--sub:#cfcae0;--green:#80e1c4;--red:#ffb197;--shade:#393451}
-#fieldLab :is(#start,#scores,#workbuddy,#flImport){scroll-margin-top:90px}
+#doubao table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.94rem}
+#doubao caption{text-align:left;color:var(--sub);padding-bottom:10px;font-size:.88rem}
+#doubao th,#doubao td{text-align:center;padding:9px 4px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+#doubao th:first-child{text-align:left;width:46%;padding-left:10px}
+#doubao tbody tr:first-child{background:var(--shade)}
+#doubao td small{display:block}
+#doubao button{padding:7px 12px;font-size:.9rem}
+@media(max-width:480px){
+ #doubao th:first-child{width:40%;padding-left:4px}
+ #doubao table{font-size:.84rem}
+ #doubao td small{font-size:.74rem}
+ #doubao .flLinks{gap:8px}
+}
+#fieldLab :is(#doubao,#start,#scores,#workbuddy,#flImport){scroll-margin-top:90px}
 #fieldLab .flStart{margin:18px 0 12px;padding:clamp(14px,2.2vw,26px);border:1px solid var(--border);border-radius:22px;background:var(--panel)}
 .flStartHead,.flPaths,.flPick,.flChoices,.flTryEnd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .flStartHead,.flPick{justify-content:space-between}

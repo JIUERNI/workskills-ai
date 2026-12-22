@@ -75,3 +75,19 @@ test('the practice sheet imports as an example only and paired modes cover the s
   for(const q of first)assert(c.rows.some(x=>x.id===q.id.slice(0,-1)+'c'&&x.question===q.question&&x.expected===q.expected));
  }
 });
+
+test('Doubao web pilot is a partial capture with 12 matched IDs and no estimated timings',()=>{
+ const [web]=score.read(require('../docs/field/doubao-pilot.json'),pack,true);
+ assert.deepEqual(web.raw,web.answers.map(([,answer])=>({Y:'Yes',N:'No'})[answer]));
+ assert(web.answers.every(([,answer,ms,tokens])=>ms===null&&tokens===null));
+ assert(web.toolNoticeIds.every(id=>web.byId.has(id)));
+ const subset=cases.filter(c=>['F001','F015','F090'].includes(c.id));
+ assert.deepEqual([...web.byId.keys()].sort(),subset.flatMap(c=>c.rows.map(q=>q.id)).sort());
+ const s=score.compare(cases,web);
+ assert.deepEqual([s.direct.correct,s.checklist.correct,s.paired,s.gains,s.losses],[6,6,6,0,0]);
+ for(const r of runs)assert.equal(compare(r,web).stats.unpaired,388);
+ assert.deepEqual([web,...runs].map(r=>{
+  const {direct:d,checklist:c}=score.compare(subset,r);
+  return [d.correct,c.correct,d.both,c.both];
+ }),[[6,6,3,3],[3,3,0,0],[3,3,0,0],[3,3,0,0],[3,4,0,1]]);
+});

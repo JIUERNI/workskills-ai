@@ -29,7 +29,13 @@
 
 下载 [questions.json](../../docs/field/questions.json) 和 [response-template.json](../../docs/field/response-template.json)。每个 prompt 新开一次上下文。保留题号和题本摘要，填写模型、版本、平台、时间及解码方式。answers 每行依次为题号、Y 或 N 或 INVALID、毫秒、输入词元数。未知耗时与词元数用 null，未问的整行删掉。不要把其他回答强行归为 Y 或 N。网页仅在浏览器处理，导入记录不会覆盖公开数据。
 
-[WorkBuddy 直接回答包](../../docs/field/workbuddy-direct.zip) 和 [清单包](../../docs/field/workbuddy-checklist.zip) 按[开放平台公开说明](https://open.workbuddy.cn/docs/evaluation)生成，每包 200 条，含评测器所需 expected 字段。平台模板若变化，以平台实际校验为准。未登录平台验证。只将 user_question 给待测模型。平台综合分与本站精确判分不同，横向比较必须取原始回答，按题号转成标准答卷。豆包、DeepSeek 与 WorkBuddy 暂无实测数据。
+[WorkBuddy 直接回答包](../../docs/field/workbuddy-direct.zip) 和 [清单包](../../docs/field/workbuddy-checklist.zip) 按[开放平台公开说明](https://open.workbuddy.cn/docs/evaluation)生成，每包 200 条，含评测器所需 expected 字段。平台模板若变化，以平台实际校验为准。未登录平台验证。只将 user_question 给待测模型。平台综合分与本站精确判分不同，横向比较必须取原始回答，按题号转成标准答卷。DeepSeek 与 WorkBuddy 暂无实测数据。
+
+### 豆包网页版小样本
+
+2026-12-23（北京时间）使用「快速」模式，按 [答卷](../../docs/field/doubao-pilot.json) 中的顺序，逐条发送 F001、F015、F090 的公开中文提示词。每条开启新对话，先直接问 6 题，再加清单问 6 题。每条只取一次回答。raw 按 answers 顺序记录可见答案，toolNoticeIds 标记观察到工具提示的题号。网页未显示底层模型版本，无法确认跨对话记忆或工具的影响。耗时、用量和费用没有可靠记录。
+
+两轮均答对 6/6，每轮通过 3/3 组。可在[实测页](https://jiuerni.github.io/workskills-ai/zh/field-test/#doubao)下载答卷并导入复核。同题对照只取本地记录里匹配这 12 个题号的回答。未测的 388 条不计分。不能据此推断全部 100 例或清单的普遍效果。
 
 ## 复核与增量积累
 

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"100 business scenarios across two local inference engines","item":"https://jiuerni.github.io/workskills-ai/en/field-test/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","name":"WorkSkills AI Field 100 v1","description":"100 synthetic business cases with paired decisions","url":"https://jiuerni.github.io/workskills-ai/en/field-test/","inLanguage":"zh-Hans","@type":"Dataset"}</script>
-<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/field/lab.css?v=3"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=3"></script></head>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/field/lab.css?v=4"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=4"></script></head>
 <body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Skills</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
@@ -29,7 +29,7 @@
  <div class="flStat"><strong>1,600</strong><span>local judgments</span><small>3 models · 2 engines</small></div></section>
  <section class="flStart" id="start" aria-labelledby="startTitle">
  <div class="flStartHead"><h2 id="startTitle">Try one case with your AI</h2>
- <div class="flPaths"><a href="#scores">Results</a><a href="#flImport">Batch grading</a><a href="#workbuddy">WorkBuddy guide</a></div></div>
+ <div class="flPaths"><a href="#doubao">Doubao pilot</a><a href="#scores">Results</a><a href="#flImport">Batch grading</a><a href="#workbuddy">WorkBuddy guide</a></div></div>
  <ol class="flSteps">
  <li><b>Copy the prompt</b><span>No download or account needed here.</span></li>
  <li><b>Ask your AI</b><span>Start a new chat for each question.</span></li>
@@ -48,6 +48,15 @@
  <p id="flLoading" role="status">Loading the questions…</p>
  <noscript>Enable JavaScript to try an example. The download section below works without it.</noscript>
  </section>
+ <section class="flStart" id="doubao" aria-labelledby="pilotTitle">
+ <div class="flStartHead"><h2 id="pilotTitle">Doubao · Fast mode on the web</h2><small>2026-12-23 · 3 of 100 cases</small></div>
+ <p>Does one extra unit change which supplier costs less? Doubao got both quantities right. The checklist changed none of its six answers.</p>
+ <table><caption>Same six questions per column. A pair passes only if both answers are correct.</caption>
+ <thead><tr><th scope="col">Setup</th><th scope="col">Direct</th><th scope="col">Checklist</th></tr></thead>
+ <tbody><tr><th scope="row">Doubao · Fast</th><td><b>6/6</b><small>3/3 pairs</small></td><td><b>6/6</b><small>3/3 pairs</small></td></tr><tr><th scope="row">Qwen2.5-0.5B · llama.cpp</th><td><b>3/6</b><small>0/3 pairs</small></td><td><b>3/6</b><small>0/3 pairs</small></td></tr><tr><th scope="row">SmolLM2-360M · llama.cpp</th><td><b>3/6</b><small>0/3 pairs</small></td><td><b>3/6</b><small>0/3 pairs</small></td></tr><tr><th scope="row">Qwen2.5-1.5B · llama.cpp</th><td><b>3/6</b><small>0/3 pairs</small></td><td><b>3/6</b><small>0/3 pairs</small></td></tr><tr><th scope="row">Qwen2.5-0.5B · ONNX</th><td><b>3/6</b><small>0/3 pairs</small></td><td><b>4/6</b><small>1/3 pairs</small></td></tr></tbody></table>
+ <p class="flNote">One new chat per prompt. A tool notice appeared on the direct 25-unit question. Model version, latency and token usage are unknown. This small sample cannot rank platforms.</p>
+ <div class="flLinks"><b>Try a pair</b><button type="button" data-pilot-case="F001" hidden>Compare full packs</button><button type="button" data-pilot-case="F015" hidden>Match order lines</button><button type="button" data-pilot-case="F090" hidden>Check zero impressions</button>
+ <a href="../../field/doubao-pilot.json" download>Doubao answers ↓</a></div></section>
  <details id="flImport"><summary>Batch grading · test your model or try a sample file</summary>
  <div class="flGuide">
  <p>Just exploring? Download the example below, then select that same file under “Load answers”. A new result card will appear under Results.</p>
@@ -77,7 +86,7 @@
  <p class="flNote">Both right counts cases where both answers are correct. Independent random guesses average 25% on this metric. Always saying Yes gets 50% of questions and zero complete cases. Fixed and lost compare the same question before and after adding the prompt checklist.</p>
  <details><summary>Conditions, limits and raw data</summary>
  <p>The same Chinese user messages were run once per setup. llama.cpp b13566 on RTX 3050 used constrained decoding. ONNX Runtime 1.22.1 on CPU compared two next-token scores. Weights, templates, decoding and hardware differ. This does not isolate engine speed or quality. The checklist is a prompt, not an executed workflow.</p>
- <p>Cases are original simulations with rule-checked labels. Results are specific to this test and have no industry expert certification. WorkBuddy, Doubao and DeepSeek have not been measured here.</p>
+ <p>Cases are original simulations with rule-checked labels. Results are specific to this test and have no industry expert certification. WorkBuddy and DeepSeek have not been measured here.</p>
  <div class="flLinks"><a href="../../field/cases.json" download>Cases &amp; key ↓</a><a href="../../field/llama.json" download>llama.cpp ↓</a><a href="../../field/ort.json" download>ONNX Runtime ↓</a><a href="../../field/summary.json" download>Summary ↓</a><a href="https://github.com/JIUERNI/workskills-ai/tree/main/eval/field">Method &amp; code ↗</a></div></details>
  <div class="flHead"><h2>Inspect cases <span id="flCount"></span></h2>
  <select id="flRun" aria-label="Inspect a configuration"></select></div>

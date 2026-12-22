@@ -14,7 +14,7 @@
 
 [行业百题实测](https://jiuerni.github.io/workskills-ai/zh/field-test/) · [Field 100](https://jiuerni.github.io/workskills-ai/en/field-test/) · [下载无答案题本](docs/field/questions.json) · [复测方法](eval/field/README.md)
 
-100 个中文模拟案例，覆盖 10 个业务方向。每例两题，正确答案相反。3 个小模型、2 种本地推理环境、4 套配置，共 1,600 次判断。可查看加清单后改对、改错的题目，并在浏览器本地对自己的结果判分。还没有 WorkBuddy、豆包或 DeepSeek 的实测结果。
+100 个中文模拟案例，覆盖 10 个业务方向。每例两题，正确答案相反。3 个小模型、2 种本地推理环境、4 套配置，共 1,600 次判断。可查看加清单后改对、改错的题目，并在浏览器本地对自己的结果判分。[豆包网页端抽测](https://jiuerni.github.io/workskills-ai/zh/field-test/#doubao)另列 3 个案例的 12 次回答，只与本地配置的同题结果对照。
 
 ### 要买 25 件，哪家更省？
 

@@ -1,0 +1,46 @@
+{
+  "version": "field-100-v1",
+  "digest": "7e0bcd3160ca5b4515a5ed32c7505d77ee54305a728156102d92c43d56f2983f",
+  "runs": [
+    {
+      "model": "Doubao",
+      "runtime": "Web · 快速",
+      "device": "Web",
+      "format": "快速 / Fast",
+      "decoder": "Product defaults, model version unknown",
+      "completed": "2026-12-23T00:14+08:00",
+      "method": "New chat per prompt, one response each, transcribed from the web UI",
+      "toolNoticeIds": [
+        "62f10039813d-d"
+      ],
+      "raw": [
+        "No",
+        "No",
+        "Yes",
+        "Yes",
+        "Yes",
+        "No",
+        "Yes",
+        "Yes",
+        "No",
+        "No",
+        "No",
+        "Yes"
+      ],
+      "answers": [
+        ["62f10039813d-d", "N", null, null],
+        ["62cc6eeeb6c9-d", "N", null, null],
+        ["37ed3ec2bf94-d", "Y", null, null],
+        ["68ce7335a1ca-d", "Y", null, null],
+        ["ff45b239813d-d", "Y", null, null],
+        ["1094e20a0475-d", "N", null, null],
+        ["37ed3ec2bf94-c", "Y", null, null],
+        ["ff45b239813d-c", "Y", null, null],
+        ["1094e20a0475-c", "N", null, null],
+        ["62cc6eeeb6c9-c", "N", null, null],
+        ["62f10039813d-c", "N", null, null],
+        ["68ce7335a1ca-c", "Y", null, null]
+      ]
+    }
+  ]
+}

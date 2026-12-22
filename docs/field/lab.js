@@ -87,6 +87,16 @@
   }
   pick.onchange=()=>{attempts.clear();render()};
   mode.onchange=render;
+  for(const button of document.querySelectorAll('[data-pilot-case]')){
+   button.hidden=false;
+   button.onclick=()=>{
+    if(pick.value!==button.dataset.pilotCase){
+     pick.value=button.dataset.pilotCase;pick.onchange();
+    }
+    pick.focus({preventScroll:true});
+    pick.scrollIntoView({block:'center'});
+   };
+  }
   $('Again').onclick=()=>{attempts.delete(mode.value);render()};
   $('Next').onclick=()=>{
    pick.selectedIndex=(pick.selectedIndex+1)%cases.length;
@@ -96,7 +106,7 @@
  }
  function openGuide(){
   const id=location.hash.slice(1);
-  if(!['workbuddy','flImport','scores','start'].includes(id))return;
+  if(!['doubao','workbuddy','flImport','scores','start'].includes(id))return;
   const target=document.getElementById(id);
   if(target.tagName==='DETAILS')target.open=true;
   target.scrollIntoView({block:'start'});
