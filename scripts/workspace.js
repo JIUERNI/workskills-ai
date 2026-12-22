@@ -31,7 +31,7 @@ module.exports=T=>`<div id="desk">
  const job=tools.includes(id),tag=job?'button':'a';
  return '<'+tag+' '+(job?'data-job="'+id+'"':'href="../methods/'+id+'/"')+' data-kind="'+(job||id==='meeting-actions'?1:2)+'" class="example tone'+i%6+'"'+(!job&&id!=='meeting-actions'?' hidden':'')+'><span><svg aria-hidden="true"><use href="../../studio/icons.svg#i'+i+'"/></svg></span><span><b>'+T(title)+'</b><small>'+T(desc)+'</small></span>'+icon('M9 6l6 6-6 6')+'</'+tag+'>';
 }).join('')}</div>
-<div class="moreTasks"><a href="../anime/" hidden>${T('Anime studio|动漫工具箱')}</a>　<a href="../community/">${T('More tasks →|更多任务 →')}</a></div></div>
+<div class="moreTasks"><a href="../anime/" hidden>${T('Anime studio|动漫工具箱')}</a><a id="deskTools" href="../tools/">${T('Quick tools|快捷工具')}</a>　<a href="../community/">${T('More tasks →|更多任务 →')}</a></div></div>
 <div id="pathway" class="flow"></div>
 <div id="station" hidden>
 <div class="panel console">

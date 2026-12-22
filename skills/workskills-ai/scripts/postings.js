@@ -22,6 +22,7 @@ function candidates(rows,index,phrase){
  const ids=new Set();
  for(const key of keys(phrase))if(Object.hasOwn(index,key))for(const i of index[key])ids.add(i);
  // Shortcuts such as inventory calculations also match free-form intent rules.
- return rows.filter(x=>ids.has(x.number)||Object.hasOwn(rank.intents,x.id));
+ const task=rank.taskIntent(phrase);
+ return rows.filter(x=>x.id===task?.skill||x.id===task?.alternate||ids.has(x.number)||Object.hasOwn(rank.intents,x.id));
 }
 module.exports={build,candidates};

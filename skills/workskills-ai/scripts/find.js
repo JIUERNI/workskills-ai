@@ -37,6 +37,8 @@ function run(args){
   return output;
  }
  const result={snapshot:data.date};
+ const intent=rank.taskIntent(q);
+ if(mode!=='life'&&intent?.tool&&['search','plan'].includes(cmd))result.tool={url:site+'tools/#'+intent.tool,reason:t(intent.reason)};
  if(['workflows','search','plan'].includes(cmd)){
   const pair=require('./pairing'),agent=options['--agent'],platform=options['--platform'],cost=options['--cost'];
   if(agent&&!Object.hasOwn(pair.agents,agent))throw Error('Expected --agent '+Object.keys(pair.agents).join('|'));
@@ -83,7 +85,7 @@ function run(args){
  if(mode!=='work'&&atlas.anime.test(q))result.studio=site+'anime/'+(/追番|episode/i.test(q)?'?mode=3':'');
  function find(phrase){
   const jobs=planner.jobs(phrase),hits=rank(candidates(items,index,phrase),phrase);
-  const forced=jobs.map(id=>items.find(s=>s.id===id)).filter(Boolean);
+  const forced=rank.taskIntent(phrase)?[]:jobs.map(id=>items.find(s=>s.id===id)).filter(Boolean);
   return [...new Set([...forced,...hits.map(x=>x.item)])].slice(0,5).map(details);
  }
  if(cmd==='plan'){

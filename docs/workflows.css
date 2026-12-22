@@ -50,3 +50,10 @@
  .flowTrial label{flex-basis:104px}
  #flowList{grid-template-columns:1fr}
 }
+.toolShortcuts,#directTool{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.toolShortcuts:has(#quickLink[hidden]){display:none}
+#quickLink{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:.92rem;color:var(--accent);padding:7px 11px;background:var(--soft);border-radius:12px}
+#quickLink:hover{text-decoration:underline}
+#directTool{margin:10px 0 15px;font-size:.89rem;color:var(--muted)}
+#directTool a{font-size:.95rem}
+@media(max-width:540px){#quickLink{font-size:.84rem;padding:7px 8px}.toolShortcuts{gap:8px}}

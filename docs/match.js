@@ -26,6 +26,32 @@ const intents={
  'pdf':/提取.{0,8}pdf|pdf.{0,6}(提取|排版|文字|检查)|read pdf/,
  'seo-suite':/自然流量|搜索排名|搜索引擎|\bseo\b/
 };
+// Require both an object and an action before routing conversational requests.
+// A direct calculator may be useful even when no workflow fits the requested output.
+function taskIntent(text){
+ const q=text.normalize('NFKC').toLowerCase().trim();
+ const lead=/客户|联系人|线索|通讯录|\b(?:contacts?|clients?|leads?|customers?)\b/.test(q);
+ if(lead&&!/重复(下单|购买|投诉|支付|付款|咨询)|重复的?订单|repeat (order|purchase)/.test(q)&&/去重|查重|重复|录了?两次|录入两次|录入了两次|同一个.{0,8}(两|多|2)次|dedup|duplicat|entered twice/.test(q))
+  return {skill:'validate-data',flow:'lead-clean',reason:'Duplicate contacts|客户记录重复'};
+ const invoice=/发票|invoice/.test(q);
+ if(invoice&&/对账|匹配|订单|采购单|\bpo\b|purchase order|reconcil/.test(q))
+  return {skill:'po-confirmation-check',flow:'po-match',reason:'Invoice reconciliation|发票与订单核对'};
+ const delivery=/交期|交货期|交货日|到货日|延迟交货|延期交付|交货时间|到货时间|delivery date|delivery delay|delayed delivery|late shipment/.test(q);
+ const reply=/回复|回信|回邮件|怎么回|答复|reply|respond|response/.test(q);
+ if((delivery&&!/查(一下)?交期$|交期翻译|交期怎么翻译/.test(q))||(/回单|供应商|supplier/.test(q)&&/延期|推迟|延后|delay/.test(q)))
+  return {tool:'delivery',skill:reply?'draft-response':'po-confirmation-check',flow:null,reason:'Check the revised delivery date|核对交期变化'};
+ const pack=/整箱|单件买|散买|按件买|每箱|装箱数|箱规|per (box|case|pack)|full (boxes|packs|cases)|by the (box|case)/.test(q);
+ if((pack&&/元|价|便宜|省|运费|成本|买|单件|按件|price|cheaper|shipping|cost|buy|[$€¥]/.test(q))||/到手价|整单比价|含运费比价|离线比价|本地比价|整箱比价|delivered price/.test(q))
+  return {tool:'packs',skill:'quote-units',alternate:'supplier-quote-request',flow:null,reason:'Pack sizes and shipping|箱规与运费'};
+ const prices=/报价|调价|单价|涨价|降价|价格|每件|每个|\d\s*元|price|quotes?|per unit|[$€¥]/.test(q);
+ if(prices&&/涨|调价|降价|跌|降了|上调|下调|便宜了|贵了|涨幅|降幅|变动|变化|差价|两期|新旧|原价|increase|decrease|change|rose|went (up|down)|previous|last (month|year)|from .{1,18} to /.test(q))
+  return {tool:'change',skill:'quote-audit',flow:'quote-shift',reason:'Price change over time|新旧报价变化'};
+ if(/回单|订单确认|order confirmation|核对(采购)?订单/.test(q)&&!invoice)
+  return {skill:reply?'draft-response':'po-confirmation-check',flow:null,reason:'Order confirmation|采购回单'};
+ if(/excel|xlsx|工作簿|workbooks?/.test(q)&&/合并|拼成|放进同一个|汇成|merge|combine/.test(q))
+  return {skill:'row-brief',flow:'merge-books',reason:'Merge workbooks|合并工作簿'};
+ return null;
+}
 function splitTasks(q){
   return q.split(/然后|接着|之后|最后|并且|并(?=生成|起草|制作|写|做|回复|整理|检查|核对|转|画)|[，,；;。\n]\s*再?|再(?=帮|生成|起草|做|写|发|用|转|把|给|做|检查|画)|\b(?:and then|then|and also|and (?=write|build|draft|check|create|reply|compare))\b/i)
     .map(s=>s.trim()).filter(Boolean).slice(0,3);
@@ -60,7 +86,7 @@ function rankSkills(items,query,group=-1,own=false,semantic=null){
       .map(item=>({item,score:100,matched:[],warning:'',similarity:0}));
   }
   const words=new Set(q.match(/[a-z0-9]+/g)||[]);
-  const hits=[],subject=subjectFor(q);
+  const hits=[],subject=subjectFor(q),task=taskIntent(q);
   const anime=/动漫|二次元|番剧|日漫|漫画|漫剧|国漫|アニメ|\b(?:anime|manga|comics?|donghua)\b/i.test(q);
   for(const item of items){
     const design=group===4&&item.group===5;
@@ -71,6 +97,11 @@ function rankSkills(items,query,group=-1,own=false,semantic=null){
     if(intent&&!matched.includes(intent))matched.unshift(intent);
     const exact=q&&(item.id===q||item.title.toLowerCase().split('|').includes(q));
     let score=matched.reduce((n,k)=>n+Math.min(5,k.length),0)+(intent?12:0);
+    if(task&&(item.id===task.skill||item.id===task.alternate)){
+      score+=item.id===task.skill?40:25;
+      const reason=task.reason.split('|')[Number(/[\u3400-\u9fff]/.test(q))];
+      if(!matched.includes(reason))matched.unshift(reason);
+    }
     if(anime&&['baoyu-comic','visual-novel','video-animatic','video-beat-board'].includes(item.id))score+=item.id==='baoyu-comic'?24:12;
     if(item.atlas&&q&&q.includes(item.title.split('|')[1]))score+=12;
     if(subject===item.group&&subject!==undefined){score+=32;if(!matched.includes(q))matched.unshift(q)}
@@ -101,4 +132,4 @@ function planFor(items,query,group,ours,scores=[]){
   }
   return steps;
 }
-if(typeof module!=='undefined')module.exports=Object.assign(rankSkills,{splitTasks,restriction,planFor,intents,subjectFor});
+if(typeof module!=='undefined')module.exports=Object.assign(rankSkills,{splitTasks,restriction,planFor,intents,subjectFor,taskIntent});

@@ -179,12 +179,17 @@
   const q=$('task').value.trim(),box=$('alternatives');
   showResults(true);
   userTask=!initial&&!!q;clearRun();box.replaceChildren();$('pathway').replaceChildren();
-  route=life?[]:initial?[initial]:Planner.jobs(q);
+  const direct=!life&&!initial&&taskIntent(q)?.tool;
+  route=life||direct?[]:initial?[initial]:Planner.jobs(q);
   const methods=Planner.human(Methods,q).filter(m=>(m.group==='工作')!==life).slice(0,3);
   const pool=[...catalog,...feed].filter(x=>(Atlas.space(x)==='life')===life);
   const steps=(splitTasks(q).length>1?planFor(pool,q,-1,false):q?rankSkills(pool,q).slice(0,3):[]).filter(s=>s.item&&!route.includes(s.item.id));
   $('station').hidden=$('live').hidden=!route.length;active='';
-  if(!route.length){
+  if(direct){
+   add(box,'h2',t('Quick tools|快捷工具'));
+   const labels={packs:'Compare totals →|算到手价 →',change:'Check price changes →|算涨幅与差额 →',delivery:'Check dates and draft a reply →|核对交期并拟回复 →'};
+   link(box,t(labels[direct]),'../tools/#'+direct).classList.add('primary');
+  }else if(!route.length){
    add(box,'h2',t(life&&Atlas.anime.test(q)?'Anime tools|动漫工具':methods.length?'Try this|试试这些':steps.length?'Related skills|相关技能':'No tested match yet|还没有找到合适的实测方案'));
    add(box,'p',t(methods.length||steps.length?'Pick one to start.|点开就能用。':life?'Try packing.|试试“打包”。':'Try checking stock.|试试“查库存”。'));
   }
@@ -278,6 +283,7 @@
   const preset=Object.hasOwn(choices,params.get('job'))?params.get('job'):null;
   areaSwitch($('welcome'),(value,changed)=>{
    life=value;
+   $('deskTools').hidden=life;
    $('welcome').querySelector('h1').textContent=t(life?'A moment for yourself|给自己留点时间吧':'What’s on your desk?|手头哪件事需要帮忙？');
    document.querySelector('.moreTasks a').hidden=!life;
    for(const b of $('starters').children)b.hidden=(b.dataset.kind==='2')!==life;

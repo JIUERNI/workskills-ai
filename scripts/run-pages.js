@@ -3,8 +3,8 @@ const runs=require('../docs/runs');
 const atlas=require('../docs/atlas');
 const sources=[...require('../docs/catalog'),...require('../docs/discovery.json').skills];
 const catalog=[...sources,...atlas.manuals(require('../docs/studio/methods')),...atlas.expand(require('../docs/data/atlas.json'),sources)].map(x=>[x.id,x.title]);
-const script=name=>'<script defer src="/workskills-ai/'+name+'.js?v=15"></script>';
-const assets=['atlas','workflows','pairing','work-profile','runs'].map(script).join('');
+const script=name=>'<script defer src="/workskills-ai/'+name+'.js?v=16"></script>';
+const assets=['match','atlas','workflows','pairing','work-profile','runs'].map(script).join('');
 const common=assets+'<link rel="stylesheet" href="/workskills-ai/runs.css?v=14">'+script('run-ui');
 function pages({page,T,L,lang,site,esc}){
  const title='Box or single units? Compare supplier quotes|整箱买还是按件买？采购比价计算器';
@@ -28,9 +28,9 @@ function pages({page,T,L,lang,site,esc}){
  </form>
  <div id="priceOutput" aria-live="polite"></div><div id="priceRecord"></div>
  <p>${T('The quotes stay on this page. Ordering cost excludes any fees you leave out. Check minimum order quantities and discounts separately.|报价只在当前页面计算。请另行确认起订量、折扣和未填的费用。')}</p>
- <div class="actions"><a class="bodylink" href="../methods/quote-units/">${T('Skill · Normalize quote units|搭配技能 · 报价单位')}</a><a class="bodylink" href="../runs/">${T('Performance & history|组合实测与记录')}</a><a class="bodylink" href="${site}?lang=${lang}&amp;mode=work&amp;kind=flows&amp;workflow=quote-shift#browse">${T('Compare price lists in n8n|用 n8n 批量核对报价')}</a></div>
+ <div class="actions"><a class="bodylink" href="../tools/#packs">${T('Quick tools & reply drafts|快捷工具与回复草稿')}</a><a class="bodylink" href="../methods/quote-units/">${T('Skill · Normalize quote units|搭配技能 · 报价单位')}</a><a class="bodylink" href="../runs/">${T('Performance & history|组合实测与记录')}</a><a class="bodylink" href="${site}?lang=${lang}&amp;mode=work&amp;kind=flows&amp;workflow=quote-shift#browse">${T('Compare price lists in n8n|用 n8n 批量核对报价')}</a></div>
  ${challenge}<p class="muted">${T('To take part, check your own result, save locally and choose whether to share a report. Copying this page link never includes your inputs.|核对自己的结果并保存后，可自愿在 GitHub 公开反馈。复制邀请链接不会带上你填的报价。')}</p></div>`,
- {'@type':'WebApplication',applicationCategory:'BusinessApplication',operatingSystem:'Web'},common+script('price-check'));
+ {'@type':'WebApplication',applicationCategory:'BusinessApplication',operatingSystem:'Web'},common+script('tools-core')+script('price-check'));
  const ids=new Set(runs.flows.flatMap(f=>f.skills));
  const names=catalog.filter(([id])=>ids.has(id)).map(([id,name])=>'<option value="'+id+'">'+T(name)+'</option>').join('');
  page(l=>l+'/runs/',L('Skill and workflow results · Success, time and cost|技能与工作流组合实测 · 成功率、耗时和费用'),L('Explore reported outcomes, median time and expenses by skill, workflow and assistant.|按技能、工作流和助手查看用户反馈的成功率、耗时和费用，管理本机记录。'),

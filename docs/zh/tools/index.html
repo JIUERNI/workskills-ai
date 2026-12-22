@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快捷工具中心 · 采购比价、报价涨幅与交期变更 · WorkSkills AI</title><meta name="description" content="免费算整箱与单件到手价、核对调价差额和交期变化，生成可编辑的回复草稿。免登录，在浏览器内完成。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/tools/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/tools/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/tools/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/tools/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/tools/"><meta property="og:title" content="快捷工具中心 · 采购比价、报价涨幅与交期变更 · WorkSkills AI"><meta property="og:description" content="免费算整箱与单件到手价、核对调价差额和交期变化，生成可编辑的回复草稿。免登录，在浏览器内完成。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"快捷工具中心 · 采购比价、报价涨幅与交期变更","item":"https://jiuerni.github.io/workskills-ai/zh/tools/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"快捷工具中心 · 采购比价、报价涨幅与交期变更","description":"免费算整箱与单件到手价、核对调价差额和交期变化，生成可编辑的回复草稿。免登录，在浏览器内完成。","url":"https://jiuerni.github.io/workskills-ai/zh/tools/","inLanguage":"zh-Hans","@type":"WebApplication","applicationCategory":"BusinessApplication","operatingSystem":"Web"}</script>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/quick-tools.css"><script defer src="/workskills-ai/tools-core.js"></script><script defer src="/workskills-ai/quick-tools.js"></script></head>
+<body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">技能库</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/results/">评测</a>
+
+<a class="button" href="https://jiuerni.github.io/workskills-ai/en/tools/">English</a></nav></div></header>
+<main class="wrap guide">
+
+<div id="quickTools">
+ <h1>快捷工具</h1>
+ <p class="qtIntro">换成自己的数字，算完就能拟回复。免登录，数据留在本页。</p>
+ <div class="qtCards" role="group" aria-label="选择工具"><button type="button" data-tool="packs" aria-pressed="false">
+ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 6h16M8 21h8M5 6l-4 9h8L5 6Zm14 0-4 9h8l-4-9Z"/></svg>
+ <span><b>整箱比价</b><small>算上运费，哪家省？</small></span></button><button type="button" data-tool="change" aria-pressed="false">
+ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l7-7 4 4 7-8M14 6h7v7M3 21h18"/></svg>
+ <span><b>报价涨幅</b><small>这批货多花多少？</small></span></button><button type="button" data-tool="delivery" aria-pressed="false">
+ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 11h18m-13 5 3 2 5-5"/></svg>
+ <span><b>交期变更</b><small>会耽误用货吗？</small></span></button></div>
+ <div class="qtGrid"><section class="qtBox">
+ <div class="qtActions"><strong id="qtState"></strong><button id="qtSample">填入样例</button><button id="qtClear">清空</button></div>
+ <form id="qtForm" autocomplete="off" method="dialog"><section class="qtFields" data-panel="packs" hidden>
+ <h2>填写两家报价</h2><p>使用相同币种和含税口径。按件卖就填每箱 1 件，包邮填 0。</p><label>需要多少件<input type="text" maxlength="12" inputmode="numeric" data-sample="25" required></label><div class="qtOffers"><fieldset><legend>供应商 A</legend>
+ <label>每箱件数<input type="text" maxlength="12" inputmode="numeric" data-sample="12" required></label><label>每箱报价<input type="text" maxlength="12" inputmode="decimal" data-sample="120" required></label><label>整单运费<input type="text" maxlength="12" inputmode="decimal" data-sample="8" required></label></fieldset><fieldset><legend>供应商 B</legend>
+ <label>每箱件数<input type="text" maxlength="12" inputmode="numeric" data-sample="1" required></label><label>每箱报价<input type="text" maxlength="12" inputmode="decimal" data-sample="11" required></label><label>整单运费<input type="text" maxlength="12" inputmode="decimal" data-sample="20" required></label></fieldset></div></section><section class="qtFields" data-panel="change" hidden>
+ <h2>核对新旧单价</h2><p>同一规格、币种和含税口径，差额不含运费。</p><label>采购件数<input type="text" maxlength="12" inputmode="numeric" data-sample="200" required></label><label>原单价<input type="text" maxlength="12" inputmode="decimal" data-sample="10" required></label><label>新单价<input type="text" maxlength="12" inputmode="decimal" data-sample="12" required></label></section><section class="qtFields" data-panel="delivery" hidden>
+ <h2>核对到货日期</h2><p>请统一填到货日，别混用发货日。天数包含周末和节假日。</p><label>原定到货日<input type="date" min="0001-01-01" max="9999-12-31" data-sample="2027-06-12" required></label><label>预计到货日<input type="date" min="0001-01-01" max="9999-12-31" data-sample="2027-06-15" required></label><label>用货日（选填）<input type="date" min="0001-01-01" max="9999-12-31" data-sample="2027-06-13" ></label></section></form>
+ <small id="qtHelp"></small></section>
+ <aside class="qtBox"><h2>计算结果</h2><div id="qtOutput" aria-live="polite" aria-atomic="true"></div>
+ <button class="primary" id="qtWrite" disabled>拟一封回复 →</button>
+ <div class="qtNext"><h3>还有多笔要核对？</h3><div data-related="packs" hidden>
+ <a href="../methods/quote-units/">技能 · 统一报价单位 ↗</a>
+ <a href="../../?lang=zh&amp;mode=work&amp;kind=flows&amp;workflow=rfq#browse">工作流 · 批量询价 ↗</a>
+ <small>需配置 n8n 表单和数据表，分享前请检查权限。</small></div><div data-related="change" hidden>
+ <a href="../skills/quote-audit/">技能 · 报价表审查 ↗</a>
+ <a href="../../?lang=zh&amp;mode=work&amp;kind=flows&amp;workflow=quote-shift#browse">工作流 · 批量核对两期报价 ↗</a>
+ <small>需要 n8n 服务器，模板表单会接收文件。</small></div><div data-related="delivery" hidden>
+ <a href="../skills/po-confirmation-check/">技能 · 采购回单核对 ↗</a>
+ <a href="../../order-check.html">本地核对两份 CSV ↗</a>
+ <small>先准备采购单和回单两份 CSV，行号要对应。</small></div></div></aside></div>
+ <p class="qtFoot">样例为虚构数据。草稿按模板填写，复制前请核对条款，网站不会代发。</p>
+ <dialog id="qtDialog" aria-labelledby="qtTitle"><div class="qtActions"><h2 id="qtTitle">核对回复草稿</h2><button id="qtClose" aria-label="关闭">✕</button></div>
+ <textarea id="qtDraft" rows="7" aria-labelledby="qtTitle"></textarea><small>修改计算条件或离开页面后，草稿不保留。</small>
+ <button class="primary" id="qtCopy">复制回复</button><div role="status" id="qtCopied"></div></dialog>
+ <noscript>请开启 JavaScript 使用本地计算。</noscript></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

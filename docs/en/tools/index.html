@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick tools for supplier quotes and delivery dates · WorkSkills AI</title><meta name="description" content="Compare pack prices, measure price changes and check delivery dates. Draft a reply locally, without signing in.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/en/tools/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/tools/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/tools/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/tools/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/en/tools/"><meta property="og:title" content="Quick tools for supplier quotes and delivery dates · WorkSkills AI"><meta property="og:description" content="Compare pack prices, measure price changes and check delivery dates. Draft a reply locally, without signing in."><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"Quick tools for supplier quotes and delivery dates","item":"https://jiuerni.github.io/workskills-ai/en/tools/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Quick tools for supplier quotes and delivery dates","description":"Compare pack prices, measure price changes and check delivery dates. Draft a reply locally, without signing in.","url":"https://jiuerni.github.io/workskills-ai/en/tools/","inLanguage":"en","@type":"WebApplication","applicationCategory":"BusinessApplication","operatingSystem":"Web"}</script>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/quick-tools.css"><script defer src="/workskills-ai/tools-core.js"></script><script defer src="/workskills-ai/quick-tools.js"></script></head>
+<body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Skills</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/results/">Tests</a>
+
+<a class="button" href="https://jiuerni.github.io/workskills-ai/zh/tools/">简体中文</a></nav></div></header>
+<main class="wrap guide">
+
+<div id="quickTools">
+ <h1>Quick tools</h1>
+ <p class="qtIntro">Change the examples to get a result and a reply draft. No sign-in or uploads.</p>
+ <div class="qtCards" role="group" aria-label="Choose a tool"><button type="button" data-tool="packs" aria-pressed="false">
+ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 6h16M8 21h8M5 6l-4 9h8L5 6Zm14 0-4 9h8l-4-9Z"/></svg>
+ <span><b>Compare suppliers</b><small>Which costs less after shipping?</small></span></button><button type="button" data-tool="change" aria-pressed="false">
+ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l7-7 4 4 7-8M14 6h7v7M3 21h18"/></svg>
+ <span><b>Price change</b><small>How much more for the batch?</small></span></button><button type="button" data-tool="delivery" aria-pressed="false">
+ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 11h18m-13 5 3 2 5-5"/></svg>
+ <span><b>Delivery dates</b><small>Will it arrive in time?</small></span></button></div>
+ <div class="qtGrid"><section class="qtBox">
+ <div class="qtActions"><strong id="qtState"></strong><button id="qtSample">Load example</button><button id="qtClear">Clear</button></div>
+ <form id="qtForm" autocomplete="off" method="dialog"><section class="qtFields" data-panel="packs" hidden>
+ <h2>Enter both quotes</h2><p>Use the same currency and tax basis. For single units, enter 1 per pack. Enter 0 for free shipping.</p><label>Units needed<input type="text" maxlength="12" inputmode="numeric" data-sample="25" required></label><div class="qtOffers"><fieldset><legend>Supplier A</legend>
+ <label>Units per pack<input type="text" maxlength="12" inputmode="numeric" data-sample="12" required></label><label>Pack price<input type="text" maxlength="12" inputmode="decimal" data-sample="120" required></label><label>Total shipping<input type="text" maxlength="12" inputmode="decimal" data-sample="8" required></label></fieldset><fieldset><legend>Supplier B</legend>
+ <label>Units per pack<input type="text" maxlength="12" inputmode="numeric" data-sample="1" required></label><label>Pack price<input type="text" maxlength="12" inputmode="decimal" data-sample="11" required></label><label>Total shipping<input type="text" maxlength="12" inputmode="decimal" data-sample="20" required></label></fieldset></div></section><section class="qtFields" data-panel="change" hidden>
+ <h2>Compare unit prices</h2><p>Use the same product, currency and tax basis. Shipping is excluded.</p><label>Quantity<input type="text" maxlength="12" inputmode="numeric" data-sample="200" required></label><label>Previous unit price<input type="text" maxlength="12" inputmode="decimal" data-sample="10" required></label><label>New unit price<input type="text" maxlength="12" inputmode="decimal" data-sample="12" required></label></section><section class="qtFields" data-panel="delivery" hidden>
+ <h2>Check arrival dates</h2><p>Use arrival dates throughout. Days include weekends and holidays.</p><label>Original arrival<input type="date" min="0001-01-01" max="9999-12-31" data-sample="2027-06-12" required></label><label>Revised arrival<input type="date" min="0001-01-01" max="9999-12-31" data-sample="2027-06-15" required></label><label>Needed by (optional)<input type="date" min="0001-01-01" max="9999-12-31" data-sample="2027-06-13" ></label></section></form>
+ <small id="qtHelp"></small></section>
+ <aside class="qtBox"><h2>Result</h2><div id="qtOutput" aria-live="polite" aria-atomic="true"></div>
+ <button class="primary" id="qtWrite" disabled>Draft a reply →</button>
+ <div class="qtNext"><h3>For more than one order</h3><div data-related="packs" hidden>
+ <a href="../methods/quote-units/">Skill · Normalize quote units ↗</a>
+ <a href="../../?lang=en&amp;mode=work&amp;kind=flows&amp;workflow=rfq#browse">Workflow · Collect quotes in bulk ↗</a>
+ <small>Requires n8n forms and Data Tables. Review before sharing.</small></div><div data-related="change" hidden>
+ <a href="../skills/quote-audit/">Skill · Review a quote sheet ↗</a>
+ <a href="../../?lang=en&amp;mode=work&amp;kind=flows&amp;workflow=quote-shift#browse">Workflow · Compare two price lists ↗</a>
+ <small>Requires an n8n server. Its form receives your files.</small></div><div data-related="delivery" hidden>
+ <a href="../skills/po-confirmation-check/">Skill · Check an order confirmation ↗</a>
+ <a href="../../order-check.html">Check CSV files locally ↗</a>
+ <small>Prepare two CSVs with matching line numbers.</small></div></div></aside></div>
+ <p class="qtFoot">Examples are fictional. Check the terms before copying a draft. Nothing is sent automatically.</p>
+ <dialog id="qtDialog" aria-labelledby="qtTitle"><div class="qtActions"><h2 id="qtTitle">Edit your reply</h2><button id="qtClose" aria-label="Close">✕</button></div>
+ <textarea id="qtDraft" rows="7" aria-labelledby="qtTitle"></textarea><small>Edits last until you change the inputs or leave this page.</small>
+ <button class="primary" id="qtCopy">Copy reply</button><div role="status" id="qtCopied"></div></dialog>
+ <noscript>Enable JavaScript to calculate locally.</noscript></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">Request a skill ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

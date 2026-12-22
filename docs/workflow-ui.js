@@ -22,6 +22,8 @@ function createWorkflows(){
   if(mode!==spaces.mode){mode=spaces.mode;filter=cost=agentFilter='';offset=0}
   if(agentFilter&&(!spaces.settings.agents.length||agentFilter!=='mine'&&!spaces.settings.agents.includes(agentFilter)))agentFilter='';
   const flows=active();
+  el('quickLink').hidden=spaces.life;
+  el('quickLink').href=lang()+'/tools/';
   el('runPrice').hidden=spaces.life;
   el('runPrice').href=RunUI.root()+'price-check/';
   el('runBoard').href=RunUI.root()+'runs/'+(spaces.life?'?mode=life':'');
@@ -73,8 +75,17 @@ function createWorkflows(){
  }
  function drawFlows(q,hits){
   prepare();
+  const direct=el('directTool');direct.replaceChildren();direct.hidden=true;
   const box=el('combo'),list=el('flowList');box.replaceChildren();list.replaceChildren();box.hidden=true;
   if(!active()&&(kind!=='all'||bookmarksOnly||el('ours').checked||el('automatic').checked||sort!=='match'&&!q))return 0;
+  const task=q&&!spaces.life&&kind==='all'&&[-1,0].includes(group)?taskIntent(q):null;
+  if(task?.tool){
+   direct.hidden=false;
+   const label={packs:'Compare totals with shipping|算含运费的整单总价',change:'Check the price change|算涨幅和整批差额',delivery:'Check dates and draft a reply|核对交期，拟一封回复'}[task.tool];
+   const link=tag(direct,'a',t(label)+' →','button primary');
+   link.href=lang()+'/tools/#'+task.tool;
+   tag(direct,'span',t('Quick tools · Enter your figures locally|快捷工具 · 手动填数，本机计算'));
+  }
   const results=rank(q,hits);
   if(active()){
    el('count').textContent=results.length+(zh?' 个':'');
@@ -95,6 +106,7 @@ function createWorkflows(){
    const body=tag(box,'div','','pairText');
    tag(body,'small',t('Skill + Workflow|技能 + 工作流')+' · '+(r.agent?agentLabel(r.agent)+' + ':'')+f.platform+' · '+t(Pairing.costs[f.cost]));
    tag(body,'h3',t(f.title));
+   if(q&&r.hit.length)tag(body,'small',t('Matched · |匹配依据 · ')+r.hit.slice(0,3).join(' / '));
    tag(body,'p',t(r.skill.title)+' → '+t(f.output));
    RunUI.badge(body,{flow:f.id,skill:r.skill.id});RunUI.refresh();
    const actions=tag(box,'div','','pairButtons');

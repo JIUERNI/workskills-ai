@@ -1,13 +1,8 @@
 'use strict';
-function delivered(qty,pack,price,fee){
- for(const n of [qty,pack])if(!Number.isInteger(n)||n<1||n>1e6)throw Error('Invalid units');
- for(const n of [price,fee])if(!Number.isInteger(n)||n<0||n>1e8)throw Error('Invalid cents');
- if(!price)throw Error('Invalid price');
- const packs=Math.ceil(qty/pack),items=packs*pack;
- return {packs,items,extra:items-qty,total:packs*price+fee};
-}
-if(typeof module!=='undefined')module.exports=delivered;
-else (()=>{
+if(typeof module!=='undefined')module.exports=require('./tools-core').delivered;
+else initPriceCheck(QuickMath.delivered);
+function initPriceCheck(delivered){
+
  const {node,tr,mount,load}=RunUI,$=id=>document.getElementById(id);
  const form=$('prices'),box=$('priceOutput'),log=$('priceRecord');
  const sample=[25,12,120,8,1,11,20],inputs=[...form.querySelectorAll('input')];
@@ -47,4 +42,4 @@ else (()=>{
  };
  if(location.hash==='#example')document.querySelector('.quiz').scrollIntoView({block:'center'});
  load();
-})();
+}

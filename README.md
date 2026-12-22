@@ -4,6 +4,8 @@
 
 [**找技能**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work) · [**浏览工作流**](https://jiuerni.github.io/workskills-ai/?lang=zh&mode=work&kind=flows#browse) · [**下载离线 Skill**](https://github.com/JIUERNI/workskills-ai/releases/download/v0.11.0/workskills-ai.zip)
 
+[**快捷工具中心**](https://jiuerni.github.io/workskills-ai/zh/tools/) · [算涨幅](https://jiuerni.github.io/workskills-ai/zh/tools/#change) · [核对交期，起草回复](https://jiuerni.github.io/workskills-ai/zh/tools/#delivery) · [Quick tools](https://jiuerni.github.io/workskills-ai/en/tools/)
+
 ### 要买 25 件，哪家更省？
 
 A 每箱 12 件，整箱 120 元，运费 8 元。B 每件 11 元，运费 20 元。

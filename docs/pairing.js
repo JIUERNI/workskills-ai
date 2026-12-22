@@ -1,6 +1,7 @@
 'use strict';
 // Static, explainable matching. Nothing here calls an agent or activates a template.
 const Pairing=(()=>{
+ const classify=typeof module!=='undefined'?require('./match').taskIntent:taskIntent;
  const flows=typeof module!=='undefined'?require('./workflows'):FlowCatalog;
  const atlas=typeof module!=='undefined'?require('./atlas'):Atlas;
  // Suggested assistant roles for the manual step, not claims of native workflow support.
@@ -19,22 +20,29 @@ const Pairing=(()=>{
  function matches(phrase,word){
   return /[\u3400-\u9fff]/.test(word)?phrase.includes(word):phrase.split(/[^a-z0-9-]+/).includes(word);
  }
+ // Conservative subset for a request that explicitly rules out uploads.
+ const offline=new Set(['lead-clean','merge-books','scatter-pick','photo-repair','color-sketch','scene-draft']);
  const aliases={供应商报价:'quote-shift',报价单:'quote-shift',报价对比:'quote-shift',公众号阅读:'reading-feed',旅行计划:'trip-calendar',旅行安排:'trip-calendar',周末旅行:'trip-calendar',销售报表:'sales-day',客户去重:'lead-clean',邮件预订:'trip-inbox',菜谱:'weekly-food',健身打卡:'run-history',运动打卡:'run-history',文字生成图片:'scene-draft',英文翻译:'translate-review',核对订单:'po-match',对比报价:'rfq',比对报价:'rfq',采购比价:'rfq'};
  function rank(items,query,options={}){
   const {mode,group=-1,topics=[],keywords=[],pins=[],hidden=[],saved=[],scores={},platform='',cost='',only=false}=options;
   const ids=cleanAgents(options.agents),pool=new Map(items.map(x=>[x.id,x]));
   const raw=normalize(query).replace(/workflows?|工作流|自动化/g,' ').trim();
-  const local=/本地|离线|不上传|不能上传|offline|local only/.test(raw);
+  const task=mode==='life'?null:classify(raw);
+  const local=/本地|离线|不联网|不上传|不要上传|不能上传|禁止上传|不可上传|offline|local only|no (?:uploads?|cloud|network)|without uploading/.test(raw);
   const free=/免费|零成本|不要付费|free/.test(raw);
   const q=raw.replace(/有什么|有没有|有哪些|推荐|给我|帮我|想要|免费的?|离线的?|本地的?|不能上传|不上传|零成本|不要付费|\b(?:free|offline|local only|show me|any)\b|[?？]/g,' ').trim();
   const out=[];
   for(const f of flows){
    const area=atlas.space(f);
    if(mode&&area!==mode||group!==-1&&group!==f.group||platform&&f.platform!==platform||cost&&f.cost!==cost)continue;
+   if(local&&!offline.has(f.id))continue;
+   if(task&&f.id!==task.flow)continue;
+   if(!task&&f.id==='po-match'&&/回单|交期/.test(q)&&!/发票|invoice/.test(q))continue;
    const agent=ids.find(id=>fits(id,f));
    if(only&&!agent)continue;
    const terms=[...new Set(f.terms.split(' ').concat(f.platform.toLowerCase(),f.id))];
    const hit=terms.filter(w=>matches(q,w));
+   if(task)hit.unshift(task.reason.split('|')[Number(/[\u3400-\u9fff]/.test(q))]);
    let intent=hit.reduce((n,w)=>n+Math.min(11,2+w.length),0);
    if(q&&f.title.toLowerCase().split('|').some(n=>n===q))intent+=32;
    if(q&&q.length>=2&&f.title.toLowerCase().split('|').some(n=>n.includes(q)))intent+=6;
@@ -45,7 +53,7 @@ const Pairing=(()=>{
    function affinity(x){
     const exact=x.title.toLowerCase().split('|').includes(q)||x.id===q;
     const weight=Number(scores[x.id]||0);
-    return (q&&exact?24:0)+(q&&weight>=5?Math.min(11,weight*.65):0)+(saved.includes(x.id)?3:0)+(pins.includes(x.id)?4:0);
+    return (task?.skill===x.id?20:0)+(q&&exact?24:0)+(q&&weight>=5?Math.min(11,weight*.65):0)+(saved.includes(x.id)?3:0)+(pins.includes(x.id)?4:0);
    }
    const skill=related.slice().sort((a,b)=>affinity(b)-affinity(a))[0];
    const focus=affinity(skill);
