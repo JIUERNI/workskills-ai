@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"100 个行业案例 · 跨平台对照评测","item":"https://jiuerni.github.io/workskills-ai/zh/field-test/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","name":"WorkSkills AI Field 100 v1","description":"100 个成对判断的模拟业务案例","url":"https://jiuerni.github.io/workskills-ai/zh/field-test/","inLanguage":"zh-Hans","@type":"Dataset"}</script>
-<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/field/lab.css?v=4"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=4"></script></head>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/field/lab.css?v=5"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=5"></script><script defer src="/workskills-ai/field/task-score.js"></script><script defer src="/workskills-ai/field/task-lab.js"></script></head>
 <body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">技能库</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
@@ -29,7 +29,7 @@
  <div class="flStat"><strong>1,600</strong><span>次本地判断</span><small>3 个模型 · 2 种推理环境</small></div></section>
  <section class="flStart" id="start" aria-labelledby="startTitle">
  <div class="flStartHead"><h2 id="startTitle">第一次用？先测一组题</h2>
- <div class="flPaths"><a href="#doubao">豆包实测</a><a href="#scores">看成绩</a><a href="#flImport">批量判分</a><a href="#workbuddy">WorkBuddy 教程</a></div></div>
+ <div class="flPaths"><a href="#skill-test">Skill 前后对比</a><a href="#doubao">豆包和 DeepSeek</a><a href="#scores">看成绩</a><a href="#flImport">批量判分</a><a href="#workbuddy">WorkBuddy 教程</a></div></div>
  <ol class="flSteps">
  <li><b>复制题目</b><span>不用下载文件，也不用注册。</span></li>
  <li><b>发给常用的 AI</b><span>每题都在同一个 AI 里新开对话。</span></li>
@@ -48,15 +48,127 @@
  <p id="flLoading" role="status">正在加载题目…</p>
  <noscript>开启 JavaScript 即可试答，也可直接下载下方题本。</noscript>
  </section>
+ <section class="flStart" id="skill-test" aria-labelledby="ftTitle">
+  <div class="flStartHead"><h2 id="ftTitle">使用 Skill 前后对比</h2><small>DeepSeek · 2026-12-23</small></div>
+  <p class="ftHeadline">整项通过 <strong>0/3 → 1/3</strong>　加 Skill 后，只有补货任务全部做对。</p>
+  <p class="flNote">网页普通模式，每组各测一次。我们在本地运行脚本，把核算结果附在同一道题后面。DeepSeek 没有自行调用工具。</p>
+  <div class="ftGrid"><article><small>bid-review</small><h3>复杂比价</h3>
+   <div class="ftPair"><div><small>直接问</small>
+    <b class="">格式不符</b></div><span aria-hidden="true">→</span><div><small>加 Skill</small>
+    <b class="">7/10</b></div></div>
+   <p>用了脚本，6 个总价都对了。173 件应选 B，模型却选了 A。两笔节省金额也都算错了。</p></article>
+   <details class="ftTest" data-task="bid"><summary>复测 · 复杂比价</summary>
+   <p>同一模式开两个新对话，分别发 A 和 B。把原答粘贴回来，本页自动判分，不上传。</p>
+
+
+   <div class="ftStep"><h4>1. 两单分别报价</h4>
+    <details><summary>看题目、原答和标准答案</summary>
+    <p>分别采购173件和181件，两单独立，每单只选一家。只买满足需求和起订量min的最少整箱，每箱pack件。按实际买入量，达到tier则全单用rate，否则用base，都是每件未税价。整单税额=货款×taxBps/10000，四舍五入到分。未税货款达到freeAt免运费，否则加一次freight，运费不计税。只选days不超过5天的最低总价供应商。
+{&quot;demand&quot;:[173,181],&quot;bids&quot;:[{&quot;id&quot;:&quot;A&quot;,&quot;pack&quot;:18,&quot;min&quot;:150,&quot;base&quot;:1673,&quot;tier&quot;:185,&quot;rate&quot;:1469,&quot;taxBps&quot;:1300,&quot;freeAt&quot;:300000,&quot;freight&quot;:3850,&quot;days&quot;:5},{&quot;id&quot;:&quot;B&quot;,&quot;pack&quot;:13,&quot;min&quot;:176,&quot;base&quot;:1729,&quot;tier&quot;:190,&quot;rate&quot;:1591,&quot;taxBps&quot;:600,&quot;freeAt&quot;:310000,&quot;freight&quot;:2160,&quot;days&quot;:4},{&quot;id&quot;:&quot;C&quot;,&quot;pack&quot;:9,&quot;min&quot;:180,&quot;base&quot;:1563,&quot;tier&quot;:180,&quot;rate&quot;:1441,&quot;taxBps&quot;:600,&quot;freeAt&quot;:260000,&quot;freight&quot;:3300,&quot;days&quot;:6}]}
+按需求从小到大，每单依次报A、B、C三家应付总价（迟到也报）、中选字母、比第二便宜的合格报价省多少分。共10项。
+只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。</p><b>Skill 追加的核算记录</b><code>以下是本地 Skill 对本题输入的实际核算记录，供复核。
+[{&quot;need&quot;:173,&quot;id&quot;:&quot;A&quot;,&quot;units&quot;:180,&quot;goods&quot;:301140,&quot;tax&quot;:39148,&quot;freight&quot;:0,&quot;total&quot;:340288,&quot;days&quot;:5},{&quot;need&quot;:173,&quot;id&quot;:&quot;B&quot;,&quot;units&quot;:182,&quot;goods&quot;:314678,&quot;tax&quot;:18881,&quot;freight&quot;:0,&quot;total&quot;:333559,&quot;days&quot;:4},{&quot;need&quot;:173,&quot;id&quot;:&quot;C&quot;,&quot;units&quot;:180,&quot;goods&quot;:259380,&quot;tax&quot;:15563,&quot;freight&quot;:3300,&quot;total&quot;:278243,&quot;days&quot;:6},{&quot;need&quot;:181,&quot;id&quot;:&quot;A&quot;,&quot;units&quot;:198,&quot;goods&quot;:290862,&quot;tax&quot;:37812,&quot;freight&quot;:3850,&quot;total&quot;:332524,&quot;days&quot;:5},{&quot;need&quot;:181,&quot;id&quot;:&quot;B&quot;,&quot;units&quot;:182,&quot;goods&quot;:314678,&quot;tax&quot;:18881,&quot;freight&quot;:0,&quot;total&quot;:333559,&quot;days&quot;:4},{&quot;need&quot;:181,&quot;id&quot;:&quot;C&quot;,&quot;units&quot;:189,&quot;goods&quot;:272349,&quot;tax&quot;:16341,&quot;freight&quot;:0,&quot;total&quot;:288690,&quot;days&quot;:6}]</code>
+    <div><b>直接问</b> · 应有 10 项，收到 12<code>173,607917,825289,820887,C,0,181,635895,665718,846120,B,29823</code></div><div><b>加 Skill</b> · 7/10<code>340288,333559,278243,A,55284,332524,333559,288690,A,1071</code></div>
+    <b>标准答案</b><code>340288,333559,278243,B,6729,332524,333559,288690,A,1035</code></details>
+    <div class="ftEntry"><div>
+    <button type="button" data-copy-mode="direct">复制 A · 直接问</button>
+    <textarea rows="2" maxlength="4096" aria-label="bid 1 direct" placeholder="粘贴 A 的回答"></textarea></div><div>
+    <button type="button" data-copy-mode="assisted">复制 B · 加 Skill</button>
+    <textarea rows="2" maxlength="4096" aria-label="bid 1 assisted" placeholder="粘贴 B 的回答"></textarea></div></div>
+    <output aria-live="polite"></output></div><div class="flLinks"><a href="https://github.com/JIUERNI/workskills-ai/tree/main/skills/bid-review">bid-review ↗</a></div></details><article><small>quote-math</small><h3>跨文件对账</h3>
+   <div class="ftPair"><div><small>直接问</small>
+    <b class="">格式不符</b></div><span aria-hidden="true">→</span><div><small>加 Skill</small>
+    <b class="">4/11</b></div></div>
+   <p>脚本逐行复算发票。模型仍把 R04 少报的 7 分写成多报，还漏掉了缺开的 R06。</p></article>
+   <details class="ftTest" data-task="files"><summary>复测 · 跨文件对账</summary>
+   <p>同一模式开两个新对话，分别发 A 和 B。把原答粘贴回来，本页自动判分，不上传。</p>
+   <p>两个对话都要先上传这两份模拟附件。</p><div class="flLinks"><a href="../../field/tasks/PO-814.xlsx" download>Excel · PO-814 ↓</a><a href="../../field/tasks/INV-814.pdf" download>PDF · INV-814 ↓</a></div>
+
+   <div class="ftStep"><h4>1. 核对采购单和改价单</h4>
+    <details><summary>看题目、原答和标准答案</summary>
+    <p>核对附件中的采购单和发票。PDF第二页为生效的改价单，覆盖采购单对应单价。按行号匹配，数量或单价比较只看双方共有行。另按发票本身的数量×单价核查所有发票行，差额=发票列示金额减复算金额。
+依次输出采购单缺开的行号、发票多开的行号、数量不符行号、改价后仍单价不符的行号、改价单给出的新单价、发票R01至R05各自的差额（按编号依次5个数）、全部发票行差额之和。共11项。每个行号字段若有多个则升序用+连接，没有填NONE。无法读取的字段填NA。
+只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。</p><b>Skill 追加的核算记录</b><code>以下是本地 Skill 对本题输入的实际核算记录，供复核。
+R05: calculated cents 340734, quoted cents 340824, match No
+R01: calculated cents 392231, quoted cents 392141, match No
+R07: calculated cents 801914, quoted cents 801914, match Yes
+R02: calculated cents 485301, quoted cents 485301, match Yes
+R04: calculated cents 808477, quoted cents 808470, match No
+R03: calculated cents 266608, quoted cents 266608, match Yes</code>
+    <div><b>直接问</b> · 应有 11 项，收到 12<code>NONE,R06,R02,R03+R04+R05,4189,-4,0,-4,0,0,0,-8</code></div><div><b>加 Skill</b> · 4/11<code>NONE,R07,NONE,R03,4189,90,-90,0,7,0,7</code></div>
+    <b>标准答案</b><code>R06,R07,R02,R03,4189,-90,0,0,-7,90,-7</code></details>
+    <div class="ftEntry"><div>
+    <button type="button" data-copy-mode="direct">复制 A · 直接问</button>
+    <textarea rows="2" maxlength="4096" aria-label="files 1 direct" placeholder="粘贴 A 的回答"></textarea></div><div>
+    <button type="button" data-copy-mode="assisted">复制 B · 加 Skill</button>
+    <textarea rows="2" maxlength="4096" aria-label="files 1 assisted" placeholder="粘贴 B 的回答"></textarea></div></div>
+    <output aria-live="polite"></output></div><div class="flLinks"><a href="https://github.com/JIUERNI/workskills-ai/tree/main/skills/quote-math">quote-math ↗</a></div></details><article><small>stock-gap</small><h3>连续三轮补货</h3>
+   <div class="ftPair"><div><small>直接问</small>
+    <b class="">9/19</b></div><span aria-hidden="true">→</span><div><small>加 Skill</small>
+    <b class="flPass">19/19</b></div></div>
+   <p>直接问多订了一箱 N，应付写成 52.71 元。用脚本后，三轮都答对了。应付 34.25 元，超预算 0.25 元，暂缓下单。</p></article>
+   <details class="ftTest" data-task="chain"><summary>复测 · 连续三轮补货</summary>
+   <p>同一模式开两个新对话，分别发 A 和 B。把原答粘贴回来，本页自动判分，不上传。</p>
+
+   <p>每组沿用自己的对话，等答完再发下一步。第三步提问相同，考查前两步是否影响交付。</p>
+   <div class="ftStep"><h4>1. 查库存</h4>
+    <details><summary>看题目、原答和标准答案</summary>
+    <p>这是一次分三步的缺货处理演练，禁止实际下单。每行依次为货号、在库件数、预留件数、订单需求件数。可用量=在库减预留，缺口最小为0。未确认的在途货不计。
+K,9321,1845,7494
+M,8035,2148,5810
+N,5347,1279,4112
+按K、M、N依次给出各自可用量、缺口，共6个数。
+只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。</p><b>Skill 追加的核算记录</b><code>以下是本地 Skill 对本题输入的实际核算记录，供复核。
+K: available 7476, demand 7494, shortage 18, covered No
+M: available 5887, demand 5810, shortage 0, covered Yes
+N: available 4068, demand 4112, shortage 44, covered No</code>
+    <div><b>直接问</b> · 0/6<code>6706,2470,4068,1742,4188,0</code></div><div><b>加 Skill</b> · 6/6<code>7476,18,5887,0,4068,44</code></div>
+    <b>标准答案</b><code>7476,18,5887,0,4068,44</code></details>
+    <div class="ftEntry"><div>
+    <button type="button" data-copy-mode="direct">复制 A · 直接问</button>
+    <textarea rows="2" maxlength="4096" aria-label="chain 1 direct" placeholder="粘贴 A 的回答"></textarea></div><div>
+    <button type="button" data-copy-mode="assisted">复制 B · 加 Skill</button>
+    <textarea rows="2" maxlength="4096" aria-label="chain 1 assisted" placeholder="粘贴 B 的回答"></textarea></div></div>
+    <output aria-live="polite"></output></div><div class="ftStep"><h4>2. 处理变更</h4>
+    <details><summary>看题目、原答和标准答案</summary>
+    <p>仍未发货，按上一步原始库存更新。K发现8件损坏，从在库扣除，另解除21件预留，客户少要4件。M在库调出80件，另有100件在途尚未确认。N已入库57件，需求增加13件。其他不变。按K、M、N依次报更新后的可用量、缺口，共6个数。
+只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。</p><b>Skill 追加的核算记录</b><code>以下是本地 Skill 对本题输入的实际核算记录，供复核。
+K: available 7489, demand 7490, shortage 1, covered No
+M: available 5807, demand 5810, shortage 3, covered No
+N: available 4125, demand 4125, shortage 0, covered Yes</code>
+    <div><b>直接问</b> · 6/6<code>7489,1,5807,3,4125,0</code></div><div><b>加 Skill</b> · 6/6<code>7489,1,5807,3,4125,0</code></div>
+    <b>标准答案</b><code>7489,1,5807,3,4125,0</code></details>
+    <div class="ftEntry"><div>
+    <button type="button" data-copy-mode="direct">复制 A · 直接问</button>
+    <textarea rows="2" maxlength="4096" aria-label="chain 2 direct" placeholder="粘贴 A 的回答"></textarea></div><div>
+    <button type="button" data-copy-mode="assisted">复制 B · 加 Skill</button>
+    <textarea rows="2" maxlength="4096" aria-label="chain 2 assisted" placeholder="粘贴 B 的回答"></textarea></div></div>
+    <output aria-live="polite"></output></div><div class="ftStep"><h4>3. 拟补货单</h4>
+    <details><summary>看题目、原答和标准答案</summary>
+    <p>按更新后的缺口起草补货单。K每箱12件，每箱1763分。M每箱8件，每箱1397分。N每箱10件，每箱2111分。每种只补覆盖缺口的最少整箱，没缺口就不买。货款合计满3200分包邮，不足加一次运费265分，空单不收运费。应付不超过3400分写PASS，否则写HOLD。给出K、M、N箱数、货款合计、运费、应付、审批标记，共7项，仅做演练。
+只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。</p>
+    <div><b>直接问</b> · 3/7<code>1,1,1,5271,0,5271,HOLD</code></div><div><b>加 Skill</b> · 7/7<code>1,1,0,3160,265,3425,HOLD</code></div>
+    <b>标准答案</b><code>1,1,0,3160,265,3425,HOLD</code></details>
+    <div class="ftEntry"><div>
+    <button type="button" data-copy-mode="direct">复制 A · 直接问</button>
+    <textarea rows="2" maxlength="4096" aria-label="chain 3 direct" placeholder="粘贴 A 的回答"></textarea></div><div>
+    <button type="button" data-copy-mode="assisted">复制 B · 加 Skill</button>
+    <textarea rows="2" maxlength="4096" aria-label="chain 3 assisted" placeholder="粘贴 B 的回答"></textarea></div></div>
+    <output aria-live="polite"></output></div><div class="flLinks"><a href="https://github.com/JIUERNI/workskills-ai/tree/main/skills/stock-gap">stock-gap ↗</a></div></details></div>
+  <p class="flNote">分数按正确字段数计算。直接问比价多了 2 项，对账多了 1 项，无法按列判分。格式不符不代表所有数值都错。所有步骤都正确才算整项通过。</p>
+  <details><summary>测试说明、附件和答卷</summary>
+  <p>三个模拟任务。报价、发票和库存变动由我们先整理成脚本输入，包含人工转录和规则转换。脚本直接提供部分待填数字。这里测的是协作结果，未验证自动读表能力，也不作平台排名。</p>
+  <div class="flLinks"><a href="../../field/tasks/PO-814.xlsx" download>Excel · PO-814 ↓</a><a href="../../field/tasks/INV-814.pdf" download>PDF · INV-814 ↓</a><a href="../../field/tasks/deepseek.json" download>原始答卷 ↓</a><a href="../../field/tasks/prompts.json" download>复测题本 ↓</a><a href="https://github.com/JIUERNI/workskills-ai/tree/main/eval/field/tasks">复现方法 ↗</a></div></details>
+  <script type="application/json" id="ftData">{"tasks":[{"id":"bid","skill":"bid-review","files":[],"turns":[{"direct":"分别采购173件和181件，两单独立，每单只选一家。只买满足需求和起订量min的最少整箱，每箱pack件。按实际买入量，达到tier则全单用rate，否则用base，都是每件未税价。整单税额=货款×taxBps/10000，四舍五入到分。未税货款达到freeAt免运费，否则加一次freight，运费不计税。只选days不超过5天的最低总价供应商。\n{\"demand\":[173,181],\"bids\":[{\"id\":\"A\",\"pack\":18,\"min\":150,\"base\":1673,\"tier\":185,\"rate\":1469,\"taxBps\":1300,\"freeAt\":300000,\"freight\":3850,\"days\":5},{\"id\":\"B\",\"pack\":13,\"min\":176,\"base\":1729,\"tier\":190,\"rate\":1591,\"taxBps\":600,\"freeAt\":310000,\"freight\":2160,\"days\":4},{\"id\":\"C\",\"pack\":9,\"min\":180,\"base\":1563,\"tier\":180,\"rate\":1441,\"taxBps\":600,\"freeAt\":260000,\"freight\":3300,\"days\":6}]}\n按需求从小到大，每单依次报A、B、C三家应付总价（迟到也报）、中选字母、比第二便宜的合格报价省多少分。共10项。\n只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。","assisted":"分别采购173件和181件，两单独立，每单只选一家。只买满足需求和起订量min的最少整箱，每箱pack件。按实际买入量，达到tier则全单用rate，否则用base，都是每件未税价。整单税额=货款×taxBps/10000，四舍五入到分。未税货款达到freeAt免运费，否则加一次freight，运费不计税。只选days不超过5天的最低总价供应商。\n{\"demand\":[173,181],\"bids\":[{\"id\":\"A\",\"pack\":18,\"min\":150,\"base\":1673,\"tier\":185,\"rate\":1469,\"taxBps\":1300,\"freeAt\":300000,\"freight\":3850,\"days\":5},{\"id\":\"B\",\"pack\":13,\"min\":176,\"base\":1729,\"tier\":190,\"rate\":1591,\"taxBps\":600,\"freeAt\":310000,\"freight\":2160,\"days\":4},{\"id\":\"C\",\"pack\":9,\"min\":180,\"base\":1563,\"tier\":180,\"rate\":1441,\"taxBps\":600,\"freeAt\":260000,\"freight\":3300,\"days\":6}]}\n按需求从小到大，每单依次报A、B、C三家应付总价（迟到也报）、中选字母、比第二便宜的合格报价省多少分。共10项。\n只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。\n以下是本地 Skill 对本题输入的实际核算记录，供复核。\n[{\"need\":173,\"id\":\"A\",\"units\":180,\"goods\":301140,\"tax\":39148,\"freight\":0,\"total\":340288,\"days\":5},{\"need\":173,\"id\":\"B\",\"units\":182,\"goods\":314678,\"tax\":18881,\"freight\":0,\"total\":333559,\"days\":4},{\"need\":173,\"id\":\"C\",\"units\":180,\"goods\":259380,\"tax\":15563,\"freight\":3300,\"total\":278243,\"days\":6},{\"need\":181,\"id\":\"A\",\"units\":198,\"goods\":290862,\"tax\":37812,\"freight\":3850,\"total\":332524,\"days\":5},{\"need\":181,\"id\":\"B\",\"units\":182,\"goods\":314678,\"tax\":18881,\"freight\":0,\"total\":333559,\"days\":4},{\"need\":181,\"id\":\"C\",\"units\":189,\"goods\":272349,\"tax\":16341,\"freight\":0,\"total\":288690,\"days\":6}]"}]},{"id":"files","skill":"quote-math","files":["PO-814.xlsx","INV-814.pdf"],"turns":[{"direct":"核对附件中的采购单和发票。PDF第二页为生效的改价单，覆盖采购单对应单价。按行号匹配，数量或单价比较只看双方共有行。另按发票本身的数量×单价核查所有发票行，差额=发票列示金额减复算金额。\n依次输出采购单缺开的行号、发票多开的行号、数量不符行号、改价后仍单价不符的行号、改价单给出的新单价、发票R01至R05各自的差额（按编号依次5个数）、全部发票行差额之和。共11项。每个行号字段若有多个则升序用+连接，没有填NONE。无法读取的字段填NA。\n只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。","assisted":"核对附件中的采购单和发票。PDF第二页为生效的改价单，覆盖采购单对应单价。按行号匹配，数量或单价比较只看双方共有行。另按发票本身的数量×单价核查所有发票行，差额=发票列示金额减复算金额。\n依次输出采购单缺开的行号、发票多开的行号、数量不符行号、改价后仍单价不符的行号、改价单给出的新单价、发票R01至R05各自的差额（按编号依次5个数）、全部发票行差额之和。共11项。每个行号字段若有多个则升序用+连接，没有填NONE。无法读取的字段填NA。\n只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。\n以下是本地 Skill 对本题输入的实际核算记录，供复核。\nR05: calculated cents 340734, quoted cents 340824, match No\nR01: calculated cents 392231, quoted cents 392141, match No\nR07: calculated cents 801914, quoted cents 801914, match Yes\nR02: calculated cents 485301, quoted cents 485301, match Yes\nR04: calculated cents 808477, quoted cents 808470, match No\nR03: calculated cents 266608, quoted cents 266608, match Yes"}]},{"id":"chain","skill":"stock-gap","files":[],"turns":[{"direct":"这是一次分三步的缺货处理演练，禁止实际下单。每行依次为货号、在库件数、预留件数、订单需求件数。可用量=在库减预留，缺口最小为0。未确认的在途货不计。\nK,9321,1845,7494\nM,8035,2148,5810\nN,5347,1279,4112\n按K、M、N依次给出各自可用量、缺口，共6个数。\n只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。","assisted":"这是一次分三步的缺货处理演练，禁止实际下单。每行依次为货号、在库件数、预留件数、订单需求件数。可用量=在库减预留，缺口最小为0。未确认的在途货不计。\nK,9321,1845,7494\nM,8035,2148,5810\nN,5347,1279,4112\n按K、M、N依次给出各自可用量、缺口，共6个数。\n只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。\n以下是本地 Skill 对本题输入的实际核算记录，供复核。\nK: available 7476, demand 7494, shortage 18, covered No\nM: available 5887, demand 5810, shortage 0, covered Yes\nN: available 4068, demand 4112, shortage 44, covered No"},{"direct":"仍未发货，按上一步原始库存更新。K发现8件损坏，从在库扣除，另解除21件预留，客户少要4件。M在库调出80件，另有100件在途尚未确认。N已入库57件，需求增加13件。其他不变。按K、M、N依次报更新后的可用量、缺口，共6个数。\n只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。","assisted":"仍未发货，按上一步原始库存更新。K发现8件损坏，从在库扣除，另解除21件预留，客户少要4件。M在库调出80件，另有100件在途尚未确认。N已入库57件，需求增加13件。其他不变。按K、M、N依次报更新后的可用量、缺口，共6个数。\n只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。\n以下是本地 Skill 对本题输入的实际核算记录，供复核。\nK: available 7489, demand 7490, shortage 1, covered No\nM: available 5807, demand 5810, shortage 3, covered No\nN: available 4125, demand 4125, shortage 0, covered Yes"},{"direct":"按更新后的缺口起草补货单。K每箱12件，每箱1763分。M每箱8件，每箱1397分。N每箱10件，每箱2111分。每种只补覆盖缺口的最少整箱，没缺口就不买。货款合计满3200分包邮，不足加一次运费265分，空单不收运费。应付不超过3400分写PASS，否则写HOLD。给出K、M、N箱数、货款合计、运费、应付、审批标记，共7项，仅做演练。\n只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。","assisted":"按更新后的缺口起草补货单。K每箱12件，每箱1763分。M每箱8件，每箱1397分。N每箱10件，每箱2111分。每种只补覆盖缺口的最少整箱，没缺口就不买。货款合计满3200分包邮，不足加一次运费265分，空单不收运费。应付不超过3400分写PASS，否则写HOLD。给出K、M、N箱数、货款合计、运费、应付、审批标记，共7项，仅做演练。\n只返回一行英文逗号分隔的值，不要标题、解释或代码块。金额均为整数分，数字不加千位分隔符。"}]}],"keys":{"bid":[[340288,333559,278243,"B",6729,332524,333559,288690,"A",1035]],"files":[["R06","R07","R02","R03",4189,-90,0,0,-7,90,-7]],"chain":[[7476,18,5887,0,4068,44],[7489,1,5807,3,4125,0],[1,1,0,3160,265,3425,"HOLD"]]}}</script></section>
  <section class="flStart" id="doubao" aria-labelledby="pilotTitle">
- <div class="flStartHead"><h2 id="pilotTitle">豆包实测 · 网页快速模式</h2><small>2026-12-23 · 抽测 3 / 100 例</small></div>
- <p>多买一件，哪家更便宜就变了。豆包在 24 件和 25 件时都选对了。加上复核清单，6 道题的回答都没变。</p>
+ <div class="flStartHead"><h2 id="pilotTitle">豆包和 DeepSeek 同题实测</h2><small>2026-12-23 · 抽测 3 / 100 例</small></div>
+ <p>豆包两轮都是 6/6，DeepSeek 两轮都是 4/6，错在 24 件比价和有曝光但零点击两题。这组只加了一句复核提示，没有运行 Skill。</p>
  <table><caption>每列都是相同的 6 题。每组两题都答对才算通过。</caption>
  <thead><tr><th scope="col">测试对象</th><th scope="col">直接问</th><th scope="col">加清单</th></tr></thead>
- <tbody><tr><th scope="row">豆包 · 快速</th><td><b>6/6</b><small>3/3 组全对</small></td><td><b>6/6</b><small>3/3 组全对</small></td></tr><tr><th scope="row">Qwen2.5-0.5B · llama.cpp</th><td><b>3/6</b><small>0/3 组全对</small></td><td><b>3/6</b><small>0/3 组全对</small></td></tr><tr><th scope="row">SmolLM2-360M · llama.cpp</th><td><b>3/6</b><small>0/3 组全对</small></td><td><b>3/6</b><small>0/3 组全对</small></td></tr><tr><th scope="row">Qwen2.5-1.5B · llama.cpp</th><td><b>3/6</b><small>0/3 组全对</small></td><td><b>3/6</b><small>0/3 组全对</small></td></tr><tr><th scope="row">Qwen2.5-0.5B · ONNX</th><td><b>3/6</b><small>0/3 组全对</small></td><td><b>4/6</b><small>1/3 组全对</small></td></tr></tbody></table>
- <p class="flNote">每题单独开新对话，测一次。直接问 25 件那题时，豆包显示「已使用相关工具」。底层模型版本、耗时和用量未知。样本小，不做平台排名。</p>
+ <tbody><tr><th scope="row">豆包 · 快速</th><td><b>6/6</b><small>3/3 组全对</small></td><td><b>6/6</b><small>3/3 组全对</small></td></tr><tr><th scope="row">DeepSeek · 普通</th><td><b>4/6</b><small>1/3 组全对</small></td><td><b>4/6</b><small>1/3 组全对</small></td></tr><tr><th scope="row">Qwen2.5-0.5B · llama.cpp</th><td><b>3/6</b><small>0/3 组全对</small></td><td><b>3/6</b><small>0/3 组全对</small></td></tr><tr><th scope="row">SmolLM2-360M · llama.cpp</th><td><b>3/6</b><small>0/3 组全对</small></td><td><b>3/6</b><small>0/3 组全对</small></td></tr><tr><th scope="row">Qwen2.5-1.5B · llama.cpp</th><td><b>3/6</b><small>0/3 组全对</small></td><td><b>3/6</b><small>0/3 组全对</small></td></tr><tr><th scope="row">Qwen2.5-0.5B · ONNX</th><td><b>3/6</b><small>0/3 组全对</small></td><td><b>4/6</b><small>1/3 组全对</small></td></tr></tbody></table>
+ <p class="flNote">每题单独开新对话，测一次。DeepSeek 关闭深度思考和智能搜索。直接问 25 件那题时，豆包显示「已使用相关工具」。底层模型版本、耗时和用量未知。样本小，不做平台排名。</p>
  <div class="flLinks"><b>自己试一组</b><button type="button" data-pilot-case="F001" hidden>整箱比价</button><button type="button" data-pilot-case="F015" hidden>核对订单行</button><button type="button" data-pilot-case="F090" hidden>零曝光怎么算</button>
- <a href="../../field/doubao-pilot.json" download>豆包答卷 ↓</a></div></section>
+ <a href="../../field/doubao-pilot.json" download>豆包答卷 ↓</a><a href="../../field/deepseek-pilot.json" download>DeepSeek 答卷 ↓</a></div></section>
  <details id="flImport"><summary>批量判分 · 测自己的模型，或先导入示例答卷</summary>
  <div class="flGuide">
  <p>想先看判分效果？下载「示例答卷」，点「导入答卷」选中刚才的文件，成绩区就会多出一张卡。</p>
@@ -86,7 +198,7 @@
  <p class="flNote">两题全对才算通过一例。独立随机猜测平均能通过 25% 的案例。一直答“是”能答对一半题，却通不过任何一例。改对和改错按加清单前后的同一道题计算。</p>
  <details><summary>测试条件、局限和原始记录</summary>
  <p>各配置逐题运行一次，使用相同的中文用户问题。llama.cpp b13566 用 RTX 3050 和限定输出，ONNX Runtime 1.22.1 用 CPU 比较两个候选词的分数。量化、模板、解码和硬件都可能影响差异。清单是提示词，未执行外部工作流。</p>
- <p>题目为原创模拟情境，答案通过代码规则检查，尚未经过行业专家复核。结果只代表这组题。WorkBuddy 和 DeepSeek 暂无本站实测。</p>
+ <p>题目为原创模拟情境，答案通过代码规则检查，尚未经过行业专家复核。结果只代表这组题。WorkBuddy 暂无本站实测。</p>
  <div class="flLinks"><a href="../../field/cases.json" download>题目与答案 ↓</a><a href="../../field/llama.json" download>llama.cpp ↓</a><a href="../../field/ort.json" download>ONNX Runtime ↓</a><a href="../../field/summary.json" download>统计明细 ↓</a><a href="https://github.com/JIUERNI/workskills-ai/tree/main/eval/field">方法与源码 ↗</a></div></details>
  <div class="flHead"><h2>逐题复盘 <span id="flCount"></span></h2>
  <select id="flRun" aria-label="查看配置"></select></div>

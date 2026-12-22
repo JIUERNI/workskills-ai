@@ -1,0 +1,44 @@
+{
+  "demand": [
+    173,
+    181
+  ],
+  "bids": [
+    {
+      "id": "A",
+      "pack": 18,
+      "min": 150,
+      "base": 1673,
+      "tier": 185,
+      "rate": 1469,
+      "taxBps": 1300,
+      "freeAt": 300000,
+      "freight": 3850,
+      "days": 5
+    },
+    {
+      "id": "B",
+      "pack": 13,
+      "min": 176,
+      "base": 1729,
+      "tier": 190,
+      "rate": 1591,
+      "taxBps": 600,
+      "freeAt": 310000,
+      "freight": 2160,
+      "days": 4
+    },
+    {
+      "id": "C",
+      "pack": 9,
+      "min": 180,
+      "base": 1563,
+      "tier": 180,
+      "rate": 1441,
+      "taxBps": 600,
+      "freeAt": 260000,
+      "freight": 3300,
+      "days": 6
+    }
+  ]
+}

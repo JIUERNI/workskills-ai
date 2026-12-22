@@ -12,7 +12,7 @@ module.exports=({page,T,L,lang})=>{
  <div class="flStat"><strong>1,600</strong><span>${T('local judgments|次本地判断')}</span><small>${T('3 models · 2 engines|3 个模型 · 2 种推理环境')}</small></div></section>
  <section class="flStart" id="start" aria-labelledby="startTitle">
  <div class="flStartHead"><h2 id="startTitle">${T('Try one case with your AI|第一次用？先测一组题')}</h2>
- <div class="flPaths"><a href="#doubao">${T('Doubao pilot|豆包实测')}</a><a href="#scores">${T('Results|看成绩')}</a><a href="#flImport">${T('Batch grading|批量判分')}</a><a href="#workbuddy">${T('WorkBuddy guide|WorkBuddy 教程')}</a></div></div>
+ <div class="flPaths"><a href="#skill-test">${T('Skill comparison|Skill 前后对比')}</a><a href="#doubao">${T('Doubao & DeepSeek|豆包和 DeepSeek')}</a><a href="#scores">${T('Results|看成绩')}</a><a href="#flImport">${T('Batch grading|批量判分')}</a><a href="#workbuddy">${T('WorkBuddy guide|WorkBuddy 教程')}</a></div></div>
  <ol class="flSteps">
  <li><b>${T('Copy the prompt|复制题目')}</b><span>${T('No download or account needed here.|不用下载文件，也不用注册。')}</span></li>
  <li><b>${T('Ask your AI|发给常用的 AI')}</b><span>${T('Start a new chat for each question.|每题都在同一个 AI 里新开对话。')}</span></li>
@@ -31,6 +31,7 @@ module.exports=({page,T,L,lang})=>{
  <p id="flLoading" role="status">${T('Loading the questions…|正在加载题目…')}</p>
  <noscript>${T('Enable JavaScript to try an example. The download section below works without it.|开启 JavaScript 即可试答，也可直接下载下方题本。')}</noscript>
  </section>
+ ${require('./field-tasks')(T,file)}
  ${require('./field-pilot')(T,file)}
  <details id="flImport"><summary>${T('Batch grading · test your model or try a sample file|批量判分 · 测自己的模型，或先导入示例答卷')}</summary>
  <div class="flGuide">
@@ -61,7 +62,7 @@ module.exports=({page,T,L,lang})=>{
  <p class="flNote">${T('Both right counts cases where both answers are correct. Independent random guesses average 25% on this metric. Always saying Yes gets 50% of questions and zero complete cases. Fixed and lost compare the same question before and after adding the prompt checklist.|两题全对才算通过一例。独立随机猜测平均能通过 25% 的案例。一直答“是”能答对一半题，却通不过任何一例。改对和改错按加清单前后的同一道题计算。')}</p>
  <details><summary>${T('Conditions, limits and raw data|测试条件、局限和原始记录')}</summary>
  <p>${T('The same Chinese user messages were run once per setup. llama.cpp b13566 on RTX 3050 used constrained decoding. ONNX Runtime 1.22.1 on CPU compared two next-token scores. Weights, templates, decoding and hardware differ. This does not isolate engine speed or quality. The checklist is a prompt, not an executed workflow.|各配置逐题运行一次，使用相同的中文用户问题。llama.cpp b13566 用 RTX 3050 和限定输出，ONNX Runtime 1.22.1 用 CPU 比较两个候选词的分数。量化、模板、解码和硬件都可能影响差异。清单是提示词，未执行外部工作流。')}</p>
- <p>${T('Cases are original simulations with rule-checked labels. Results are specific to this test and have no industry expert certification. WorkBuddy and DeepSeek have not been measured here.|题目为原创模拟情境，答案通过代码规则检查，尚未经过行业专家复核。结果只代表这组题。WorkBuddy 和 DeepSeek 暂无本站实测。')}</p>
+ <p>${T('Cases are original simulations with rule-checked labels. Results are specific to this test and have no industry expert certification. WorkBuddy is still untested.|题目为原创模拟情境，答案通过代码规则检查，尚未经过行业专家复核。结果只代表这组题。WorkBuddy 暂无本站实测。')}</p>
  <div class="flLinks">${file('cases.json','Cases & key|题目与答案')}${file('llama.json','llama.cpp')}${file('ort.json','ONNX Runtime')}${file('summary.json','Summary|统计明细')}<a href="https://github.com/JIUERNI/workskills-ai/tree/main/eval/field">${T('Method & code|方法与源码')} ↗</a></div></details>
  <div class="flHead"><h2>${T('Inspect cases|逐题复盘')} <span id="flCount"></span></h2>
  <select id="flRun" aria-label="${T('Inspect a configuration|查看配置')}"></select></div>
@@ -69,5 +70,5 @@ module.exports=({page,T,L,lang})=>{
  <div id="flCases" aria-live="polite"></div><button id="flMore" hidden>${T('Show more|查看更多')}</button>
  <p id="flError" role="alert"></p></div>`,
  {'@type':'Dataset',name:'WorkSkills AI Field 100 v1',inLanguage:'zh-Hans',description:L('100 synthetic business cases with paired decisions|100 个成对判断的模拟业务案例')},
- '<link rel="stylesheet" href="/workskills-ai/field/lab.css?v=4"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=4"></script>');
+ '<link rel="stylesheet" href="/workskills-ai/field/lab.css?v=5"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=5"></script><script defer src="/workskills-ai/field/task-score.js"></script><script defer src="/workskills-ai/field/task-lab.js"></script>');
 };

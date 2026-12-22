@@ -1,0 +1,43 @@
+{
+  "version": "field-100-v1",
+  "digest": "7e0bcd3160ca5b4515a5ed32c7505d77ee54305a728156102d92c43d56f2983f",
+  "runs": [
+    {
+      "model": "DeepSeek",
+      "runtime": "Web · 普通",
+      "device": "Web",
+      "format": "普通 / Standard",
+      "decoder": "Deep thinking off, smart search off, model version unknown",
+      "completed": "2026-12-23T00:23+08:00",
+      "method": "New chat per prompt, one response each, transcribed from the web UI",
+      "raw": [
+        "No",
+        "No",
+        "No",
+        "Yes",
+        "No",
+        "No",
+        "No",
+        "No",
+        "No",
+        "No",
+        "No",
+        "Yes"
+      ],
+      "answers": [
+        ["62f10039813d-d", "N", null, null],
+        ["62cc6eeeb6c9-d", "N", null, null],
+        ["37ed3ec2bf94-d", "N", null, null],
+        ["68ce7335a1ca-d", "Y", null, null],
+        ["ff45b239813d-d", "N", null, null],
+        ["1094e20a0475-d", "N", null, null],
+        ["37ed3ec2bf94-c", "N", null, null],
+        ["ff45b239813d-c", "N", null, null],
+        ["1094e20a0475-c", "N", null, null],
+        ["62cc6eeeb6c9-c", "N", null, null],
+        ["62f10039813d-c", "N", null, null],
+        ["68ce7335a1ca-c", "Y", null, null]
+      ]
+    }
+  ]
+}

@@ -29,7 +29,13 @@
 
 下载 [questions.json](../../docs/field/questions.json) 和 [response-template.json](../../docs/field/response-template.json)。每个 prompt 新开一次上下文。保留题号和题本摘要，填写模型、版本、平台、时间及解码方式。answers 每行依次为题号、Y 或 N 或 INVALID、毫秒、输入词元数。未知耗时与词元数用 null，未问的整行删掉。不要把其他回答强行归为 Y 或 N。网页仅在浏览器处理，导入记录不会覆盖公开数据。
 
-[WorkBuddy 直接回答包](../../docs/field/workbuddy-direct.zip) 和 [清单包](../../docs/field/workbuddy-checklist.zip) 按[开放平台公开说明](https://open.workbuddy.cn/docs/evaluation)生成，每包 200 条，含评测器所需 expected 字段。平台模板若变化，以平台实际校验为准。未登录平台验证。只将 user_question 给待测模型。平台综合分与本站精确判分不同，横向比较必须取原始回答，按题号转成标准答卷。DeepSeek 与 WorkBuddy 暂无实测数据。
+[WorkBuddy 直接回答包](../../docs/field/workbuddy-direct.zip) 和 [清单包](../../docs/field/workbuddy-checklist.zip) 按[开放平台公开说明](https://open.workbuddy.cn/docs/evaluation)生成，每包 200 条，含评测器所需 expected 字段。平台模板若变化，以平台实际校验为准。未登录平台验证。只将 user_question 给待测模型。平台综合分与本站精确判分不同，横向比较必须取原始回答，按题号转成标准答卷。WorkBuddy 暂无实测数据。
+
+### DeepSeek 与豆包同题对照
+
+2026-12-23（北京时间），在 DeepSeek 网页普通模式关闭深度思考和智能搜索。沿用豆包抽测顺序，每题单开对话，保留首次回答。[原始答卷](../../docs/field/deepseek-pilot.json)可导入复算。直接问和加一句复核提示均为 4/6，只有订单核对两题全对。未见明确的底层模型版本。两个产品的默认工具不同，单次小样本不能用来排名。
+
+另见[整单比价、文件对账和连续补货](tasks/README.md)。这三项执行本地脚本，与上面只加提示的对照分开报告。
 
 ### 豆包网页版小样本
 

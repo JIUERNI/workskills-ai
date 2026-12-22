@@ -1,0 +1,46 @@
+{
+  "version": "work-3-v1",
+  "platform": "DeepSeek Web",
+  "mode": "Standard, deep thinking and smart search off",
+  "date": "2026-12-23",
+  "zone": "Asia/Shanghai",
+  "method": "One conversation per task per arm, one attempt. Attach both files to each files prompt. Local skill outputs appended to assisted prompts. No native skill installation.",
+  "order": [
+    "bid.direct",
+    "bid.assisted",
+    "files.assisted",
+    "files.direct",
+    "chain.direct",
+    "chain.assisted"
+  ],
+  "runs": {
+    "bid": {
+      "direct": [
+        "173,607917,825289,820887,C,0,181,635895,665718,846120,B,29823"
+      ],
+      "assisted": [
+        "340288,333559,278243,A,55284,332524,333559,288690,A,1071"
+      ]
+    },
+    "files": {
+      "direct": [
+        "NONE,R06,R02,R03+R04+R05,4189,-4,0,-4,0,0,0,-8"
+      ],
+      "assisted": [
+        "NONE,R07,NONE,R03,4189,90,-90,0,7,0,7"
+      ]
+    },
+    "chain": {
+      "direct": [
+        "6706,2470,4068,1742,4188,0",
+        "7489,1,5807,3,4125,0",
+        "1,1,1,5271,0,5271,HOLD"
+      ],
+      "assisted": [
+        "7476,18,5887,0,4068,44",
+        "7489,1,5807,3,4125,0",
+        "1,1,0,3160,265,3425,HOLD"
+      ]
+    }
+  }
+}

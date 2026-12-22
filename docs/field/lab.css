@@ -75,7 +75,7 @@
  #doubao td small{font-size:.74rem}
  #doubao .flLinks{gap:8px}
 }
-#fieldLab :is(#doubao,#start,#scores,#workbuddy,#flImport){scroll-margin-top:90px}
+#fieldLab :is(#skill-test,#doubao,#start,#scores,#workbuddy,#flImport){scroll-margin-top:90px}
 #fieldLab .flStart{margin:18px 0 12px;padding:clamp(14px,2.2vw,26px);border:1px solid var(--border);border-radius:22px;background:var(--panel)}
 .flStartHead,.flPaths,.flPick,.flChoices,.flTryEnd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .flStartHead,.flPick{justify-content:space-between}
@@ -129,3 +129,31 @@
  .flChoices button{padding:7px 10px}
  .flChoices span{margin-right:1px}
 }
+
+#skill-test .ftHeadline{margin:14px 0 6px}
+.ftHeadline strong{display:inline-block;font-size:1.3rem;color:var(--purple);margin-left:.25em}
+.ftGrid,.ftEntry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.ftGrid article{grid-row:1;background:var(--shade);border-radius:16px;padding:16px}
+#skill-test article h3{font-size:1.09rem;margin:3px 0 12px}
+#skill-test article p{margin:10px 0 0;font-size:.93rem}
+.ftPair{display:flex;gap:13px;align-items:center;justify-content:space-between}
+.ftPair div{display:grid}
+.ftPair b{font-size:1.1rem}
+.ftPair div:last-child{text-align:right}
+#skill-test .ftTest{grid-column:1/-1;border:1px solid var(--border);border-radius:14px;padding:11px 15px;min-width:0}
+#skill-test .ftTest>summary{color:var(--purple)}
+.ftStep{border-top:1px solid var(--border);padding:12px 0;margin-top:12px}
+.ftStep h4{margin:0 0 6px}
+.ftStep details{min-width:0;overflow-wrap:anywhere;font-size:.9rem}
+.ftStep details p,.ftStep code{white-space:pre-wrap;overflow-wrap:anywhere}
+.ftStep code{display:block;padding:10px;margin:6px 0 12px;background:var(--shade);border-radius:10px}
+.ftEntry{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 0}
+.ftEntry textarea{display:block;box-sizing:border-box;margin:8px 0;background:var(--panel);color:inherit;border-radius:12px;padding:10px;width:100%;min-width:0;resize:vertical;font:inherit;border:1px solid var(--border)}
+.ftEntry button{font-size:.95rem}
+.ftStep output{font-weight:650;overflow-wrap:anywhere}
+@media(max-width:820px){
+ .ftGrid{grid-template-columns:minmax(0,1fr)}
+ .ftGrid article{grid-row:auto}
+ #skill-test .ftTest{margin:-7px 0 8px}
+}
+@media(max-width:570px){.ftEntry{grid-template-columns:minmax(0,1fr)}}
