@@ -338,7 +338,7 @@ function createSpaces(){
   el('welcomeLine').replaceChildren();
   const [a,b,c]=life?(zh?['今天想','玩点什么','？']:['What sounds ','fun',' today?']):(zh?['今天先','忙哪件事','？']:['What’s ','first',' today?']);
   el('welcomeLine').append(a);tag(el('welcomeLine'),'em',b);el('welcomeLine').append(c);
-  el('invite').textContent=t(life?'Sketch a comic, pack a bag or find a new favorite dish.|画一页漫画，做道没试过的菜，给自己留点时间。':'From messy notes to a clear plan. Tell me what’s on your desk.|会议笔记还没整理？说说手头的事，一起找个省力的办法。');
+  el('invite').textContent=t(life?'Sketch a comic, pack a bag or find a new favorite dish.|画一页漫画，做道没试过的菜，给自己留点时间。':'Check an order, compare quotes or find a skill for your next task.|说说你的任务，或直接用工具。');
   el('getSkill').setAttribute('aria-label',t('Get Skill|获取 Skill'));
   const interests=choices();
   if(interests.length){
@@ -359,7 +359,7 @@ function createSpaces(){
    }
   }
   const cat=document.querySelector('.companion');cat.src='studio/'+(life?'holiday':'companion')+'.svg';
-  el('q').placeholder=t(life?'Try “plan a comic”|比如，想画个四格漫画':'Try “tidy my meeting notes”|比如，帮我整理会议纪要');
+  el('q').placeholder=t(life?'Try “plan a comic”|比如，想画个四格漫画':'Try “check my Excel orders”|比如，帮我核对 Excel 采购单');
   el('q').setAttribute('aria-label',el('q').placeholder);
   el('browseLabel').textContent=t(life?'Life & hobbies|生活灵感':'Work skills|办公技能');
   el('examples').replaceChildren();tag(el('examples'),'span',t(prefs[mode].quick.length?'Pinned|常用':'Try|试试'));

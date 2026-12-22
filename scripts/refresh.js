@@ -96,6 +96,9 @@ function inspect(repo,sha,file,raw){
     if(/\b(?:medical advice|diagnos(?:e|is)|prescri(?:be|ption)|investment advice|trading signals|place trades|credentials? theft)\b/i.test(desc))return;
     if(/(?:^|\n)(?:source_repo|copied_from|mirrored_from|upstream_repo):/i.test(fm[1]))return;
   }
+  // A repository tag cannot clear a different or nonstandard file license.
+  const declared=fm[1].match(/^license\s*:\s*([^\r\n]*)/im);
+  if(declared&&declared[1].trim().replace(/^['"]|['"]$/g,'')!==repo.license.spdx_id)return;
   const body=raw.slice(fm[0].length);
   if(/vendored_from:|vendoring_pattern:/.test(fm[1]))return;
   if(!family||body.length<500||!/^#{1,4}\s/m.test(body))return;

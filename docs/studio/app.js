@@ -179,7 +179,7 @@
   const q=$('task').value.trim(),box=$('alternatives');
   showResults(true);
   userTask=!initial&&!!q;clearRun();box.replaceChildren();$('pathway').replaceChildren();
-  const direct=!life&&!initial&&taskIntent(q)?.tool;
+  const direct=!life&&!initial&&directAction(q);
   route=life||direct?[]:initial?[initial]:Planner.jobs(q);
   const methods=Planner.human(Methods,q).filter(m=>(m.group==='工作')!==life).slice(0,3);
   const pool=[...catalog,...feed].filter(x=>(Atlas.space(x)==='life')===life);
@@ -187,8 +187,8 @@
   $('station').hidden=$('live').hidden=!route.length;active='';
   if(direct){
    add(box,'h2',t('Quick tools|快捷工具'));
-   const labels={packs:'Compare totals →|算到手价 →',change:'Check price changes →|算涨幅与差额 →',delivery:'Check dates and draft a reply →|核对交期并拟回复 →'};
-   link(box,t(labels[direct]),'../tools/#'+direct).classList.add('primary');
+   link(box,t(direct.label),'../'+direct.path).classList.add('primary');
+   add(box,'p',t(direct.note));
   }else if(!route.length){
    add(box,'h2',t(life&&Atlas.anime.test(q)?'Anime tools|动漫工具':methods.length?'Try this|试试这些':steps.length?'Related skills|相关技能':'No tested match yet|还没有找到合适的实测方案'));
    add(box,'p',t(methods.length||steps.length?'Pick one to start.|点开就能用。':life?'Try packing.|试试“打包”。':'Try checking stock.|试试“查库存”。'));

@@ -27,6 +27,13 @@ function run(args){
   const guide=x.manual?site+'methods/'+x.id+'/':x.atlas?root+'?lang='+lang+'&skill='+x.id:site+'skills/'+x.id+'/';
   const pair=planner.options(data,x.id,mb,prefer)[0];
   const output={id:x.id,name:t(x.title),kind:x.kind,description:t(x.desc),input:t(x.input||topic[2]),needs:t(x.needs)||t('Check requirements at source|请核实源文件中的依赖与权限'),prompt:t(x.prompt||topic[3]),guide,source:x.src,steps:method?.steps.map(t)};
+  if(x.src&&!x.repo.startsWith('JIUERNI/')){
+   const [,sha,file]=x.src.match(/\/blob\/([a-f0-9]{40})\/(.+)/)||[];
+   if(sha){
+    const rights=require('./source-rights')({...x,sha,path:decodeURIComponent(file)});
+    output.rights={note:t(rights.label),url:rights.url};
+   }
+  }
   const refs=require('../references/posts.json').filter(post=>post.topic===topic[0]);
   if(refs.length)output.references=refs.map(post=>({label:t(post.label),url:post.url}));
   if(x.manual)output.skill=root+'portable/'+x.id+'/SKILL.md';
@@ -43,8 +50,8 @@ function run(args){
   if(options.length||cmd==='codex')result.codex=options.map(x=>({id:x.id,name:x.name,type:x.type,task:t(x.headline),needs:t(x.needs),example:t(x.example),guide:site+'codex/#'+x.id,source:x.url,license:x.license,licenseUrl:x.licenseUrl,sourceOnly:x.sourceOnly}));
  }
  if(cmd==='codex')return result;
- const intent=rank.taskIntent(q);
- if(mode!=='life'&&intent?.tool&&['search','plan'].includes(cmd))result.tool={url:site+'tools/#'+intent.tool,reason:t(intent.reason)};
+ const intent=rank.directAction(q);
+ if(mode!=='life'&&intent&&['search','plan'].includes(cmd))result.tool={url:site+intent.path,reason:t(intent.label)};
  if(['workflows','search','plan'].includes(cmd)){
   const pair=require('./pairing'),agent=options['--agent'],platform=options['--platform'],cost=options['--cost'];
   if(agent&&!Object.hasOwn(pair.agents,agent))throw Error('Expected --agent '+Object.keys(pair.agents).join('|'));

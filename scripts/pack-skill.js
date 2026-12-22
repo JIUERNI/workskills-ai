@@ -15,12 +15,20 @@ function pack(){
  const files=require('../eval/models.json').map((m,i)=>({name:m.name,size:sizes[i]}));
  out('references/snapshot.json',JSON.stringify({since,date,repos,results,through,files,methods:require('../docs/studio/methods')},null,1)+'\n');
  out('references/posts.json',JSON.stringify(require('../docs/data/posts.json'),null,2)+'\n');
- for(const name of ['experience-data','studio/methods','match','atlas','studio/route','trends','notebook','workflows','pairing','codex-picks']){
+ const modules=['experience-data','studio/methods','match','atlas','studio/route','trends','notebook','workflows','pairing','codex-picks','source-rights'];
+ for(const name of modules){
   const src=fs.readFileSync(path.join(__dirname,'../docs/'+name+'.js'),'utf8');
   out('scripts/'+path.basename(name)+'.js',src.replace("require('./studio/methods')","require('./methods')"));
  }
  const index=require('../skills/workskills-ai/scripts/postings').build(data);
  out('references/terms.json',JSON.stringify(index,null,0)+'\n');
+ // Keep the public download in sync with the index. Only include known files.
+ const members=['SKILL.md','agents/openai.yaml','scripts/find.js','scripts/postings.js',
+  ...modules.map(m=>'scripts/'+path.basename(m)+'.js'),
+  ...['catalog','posts','snapshot','terms'].map(n=>'references/'+n+'.json')];
+ const {zipSync}=require('../docs/audit/vendor/fflate');
+ const zip=zipSync(Object.fromEntries(members.sort().map(f=>['workskills-ai/'+f,fs.readFileSync(path.join(dir,f))])),{mtime:new Date(2000,0,1)});
+ fs.writeFileSync(path.join(__dirname,'../docs/workskills-ai.zip'),zip);
  console.log(data.length+' directory entries packed');
 }
 module.exports=pack;

@@ -79,15 +79,16 @@ function createWorkflows(){
   prepare();
   const direct=el('directTool');direct.replaceChildren();direct.hidden=true;
   const box=el('combo'),list=el('flowList');box.replaceChildren();list.replaceChildren();box.hidden=true;
-  if(!active()&&(kind!=='all'||bookmarksOnly||el('ours').checked||el('automatic').checked||sort!=='match'&&!q))return 0;
-  const task=q&&!spaces.life&&kind==='all'&&[-1,0].includes(group)?taskIntent(q):null;
-  if(task?.tool){
+  if(!active()&&(kind!=='all'||bookmarksOnly||el('automatic').checked||sort!=='match'&&!q))return 0;
+  const action=q&&!spaces.life&&kind==='all'&&[-1,0,1].includes(group)&&!bookmarksOnly&&!el('automatic').checked?directAction(q):null;
+  if(action){
    direct.hidden=false;
-   const label={packs:'Compare totals with shipping|算含运费的整单总价',change:'Check the price change|算涨幅和整批差额',delivery:'Check dates and draft a reply|核对交期，拟一封回复'}[task.tool];
-   const link=tag(direct,'a',t(label)+' →','button primary');
-   link.href=lang()+'/tools/#'+task.tool;
-   tag(direct,'span',t('Quick tools · Enter your figures locally|快捷工具 · 手动填数，本机计算'));
+   const url=lang()+'/'+action.path;
+   tag(direct,'a',t(action.label)+' →','button primary').href=url;
+   if(action.sample)tag(direct,'a',t('Run 4 examples|试算 4 笔示例'),'sampleLink').href=url+'?demo=1';
+   tag(direct,'span',t(action.note));
   }
+  if(!active()&&el('ours').checked)return 0;
   const results=rank(q,hits);
   if(active()){
    el('count').textContent=results.length+(zh?' 个':'');

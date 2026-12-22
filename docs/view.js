@@ -73,6 +73,8 @@ function show(item){
   }
   if(item.proof)tag(body,'p',t(item.proof),'meta');
   if(!item.food)tag(body,'div',t(item.repo==='JIUERNI/workskills-ai'?'Run the sample locally or download the script.|可以直接在本页的技能指南里试算，也可下载脚本，在电脑上运行。':own?'First-party tool. Open the sample in your browser or use the installed skill.|我们做的订单核对工具。你可以直接在网页上试用，或装好技能后交给 AI 助手。':'Third-party listing based on the linked documentation. Review the source, license and permissions before installation. We have not run this skill.|我们按作者的说明整理了这份介绍，还没运行过这个技能。安装前请查看源码、许可和所需权限。'),'warning');
+  const rights=sourceRights(item);
+  if(rights.url)link(body,rights.label,rights.url,'link');
   tag(body,'p',metadata(item)+' · '+Ranking.reason(metadataFor(item),t),'meta');
   const actions=tag(body,'div','','actions');
   if(!item.atlas)link(actions,'Worked example ↗|看完整示例 ↗',guideURL(item));
@@ -168,6 +170,7 @@ function draw(){
   el('tryDaily').hidden=el('showcase').hidden=!!q||bookmarksOnly||workflowUI.active();
   if(!q&&!bookmarksOnly&&!workflowUI.active())daily();
   const kind=workflowUI.kind(),flowOnly=workflowUI.active();
+  el('toolDock').hidden=spaces.life||!!q||bookmarksOnly||kind!=='all'||group!==-1||el('automatic').checked;
   const picks=codexMatches(q,kind);
   const humanCount=directoryMatches(q)+linkMatches(q);
   if(kind!=='all'){el('relatedMethods').hidden=true;el('linkResults').hidden=true}
@@ -270,6 +273,8 @@ function draw(){
     const m=metadataFor(item);
     const badge=tag(card,m.tested?'a':'div',item.atlas?t(item.food?'Recipe · Chinese|中文菜谱':'SKILL.md · Not tested|SKILL.md · 未实测'):Ranking.reason(m,t),'rating r'+m.rec);
     if(m.tested)badge.href=(zh?'zh/':'en/')+'results/?skill='+item.id;
+    const rights=sourceRights(item);
+    if(rights.url)link(card,rights.label,rights.url,rights.conflict?'caution':'meta');
     cardSummary(card,m,item);
     const siblings=buckets.get(item.repo);
     if(siblings?.length>1){
@@ -294,7 +299,11 @@ function draw(){
    cross.hidden=true;
    el('count').textContent=(hits.length||suggested?el('count').textContent+' · ':'')+picks+t(' Codex picks| 项 Codex 精选');
   }
-  if(!hits.length&&!suggested&&!picks){
+  if(!el('directTool').hidden){
+   cross.hidden=true;
+   el('count').textContent=t('1 tool|1 个工具')+(hits.length||suggested||picks?' · '+el('count').textContent:'');
+  }
+  if(!hits.length&&!suggested&&!picks&&el('directTool').hidden){
     const box=tag(el('cards'),'div','','empty');
     const others=q?rankSkills(pool,q):[];if(!cross.hidden&&!others.length){box.remove();return}
     if(others.length){
@@ -339,6 +348,8 @@ function language(){
   ranks();el('matrixLink').href=el('database').href=(zh?'zh/':'en/')+'results/';
   const base=zh?'zh/':'en/';
   for(const a of el('cxBar').querySelectorAll('a'))a.href=base+'codex/'+a.hash;
+  el('rightsLink').href=base+'rights/';
+  for(const a of el('toolDock').querySelectorAll('[data-tool-route]'))a.href=base+a.dataset.toolRoute;
   el('joinLink').href=base+'join/';
   el('lab').href=base+'model-benchmark/';
   el('community').href=el('life').href=base+'community/';
@@ -350,7 +361,7 @@ function language(){
 }
 function find(){
  const q=el('q').value.trim();
- if(el('cxMatches').hidden&&workflowUI.kind()==='all'&&!spaces.life&&Planner.jobs(q).length===1&&splitTasks(q).length===1&&!/工作流|流程|组合|自动|workflow/i.test(q))studioLink(q);
+ if(!directAction(q)&&el('cxMatches').hidden&&workflowUI.kind()==='all'&&!spaces.life&&Planner.jobs(q).length===1&&splitTasks(q).length===1&&!/工作流|流程|组合|自动|workflow/i.test(q))studioLink(q);
  else{draw();jump()}
 }
 el('q').oninput=draw;el('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)find()};
@@ -363,7 +374,7 @@ let report=null,failed=false,requests=[],live=false;
 let worker=null,ready=false,loading='',semanticError=false,timer,job=0,requested='',vectors=[];
 function metadata(item){
   const m=metadataFor(item);
-  return t('Repo ★ |仓库 ★ ')+countLabel(m.stars)+'   ·   '+t('7d activity |7 天活跃 ')+countLabel(m.activity)+'   ·   '+t('ZIP ↓ |技能下载 ')+countLabel(m.downloads)+'\n'+t('Updated |更新 ')+(m.updated||'—')+(m.repoDownloads==null?'':'   ·   '+t('Release ↓ |仓库本版下载 ')+countLabel(m.repoDownloads))+(item.license?'   ·   '+item.license:'');
+  return t('Repo ★ |仓库 ★ ')+countLabel(m.stars)+'   ·   '+t('7d activity |7 天活跃 ')+countLabel(m.activity)+'   ·   '+t('ZIP ↓ |技能下载 ')+countLabel(m.downloads)+'\n'+t('Updated |更新 ')+(m.updated||'—')+(m.repoDownloads==null?'':'   ·   '+t('Release ↓ |仓库本版下载 ')+countLabel(m.repoDownloads));
 }
 function info(){
   el('ai').textContent=t(worker?'Disable AI matching|关闭 AI 匹配':'✦ Match by meaning|✦ 按意思找');

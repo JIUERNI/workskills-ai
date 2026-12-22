@@ -28,6 +28,25 @@ const intents={
 };
 // Require both an object and an action before routing conversational requests.
 // A direct calculator may be useful even when no workflow fits the requested output.
+// Keep page routing separate from Skill / Workflow scores.
+function directAction(text){
+ const q=text.normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ');
+ if(!q||/翻译|海报|写文案|广告|translate|poster|ad copy/.test(q))return null;
+ const order=/采购单|采购订单|核单|订单|采购表|\bpurchase orders?\b|\bpo\b|\borders?\b/.test(q);
+ const check=/核对|复核|对账|验算|检查|核算|查错|审核|超预算|批量|excel|xlsx|check|verify|audit|reconcile|over budget/.test(q);
+ const task=taskIntent(q);
+ if(/发票|invoice|回单|order confirmation/.test(q)&&!task?.tool)return null;
+ if(/免邮|包邮|送审总额|送审金额|免运费|free shipping|shipping threshold|submitted total|批量核单/.test(q)||
+    (order&&check&&!task?.tool&&!/合并|merge|combine/.test(q))||
+    /^(采购核对|采购复核|核对采购|采购核算|excel ?批量核对|批量核对采购|采购查错|核对运费)$/.test(q))
+  return {path:'purchase-check/',label:'Check orders in Excel|Excel 批量核对采购单',note:'Check totals, free shipping and budgets locally. Download a report.|核对送审总额、免邮和预算，生成错误报告。',sample:true};
+ if(/核对\s*ai\s*答案|检查\s*ai\s*(的)?(计算|答案)|verify ai answers?/.test(q))
+  return {path:'field-test/#audit',label:'Check an AI answer|核对 AI 答案',note:'Compare a purchase calculation with the original data.|对照采购原始数据，检查 AI 算得对不对。'};
+ const key=task?.tool||(/^(比价|供应商比价|含运费比价|compare suppliers)$/.test(q)?'packs':null);
+ if(!key)return null;
+ const labels={packs:'Compare totals with shipping|整箱比价，算含运费总价',change:'Calculate a price change|算报价涨幅和整批差额',delivery:'Check dates and draft a reply|核对交期，拟一封回复'};
+ return {path:'tools/#'+key,label:labels[key],note:'Enter your figures locally. No sign-in.|填入自己的数字，本机计算，免登录。'};
+}
 function taskIntent(text){
  const q=text.normalize('NFKC').toLowerCase().trim();
  const lead=/客户|联系人|线索|通讯录|\b(?:contacts?|clients?|leads?|customers?)\b/.test(q);
@@ -132,4 +151,4 @@ function planFor(items,query,group,ours,scores=[]){
   }
   return steps;
 }
-if(typeof module!=='undefined')module.exports=Object.assign(rankSkills,{splitTasks,restriction,planFor,intents,subjectFor,taskIntent});
+if(typeof module!=='undefined')module.exports=Object.assign(rankSkills,{splitTasks,restriction,planFor,intents,subjectFor,taskIntent,directAction});

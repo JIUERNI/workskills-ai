@@ -10,6 +10,7 @@ module.exports=({page,T,L,lang})=>{
  <h1>${T('One detail changes. Does the answer?|只改一个条件，AI 会改答案吗？')}</h1>
  <p>${T('100 fictional business cases in Chinese. Two questions per case with opposite answers. Each runs with and without a checklist.|100 个模拟业务案例，每例两题，正确答案相反。每题都测直接回答和加复核清单两种方式。')}</p></div>
  <div class="flStat"><strong>1,600</strong><span>${T('local judgments|次本地判断')}</span><small>${T('3 models · 2 engines|3 个模型 · 2 种推理环境')}</small></div></section>
+ <p>${T('Test responses are AI-generated and may be wrong. These independent tests use simulated data.|实测答卷由 AI 生成，可能出错。本站使用模拟数据独立测试。')}</p>
  <section class="flStart" id="start" aria-labelledby="startTitle">
  <div class="flStartHead"><h2 id="startTitle">${T('Try one case with your AI|第一次用？先测一组题')}</h2>
  <div class="flPaths"><a href="#decision100">${T('100 decisions|百笔采购复测')}</a><a href="#audit">${T('Check files|文件核算')}</a><a href="#paired">${T('Skill comparison|Skill 前后对比')}</a><a href="#skill-test">${T('First trial|首轮实测')}</a><a href="#doubao">${T('Doubao & DeepSeek|豆包和 DeepSeek')}</a><a href="#scores">${T('Results|看成绩')}</a><a href="#flImport">${T('Batch grading|批量判分')}</a><a href="#workbuddy">${T('WorkBuddy guide|WorkBuddy 教程')}</a></div></div>

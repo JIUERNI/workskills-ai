@@ -19,7 +19,7 @@ function assets(db,write){
 }
 function pages({page,T,L,lang,action,share,site,esc}){
  const work=l=>l+'/workbench/',community=l=>l+'/community/',review=l=>l+'/review/',method=(l,id)=>l+'/methods/'+id+'/';
- const scripts=names=>names.map(n=>'<script defer src="/workskills-ai/'+n+'.js'+(['match','studio/app'].includes(n)?'?v=16':'')+'"></script>').join('');
+ const scripts=names=>names.map(n=>'<script defer src="/workskills-ai/'+n+'.js'+(['match','studio/app'].includes(n)?'?v=18':'')+'"></script>').join('');
  const pills=Object.keys(topics).map(g=>`<button type="button" data-category="${g}">${T(topics[g]+'|'+g)}</button>`).join('');
  const post=gh+'/issues/new?template=share.md';
  const head=(k,h,p)=>`<div class="kicker">${k}</div><h1>${T(h)}</h1><p class="introtext">${T(p)}</p>`;

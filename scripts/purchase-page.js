@@ -54,5 +54,5 @@ module.exports=({page,T,L,lang})=>{
   </details>
   <p class="pcNote">${T('Only checks these rules. Verify tax, discounts and other conditions before approving.|这里只核对金额、运费和预算。涉及税费、折扣或其他审批条件时，请另行核实。')}</p>
  </div>`,{'@type':'WebApplication',applicationCategory:'BusinessApplication',operatingSystem:'Web'},
- `<link rel="stylesheet" href="${asset}app.css"><script defer src="/workskills-ai/audit/vendor/fflate.js"></script>`+['check','read','app'].map(s=>`<script defer src="${asset}${s}.js"></script>`).join(''));
+ `<link rel="stylesheet" href="${asset}app.css"><script defer src="/workskills-ai/audit/vendor/fflate.js"></script>`+['check','read','app'].map(s=>`<script defer src="${asset}${s}.js?v=2"></script>`).join(''));
 };

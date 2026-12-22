@@ -12,4 +12,8 @@ See vendor/tesseract.js-LICENSE.txt, vendor/tesseract.js-core-LICENSE.txt and th
 English OCR data from https://github.com/tesseract-ocr/tessdata_fast/blob/main/eng.traineddata
 See vendor/eng-LICENSE.txt.
 
+Additional browser OCR dependencies and their licenses:
+See vendor/THIRD-PARTY.txt, including the Independent JPEG Group notice.
+This software is based in part on the work of the Independent JPEG Group.
+
 These notices and licenses apply to the respective third-party components.

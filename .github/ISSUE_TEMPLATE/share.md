@@ -7,6 +7,9 @@ title: "[Share] "
 Keep [Share] in the title. This submission and your GitHub handle are public.
 请保留标题中的 [Share]。内容和你的 GitHub 用户名将公开，可能在本站展示。
 
+- May we show your submission on this free site? Specify credit, allowed edits and any limits. Leave blank for review only. / 是否允许本站免费展示？请注明署名、可否编辑和限制。未填写时仅供审阅。
+- Request correction or removal on the issue or via https://jiuerni.github.io/workskills-ai/zh/rights/ / 可在原帖或版权页申请更正、撤下。
+
 - Where does this help? / 在什么情况下用？
 - What do you need? Include an agent or platform only if required. / 需要准备什么？有平台限制吗？
 - What are the steps or prompt? / 具体步骤或提示词

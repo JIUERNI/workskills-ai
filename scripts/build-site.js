@@ -32,6 +32,7 @@ const detail=(l,s)=>base(l)+'skills/'+s.id+'/';
 const bench=l=>base(l)+'order-check-benchmark/';
 const src=s=>'https://github.com/'+s.repo+'/blob/'+s.sha+'/'+s.path;
 const groups=require('../docs/atlas').topics.map(([,name],i)=>items.some(x=>x.group===i)?name:null);
+const sourceRights=require('../docs/source-rights');
 const template=fs.readFileSync(path.resolve(__dirname,'../templates/home.html'),'utf8');
 const canonical=u=>'<link rel="canonical" href="'+site+u+'">';
 const alternates=fn=>[...languages,'x-default'].map(lang=>'<link rel="alternate" hreflang="'+(lang==='zh'?'zh-Hans':lang)+'" href="'+site+fn(lang==='x-default'?'en':lang)+'">').join('\n');
@@ -94,8 +95,9 @@ ${desk?'':action(L('Guides|技能指南'),site+base(lang),'bodylink')}
 ${action(zh?'English':'简体中文',site+other)}</nav></div></header>
 <main class="wrap guide">
 ${desk?'':`<div class="crumb">${action(L('Find skills|找技能'),home,'bodylink')} / ${action(L('All guides|全部指南'),site+base(lang),'bodylink')}</div>`}
-${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span>${action(L('Request a skill ↗|提需求 ↗'),gh+'/issues/new?template=request.md','bodylink')}${action('GitHub ↗',gh,'bodylink')}</footer></body></html>`);
+${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span>${action(L('Copyright & corrections|版权与纠错'),site+lang+'/rights/','bodylink')}${action(L('Request a skill ↗|提需求 ↗'),gh+'/issues/new?template=request.md','bodylink')}${action('GitHub ↗',gh,'bodylink')}</footer></body></html>`);
  };
+ require('./rights-page')({page,T,L,gh});
  require('./experience')({page,T,L,lang,site,esc});
  require('./topics')({page,T,L,lang,site,esc,items});
  require('./field-page')({page,T,L,lang});
@@ -115,6 +117,7 @@ ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</sp
  ${groups.map((g,i)=>!g?'':'<div class="collection" id="g'+i+'"><h2>'+T(g)+'</h2><div class="toc">'+items.filter(s=>s.group===i).map(row).join('')+'</div></div>').join('')}`,
  {'@type':'CollectionPage',mainEntity:{'@type':'ItemList',itemListElement:items.map((s,i)=>({'@type':'ListItem',position:i+1,url:site+detail(lang,s),name:L(s.title)}))}});
  for(const s of items){
+  const rights=sourceRights(s);
   const own=s===items[0],local=s.repo==='JIUERNI/workskills-ai',info=ranking.get(s,signals,db),trial=examples[s.repo+'/'+s.id],task=trial[zh?2:0],criterion=trial[zh?3:1];
   if(trial.length!==4||trial.some(x=>typeof x!=='string'||x.length<8))throw Error('Missing example '+s.id);
   const title=L(s.title)+L(' — example and test|的用法和示例');
@@ -135,7 +138,8 @@ ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</sp
   </div><div class="stack"><div class="panel">
   <h2>${T('Before you start|开始前要准备什么')}</h2>
   <dl>${[['Input|输入',s.input],['Setup|运行条件',s.needs],['Limits|限制',s.limit]].map(([k,v])=>'<dt>'+T(k)+'</dt><dd>'+T(v)+'</dd>').join('')}
-  <dt>${T('Project and revision|项目与版本')}</dt><dd>${action(s.repo,'https://github.com/'+s.repo,'bodylink')} · ${action(s.sha.slice(0,8),src(s),'bodylink')}</dd></dl></div>
+  <dt>${T('Project and revision|项目与版本')}</dt><dd>${action(s.repo,'https://github.com/'+s.repo,'bodylink')} · ${action(s.sha.slice(0,8),src(s),'bodylink')}</dd>
+  ${rights.url?'<dt>'+T('License|许可')+'</dt><dd>'+action(L(rights.label),rights.url,'bodylink')+'</dd>':''}</dl></div>
   <div class="panel"><h2>${T('Test notes|我们测过吗？')}</h2>
   ${local?'<p>'+T('We ran this helper on synthetic tables and measured how models used the results.|我们用模拟表格运行了这个脚本，再检查模型能否读懂输出。')+'</p>'+action(L('Compare answers →|比较逐题回答 →'),site+results(lang)+'?skill='+s.id,'link'):own?'<p>'+T('Order Check v0.1.0 passed '+scores.passed+' of 240 synthetic cases on changed fields and invalid input. Only the CSV checker was tested.|我们用 240 对模拟订单检查了 Order Check v0.1.0。脚本在 '+scores.passed+' 对中正确找出了变动或识别了错误输入。')+'</p>'+action(L('Run the test →|自己跑一次 →'),site+bench(lang),'link')+'<br>'+action(L('Compare 3 models →|三个模型读订单，谁更准？ →'),site+models(lang),'link'):'<p>'+T('Example designed by WorkSkills AI. We have not tested this third-party skill. Check its permissions and license at the source.|这道练习是我们设计的。我们还没实际运行过这个技能，安装前请到原项目确认所需权限和使用许可。')+'</p>'}
   <div class="actions">${action(L('Report a test result ↗|反馈试用结果 ↗'),feedback(s.id,s.sha))}</div><p class="muted">${T('Public GitHub issue. Use fictional data only.|反馈会在 GitHub 公开，请只用虚构数据。')}</p></div></div></div>

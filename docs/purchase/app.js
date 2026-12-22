@@ -103,6 +103,9 @@
  $('Pick').onclick=()=>$('File').click();
  $('File').onchange=()=>{if($('File').files.length)run($('File').files[0])};
  $('Demo').onclick=()=>run();
+ if(new URLSearchParams(location.search).get('demo')==='1'){
+  run().then(()=>{if(!manual&&!$('Report').hidden)$('Source').scrollIntoView({block:'center'})});
+ }
  const drop=$('Drop');
  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
  drop.ondragleave=()=>drop.classList.remove('over');

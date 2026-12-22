@@ -33,6 +33,7 @@ article,details,#upload{background:white;border:1px solid #dae4e6;border-radius:
 <p>po, line, sku, qty, unit, unit_price, currency, delivery_date<br>采购单号，行号，料号，数量，单位，单价，币种，交期</p>
 <p data-t="Separate fields with English commas. Use YYYY-MM-DD, three-letter currencies, positive quantities and nonnegative unit prices with up to six decimal places. No thousands separators. Keep leading zeros. Same subtotal does not mean identical terms.|用半角逗号分隔，日期用 YYYY-MM-DD，币种用三位字母。数量为正，单价非负，最多六位小数，不含千分位。保留编号前导零。小计相同仍须核实明细。"></p></details>
 <footer class="muted" data-t="Order Check v0.1 · No data saved by this page|Order Check v0.1 · 页面不保存订单数据"></footer>
+<a id="rightsLink" href="zh/rights/" data-t="Copyright & corrections|版权与纠错"></a>
 </main>
 <script>
 'use strict';
@@ -196,6 +197,7 @@ function money(v){return v===null?'—':v.replace(/\B(?=(\d{3})+\.)/g,',')}
 function signed(v){return v===null?'—':(v!=='0.00'&&!v.startsWith('-')?'+':'')+money(v)}
 function draw(){
   document.documentElement.lang=zh?'zh':'en';
+  el('rightsLink').href=zh?'zh/rights/':'en/rights/';
   document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(...n.dataset.t.split('|')));
   el('lang').textContent=t('中文','English');
   el('report').hidden=!data;
