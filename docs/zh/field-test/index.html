@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"100 个行业案例 · 跨平台对照评测","item":"https://jiuerni.github.io/workskills-ai/zh/field-test/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","name":"WorkSkills AI Field 100 v1","description":"100 个成对判断的模拟业务案例","url":"https://jiuerni.github.io/workskills-ai/zh/field-test/","inLanguage":"zh-Hans","@type":"Dataset"}</script>
-<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/field/lab.css"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js"></script></head>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/field/lab.css?v=3"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=3"></script></head>
 <body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">技能库</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
@@ -27,19 +27,58 @@
  <h1>只改一个条件，AI 会改答案吗？</h1>
  <p>100 个模拟业务案例，每例两题，正确答案相反。每题都测直接回答和加复核清单两种方式。</p></div>
  <div class="flStat"><strong>1,600</strong><span>次本地判断</span><small>3 个模型 · 2 种推理环境</small></div></section>
- <div class="flHead"><h2>实测对照</h2><label>业务方向 <select id="flTopic"><option value="">全部 10 个方向</option></select></label></div>
+ <section class="flStart" id="start" aria-labelledby="startTitle">
+ <div class="flStartHead"><h2 id="startTitle">第一次用？先测一组题</h2>
+ <div class="flPaths"><a href="#scores">看成绩</a><a href="#flImport">批量判分</a><a href="#workbuddy">WorkBuddy 教程</a></div></div>
+ <ol class="flSteps">
+ <li><b>复制题目</b><span>不用下载文件，也不用注册。</span></li>
+ <li><b>发给常用的 AI</b><span>每题都在同一个 AI 里新开对话。</span></li>
+ <li><b>回来选 AI 的回答</b><span>两题都选完，就能看分数和原因。</span></li>
+ </ol>
+ <div id="flPractice" hidden>
+ <div class="flPick">
+ <label>选案例 <select id="flExample"></select></label>
+ <label>提问方式 <select id="flMode"><option value="direct">直接问</option><option value="checklist">加复核清单</option></select></label>
+ </div>
+ <small class="flNotice">标色的是两题的不同之处。切换问法可对比分数，换案例会清空本组记录。</small>
+ <div id="flPair"></div><div id="flVerdict" role="status"></div>
+ <div class="flTryEnd"><small>只接受单独的 Yes 或 No。多了说明或没按要求回答，就选「其他」。选择只留在本页。</small>
+ <button id="flAgain" type="button">重测</button><button id="flNext" type="button">下一组 →</button></div>
+ </div>
+ <p id="flLoading" role="status">正在加载题目…</p>
+ <noscript>开启 JavaScript 即可试答，也可直接下载下方题本。</noscript>
+ </section>
+ <details id="flImport"><summary>批量判分 · 测自己的模型，或先导入示例答卷</summary>
+ <div class="flGuide">
+ <p>想先看判分效果？下载「示例答卷」，点「导入答卷」选中刚才的文件，成绩区就会多出一张卡。</p>
+ <div class="flLinks"><a href="../../field/sample-response.json" download>示例答卷（4 条） ↓</a><label class="button">导入答卷<input id="flFile" type="file" accept=".json,application/json"></label><button id="flReset" hidden>清除导入</button></div>
+ <p id="flStatus" role="status"></p><a id="flSeeScore" hidden href="#scores">查看导入成绩 →</a>
+ <h3>怎么做自己的答卷？</h3>
+ <div class="flLinks"><a href="../../field/questions.json" download>无答案题本 ↓</a><a href="../../field/response-template.json" download>空白答卷模板 ↓</a></div>
+ <ol><li>下载上面两份 JSON。题本共 400 条，每条保留 id，只把 prompt 内容发给 AI。每题开新对话。</li>
+ <li>在模板里把 runtime 改为平台名，model 改为模型和版本。按 id 找到对应行，第二项填 Y、N 或 INVALID，分别表示 Yes、No 或其他回答。删掉没测的行。</li>
+ <li>保留 version 和 digest，保存为 JSON，再从上方导入。未测题不计分，比较时请用相同题号和覆盖范围。刷新会清除导入结果。</li></ol>
+ <p>假设收到 No，这一行可以这样填。最后两项是耗时毫秒数和输入词元数，不知道就保留 null。</p>
+ <code>["62f10039813d-d", "N", null, null]</code>
+ <p>在浏览器内判分。请导入答卷，题本、标准答案和平台报告都不能直接导入。</p>
+ </div></details>
+ <details id="workbuddy"><summary>WorkBuddy 开发者 · 两个评测包怎么用？</summary>
+ <div class="flGuide">
+ <p>只想试试 WorkBuddy 对话？用上面的两道题就行。以下步骤适合已经在开放平台上传技能或专家的开发者。</p>
+ <div class="flLinks"><a href="../../field/workbuddy-direct.zip" download>直接回答版 ZIP ↓</a><a href="../../field/workbuddy-checklist.zip" download>复核清单版 ZIP ↓</a><a href="https://open.workbuddy.cn/docs/evaluation" target="_blank" rel="noopener">官方评测文档 ↗</a></div>
+ <ol><li>下载两个 ZIP。每包都是同一组 200 题，第二包多一句复核提示。包内含标准答案，不要直接发给 AI。</li>
+ <li>在开放平台依次点「批量评测 → 评测集管理 → 新建评测集」。两个 ZIP 分别上传，等状态变成「可使用」。</li>
+ <li>进入「评测管理 → 新建评测任务」。选择同一个技能或专家，其他设置保持一致。每次选一个评测集，核对额度后分别启动。</li>
+ <li>点「查看结果」，重点看哪些题改对、哪些改错。题号最后的 -d 和 -c 分别代表直接问和加清单，前半段相同就是同一道题。要在本站判分，用完整题号把原始回答填入答卷模板。</li></ol>
+ <p>这两个包还没有在 WorkBuddy 上实测导入。若校验失败，请对照平台最新模板。平台综合分与本站判分口径不同。</p></div></details>
+ <div class="flHead" id="scores"><h2>实测对照</h2><label>业务方向 <select id="flTopic"><option value="">全部 10 个方向</option></select></label></div>
+ <p class="flNote">直接问只给题目和答题要求。加清单会多一句提示，提醒 AI 核对单位、时间和边界。</p>
  <div id="flScores" aria-live="polite"></div>
  <p class="flNote">两题全对才算通过一例。独立随机猜测平均能通过 25% 的案例。一直答“是”能答对一半题，却通不过任何一例。改对和改错按加清单前后的同一道题计算。</p>
  <details><summary>测试条件、局限和原始记录</summary>
  <p>各配置逐题运行一次，使用相同的中文用户问题。llama.cpp b13566 用 RTX 3050 和限定输出，ONNX Runtime 1.22.1 用 CPU 比较两个候选词的分数。量化、模板、解码和硬件都可能影响差异。清单是提示词，未执行外部工作流。</p>
  <p>题目为原创模拟情境，答案通过代码规则检查，尚未经过行业专家复核。结果只代表这组题。WorkBuddy、豆包和 DeepSeek 暂无本站实测。</p>
  <div class="flLinks"><a href="../../field/cases.json" download>题目与答案 ↓</a><a href="../../field/llama.json" download>llama.cpp ↓</a><a href="../../field/ort.json" download>ONNX Runtime ↓</a><a href="../../field/summary.json" download>统计明细 ↓</a><a href="https://github.com/JIUERNI/workskills-ai/tree/main/eval/field">方法与源码 ↗</a></div></details>
- <details id="flImport"><summary>用自己的模型复测 · 下载题目与本地判分</summary>
- <p>逐题独立提问。答卷模板中填好模型、平台名，将每行第二项的空字符串改为 Y、N 或 INVALID，未测试的行请移除。导入后只在本页判分，刷新即清除。</p>
- <div class="flLinks"><a href="../../field/questions.json" download>无答案题本 ↓</a><a href="../../field/response-template.json" download>答卷模板 ↓</a><label class="button">导入答卷<input id="flFile" type="file" accept=".json,application/json"></label><button id="flReset" hidden>清除导入</button></div>
- <p>WorkBuddy 试用包内含判分用标准答案，尚未在平台验证导入。请勿将答案发给被测模型。</p>
- <div class="flLinks"><a href="../../field/workbuddy-direct.zip" download>直接回答版 ZIP ↓</a><a href="../../field/workbuddy-checklist.zip" download>复核清单版 ZIP ↓</a><a href="https://open.workbuddy.cn/docs/evaluation">官方评测文档 ↗</a></div>
- <p id="flStatus" role="status"></p></details>
  <div class="flHead"><h2>逐题复盘 <span id="flCount"></span></h2>
  <select id="flRun" aria-label="查看配置"></select></div>
  <div class="flHead"><div id="flFilters"></div><input type="search" id="flQuery" aria-label="搜索案例" placeholder="输入编号或关键词"></div>

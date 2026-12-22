@@ -28,6 +28,9 @@ function build(){
  write('cases.json',pack);
  write('questions.json',{version,digest,rows:blind});
  write('response-template.json',{version,digest,runs:[{runtime:'Your platform',model:'Model and version',device:'unknown',format:'chat',decoder:'free text',answers:blind.map(q=>[q.id,'',null,null])}]});
+ // A deliberately mixed, fictional answer sheet for practicing the local importer.
+ const demo=rows.filter(r=>r.caseId==='F001').map(r=>[r.id,r.mode==='direct'?'Y':r.expected,null,null]);
+ write('sample-response.json',{version,digest,runs:[{runtime:'Demo',model:'示例答卷 / Example',device:'example',format:'chat',decoder:'example',answers:demo}]});
  write('summary.json',{version,digest,keyDigest,stats,files:configs.map((obj,i)=>[i?'ort':'llama',hash(JSON.stringify(obj))])});
  return stats;
 }

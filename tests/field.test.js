@@ -60,3 +60,18 @@ test('constant guesses cannot pass a pair and comparisons align IDs, not row ord
  assert.equal(s.direct.correct,100);assert.equal(s.direct.both,0);assert.equal(s.checklist.both,0);
  assert.equal(compare(runs[0],runs[3]).changes.filter(x=>x.mode==='direct').length,82);
 });
+test('the practice sheet imports as an example only and paired modes cover the same two questions',()=>{
+ const demo=score.read(require('../docs/field/sample-response.json'),pack,true);
+ assert.equal(demo.length,1);
+ const result=score.compare(cases,demo[0]);
+ assert.equal(result.direct.total,2);
+ assert.equal(result.direct.correct,1);
+ assert.equal(result.checklist.correct,2);
+ assert.equal(result.paired,2);
+ assert.equal(result.gains,1);
+ assert.equal(demo[0].runtime,'Demo');
+ for(const c of cases){
+  const first=c.rows.filter(q=>q.mode==='direct');
+  for(const q of first)assert(c.rows.some(x=>x.id===q.id.slice(0,-1)+'c'&&x.question===q.question&&x.expected===q.expected));
+ }
+});

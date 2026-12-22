@@ -1,0 +1,1 @@
+{"version":"field-100-v1","digest":"7e0bcd3160ca5b4515a5ed32c7505d77ee54305a728156102d92c43d56f2983f","runs":[{"runtime":"Demo","model":"示例答卷 / Example","device":"example","format":"chat","decoder":"example","answers":[["62f10039813d-d","Y",null,null],["ff45b239813d-c","Y",null,null],["ff45b239813d-d","Y",null,null],["62f10039813d-c","N",null,null]]}]}

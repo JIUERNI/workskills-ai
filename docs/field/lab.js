@@ -11,6 +11,98 @@
  const modes=['direct','checklist'];
  const filters={all:t('全部','All'),losses:t('改错','Lost'),gains:t('改对','Fixed'),fail:t('两次都错','Still wrong'),diff:t('环境分歧','Disagreement')};
  let selected='all',limit=8;
+ function guide(cases){
+  const pick=$('Example'),mode=$('Mode'),pair=$('Pair'),verdict=$('Verdict');
+  for(const c of cases)option(pick,c.id,c.id+' · '+c.title);
+  // Keep both attempts for the current case only. Highlight the changed value
+  // on screen without altering the exact evaluation prompt that gets copied.
+  const attempts=new Map();
+  function questionText(card,question,other){
+   let first=0,last=0;
+   const n=Math.min(question.length,other.length);
+   while(first<n&&question[first]===other[first])first++;
+   while(last<n-first&&question.at(-last-1)===other.at(-last-1))last++;
+   while(first>0&&/[0-9.:]/.test(question[first-1]))first--;
+   while(last>0&&/[0-9.:]/.test(question[question.length-last]))last--;
+   if(first===n-last){first=Math.max(0,first-1);last=Math.max(0,last-1)}
+   const p=node(card,'p',question.slice(0,first));
+   node(p,'mark',question.slice(first,question.length-last));
+   p.append(question.slice(question.length-last));
+  }
+  function render(){
+   const c=cases.find(item=>item.id===pick.value);
+   const questions=c.rows.filter(q=>q.mode===mode.value).sort((a,b)=>a.id.localeCompare(b.id));
+   if(!attempts.has(mode.value))attempts.set(mode.value,new Map());
+   const answers=attempts.get(mode.value);
+   pair.replaceChildren();verdict.replaceChildren();
+   function check(){
+    verdict.replaceChildren();
+    if(answers.size!==2){
+     const left=questions.findIndex(q=>!answers.has(q.id))+1;
+     node(verdict,'span',t('再把第 '+left+' 题发到新对话，选完就能看答案。','Ask question '+left+' in a fresh chat to finish.'));
+     return;
+    }
+    const correct=questions.filter(q=>answers.get(q.id)===q.expected).length;
+    node(verdict,'strong',t('答对 '+correct+'/2 题 · '+(correct===2?'本例通过':'本例未通过'),correct+'/2 correct · '+(correct===2?'Case passed':'Case not passed')));
+    questions.forEach((q,i)=>{
+     const value=answers.get(q.id),ok=value===q.expected;
+     node(verdict,'span',(ok?'✓ ':'✕ ')+t('第 '+(i+1)+' 题 · 记录 ','Q'+(i+1)+' · Recorded ')+word(value)+t('，正确答案 ', ', expected ')+word(q.expected),ok?'flPass':'flFail');
+    });
+    node(verdict,'p',t('判断依据　','Rule · ')+c.why);
+    if(c.id==='F001')node(verdict,'p',t('买 24 件，甲 248 元、乙 284 元，甲更便宜。买 25 件，甲要买三箱，共 368 元，乙只要 295 元。','24 units cost 248 from A or 284 from B. At 25 units A needs three packs costing 368, while B costs 295.'));
+    if(attempts.get('direct')?.size===2&&attempts.get('checklist')?.size===2){
+     const points=m=>c.rows.filter(q=>q.mode===m&&attempts.get(m).get(q.id)===q.expected).length;
+     node(verdict,'b',t('本组对照　直接问 ','This case · Direct ')+points('direct')+'/2　'+t('加清单 ','Checklist ')+points('checklist')+'/2');
+    }else node(verdict,'small',t('想看提示有没有用？保持同一模型，切换上方提问方式再测一轮。','Try the other prompt style with the same model to check whether the reminder helps.'));
+   }
+   questions.forEach((q,i)=>{
+    const card=node(pair,'section','','flQuestion');
+    const top=node(card,'div','','flStartHead');
+    node(top,'b',t('第 '+(i+1)+' 题','Question '+(i+1)));
+    const copy=node(top,'button',t('复制第 '+(i+1)+' 题','Copy prompt '+(i+1)),'primary');
+    copy.type='button';
+    copy.onclick=async()=>{
+     try{
+      await navigator.clipboard.writeText(q.prompt);
+      copy.textContent=t('已复制 ✓','Copied ✓');
+      card.querySelector('.flTip').textContent=t('粘贴到新对话，发送后回来选答案。','Paste in a new chat, then record the response.');
+     }catch{window.prompt(t('请手动复制完整题目','Copy the entire prompt'),q.prompt)}
+    };
+    questionText(card,q.question,questions[1-i].question);
+    node(card,'small',t('复制时会附上答题要求。','Includes answer instructions in Chinese.'),'flTip');
+    const group=node(card,'div','','flChoices');
+    group.setAttribute('role','group');group.setAttribute('aria-label',t('第 '+(i+1)+' 题 AI 的回答','AI response to question '+(i+1)));
+    node(group,'span',t('AI 回答','AI said'));
+    for(const value of ['Y','N','INVALID']){
+     const choice=node(group,'button',value==='INVALID'?t('其他','Other'):word(value));
+     choice.type='button';choice.setAttribute('aria-pressed',answers.get(q.id)===value);
+     choice.onclick=()=>{
+      answers.set(q.id,value);
+      for(const b of group.querySelectorAll('button'))b.setAttribute('aria-pressed',b===choice);
+      check();
+     };
+    }
+   });
+   if(answers.size)check();
+  }
+  pick.onchange=()=>{attempts.clear();render()};
+  mode.onchange=render;
+  $('Again').onclick=()=>{attempts.delete(mode.value);render()};
+  $('Next').onclick=()=>{
+   pick.selectedIndex=(pick.selectedIndex+1)%cases.length;
+   attempts.clear();render();pick.focus({preventScroll:true});pick.scrollIntoView({block:'center'});
+  };
+  render();$('Practice').hidden=false;$('Loading').hidden=true;
+ }
+ function openGuide(){
+  const id=location.hash.slice(1);
+  if(!['workbuddy','flImport','scores','start'].includes(id))return;
+  const target=document.getElementById(id);
+  if(target.tagName==='DETAILS')target.open=true;
+  target.scrollIntoView({block:'start'});
+ }
+ window.addEventListener('hashchange',openGuide);
+ for(const a of document.querySelectorAll('.flPaths a'))a.onclick=()=>{if(a.hash===location.hash)openGuide()};
  async function start(){
   const [pack,llama,ort]=await Promise.all(['cases','llama','ort'].map(async n=>{
    const res=await fetch('../../field/'+n+'.json');if(!res.ok)throw Error('load');return res.json();
@@ -18,6 +110,7 @@
   const original=[...FieldScore.read(llama,pack),...FieldScore.read(ort,pack)];
   let runs=original;
   const cases=pack.cases.map(c=>({...c,rows:pack.rows.filter(q=>q.caseId===c.id)}));
+  guide(cases);
   for(const c of cases.filter((c,i)=>!i||c.topic.zh!==pack.cases[i-1].topic.zh))option($('Topic'),c.topic.zh,zh?c.topic.zh:c.topic.en);
   const filtered=()=>cases.filter(c=>!$('Topic').value||c.topic.zh===$('Topic').value);
   function drawScores(){
@@ -114,13 +207,14 @@
     if(file.size>2e6)throw Error('size');
     const added=FieldScore.read(JSON.parse(await file.text()),pack,true);
     runs=original.concat(added);
-    $('Status').textContent=t('已加入本机对照。缺题单独留空。','Imported locally. Missing answers excluded.');
+    $('SeeScore').hidden=false;
+    $('Status').textContent=t('已导入 '+added.length+' 份答卷。请看成绩区标有「本机导入」的卡片，未测题不计分。','Imported '+added.length+' run(s). Look for the Imported card in Results.');
     $('Topic').value=$('Query').value='';refresh(original.length);
    }catch{$('Status').textContent=t('导入失败。请检查题库版本、重复题号、答案格式和文件大小（上限 2 MB）。','Check the version, IDs, answers and file size (2 MB limit).')}
    $('File').value='';
   };
-  $('Reset').onclick=()=>{runs=original;$('Status').textContent='';refresh()};
-  refresh();
+  $('Reset').onclick=()=>{$('SeeScore').hidden=true;runs=original;$('Status').textContent='';refresh()};
+  refresh();openGuide();
  }
- start().catch(()=>{$('Error').textContent=t('评测记录加载失败，请刷新重试。','Could not load results. Please refresh.')});
+ start().catch(()=>{$('Loading').hidden=true;$('Error').textContent=t('评测记录加载失败，请刷新重试。','Could not load results. Please refresh.')});
 })();
