@@ -28,6 +28,31 @@ test('Bilingual extension cards retain the selected source revision and copyable
   }
  }
 });
+test('Decision, research, design and verification tasks are discoverable in both indexes',()=>{
+ for(const [q,id] of Object.entries({'独立思考':'first-principles-thinking','自我反驳':'devils-advocate','深度研究':'deep-research','论文核查':'codex-research','审美设计':'frontend-design','主动纠错':'systematic-debugging','交付前复查':'verification-before-completion'})){
+  assert.ok(ids(q).includes(id));
+  const item=find(['search',q,'--mode','work']).codex.find(x=>x.id===id);
+  assert.ok(item.licenseUrl&&item.source&&!item.sourceOnly);
+ }
+});
+test('Source-only entries do not offer installation and license links stay at the selected revision',()=>{
+ for(const lang of ['zh','en']){
+  const html=fs.readFileSync('docs/'+lang+'/codex/index.html','utf8');
+  for(const x of picks.list){
+   const card=html.split('<article id="'+x.id+'"')[1].split('</article>')[0];
+   if(x.licenseUrl){
+    const [project,revision]=x.url.split('/tree/');
+    assert.ok(x.licenseUrl.startsWith(project+'/blob/'+revision.split('/')[0]+'/'));
+    assert.ok(card.includes('href="'+x.licenseUrl+'"'));
+   }
+   if(x.type==='skill'){
+    const restricted=!['MIT','Apache-2.0'].includes(x.license);
+    assert.equal(x.sourceOnly,restricted);
+    assert.equal(card.includes('data-copy="install-'),!restricted);
+   }
+  }
+ }
+});
 test('Offline lookup returns the same Codex picks, scoped to work and outside legacy benchmarks',()=>{
  const result=find(['codex','--lang','zh']);
  assert.deepEqual(result.codex.map(x=>x.source),picks.list.map(x=>x.url));

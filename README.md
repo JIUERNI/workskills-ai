@@ -6,6 +6,10 @@
 
 [**Codex 技能和插件**](https://jiuerni.github.io/workskills-ai/zh/codex/) · [中文去 AI 味](https://jiuerni.github.io/workskills-ai/zh/codex/#humanizer-zh) · [分章写长文](https://jiuerni.github.io/workskills-ai/zh/codex/#writing-workbench) · [长任务接续](https://jiuerni.github.io/workskills-ai/zh/codex/#planning-with-files) · [English](https://jiuerni.github.io/workskills-ai/en/codex/)
 
+[独立判断](https://jiuerni.github.io/workskills-ai/zh/codex/#first-principles-thinking) · [找反例](https://jiuerni.github.io/workskills-ai/zh/codex/#devils-advocate) · [深度调研](https://jiuerni.github.io/workskills-ai/zh/codex/#deep-research) · [视觉设计](https://jiuerni.github.io/workskills-ai/zh/codex/#frontend-design) · [交付复查](https://jiuerni.github.io/workskills-ai/zh/codex/#verification-before-completion)
+
+Codex 专区提供自写介绍、示例和原项目链接。第三方技能与插件的许可各不相同，商用或分发前请查看对应版本的授权条款。
+
 [**快捷工具中心**](https://jiuerni.github.io/workskills-ai/zh/tools/) · [算涨幅](https://jiuerni.github.io/workskills-ai/zh/tools/#change) · [核对交期，起草回复](https://jiuerni.github.io/workskills-ai/zh/tools/#delivery) · [Quick tools](https://jiuerni.github.io/workskills-ai/en/tools/)
 
 [**Excel 批量核对采购单**](https://jiuerni.github.io/workskills-ai/zh/purchase-check/) · [下载示例模板](docs/purchase/template.xlsx) · [English](https://jiuerni.github.io/workskills-ai/en/purchase-check/)

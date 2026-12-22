@@ -40,7 +40,7 @@ function run(args){
  if(mode!=='life'&&(cmd==='codex'||(cmd==='search'&&q))){
   const picks=require('./codex-picks');
   const options=q?picks.search(q):picks.list;
-  if(options.length||cmd==='codex')result.codex=options.map(x=>({id:x.id,name:x.name,type:x.type,task:t(x.headline),needs:t(x.needs),example:t(x.example),guide:site+'codex/#'+x.id,source:x.url}));
+  if(options.length||cmd==='codex')result.codex=options.map(x=>({id:x.id,name:x.name,type:x.type,task:t(x.headline),needs:t(x.needs),example:t(x.example),guide:site+'codex/#'+x.id,source:x.url,license:x.license,licenseUrl:x.licenseUrl,sourceOnly:x.sourceOnly}));
  }
  if(cmd==='codex')return result;
  const intent=rank.taskIntent(q);
