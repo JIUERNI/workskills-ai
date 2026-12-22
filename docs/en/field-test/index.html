@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"100 business scenarios across two local inference engines","item":"https://jiuerni.github.io/workskills-ai/en/field-test/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","name":"WorkSkills AI Field 100 v1","description":"100 synthetic business cases with paired decisions","url":"https://jiuerni.github.io/workskills-ai/en/field-test/","inLanguage":"zh-Hans","@type":"Dataset"}</script>
-<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/field/lab.css?v=5"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=6"></script><script defer src="/workskills-ai/field/task-score.js"></script><script defer src="/workskills-ai/field/task-lab.js"></script><link rel="stylesheet" href="/workskills-ai/audit/app.css"><script defer src="/workskills-ai/audit/tools.js"></script><script defer src="/workskills-ai/audit/core.js"></script><script defer src="/workskills-ai/audit/read.js"></script><script defer src="/workskills-ai/audit/prompts.js"></script><script defer src="/workskills-ai/audit/app.js"></script></head>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="/workskills-ai/field/lab.css?v=5"><script defer src="/workskills-ai/field/score.js"></script><script defer src="/workskills-ai/field/lab.js?v=7"></script><script defer src="/workskills-ai/field/task-score.js"></script><script defer src="/workskills-ai/field/task-lab.js"></script><link rel="stylesheet" href="/workskills-ai/audit/app.css"><script defer src="/workskills-ai/audit/tools.js"></script><script defer src="/workskills-ai/audit/core.js"></script><script defer src="/workskills-ai/audit/read.js"></script><script defer src="/workskills-ai/audit/prompts.js"></script><script defer src="/workskills-ai/audit/app.js"></script><script defer src="/workskills-ai/audit/decisions.js"></script><script defer src="/workskills-ai/audit/replay.js"></script></head>
 <body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Skills</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
@@ -29,7 +29,7 @@
  <div class="flStat"><strong>1,600</strong><span>local judgments</span><small>3 models · 2 engines</small></div></section>
  <section class="flStart" id="start" aria-labelledby="startTitle">
  <div class="flStartHead"><h2 id="startTitle">Try one case with your AI</h2>
- <div class="flPaths"><a href="#audit">Check files</a><a href="#paired">Skill comparison</a><a href="#skill-test">First trial</a><a href="#doubao">Doubao &amp; DeepSeek</a><a href="#scores">Results</a><a href="#flImport">Batch grading</a><a href="#workbuddy">WorkBuddy guide</a></div></div>
+ <div class="flPaths"><a href="#decision100">100 decisions</a><a href="#audit">Check files</a><a href="#paired">Skill comparison</a><a href="#skill-test">First trial</a><a href="#doubao">Doubao &amp; DeepSeek</a><a href="#scores">Results</a><a href="#flImport">Batch grading</a><a href="#workbuddy">WorkBuddy guide</a></div></div>
  <ol class="flSteps">
  <li><b>Copy the prompt</b><span>No download or account needed here.</span></li>
  <li><b>Ask your AI</b><span>Start a new chat for each question.</span></li>
@@ -108,6 +108,49 @@
  <p>The web apps received local Skill output, with no native installation. Missing, duplicate and malformed rows fail. All four assisted DeepSeek bid replies had seven fields instead of six. This sample cannot establish a platform ranking.</p>
  <div class="flLinks"><a href="../../audit/trial.json" download>trial.json ↓</a><a href="../../audit/observed.json" download>observed.json ↓</a><a href="https://github.com/JIUERNI/workskills-ai/tree/main/eval/paired">Reproduce scores ↗</a></div>
  </details></section>
+ <section class="flStart au" id="decision100" aria-labelledby="dcTitle">
+ <div class="flStartHead"><h2 id="dcTitle">100 purchase decisions, tested twice</h2><small>2026-12-23</small></div>
+ <p>Direct → with Skill calculations. Each chat received all 100 cases. Only the final yes or no was graded. Always saying yes scores 50%.</p>
+ <div class="auGrid"><article><div class="flStartHead"><h3>Doubao</h3><strong>71.5% → 53%</strong></div>
+  <div class="auRow"><span>Round 1 · correct</span><b>53 → 52</b></div>
+  <div class="auRow"><span>Round 2 · correct</span><b>90 → 54</b></div>
+  <div class="auRow"><span>Correct twice</span><b>53 → 37</b></div>
+  <div class="auRow"><span>Changed across repeats</span><b>37 → 32</b></div>
+  <div class="auRow"><span>Wrongly approved</span><b>15 → 42</b></div>
+  <div class="auRow"><span>Wrongly blocked</span><b>42 → 52</b></div>
+  </article><article><div class="flStartHead"><h3>DeepSeek</h3><strong>47% → 52.5%</strong></div>
+  <div class="auRow"><span>Round 1 · correct</span><b>46 → 54</b></div>
+  <div class="auRow"><span>Round 2 · correct</span><b>48 → 51</b></div>
+  <div class="auRow"><span>Correct twice</span><b>22 → 33</b></div>
+  <div class="auRow"><span>Changed across repeats</span><b>50 → 39</b></div>
+  <div class="auRow"><span>Wrongly approved</span><b>62 → 54</b></div>
+  <div class="auRow"><span>Wrongly blocked</span><b>44 → 41</b></div>
+  </article></div>
+ <p>The percentages average two rounds. Each round includes 50 approvals and 50 holds. Each error count has 100 opportunities over both rounds.</p>
+ <p><b>No consistent gain across platforms.</b> Doubao reached 90/100 in its second direct run with built-in tools. DeepSeek gained 8 and 3 correct decisions, but changed 39 answers across assisted runs.</p>
+ <details><summary>Results by task · correct out of 40</summary>
+ <div class="auGrid"><article><h3>Doubao</h3><div class="auRow"><span>Stock and freight</span><b>20 → 20</b></div><div class="auRow"><span>Pricing and budget</span><b>33 → 19</b></div><div class="auRow"><span>Prices and deadlines</span><b>30 → 17</b></div><div class="auRow"><span>Invoice tolerances</span><b>28 → 20</b></div><div class="auRow"><span>Contract changes</span><b>32 → 30</b></div></article><article><h3>DeepSeek</h3><div class="auRow"><span>Stock and freight</span><b>15 → 24</b></div><div class="auRow"><span>Pricing and budget</span><b>20 → 22</b></div><div class="auRow"><span>Prices and deadlines</span><b>18 → 18</b></div><div class="auRow"><span>Invoice tolerances</span><b>22 → 20</b></div><div class="auRow"><span>Contract changes</span><b>19 → 21</b></div></article></div></details>
+ <p>A1 · Only 1 of 8 full replies approved this order. Three packs cost 5193 fen. Shipping is free from 5000, so the bill stays under 5500. The binary replies do not explain the mistakes.</p>
+ <details id="dcTry"><summary>Inspect the errors or grade your own reply</summary>
+ <div class="auActions">
+ <select id="dcModel" aria-label="Platform"><option value="doubao">Doubao</option><option value="deepseek">DeepSeek</option></select>
+ <select id="dcRound" aria-label="Round"><option value="0">Round 1</option><option value="1">Round 2</option><option value="small">10 stock cases only</option></select>
+ <select id="dcArm" aria-label="Condition"><option value="direct">Direct</option><option value="assisted">With calculations</option></select>
+ <button id="dcCopy">Copy Chinese prompt</button>
+ </div>
+ <p>Each change reloads an original reply. To try your own AI, copy the prompt to a new chat, then replace the text below. Grading stays in this tab.</p>
+ <textarea id="dcRaw" spellcheck="false" autocomplete="off" rows="4" aria-label="Model answer"></textarea>
+ <p id="dcStatus" role="status"></p>
+ <div class="auActions"><select id="dcFilter" aria-label="Filter decisions"><option value="wrong">All errors</option><option value="unsafe">Wrong approvals</option><option value="blocked">Wrong holds</option><option value="all">All</option></select>
+ <select id="dcCase" aria-label="Select case"></select></div>
+ <div id="dcInfo"></div>
+ </details>
+ <details><summary>Smaller batch, methods and transcripts</summary>
+ <p>We also sent just the first 10 stock cases once per condition. These are a subset and do not contribute to the averages.</p>
+ <div class="auRow">Doubao<b>4/10 → 6/10</b></div><div class="auRow">DeepSeek<b>4/10 → 7/10</b></div>
+ <p>Doubao Fast and DeepSeek web with deep thinking and search disabled on DeepSeek. The second direct Doubao chat reported tool use. No native Skill installs. Same order, eight full chats. Responses in one chat may be correlated. This tests bulk decisions, not per-order reliability.</p>
+ <div class="flLinks"><a href="../../audit/decision100.json" download>Cases and key ↓</a><a href="../../audit/decision-runs.json" download>Replies ↓</a><a href="https://github.com/JIUERNI/workskills-ai/tree/main/eval/decision100">Reproduce ↗</a></div>
+ </details><p><a href="#audit">Check your files ↑</a></p></section>
  <section class="flStart" id="skill-test" aria-labelledby="ftTitle">
   <div class="flStartHead"><h2 id="ftTitle">First trial · Does a Skill improve the result?</h2><small>DeepSeek · 2026-12-23</small></div>
   <p class="ftHeadline">Tasks fully correct <strong>0/3 → 1/3</strong>　Only the restocking task passed with a Skill.</p>

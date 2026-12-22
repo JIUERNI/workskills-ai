@@ -6,6 +6,12 @@
 
 [**快捷工具中心**](https://jiuerni.github.io/workskills-ai/zh/tools/) · [算涨幅](https://jiuerni.github.io/workskills-ai/zh/tools/#change) · [核对交期，起草回复](https://jiuerni.github.io/workskills-ai/zh/tools/#delivery) · [Quick tools](https://jiuerni.github.io/workskills-ai/en/tools/)
 
+### 100 笔采购，重测两轮还答得对吗？
+
+[核对豆包与 DeepSeek 的两轮判断](https://jiuerni.github.io/workskills-ai/zh/field-test/#decision100) · [查看复现方法](eval/decision100/README.md)
+
+每轮同一批 100 道模拟审批题，直接问与附加本地 Skill 计算记录各测一次。可筛选误放行、误拦截，逐笔查看原始数字和理由。只考核最终判断。
+
 ### AI 帮你算完，怎么检查？
 
 [选文件自动复算](https://jiuerni.github.io/workskills-ai/zh/field-test/#audit) · [豆包和 DeepSeek 同题对照](https://jiuerni.github.io/workskills-ai/zh/field-test/#paired) · [复现方法](eval/paired/README.md)
