@@ -3,6 +3,13 @@
  const $=id=>document.getElementById(id),agent=$('extAgent'),type=$('extType'),q=$('cxQuery');
  const t=(en,cn)=>document.documentElement.lang.startsWith('zh')?cn:en;
  const filter=$('extFilter');
+ const trendButtons=document.querySelectorAll('.trendTabs button');
+ for(const tab of trendButtons)tab.onclick=()=>{
+  for(const b of trendButtons){
+   b.setAttribute('aria-pressed',String(b===tab));
+   $(b.getAttribute('aria-controls')).hidden=b!==tab;
+  }
+ };
  const ledgerKey=x=>'ws.ext.usage.1.'+x.id+'@'+(x.url.match(/\/[a-f0-9]{40}/)?.[0]||x.url);
  function historyFor(x){
   try{
@@ -59,6 +66,7 @@
   const found=Extensions.search(q.value).filter(x=>pass(x)&&(!agent.value||x.agents.includes(agent.value))&&(!type.value||type.value===x.type));
   const keys=new Set(found.map(x=>x.id));
   for(const x of Extensions.list)$(x.id).hidden=!keys.has(x.id);
+  $('community').hidden=!!(q.value||agent.value||type.value||!['all','social'].includes(filter.value));
   $('socialButton').setAttribute('aria-pressed',String(filter.value==='social'));
   $('cxEmpty').hidden=!!keys.size;
   const count=k=>found.filter(x=>x.type===k).length;

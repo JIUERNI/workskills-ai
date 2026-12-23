@@ -67,6 +67,19 @@ html[data-theme=night] :is(#cxPage,#cxBar,#cxMatches){--cxInk:#f5f1ff;--cxText:#
 #cxPage .extWatch{background:var(--cxTint);border-radius:14px;padding:13px 16px}
 #cxPage .extWatch ul,#cxPage .extLedger ol{padding:0;list-style:none}
 #cxPage .extWatch li,#cxPage .extLedger li{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;border-top:1px solid var(--cxLine);padding:6px 0;font-size:.91rem}
+#cxPage .trendPanel{padding:clamp(12px,2vw,22px);background:var(--cxBg);border:1px solid var(--cxLine);border-radius:18px;margin:16px 0;scroll-margin-top:90px}
+#cxPage .trendTitle,#cxPage .trendTabs,#cxPage .trendPanel li{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+#cxPage .trendTitle b{font-size:1.16rem}
+#cxPage .trendTitle a,#cxPage .trendPanel small{font-size:.84rem;color:var(--cxText);line-height:1.6}
+#cxPage .trendTabs{justify-content:start;background:var(--cxTint);padding:4px;border-radius:13px;margin:14px 0 2px;gap:2px}
+#cxPage .trendTabs button{flex:1;padding:9px 3px;background:transparent;font:inherit;font-size:clamp(.79rem,2.6vw,.98rem);color:var(--cxText);font-weight:650;border:0;cursor:pointer;border-radius:10px}
+#cxPage .trendTabs button[aria-pressed=true]{background:var(--cxBrand);color:var(--cxBg)}
+#cxPage .trendPanel ol{padding:0;margin:0 0 8px}
+#cxPage .trendPanel li{padding:10px 4px;border-bottom:1px solid var(--cxLine);font-size:.95rem}
+#cxPage .trendPanel li div{flex:1;min-width:115px}
+#cxPage .trendPanel li b a{color:var(--cxInk)}
+#cxPage .trendPanel li strong{color:var(--cxTeal);font-variant-numeric:tabular-nums}
+#cxPage .trendPanel li small{display:block}
 #cxPage .socialIntro,#cxPage .socialSource{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;padding:12px 14px;margin-bottom:14px;border-radius:14px;font-size:.9rem;line-height:1.6;color:var(--cxText);background:var(--cxTint)}
 #cxPage .socialIntro span{flex:1 1 300px}
 #cxPage #socialButton{font:inherit;font-weight:700;cursor:pointer;padding:9px 14px;border:1px solid var(--cxBrand);border-radius:12px;background:var(--cxBg);color:var(--cxBrand)}

@@ -48,7 +48,7 @@ function run(args){
   const ext=require('./extensions'),agent=options['--agent'];
   if(agent&&!Object.hasOwn(ext.platforms,agent))throw Error('Unknown agent');
   const hits=ext.search(q).filter(x=>!agent||x.agents.includes(agent));
-  if(hits.length||cmd==='extensions')result.extensions=hits.map(x=>({id:x.id,name:x.name,type:x.type,agents:x.agents,task:t(x.headline),needs:t(x.needs),sourceState:x.audit.state,checked:x.audit.checked||null,version:x.audit.version||null,license:x.audit.license,licenseScope:x.audit.scope||null,licenseUrl:x.audit.licenseUrl||x.licenseUrl||null,access:t(x.audit.access||x.billing),actualCost:null,...(x.social?{social:{...x.social,checked:ext.social.checked}}:{}),guide:site+'extensions/#'+x.id,source:x.url}));
+  if(hits.length||cmd==='extensions')result.extensions=hits.map(x=>({id:x.id,name:x.name,type:x.type,agents:x.agents,task:t(x.headline),needs:t(x.needs),sourceState:x.audit.state,checked:x.audit.checked||null,version:x.audit.version||null,license:x.audit.license,licenseScope:x.audit.scope||null,licenseUrl:x.audit.licenseUrl||x.licenseUrl||null,access:t(x.audit.access||x.billing),actualCost:null,...(x.social?{social:{...x.social,checked:x.social.checked||ext.social.checked}}:{}),guide:site+'extensions/#'+x.id,source:x.url}));
  }
  if(cmd==='extensions')return result;
  if(mode!=='life'&&(cmd==='codex'||(cmd==='search'&&q))){

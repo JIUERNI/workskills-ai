@@ -1,0 +1,667 @@
+{
+  "date": "2026-12-23",
+  "repos": {
+    "0xc00010ff/claude-clarity": {
+      "repo": "0xc00010ff/claude-clarity",
+      "stars": 3
+    },
+    "addyosmani/agent-skills": {
+      "repo": "addyosmani/agent-skills",
+      "stars": 126360,
+      "gain": 166,
+      "days": 1
+    },
+    "affaan-m/ecc": {
+      "repo": "affaan-m/ECC",
+      "stars": 327111,
+      "gain": 496,
+      "days": 1
+    },
+    "agricidaniel/claude-obsidian": {
+      "repo": "AgriciDaniel/claude-obsidian",
+      "stars": 17292,
+      "gain": 20,
+      "days": 1
+    },
+    "alchaincyf/huashu-design": {
+      "repo": "alchaincyf/huashu-design",
+      "stars": 32721
+    },
+    "alibaba/open-code-review": {
+      "repo": "alibaba/open-code-review",
+      "stars": 60173,
+      "gain": 342,
+      "days": 1
+    },
+    "alirezarezvani/claude-skills": {
+      "repo": "alirezarezvani/claude-skills",
+      "stars": 31563,
+      "gain": 28,
+      "days": 1
+    },
+    "anduin2017/howtocook": {
+      "repo": "Anduin2017/HowToCook",
+      "stars": 105014,
+      "gain": 18,
+      "days": 1
+    },
+    "anlaiye/ark-ai-bid-agent": {
+      "repo": "anlaiye/ark-ai-bid-agent",
+      "stars": 1,
+      "gain": 0,
+      "days": 1
+    },
+    "anthropics/claude-plugins-official": {
+      "repo": "anthropics/claude-plugins-official",
+      "stars": 50464,
+      "gain": 54,
+      "days": 1
+    },
+    "anthropics/knowledge-work-plugins": {
+      "repo": "anthropics/knowledge-work-plugins",
+      "stars": 38556,
+      "gain": 15,
+      "days": 1
+    },
+    "anthropics/skills": {
+      "repo": "anthropics/skills",
+      "stars": 211080
+    },
+    "atharva557/teach-me-everything": {
+      "repo": "atharva557/teach-me-everything",
+      "stars": 128
+    },
+    "blader/humanizer": {
+      "repo": "blader/humanizer",
+      "stars": 83727,
+      "gain": 285,
+      "days": 1
+    },
+    "cathrynlavery/diagram-design": {
+      "repo": "cathrynlavery/diagram-design",
+      "stars": 83708,
+      "gain": 191,
+      "days": 1
+    },
+    "conardli/garden-skills": {
+      "repo": "ConardLi/garden-skills",
+      "stars": 17069,
+      "gain": 28,
+      "days": 1
+    },
+    "coreyhaines31/marketingskills": {
+      "repo": "coreyhaines31/marketingskills",
+      "stars": 67920,
+      "gain": 175,
+      "days": 1
+    },
+    "coze-dev/coze-studio": {
+      "repo": "coze-dev/coze-studio",
+      "stars": 21865
+    },
+    "cursor/plugins": {
+      "repo": "cursor/plugins",
+      "stars": 27269
+    },
+    "deathcats4/scientific-manuscript-editor": {
+      "repo": "deathcats4/scientific-manuscript-editor",
+      "stars": 237
+    },
+    "deepseek-ai/deepseek-harness": {
+      "repo": "deepseek-ai/deepseek-harness",
+      "stars": 299035
+    },
+    "dodaios/ste80-humanizer": {
+      "repo": "Dodaios/ste80-humanizer",
+      "stars": 1449,
+      "gain": 6,
+      "days": 1
+    },
+    "emilkowalski/skills": {
+      "repo": "emilkowalski/skills",
+      "stars": 67528,
+      "gain": 177,
+      "days": 1
+    },
+    "ericrisco/rsc-harness": {
+      "repo": "ericrisco/rsc-harness",
+      "stars": 748,
+      "gain": 1,
+      "days": 1
+    },
+    "everyinc/compound-engineering-plugin": {
+      "repo": "EveryInc/compound-engineering-plugin",
+      "stars": 26542
+    },
+    "everyinfra/seo-skills": {
+      "repo": "everyinfra/seo-skills",
+      "stars": 2093,
+      "gain": 107,
+      "days": 1
+    },
+    "expo/skills": {
+      "repo": "expo/skills",
+      "stars": 4442,
+      "gain": 2,
+      "days": 1
+    },
+    "fission-ai/openspec": {
+      "repo": "Fission-AI/OpenSpec",
+      "stars": 77677
+    },
+    "gamedev-skills/awesome-gamedev-agent-skills": {
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "stars": 17504,
+      "gain": 250,
+      "days": 1
+    },
+    "ganyuanran/aegis": {
+      "repo": "GanyuanRan/Aegis",
+      "stars": 1470,
+      "gain": 0,
+      "days": 1
+    },
+    "garrytan/gstack": {
+      "repo": "garrytan/gstack",
+      "stars": 145482
+    },
+    "gemini-cli-extensions/workspace": {
+      "repo": "gemini-cli-extensions/workspace",
+      "stars": 663
+    },
+    "github/awesome-copilot": {
+      "repo": "github/awesome-copilot",
+      "stars": 42375,
+      "gain": 28,
+      "days": 1
+    },
+    "googleworkspace/cli": {
+      "repo": "googleworkspace/cli",
+      "stars": 32894,
+      "gain": 31,
+      "days": 1
+    },
+    "halfofthesky/beam": {
+      "repo": "Halfofthesky/beam",
+      "stars": 4
+    },
+    "isjiamu/gzh-design-skill": {
+      "repo": "isjiamu/gzh-design-skill",
+      "stars": 4667
+    },
+    "jeremylongshore/tons-of-skills-marketplace": {
+      "repo": "jeremylongshore/tons-of-skills-marketplace",
+      "stars": 3005,
+      "gain": 2,
+      "days": 1
+    },
+    "jimliu/baoyu-skills": {
+      "repo": "JimLiu/baoyu-skills",
+      "stars": 28656,
+      "gain": 28,
+      "days": 1
+    },
+    "jiuerni/order-check": {
+      "repo": "JIUERNI/order-check",
+      "stars": 0,
+      "gain": 0,
+      "days": 1
+    },
+    "jiuerni/workskills-ai": {
+      "repo": "JIUERNI/workskills-ai",
+      "stars": 0,
+      "gain": 0,
+      "days": 1
+    },
+    "jordan-partstrade/trade-agent-skills": {
+      "repo": "jordan-partstrade/trade-agent-skills",
+      "stars": 1,
+      "gain": 0,
+      "days": 1
+    },
+    "juneyaooo/rea-video": {
+      "repo": "JuneYaooo/rea-video",
+      "stars": 21241,
+      "gain": 226,
+      "days": 1
+    },
+    "k-dense-ai/scientific-agent-skills": {
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "stars": 61461,
+      "gain": 113,
+      "days": 1
+    },
+    "kangarooking/cangjie-skill": {
+      "repo": "kangarooking/cangjie-skill",
+      "stars": 13914
+    },
+    "kirkchinese/citeciter": {
+      "repo": "kirkchinese/CiteCiter",
+      "stars": 45
+    },
+    "kkkkhazix/khazix-skills": {
+      "repo": "KKKKhazix/khazix-skills",
+      "stars": 24520,
+      "gain": 76,
+      "days": 1
+    },
+    "kyanitehq/flyer-carousel": {
+      "repo": "KyaniteHQ/flyer-carousel",
+      "stars": 3
+    },
+    "lewislulu/html-ppt-skill": {
+      "repo": "lewislulu/html-ppt-skill",
+      "stars": 9513
+    },
+    "mattpocock/skills": {
+      "repo": "mattpocock/skills",
+      "stars": 355782
+    },
+    "moonshotai/kimi-code": {
+      "repo": "MoonshotAI/kimi-code",
+      "stars": 8482
+    },
+    "nagi-studio/skills": {
+      "repo": "nagi-studio/skills",
+      "stars": 1143
+    },
+    "nexscope-ai/amazon-skills": {
+      "repo": "nexscope-ai/Amazon-Skills",
+      "stars": 983,
+      "gain": 7,
+      "days": 1
+    },
+    "nextlevelbuilder/ui-ux-pro-max-skill": {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "stars": 167822,
+      "gain": 1035,
+      "days": 1
+    },
+    "nutlope/hallmark": {
+      "repo": "Nutlope/hallmark",
+      "stars": 72217
+    },
+    "obra/superpowers": {
+      "repo": "obra/superpowers",
+      "stars": 342589,
+      "gain": 448,
+      "days": 1
+    },
+    "obsidianmd/obsidian-skills": {
+      "repo": "obsidianmd/obsidian-skills",
+      "stars": 59686
+    },
+    "op7418/guizang-ppt-skill": {
+      "repo": "op7418/guizang-ppt-skill",
+      "stars": 31662
+    },
+    "op7418/guizang-social-card-skill": {
+      "repo": "op7418/guizang-social-card-skill",
+      "stars": 8633
+    },
+    "openai/plugins": {
+      "repo": "openai/plugins",
+      "stars": 12862
+    },
+    "openai/skills": {
+      "repo": "openai/skills",
+      "stars": 30726,
+      "gain": 27,
+      "days": 1
+    },
+    "openclaw/openclaw": {
+      "repo": "openclaw/openclaw",
+      "stars": 396648
+    },
+    "pbakaus/impeccable": {
+      "repo": "pbakaus/impeccable",
+      "stars": 129927,
+      "gain": 381,
+      "days": 1
+    },
+    "phuryn/pm-skills": {
+      "repo": "phuryn/pm-skills",
+      "stars": 28921,
+      "gain": 16,
+      "days": 1
+    },
+    "qwenlm/qwen-code": {
+      "repo": "QwenLM/qwen-code",
+      "stars": 31540
+    },
+    "rampstackco/claude-skills": {
+      "repo": "rampstackco/claude-skills",
+      "stars": 1207,
+      "gain": 5,
+      "days": 1
+    },
+    "sickn33/agentic-awesome-skills": {
+      "repo": "sickn33/agentic-awesome-skills",
+      "stars": 54440,
+      "gain": 410,
+      "days": 1
+    },
+    "tencentcloudbase/cloudbase-ai-toolkit": {
+      "repo": "TencentCloudBase/CloudBase-AI-Toolkit",
+      "stars": 1180,
+      "gain": 0,
+      "days": 1
+    },
+    "thedaviddias/front-end-checklist": {
+      "repo": "thedaviddias/Front-End-Checklist",
+      "stars": 75071
+    },
+    "thu-maic/openmaic": {
+      "repo": "THU-MAIC/OpenMAIC",
+      "stars": 48846,
+      "gain": 186,
+      "days": 1
+    },
+    "vincentwei1021/video-shotcraft": {
+      "repo": "Vincentwei1021/video-shotcraft",
+      "stars": 28543,
+      "gain": 174,
+      "days": 1
+    },
+    "vuejs-ai/skills": {
+      "repo": "vuejs-ai/skills",
+      "stars": 3485,
+      "gain": 3,
+      "days": 1
+    },
+    "wshobson/agents": {
+      "repo": "wshobson/agents",
+      "stars": 44051,
+      "gain": 27,
+      "days": 1
+    }
+  },
+  "posts": [
+    {
+      "repo": "mattpocock/skills",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yrbahn/my_claude_code_workflow_matt_pococks_skills/",
+      "platform": "Reddit",
+      "date": "2026-12-22",
+      "kind": "discussion"
+    },
+    {
+      "repo": "atharva557/teach-me-everything",
+      "url": "https://www.reddit.com/r/claudeskills/comments/1yq785i/i_made_a_skill_that_helps_you_learn_any_topic_you/",
+      "platform": "Reddit",
+      "date": "2026-12-21",
+      "kind": "author"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "url": "https://www.reddit.com/r/claudeskills/comments/1yoab43/my_favorite_claude_skills_this_week_drop_yours_in/",
+      "platform": "Reddit",
+      "date": "2026-12-19",
+      "kind": "recommendation",
+      "votes": 269,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://www.reddit.com/r/claudeskills/comments/1yoab43/my_favorite_claude_skills_this_week_drop_yours_in/",
+      "platform": "Reddit",
+      "date": "2026-12-19",
+      "kind": "recommendation",
+      "votes": 269,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "url": "https://www.reddit.com/r/claudeskills/comments/1yoab43/my_favorite_claude_skills_this_week_drop_yours_in/",
+      "platform": "Reddit",
+      "date": "2026-12-19",
+      "kind": "recommendation",
+      "votes": 269,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "Nutlope/hallmark",
+      "url": "https://www.reddit.com/r/claudeskills/comments/1yoab43/my_favorite_claude_skills_this_week_drop_yours_in/",
+      "platform": "Reddit",
+      "date": "2026-12-19",
+      "kind": "recommendation",
+      "votes": 269,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "url": "https://www.reddit.com/r/claudeskills/comments/1yklu4n/what_are_your_most_useful_claude_skills/",
+      "platform": "Reddit",
+      "date": "2026-12-14",
+      "kind": "discussion",
+      "votes": 23,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "KyaniteHQ/flyer-carousel",
+      "url": "https://www.reddit.com/r/claudeskills/comments/1yjxgwb/i_built_an_opensource_design_skill_for_claude/",
+      "platform": "Reddit",
+      "date": "2026-12-13",
+      "kind": "author"
+    },
+    {
+      "repo": "obra/superpowers",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ye2cos/are_skills_required_anymore/",
+      "platform": "Reddit",
+      "date": "2026-12-06",
+      "kind": "discussion",
+      "votes": 2,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "deathcats4/scientific-manuscript-editor",
+      "url": "https://www.bilibili.com/video/BV1R6kYzGEAg/",
+      "platform": "Bilibili|B 站",
+      "date": "2026-12-05",
+      "kind": "demo",
+      "views": 6411,
+      "observed": "2026-12-23",
+      "replies": 76
+    },
+    {
+      "repo": "obra/superpowers",
+      "url": "https://v2ex.com/t/1261838",
+      "platform": "V2EX",
+      "date": "2026-12-03",
+      "kind": "discussion",
+      "replies": 40,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "url": "https://v2ex.com/t/1261838",
+      "platform": "V2EX",
+      "date": "2026-12-03",
+      "kind": "discussion",
+      "replies": 40,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "Halfofthesky/beam",
+      "url": "https://www.reddit.com/r/AIWritingHub/comments/1ybbpd4/a_skill_that_shows_what_each_source_is_doing_in/",
+      "platform": "Reddit",
+      "date": "2026-12-02",
+      "kind": "author"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "url": "https://www.reddit.com/r/claudeskills/comments/1ya8z0p/my_favorite_claude_skills_this_week_drop_yours_in/",
+      "platform": "Reddit",
+      "date": "2026-12-01",
+      "kind": "recommendation",
+      "votes": 250,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "obra/superpowers",
+      "url": "https://www.reddit.com/r/claudeskills/comments/1ya8z0p/my_favorite_claude_skills_this_week_drop_yours_in/",
+      "platform": "Reddit",
+      "date": "2026-12-01",
+      "kind": "recommendation",
+      "votes": 250,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "url": "https://www.reddit.com/r/claudeskills/comments/1ya8z0p/my_favorite_claude_skills_this_week_drop_yours_in/",
+      "platform": "Reddit",
+      "date": "2026-12-01",
+      "kind": "recommendation",
+      "votes": 250,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "mattpocock/skills",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1y9qybc/what_in_your_claude_code_setup_actually_moves_the/",
+      "platform": "Reddit",
+      "date": "2026-12-01",
+      "kind": "discussion",
+      "votes": 2,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "0xc00010ff/claude-clarity",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1y9ktgv/you_can_reliably_spot_claudegenerated_writing_by/",
+      "platform": "Reddit",
+      "date": "2026-12-01",
+      "kind": "author"
+    },
+    {
+      "repo": "garrytan/gstack",
+      "url": "https://www.reddit.com/r/claudeskills/comments/1xtafv0/gstack_garry_tans_free_skill_pack_that_turns/",
+      "platform": "Reddit",
+      "date": "2026-11-11",
+      "kind": "discussion"
+    },
+    {
+      "repo": "nagi-studio/skills",
+      "url": "https://www.bilibili.com/video/BV1TtpL6SEvg/",
+      "platform": "Bilibili|B 站",
+      "date": "2026-10-11",
+      "kind": "demo",
+      "views": 135517,
+      "observed": "2026-12-23",
+      "replies": 305
+    },
+    {
+      "repo": "kirkchinese/CiteCiter",
+      "url": "https://www.bilibili.com/video/BV1tqeA65EJ8/",
+      "platform": "Bilibili|B 站",
+      "date": "2026-09-16",
+      "kind": "demo",
+      "views": 5224,
+      "observed": "2026-12-23",
+      "replies": 56
+    },
+    {
+      "repo": "isjiamu/gzh-design-skill",
+      "url": "https://www.bilibili.com/video/BV1LUty6xEQv/",
+      "platform": "Bilibili|B 站",
+      "date": "2026-09-05",
+      "kind": "demo",
+      "views": 2153,
+      "observed": "2026-12-23",
+      "replies": 2
+    },
+    {
+      "repo": "mattpocock/skills",
+      "url": "https://www.bilibili.com/video/BV1zUh56RE8k/",
+      "platform": "Bilibili|B 站",
+      "date": "2026-08-25",
+      "kind": "demo",
+      "views": 23334,
+      "observed": "2026-12-23",
+      "replies": 60
+    },
+    {
+      "repo": "cathrynlavery/diagram-design",
+      "url": "https://www.bilibili.com/video/BV1xHgg6NEJA/",
+      "platform": "Bilibili|B 站",
+      "date": "2026-08-15",
+      "kind": "demo",
+      "views": 71125,
+      "observed": "2026-12-23",
+      "replies": 202
+    },
+    {
+      "repo": "kangarooking/cangjie-skill",
+      "url": "https://www.bilibili.com/video/BV19FuR6PEJd/",
+      "platform": "Bilibili|B 站",
+      "date": "2026-08-10",
+      "kind": "demo",
+      "views": 3831,
+      "observed": "2026-12-23",
+      "replies": 9
+    },
+    {
+      "repo": "Fission-AI/OpenSpec",
+      "url": "https://v2ex.com/t/1223886",
+      "platform": "V2EX",
+      "date": "2026-06-30",
+      "kind": "discussion",
+      "replies": 10,
+      "observed": "2026-12-23"
+    },
+    {
+      "repo": "op7418/guizang-social-card-skill",
+      "url": "https://www.bilibili.com/video/BV1CFGQ67EbX/",
+      "platform": "Bilibili|B 站",
+      "date": "2026-05-28",
+      "kind": "demo",
+      "views": 15187,
+      "observed": "2026-12-23",
+      "replies": 49
+    },
+    {
+      "repo": "op7418/guizang-ppt-skill",
+      "url": "https://www.bilibili.com/video/BV1Cn5y6qEip/",
+      "platform": "Bilibili|B 站",
+      "date": "2026-05-13",
+      "kind": "demo",
+      "views": 16254,
+      "observed": "2026-12-23",
+      "replies": 37
+    },
+    {
+      "repo": "lewislulu/html-ppt-skill",
+      "url": "https://www.bilibili.com/video/BV1Cn5y6qEip/",
+      "platform": "Bilibili|B 站",
+      "date": "2026-05-13",
+      "kind": "demo",
+      "views": 16254,
+      "observed": "2026-12-23",
+      "replies": 37
+    },
+    {
+      "repo": "alchaincyf/huashu-design",
+      "url": "https://www.bilibili.com/video/BV12HRLBREeV/",
+      "platform": "Bilibili|B 站",
+      "date": "2026-05-02",
+      "kind": "demo",
+      "views": 24855,
+      "observed": "2026-12-23",
+      "replies": 61
+    },
+    {
+      "repo": "EveryInc/compound-engineering-plugin",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1sgjmec/the_11step_workflow_i_use_for_every_claude_code/",
+      "platform": "Reddit",
+      "date": "2026-04-09",
+      "kind": "discussion"
+    },
+    {
+      "repo": "obsidianmd/obsidian-skills",
+      "url": "https://www.bilibili.com/video/BV1N9zHBPEcz/",
+      "platform": "Bilibili|B 站",
+      "date": "2026-01-22",
+      "kind": "demo",
+      "views": 147930,
+      "observed": "2026-12-23",
+      "replies": 79
+    }
+  ]
+}

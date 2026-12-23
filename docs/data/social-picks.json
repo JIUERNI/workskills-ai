@@ -28,6 +28,90 @@
       }
     },
     {
+      "name": "hallmark",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor"
+      ],
+      "groups": [
+        4,
+        16
+      ],
+      "headline": "Give a new page a distinctive design|让新网页摆脱千篇一律的模板感",
+      "needs": "Review project access. Optional image generation can incur charges. Keep keys private.|先核对项目访问范围。可选生图服务可能收费，别把密钥贴进聊天。",
+      "terms": "审美 设计 去AI味 页面 风格 Nutlope hallmark 社区选录 博主推荐 Reddit",
+      "url": "https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/SKILL.md",
+      "id": "social-hallmark",
+      "type": "skill",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/claudeskills/comments/1yoab43/my_favorite_claude_skills_this_week_drop_yours_in/",
+        "date": "2026-12-19",
+        "platform": "Reddit",
+        "kind": "recommendation",
+        "stars": 72217,
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor"
+      ],
+      "groups": [
+        4,
+        16
+      ],
+      "headline": "Pick a UI palette, typography and layout|给界面选配色、字体和布局",
+      "needs": "Requires Python. Check the output directory before saving a design system. Avoid forced overwrites.|需要 Python。保存设计规范前确认目录，避免强制覆盖旧文件。",
+      "terms": "UI UX Pro Max 网页设计 配色 字体 审美 nextlevelbuilder ui-ux-pro-max-skill 社区选录 博主推荐 Reddit",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/8b5fb8cac306bca82d2842e99231f3ff561955ef/.claude/skills/ui-ux-pro-max/SKILL.md",
+      "id": "social-ui-ux-pro-max",
+      "type": "skill",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/8b5fb8cac306bca82d2842e99231f3ff561955ef/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/claudeskills/comments/1yoab43/my_favorite_claude_skills_this_week_drop_yours_in/",
+        "date": "2026-12-19",
+        "platform": "Reddit",
+        "kind": "recommendation",
+        "stars": 167819,
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "name": "code-review",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor"
+      ],
+      "groups": [
+        15,
+        4
+      ],
+      "headline": "Check code against both requirements and team standards|同时检查代码是否满足需求和团队规范",
+      "needs": "Needs repository and diff access. Parallel reviews can use extra model quota.|需要读取仓库和改动记录，并行审查会消耗额外模型额度。",
+      "terms": "Matt 代码审查 需求核对 code review mattpocock skills 社区选录 博主推荐 Reddit",
+      "url": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/code-review/SKILL.md",
+      "id": "social-code-review",
+      "type": "skill",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/claudeskills/comments/1yoab43/my_favorite_claude_skills_this_week_drop_yours_in/",
+        "date": "2026-12-19",
+        "platform": "Reddit",
+        "kind": "recommendation",
+        "stars": 355778,
+        "checked": "2026-12-23"
+      }
+    },
+    {
       "id": "social-flyer-carousel",
       "name": "flyer-carousel",
       "agents": [
@@ -104,7 +188,7 @@
       "licenseUrl": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/LICENSE",
       "social": {
         "url": "https://v2ex.com/t/1261838",
-        "date": "2026-12-05",
+        "date": "2026-12-03",
         "platform": "V2EX",
         "kind": "discussion",
         "stars": 355764
@@ -661,7 +745,7 @@
       "licenseUrl": "https://github.com/Fission-AI/OpenSpec/blob/cbd4eddfba9997ad58bdc51c69b3f1d39013a239/LICENSE",
       "social": {
         "url": "https://v2ex.com/t/1223886",
-        "date": "2026-07-01",
+        "date": "2026-06-30",
         "platform": "V2EX",
         "kind": "discussion",
         "stars": 77675
@@ -692,7 +776,7 @@
       "licenseUrl": "https://github.com/Fission-AI/OpenSpec/blob/cbd4eddfba9997ad58bdc51c69b3f1d39013a239/LICENSE",
       "social": {
         "url": "https://v2ex.com/t/1223886",
-        "date": "2026-07-01",
+        "date": "2026-06-30",
         "platform": "V2EX",
         "kind": "discussion",
         "stars": 77675
@@ -723,7 +807,7 @@
       "licenseUrl": "https://github.com/Fission-AI/OpenSpec/blob/cbd4eddfba9997ad58bdc51c69b3f1d39013a239/LICENSE",
       "social": {
         "url": "https://v2ex.com/t/1223886",
-        "date": "2026-07-01",
+        "date": "2026-06-30",
         "platform": "V2EX",
         "kind": "discussion",
         "stars": 77675
