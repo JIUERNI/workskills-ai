@@ -1,0 +1,931 @@
+{
+  "checked": "2026-12-23",
+  "items": [
+    {
+      "id": "social-teach-me-everything",
+      "name": "teach-me-everything",
+      "agents": [
+        "claudeCode",
+        "claude"
+      ],
+      "type": "skill",
+      "headline": "Turn class notes into an interactive textbook|把讲义做成能边读边练的互动教材",
+      "needs": "CLI setup uses Python and Playwright. Check your Claude plan.|命令行版需要 Python 和 Playwright，先看 Claude 套餐。",
+      "groups": [
+        6,
+        1
+      ],
+      "terms": "学习 PDF 教材 复习 课程 atharva557 teach-me-everything Reddit 社区选录 博主推荐",
+      "url": "https://github.com/atharva557/teach-me-everything/blob/13897696792fa81899d790f4640ce2fcc5e0a018/teach-me-everything/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/atharva557/teach-me-everything/blob/13897696792fa81899d790f4640ce2fcc5e0a018/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/claudeskills/comments/1yq785i/i_made_a_skill_that_helps_you_learn_any_topic_you/",
+        "date": "2026-12-21",
+        "platform": "Reddit",
+        "kind": "author",
+        "stars": 126
+      }
+    },
+    {
+      "id": "social-flyer-carousel",
+      "name": "flyer-carousel",
+      "agents": [
+        "claudeCode",
+        "codex"
+      ],
+      "type": "skill",
+      "headline": "Design a poster or edit a carousel slide by slide|做活动海报，逐张改轮播图",
+      "needs": "Rendering requires Node.js and Playwright.|导出图片需要 Node.js 和 Playwright。",
+      "groups": [
+        3,
+        16
+      ],
+      "terms": "社交媒体 宣传 海报 营销 KyaniteHQ flyer-carousel Reddit 社区选录 博主推荐",
+      "url": "https://github.com/KyaniteHQ/flyer-carousel/blob/70f948232a0051539238674c51a4767e4fee99a1/skills/flyer-carousel/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/KyaniteHQ/flyer-carousel/blob/70f948232a0051539238674c51a4767e4fee99a1/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/claudeskills/comments/1yjxgwb/i_built_an_opensource_design_skill_for_claude/",
+        "date": "2026-12-13",
+        "platform": "Reddit",
+        "kind": "author",
+        "stars": 3
+      }
+    },
+    {
+      "id": "social-scientific-manuscript-editor",
+      "name": "scientific-manuscript-editor",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor"
+      ],
+      "type": "skill",
+      "headline": "Check terminology and claims across a research paper|校对论文术语，检查摘要和结论是否一致",
+      "needs": "Use a redacted draft. Verify technical edits yourself.|先用脱敏稿试改，专业结论要自己复核。",
+      "groups": [
+        13,
+        14,
+        6
+      ],
+      "terms": "论文润色 科研 中英文 翻译 学术写作 deathcats4 scientific-manuscript-editor Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/deathcats4/scientific-manuscript-editor/blob/879e6365edf086b09de789612712e3eb582a0799/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/deathcats4/scientific-manuscript-editor/blob/879e6365edf086b09de789612712e3eb582a0799/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1R6kYzGEAg/",
+        "date": "2026-12-05",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 237
+      }
+    },
+    {
+      "id": "social-grilling",
+      "name": "grilling",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "gemini",
+        "cursor",
+        "copilot"
+      ],
+      "type": "skill",
+      "headline": "Find gaps in a plan through follow-up questions|让 AI 追问方案里没想清楚的地方",
+      "needs": "Use a coding agent such as Gemini CLI. Review project access and confirm before posting issues.|使用 Gemini CLI 等编程助手，先核对项目权限，发布工单前确认目标。",
+      "groups": [
+        9,
+        12
+      ],
+      "terms": "grill-me grill-with-docs 自我反驳 需求澄清 独立思考 mattpocock skills V2EX 社区选录 博主推荐",
+      "url": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/LICENSE",
+      "social": {
+        "url": "https://v2ex.com/t/1261838",
+        "date": "2026-12-05",
+        "platform": "V2EX",
+        "kind": "discussion",
+        "stars": 355764
+      }
+    },
+    {
+      "id": "social-beam",
+      "name": "beam",
+      "agents": [
+        "claudeCode"
+      ],
+      "type": "skill",
+      "headline": "See which citations supply evidence, context or methods|看清每条引用是背景、证据还是方法",
+      "needs": "Check claims against the cited papers yourself.|它分析引用的用途，事实仍要对照原文核实。",
+      "groups": [
+        13,
+        6
+      ],
+      "terms": "文献 科研 学术写作 论文 引用 Halfofthesky beam Reddit 社区选录 博主推荐",
+      "url": "https://github.com/Halfofthesky/beam/blob/c1748f8fd0305a749f17d41968aad289ce900c1b/beam/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/Halfofthesky/beam/blob/c1748f8fd0305a749f17d41968aad289ce900c1b/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/AIWritingHub/comments/1ybbpd4/a_skill_that_shows_what_each_source_is_doing_in/",
+        "date": "2026-12-02",
+        "platform": "Reddit",
+        "kind": "author",
+        "stars": 4
+      }
+    },
+    {
+      "id": "social-speak-plainly",
+      "name": "speak-plainly",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor",
+        "copilot",
+        "gemini"
+      ],
+      "type": "skill",
+      "headline": "Replace jargon with everyday language|把生硬的套话改成大白话",
+      "needs": "Use a compatible coding client, such as Gemini CLI. Remove sensitive text.|用支持技能的编程客户端，如 Gemini CLI。先删掉敏感信息。",
+      "groups": [
+        13,
+        2
+      ],
+      "terms": "去AI味 去AI化 改写 润色 人话 0xc00010ff claude-clarity Reddit 社区选录 博主推荐",
+      "url": "https://github.com/0xc00010ff/claude-clarity/blob/19704381d90ac2247f05802286058464966065f8/skills/speak-plainly/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/0xc00010ff/claude-clarity/blob/19704381d90ac2247f05802286058464966065f8/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/ClaudeAI/comments/1y9ktgv/you_can_reliably_spot_claudegenerated_writing_by/",
+        "date": "2026-12-01",
+        "platform": "Reddit",
+        "kind": "author",
+        "stars": 3
+      }
+    },
+    {
+      "id": "social-report-briefly",
+      "name": "report-briefly",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor",
+        "copilot",
+        "gemini"
+      ],
+      "type": "skill",
+      "headline": "Sum up progress and the decision you need in one line|用一句话说清进度和需要谁拍板",
+      "needs": "Use a compatible coding client, such as Gemini CLI. Remove sensitive text.|用支持技能的编程客户端，如 Gemini CLI。先删掉敏感信息。",
+      "groups": [
+        1,
+        12
+      ],
+      "terms": "汇报 周报 简报 总结 0xc00010ff claude-clarity Reddit 社区选录 博主推荐",
+      "url": "https://github.com/0xc00010ff/claude-clarity/blob/19704381d90ac2247f05802286058464966065f8/skills/report-briefly/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/0xc00010ff/claude-clarity/blob/19704381d90ac2247f05802286058464966065f8/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/ClaudeAI/comments/1y9ktgv/you_can_reliably_spot_claudegenerated_writing_by/",
+        "date": "2026-12-01",
+        "platform": "Reddit",
+        "kind": "author",
+        "stars": 3
+      }
+    },
+    {
+      "id": "social-summarize-visually",
+      "name": "summarize-visually",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor",
+        "copilot",
+        "gemini"
+      ],
+      "type": "skill",
+      "headline": "Show progress in a one-page visual report|把工作进度做成一页图文简报",
+      "needs": "Browser screenshots need Playwright. Hide private details first.|浏览器截图需要 Playwright，先遮住隐私信息。",
+      "groups": [
+        1,
+        12
+      ],
+      "terms": "截图 周报 汇报 总结 0xc00010ff claude-clarity Reddit 社区选录 博主推荐",
+      "url": "https://github.com/0xc00010ff/claude-clarity/blob/19704381d90ac2247f05802286058464966065f8/skills/summarize-visually/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/0xc00010ff/claude-clarity/blob/19704381d90ac2247f05802286058464966065f8/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/ClaudeAI/comments/1y9ktgv/you_can_reliably_spot_claudegenerated_writing_by/",
+        "date": "2026-12-01",
+        "platform": "Reddit",
+        "kind": "author",
+        "stars": 3
+      }
+    },
+    {
+      "id": "social-think-big-picture",
+      "name": "think-big-picture",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor",
+        "copilot",
+        "gemini"
+      ],
+      "type": "skill",
+      "headline": "Clarify the goal before discussing implementation|先说清目标，再讨论怎么做",
+      "needs": "Use a compatible coding client, such as Gemini CLI. Remove sensitive text.|用支持技能的编程客户端，如 Gemini CLI。先删掉敏感信息。",
+      "groups": [
+        9,
+        12
+      ],
+      "terms": "全局思考 独立思考 策划 方向 0xc00010ff claude-clarity Reddit 社区选录 博主推荐",
+      "url": "https://github.com/0xc00010ff/claude-clarity/blob/19704381d90ac2247f05802286058464966065f8/skills/think-big-picture/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/0xc00010ff/claude-clarity/blob/19704381d90ac2247f05802286058464966065f8/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/ClaudeAI/comments/1y9ktgv/you_can_reliably_spot_claudegenerated_writing_by/",
+        "date": "2026-12-01",
+        "platform": "Reddit",
+        "kind": "author",
+        "stars": 3
+      }
+    },
+    {
+      "id": "social-office-hours",
+      "name": "office-hours",
+      "agents": [
+        "claudeCode",
+        "codex"
+      ],
+      "type": "skill",
+      "headline": "Test whether anyone needs your idea|追问谁真的需要你的产品",
+      "needs": "Check Bun, shell access and telemetry settings first.|需要 Bun 和命令行环境，先核对执行权限和数据上报设置。",
+      "groups": [
+        9,
+        12
+      ],
+      "terms": "创业 需求验证 用户调研 自我反驳 garrytan gstack Reddit 社区选录 博主推荐",
+      "url": "https://github.com/garrytan/gstack/blob/2ce2af86e0f045880760a14f8cae9a1e58fd19a0/office-hours/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/garrytan/gstack/blob/2ce2af86e0f045880760a14f8cae9a1e58fd19a0/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/claudeskills/comments/1xtafv0/gstack_garry_tans_free_skill_pack_that_turns/",
+        "date": "2026-11-11",
+        "platform": "Reddit",
+        "kind": "discussion",
+        "stars": 145477
+      }
+    },
+    {
+      "id": "social-plan-ceo-review",
+      "name": "plan-ceo-review",
+      "agents": [
+        "claudeCode",
+        "codex"
+      ],
+      "type": "skill",
+      "headline": "Decide what to cut from the next release|给下一版划范围，找出可以砍掉的功能",
+      "needs": "Check Bun, shell access and telemetry settings first.|需要 Bun 和命令行环境，先核对执行权限和数据上报设置。",
+      "groups": [
+        9,
+        12
+      ],
+      "terms": "产品规划 优先级 方案评审 garrytan gstack Reddit 社区选录 博主推荐",
+      "url": "https://github.com/garrytan/gstack/blob/2ce2af86e0f045880760a14f8cae9a1e58fd19a0/plan-ceo-review/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/garrytan/gstack/blob/2ce2af86e0f045880760a14f8cae9a1e58fd19a0/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/claudeskills/comments/1xtafv0/gstack_garry_tans_free_skill_pack_that_turns/",
+        "date": "2026-11-11",
+        "platform": "Reddit",
+        "kind": "discussion",
+        "stars": 145477
+      }
+    },
+    {
+      "id": "social-plan-eng-review",
+      "name": "plan-eng-review",
+      "agents": [
+        "claudeCode",
+        "codex"
+      ],
+      "type": "skill",
+      "headline": "Check architecture risks and missing test cases|检查架构风险和遗漏的测试场景",
+      "needs": "Check Bun, shell access and telemetry settings first.|需要 Bun 和命令行环境，先核对执行权限和数据上报设置。",
+      "groups": [
+        15,
+        4
+      ],
+      "terms": "代码评审 架构设计 测试 garrytan gstack Reddit 社区选录 博主推荐",
+      "url": "https://github.com/garrytan/gstack/blob/2ce2af86e0f045880760a14f8cae9a1e58fd19a0/plan-eng-review/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/garrytan/gstack/blob/2ce2af86e0f045880760a14f8cae9a1e58fd19a0/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/claudeskills/comments/1xtafv0/gstack_garry_tans_free_skill_pack_that_turns/",
+        "date": "2026-11-11",
+        "platform": "Reddit",
+        "kind": "discussion",
+        "stars": 145477
+      }
+    },
+    {
+      "id": "social-plan-design-review",
+      "name": "plan-design-review",
+      "agents": [
+        "claudeCode",
+        "codex"
+      ],
+      "type": "skill",
+      "headline": "Catch missing interactions and empty states|找出设计稿里漏掉的交互和空白页",
+      "needs": "Check Bun, shell access and telemetry settings first.|需要 Bun 和命令行环境，先核对执行权限和数据上报设置。",
+      "groups": [
+        4,
+        16
+      ],
+      "terms": "UI 审美 设计评审 用户体验 garrytan gstack Reddit 社区选录 博主推荐",
+      "url": "https://github.com/garrytan/gstack/blob/2ce2af86e0f045880760a14f8cae9a1e58fd19a0/plan-design-review/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/garrytan/gstack/blob/2ce2af86e0f045880760a14f8cae9a1e58fd19a0/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/claudeskills/comments/1xtafv0/gstack_garry_tans_free_skill_pack_that_turns/",
+        "date": "2026-11-11",
+        "platform": "Reddit",
+        "kind": "discussion",
+        "stars": 145477
+      }
+    },
+    {
+      "id": "social-architect",
+      "name": "architect",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor",
+        "workbuddy"
+      ],
+      "type": "skill",
+      "headline": "Pick a tech stack that fits the project|按项目规模和限制选技术栈",
+      "needs": "WorkBuddy requires manual skill setup. Review workspace permissions.|WorkBuddy 需手动配置技能，先核对工作区权限。",
+      "groups": [
+        4,
+        15
+      ],
+      "terms": "架构 技术选型 新手 编程 nagi-studio skills Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/nagi-studio/skills/blob/b56f1f0801078b13b669ecd4c1c989570c06e9f2/skills/rookie/architect/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/nagi-studio/skills/blob/b56f1f0801078b13b669ecd4c1c989570c06e9f2/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1TtpL6SEvg/",
+        "date": "2026-10-11",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 1143
+      }
+    },
+    {
+      "id": "social-citeciter",
+      "name": "CiteCiter",
+      "agents": [
+        "deepseek"
+      ],
+      "type": "plugin",
+      "headline": "Explore selected text alongside a DeepSeek chat|在 DeepSeek 侧栏追问选中的内容",
+      "needs": "Requires DeepSeek Harness (DSH). Check selection access and model quota.|仅适用于 DeepSeek Harness（DSH），检查选文权限和模型额度。",
+      "groups": [
+        6,
+        1
+      ],
+      "terms": "划词 引用 学习 侧栏 kirkchinese CiteCiter Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/kirkchinese/CiteCiter/blob/94b49f675ba94558f6e2e2145eaba8fbde4a6fdf/packages/citeciter/package.json",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/kirkchinese/CiteCiter/blob/94b49f675ba94558f6e2e2145eaba8fbde4a6fdf/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1tqeA65EJ8/",
+        "date": "2026-09-16",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 45
+      }
+    },
+    {
+      "id": "social-gzh-design",
+      "name": "gzh-design",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor"
+      ],
+      "type": "skill",
+      "headline": "Style Markdown for a WeChat article|把 Markdown 排成微信公众号文章",
+      "needs": "Run with Python and preview in the WeChat editor before posting.|需要 Python，发布前先在公众号后台预览。",
+      "groups": [
+        13,
+        3
+      ],
+      "terms": "甲木 公众号排版 自媒体 写作 isjiamu gzh-design-skill Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/isjiamu/gzh-design-skill/blob/750a50dffdc4abb5e853b98136dad13a57e64ce3/SKILL.md",
+      "license": "AGPL-3.0-or-later",
+      "licenseUrl": "https://github.com/isjiamu/gzh-design-skill/blob/750a50dffdc4abb5e853b98136dad13a57e64ce3/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1LUty6xEQv/",
+        "date": "2026-09-05",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 4664
+      }
+    },
+    {
+      "id": "social-to-spec",
+      "name": "to-spec",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "gemini",
+        "cursor",
+        "copilot"
+      ],
+      "type": "skill",
+      "headline": "Turn a discussion into a requirements document|把需求讨论写成规格文档",
+      "needs": "Use a coding agent such as Gemini CLI. Review project access and confirm before posting issues.|使用 Gemini CLI 等编程助手，先核对项目权限，发布工单前确认目标。",
+      "groups": [
+        9,
+        1
+      ],
+      "terms": "需求文档 PRD 产品设计 mattpocock skills Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-spec/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1zUh56RE8k/",
+        "date": "2026-08-25",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 355764
+      }
+    },
+    {
+      "id": "social-to-tickets",
+      "name": "to-tickets",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "gemini",
+        "cursor",
+        "copilot"
+      ],
+      "type": "skill",
+      "headline": "Split a specification into assignable tickets|把需求文档拆成能分派的任务单",
+      "needs": "Use a coding agent such as Gemini CLI. Review project access and confirm before posting issues.|使用 Gemini CLI 等编程助手，先核对项目权限，发布工单前确认目标。",
+      "groups": [
+        9,
+        15
+      ],
+      "terms": "项目管理 工单 issue 任务拆解 mattpocock skills Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/to-tickets/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1zUh56RE8k/",
+        "date": "2026-08-25",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 355764
+      }
+    },
+    {
+      "id": "social-wayfinder",
+      "name": "wayfinder",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "gemini",
+        "cursor",
+        "copilot"
+      ],
+      "type": "skill",
+      "headline": "Map which project decisions depend on others|理清项目里哪些决定要先做",
+      "needs": "Use a coding agent such as Gemini CLI. Review project access and confirm before posting issues.|使用 Gemini CLI 等编程助手，先核对项目权限，发布工单前确认目标。",
+      "groups": [
+        9,
+        15
+      ],
+      "terms": "规划 依赖关系 长任务 mattpocock skills Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/wayfinder/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1zUh56RE8k/",
+        "date": "2026-08-25",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 355764
+      }
+    },
+    {
+      "id": "social-prototype",
+      "name": "prototype",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "gemini",
+        "cursor",
+        "copilot"
+      ],
+      "type": "skill",
+      "headline": "Try a quick prototype before building the feature|先搭个小原型试试想法",
+      "needs": "Use a coding agent such as Gemini CLI. Review project access and confirm before posting issues.|使用 Gemini CLI 等编程助手，先核对项目权限，发布工单前确认目标。",
+      "groups": [
+        4,
+        9
+      ],
+      "terms": "交互 验证 原型设计 mattpocock skills Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/prototype/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1zUh56RE8k/",
+        "date": "2026-08-25",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 355764
+      }
+    },
+    {
+      "id": "social-diagnosing-bugs",
+      "name": "diagnosing-bugs",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "gemini",
+        "cursor",
+        "copilot"
+      ],
+      "type": "skill",
+      "headline": "Reproduce a bug and test possible causes|复现故障，逐个验证原因",
+      "needs": "Use a coding agent such as Gemini CLI. Review project access and confirm before posting issues.|使用 Gemini CLI 等编程助手，先核对项目权限，发布工单前确认目标。",
+      "groups": [
+        15,
+        4
+      ],
+      "terms": "调试 排错 debug 主动纠错 mattpocock skills Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/diagnosing-bugs/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/mattpocock/skills/blob/6634aff3416b6cd9cc6ac825ab68349096ff35eb/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1zUh56RE8k/",
+        "date": "2026-08-25",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 355764
+      }
+    },
+    {
+      "id": "social-diagram-design",
+      "name": "diagram-design",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor",
+        "gemini",
+        "copilot"
+      ],
+      "type": "skill",
+      "headline": "Turn text into an editable vector diagram|把文字画成可编辑的矢量图解",
+      "needs": "Preview HTML or SVG locally. Gemini requires its CLI.|本地预览 HTML 或 SVG，Gemini 需用命令行版。",
+      "groups": [
+        1,
+        16
+      ],
+      "terms": "SVG 流程图 信息图 图表 cathrynlavery diagram-design Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/cathrynlavery/diagram-design/blob/aadb0331b392a43329d6bae45f5976e22a519a24/skills/diagram-design/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/cathrynlavery/diagram-design/blob/aadb0331b392a43329d6bae45f5976e22a519a24/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1xHgg6NEJA/",
+        "date": "2026-08-15",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 83703
+      }
+    },
+    {
+      "id": "social-cangjie-skill",
+      "name": "cangjie-skill",
+      "agents": [
+        "claudeCode",
+        "openclaw",
+        "deepseek"
+      ],
+      "type": "skill",
+      "headline": "Turn your notes into reusable skills|用仓颉把自己的笔记整理成可复用技能",
+      "needs": "Use authorized material and Python. DeepSeek requires a separate DSH adapter.|需要 Python 和有权使用的材料。DeepSeek 需另配 DSH 适配版。",
+      "groups": [
+        6,
+        13
+      ],
+      "terms": "仓颉 技能生成 经验 知识库 kangarooking cangjie-skill Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/kangarooking/cangjie-skill/blob/9ebc23b8733eca03b62d61e455a0dd1493828d1c/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/kangarooking/cangjie-skill/blob/9ebc23b8733eca03b62d61e455a0dd1493828d1c/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV19FuR6PEJd/",
+        "date": "2026-08-10",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 13914
+      }
+    },
+    {
+      "id": "social-openspec-explore",
+      "name": "openspec-explore",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor",
+        "copilot",
+        "gemini",
+        "kimi",
+        "qwen"
+      ],
+      "type": "skill",
+      "headline": "Compare options before changing code|动手改代码前，先比较方案",
+      "needs": "Configure OpenSpec CLI in a test project first.|需要 OpenSpec CLI，先在测试项目中配置。",
+      "groups": [
+        9,
+        15
+      ],
+      "terms": "需求分析 方案对比 规格驱动 Fission-AI OpenSpec V2EX 社区选录 博主推荐",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/cbd4eddfba9997ad58bdc51c69b3f1d39013a239/skills/openspec-explore/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/Fission-AI/OpenSpec/blob/cbd4eddfba9997ad58bdc51c69b3f1d39013a239/LICENSE",
+      "social": {
+        "url": "https://v2ex.com/t/1223886",
+        "date": "2026-07-01",
+        "platform": "V2EX",
+        "kind": "discussion",
+        "stars": 77675
+      }
+    },
+    {
+      "id": "social-openspec-propose",
+      "name": "openspec-propose",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor",
+        "copilot",
+        "gemini",
+        "kimi",
+        "qwen"
+      ],
+      "type": "skill",
+      "headline": "Draft a change proposal and task list|写变更提案，列出实施任务",
+      "needs": "Configure OpenSpec CLI in a test project first.|需要 OpenSpec CLI，先在测试项目中配置。",
+      "groups": [
+        9,
+        15
+      ],
+      "terms": "规格驱动 项目管理 开发计划 Fission-AI OpenSpec V2EX 社区选录 博主推荐",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/cbd4eddfba9997ad58bdc51c69b3f1d39013a239/skills/openspec-propose/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/Fission-AI/OpenSpec/blob/cbd4eddfba9997ad58bdc51c69b3f1d39013a239/LICENSE",
+      "social": {
+        "url": "https://v2ex.com/t/1223886",
+        "date": "2026-07-01",
+        "platform": "V2EX",
+        "kind": "discussion",
+        "stars": 77675
+      }
+    },
+    {
+      "id": "social-openspec-verify-change",
+      "name": "openspec-verify-change",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor",
+        "copilot",
+        "gemini",
+        "kimi",
+        "qwen"
+      ],
+      "type": "skill",
+      "headline": "Check the implementation against the specification|对照需求检查实现有没有漏项",
+      "needs": "Configure OpenSpec CLI in a test project first.|需要 OpenSpec CLI，先在测试项目中配置。",
+      "groups": [
+        9,
+        15
+      ],
+      "terms": "验收 测试 主动纠错 规格驱动 Fission-AI OpenSpec V2EX 社区选录 博主推荐",
+      "url": "https://github.com/Fission-AI/OpenSpec/blob/cbd4eddfba9997ad58bdc51c69b3f1d39013a239/skills/openspec-verify-change/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/Fission-AI/OpenSpec/blob/cbd4eddfba9997ad58bdc51c69b3f1d39013a239/LICENSE",
+      "social": {
+        "url": "https://v2ex.com/t/1223886",
+        "date": "2026-07-01",
+        "platform": "V2EX",
+        "kind": "discussion",
+        "stars": 77675
+      }
+    },
+    {
+      "id": "social-guizang-social-card-skill",
+      "name": "guizang-social-card-skill",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor"
+      ],
+      "type": "skill",
+      "headline": "Lay out Xiaohongshu cards and WeChat covers|用归藏排小红书图文卡片和公众号封面",
+      "needs": "Export in a browser. Optional image generation may cost extra.|通过浏览器导出，另用生图服务可能收费。",
+      "groups": [
+        3,
+        16
+      ],
+      "terms": "归藏 小红书 公众号 社交卡片 自媒体 op7418 guizang-social-card-skill Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/op7418/guizang-social-card-skill/blob/64d02d435fb092d3b403455a875e842fc8f29b8b/SKILL.md",
+      "license": "AGPL-3.0",
+      "licenseUrl": "https://github.com/op7418/guizang-social-card-skill/blob/64d02d435fb092d3b403455a875e842fc8f29b8b/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1CFGQ67EbX/",
+        "date": "2026-05-28",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 8632
+      }
+    },
+    {
+      "id": "social-guizang-ppt-skill",
+      "name": "guizang-ppt-skill",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor"
+      ],
+      "type": "skill",
+      "headline": "Build web slides with a speaker view|用归藏做带演讲者视图的网页 PPT",
+      "needs": "Present in a browser. Check rights to images and fonts.|用浏览器放映，先确认图片与字体授权。",
+      "groups": [
+        1,
+        16
+      ],
+      "terms": "归藏PPT 幻灯片 演示文稿 HTML op7418 guizang-ppt-skill Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/op7418/guizang-ppt-skill/blob/93d21bf4a73a851907a6eb00acbf30618236667a/SKILL.md",
+      "license": "AGPL-3.0",
+      "licenseUrl": "https://github.com/op7418/guizang-ppt-skill/blob/93d21bf4a73a851907a6eb00acbf30618236667a/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1Cn5y6qEip/",
+        "date": "2026-05-13",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 31659
+      }
+    },
+    {
+      "id": "social-html-ppt",
+      "name": "html-ppt",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor",
+        "gemini"
+      ],
+      "type": "skill",
+      "headline": "Turn an outline into browser slides|把大纲做成浏览器里能放映的 PPT",
+      "needs": "Generates HTML slides. Gemini requires its CLI.|输出网页幻灯片，Gemini 需用命令行版。",
+      "groups": [
+        1,
+        16
+      ],
+      "terms": "网页PPT 课件 幻灯片 演示文稿 lewislulu html-ppt-skill Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/lewislulu/html-ppt-skill/blob/fd1629067909ff55b36b905476de4e5f26062a1f/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1Cn5y6qEip/",
+        "date": "2026-05-13",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 9513
+      }
+    },
+    {
+      "id": "social-huashu-design",
+      "name": "huashu-design",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor",
+        "openclaw"
+      ],
+      "type": "skill",
+      "headline": "Compare three interactive page designs|用花叔设计对比三版交互页面",
+      "needs": "Use a browser. Some previews need Python or Playwright.|用浏览器预览，部分步骤需要 Python 或 Playwright。",
+      "groups": [
+        4,
+        16
+      ],
+      "terms": "花叔设计 网页设计 原型 审美 UI alchaincyf huashu-design Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/alchaincyf/huashu-design/blob/6ac2c1cd578d84efe7064cafaaf8b99e152785d8/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/alchaincyf/huashu-design/blob/6ac2c1cd578d84efe7064cafaaf8b99e152785d8/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV12HRLBREeV/",
+        "date": "2026-05-02",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 32720
+      }
+    },
+    {
+      "id": "social-compound-engineering",
+      "name": "Compound Engineering",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor",
+        "kimi"
+      ],
+      "type": "plugin",
+      "headline": "Plan changes and review code in one workflow|从改动计划到代码审查",
+      "needs": "Choose the client-specific setup. Review commands and model usage.|按客户端选择安装方式，检查命令权限和模型用量。",
+      "groups": [
+        15,
+        4
+      ],
+      "terms": "代码审查 编程 工程 复盘 EveryInc compound-engineering-plugin Reddit 社区选录 博主推荐",
+      "url": "https://github.com/EveryInc/compound-engineering-plugin/blob/624c2b9dc361fc1def4a6fbee9886f607bdf5ab1/.claude-plugin/plugin.json",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/EveryInc/compound-engineering-plugin/blob/624c2b9dc361fc1def4a6fbee9886f607bdf5ab1/LICENSE",
+      "social": {
+        "url": "https://www.reddit.com/r/ClaudeAI/comments/1sgjmec/the_11step_workflow_i_use_for_every_claude_code/",
+        "date": "2026-04-09",
+        "platform": "Reddit",
+        "kind": "discussion",
+        "stars": 26542
+      }
+    },
+    {
+      "id": "social-obsidian",
+      "name": "Obsidian",
+      "agents": [
+        "claudeCode",
+        "claude",
+        "codex",
+        "chatgpt",
+        "cursor",
+        "openclaw"
+      ],
+      "type": "plugin",
+      "headline": "Organize an Obsidian vault with your assistant|让助手整理 Obsidian 笔记库",
+      "needs": "Choose the client-specific package. Test on a copy of your vault.|按客户端选对应版本，先用笔记库副本测试读写。",
+      "groups": [
+        6,
+        1
+      ],
+      "terms": "双链 知识库 笔记 obsidianmd obsidian-skills Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/obsidianmd/obsidian-skills/blob/43d0e1faa2c671b07264cfd5e2406d6f5745eba5/plugins/obsidian/.claude-plugin/plugin.json",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/obsidianmd/obsidian-skills/blob/43d0e1faa2c671b07264cfd5e2406d6f5745eba5/plugins/obsidian/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1N9zHBPEcz/",
+        "date": "2026-01-22",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 59683
+      }
+    },
+    {
+      "id": "social-json-canvas",
+      "name": "json-canvas",
+      "agents": [
+        "claudeCode",
+        "claude",
+        "codex",
+        "chatgpt",
+        "cursor",
+        "openclaw"
+      ],
+      "type": "skill",
+      "headline": "Connect related notes on a canvas|把相关笔记连成一张白板",
+      "needs": "Choose the client-specific package. Test on a copy of your vault.|按客户端选对应版本，先用笔记库副本测试读写。",
+      "groups": [
+        6,
+        1
+      ],
+      "terms": "知识图谱 思维导图 白板 obsidianmd obsidian-skills Bilibili 社区选录 博主推荐 B站",
+      "url": "https://github.com/obsidianmd/obsidian-skills/blob/43d0e1faa2c671b07264cfd5e2406d6f5745eba5/plugins/obsidian/skills/json-canvas/SKILL.md",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/obsidianmd/obsidian-skills/blob/43d0e1faa2c671b07264cfd5e2406d6f5745eba5/plugins/obsidian/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1N9zHBPEcz/",
+        "date": "2026-01-22",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 59683
+      }
+    }
+  ]
+}

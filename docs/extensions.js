@@ -183,8 +183,10 @@ const Extensions=(()=>{
  add('coze-node','coze','guide','guide','Coze','Add a plugin node|在工作流添加插件节点','9 15','节点 插件 工作流 workflow','https://docs.coze.cn/guides_plugin_node');
  for(const x of codex.list)list.push({...x,id:'cx-'+x.id,agents:['codex'],codexId:x.id});
  const registry=typeof module!=='undefined'?require('./data/extension-registry.json'):JSON.parse(document.getElementById('extensionData')?.textContent||'{}');
+ const social=typeof module!=='undefined'?require('./data/social-picks.json'):JSON.parse(document.getElementById('socialData')?.textContent||'{"items":[]}');
  const curated=list.slice();
  for(const x of registry.items||[])add(x.id,x.agents,x.type,x.client,x.name,x.headline,x.groups,x.terms,x.url);
+ for(const x of social.items)list.push({...x});
  for(const x of list){
   const check=registry.checks?.[x.id];
   x.audit=check||{state:'manual',license:x.license||null};
@@ -234,6 +236,6 @@ const Extensions=(()=>{
   if(pool!==list)for(const x of rows)if(!out.includes(x)&&out.length<limit)out.push(x);
   return out;
  }
- return {platforms,types,list,curated,registry,search,recommend,parse};
+ return {platforms,types,list,curated,registry,social,search,recommend,parse};
 })();
 if(typeof module!=='undefined')module.exports=Extensions;

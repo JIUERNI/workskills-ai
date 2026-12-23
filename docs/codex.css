@@ -67,6 +67,13 @@ html[data-theme=night] :is(#cxPage,#cxBar,#cxMatches){--cxInk:#f5f1ff;--cxText:#
 #cxPage .extWatch{background:var(--cxTint);border-radius:14px;padding:13px 16px}
 #cxPage .extWatch ul,#cxPage .extLedger ol{padding:0;list-style:none}
 #cxPage .extWatch li,#cxPage .extLedger li{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;border-top:1px solid var(--cxLine);padding:6px 0;font-size:.91rem}
+#cxPage .socialIntro,#cxPage .socialSource{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;padding:12px 14px;margin-bottom:14px;border-radius:14px;font-size:.9rem;line-height:1.6;color:var(--cxText);background:var(--cxTint)}
+#cxPage .socialIntro span{flex:1 1 300px}
+#cxPage #socialButton{font:inherit;font-weight:700;cursor:pointer;padding:9px 14px;border:1px solid var(--cxBrand);border-radius:12px;background:var(--cxBg);color:var(--cxBrand)}
+#cxPage #socialButton:is(:hover,[aria-pressed=true]){background:var(--cxBrand);color:var(--cxBg)}
+#cxPage .socialSource{background:var(--cxMint);font-variant-numeric:tabular-nums}
+#cxPage .socialSource a{color:var(--cxTeal)}
+#cxPage .socialSource span{margin-left:auto}
 #cxPage .extAudit{font-size:.9rem;line-height:1.8;color:var(--cxText);margin-bottom:12px}
 #cxPage .extAudit span{color:var(--cxTeal);font-weight:650}
 #cxPage .extAudit span.extWarn{color:var(--cxBrand);background:var(--cxTint);padding:4px 8px;border-radius:8px}

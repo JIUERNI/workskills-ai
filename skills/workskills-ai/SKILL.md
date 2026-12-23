@@ -15,6 +15,8 @@ Match the user's language. Resolve the paths below relative to this folder. The 
 
 ## Find extensions across assistants
 
+Use `node scripts/find.js extensions "社区选录" --lang zh` for community picks. The social link may cover a whole collection. Stars count the repository on the check date. Do not present them as usage, test results or individual endorsements.
+
 Run `node scripts/find.js extensions --agent deepseek --lang zh` or `node scripts/find.js extensions "Claude Code"`. Keep skills, plugins, API integrations and platform guides distinct. Check the listed client, access and costs. Prefer current entries. Flag changed, missing, archived or stale sources. The "ok" source state only confirms a matching catalog snapshot. A repository license may not cover every package. Actual spend is unknown here. Private browser logs never enter this download. Do not treat an external integration as a built-in web chat feature.
 
 ## Find Codex extensions

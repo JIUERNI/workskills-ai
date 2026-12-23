@@ -50,7 +50,7 @@
    li.append(del);panel.querySelector('ol').append(li);
   });
  }
- const pass=x=>({all:()=>true,added:()=>x.id.startsWith('auto-')&&x.audit.state==='ok',watch:()=>!!x.audit.checked,license:()=>!!x.audit.license,review:()=>x.review||x.audit.state==='stale',mine:()=>historyFor(x).length>0}[filter.value]?.()??true);
+ const pass=x=>({all:()=>true,social:()=>!!x.social,added:()=>x.id.startsWith('auto-')&&x.audit.state==='ok',watch:()=>!!x.audit.checked,license:()=>!!x.audit.license,review:()=>x.review||x.audit.state==='stale',mine:()=>historyFor(x).length>0}[filter.value]?.()??true);
  for(const x of Extensions.list)updateLedger(x);
  const params=new URLSearchParams(location.search);
  if([...filter.options].some(o=>o.value===params.get('filter')))filter.value=params.get('filter');
@@ -59,6 +59,7 @@
   const found=Extensions.search(q.value).filter(x=>pass(x)&&(!agent.value||x.agents.includes(agent.value))&&(!type.value||type.value===x.type));
   const keys=new Set(found.map(x=>x.id));
   for(const x of Extensions.list)$(x.id).hidden=!keys.has(x.id);
+  $('socialButton').setAttribute('aria-pressed',String(filter.value==='social'));
   $('cxEmpty').hidden=!!keys.size;
   const count=k=>found.filter(x=>x.type===k).length;
   $('extCount').textContent=Object.keys(Extensions.types).map(k=>count(k)+' '+Extensions.types[k].split('|')[Number(document.documentElement.lang.startsWith('zh'))]).join(' · ');
@@ -70,6 +71,7 @@
   }
   for(const a of document.querySelectorAll('header nav a'))if(a.pathname.endsWith('/extensions/')){a.search=u.search;a.hash=u.hash}
  }
+ $('socialButton').onclick=()=>{filter.value=filter.value==='social'?'all':'social';draw()};
  filter.onchange=agent.onchange=type.onchange=q.oninput=()=>draw();
  $('extReset').onclick=()=>{filter.value='all';agent.value=type.value=q.value='';draw()};
  for(const b of document.querySelectorAll('[data-anchor]'))b.onclick=async()=>{

@@ -194,6 +194,8 @@ function renderShortcuts(){
    tag(a,'small',t(Extensions.platforms[agent])+(agent==='deepseek'&&x.type!=='integration'?' DSH':'')+' · '+t(Extensions.types[x.type]));
    tag(a,'span',t(x.headline));
   }
+  if(Extensions.social.items.some(x=>!sel.value||x.agents.includes(sel.value)))
+   tag(bar,'a',t('Community picks ↗|社区选录 ↗')).href=root+'?filter=social'+(sel.value?'&agent='+sel.value:'');
   tag(bar,'a',t(sel.value?'More →|查看更多 →':'View all →|查看全部 →')).href=root+(sel.value?'?agent='+sel.value:'');
  };
  sel.onchange=show;show();
