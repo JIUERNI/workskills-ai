@@ -10,9 +10,9 @@ test('Community links have a post, pinned source, matching license and bilingual
   const s=x.social;
   assert.match(x.id,/^social-[a-z0-9-]+$/);
   assert.ok(!urls.has(x.url));urls.add(x.url);
-  assert.match(x.url,/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/blob\/[0-9a-f]{40}\/(?:[\w.-]+\/)*(?:SKILL\.md|plugin\.json|package\.json)$/);
+  assert.match(x.url,/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/blob\/[0-9a-f]{40}\/(?:[\w.-]+\/)*(?:SKILL\.md|plugin\.json|manifest\.json|package\.json)$/);
   assert.ok(x.license&&x.licenseUrl.startsWith(x.url.split('/').slice(0,7).join('/')+'/'));
-  assert.match(s.url,/^https:\/\/(?:www\.bilibili\.com\/video\/BV|www\.reddit\.com\/r\/|v2ex\.com\/t\/|www\.youtube\.com\/watch\?v=|news\.ycombinator\.com\/item\?id=|github\.com\/)/);
+  assert.match(s.url,/^https:\/\/(?:www\.bilibili\.com\/video\/BV|www\.reddit\.com\/r\/|v2ex\.com\/t\/|www\.youtube\.com\/watch\?v=|news\.ycombinator\.com\/item\?id=|github\.com\/|juejin\.cn\/post\/|www\.cnblogs\.com\/|zhuanlan\.zhihu\.com\/p\/|blog\.csdn\.net\/|mp\.weixin\.qq\.com\/s\/)/);
   assert.ok(['author','demo','discussion','recommendation','growth'].includes(s.kind));
   assert.ok(Number.isSafeInteger(s.stars)&&s.stars>=0);
   assert.ok(s.date<=(s.checked||checked)&&s.date<=last&&Number.isFinite(Date.parse(s.date)));last=s.date;

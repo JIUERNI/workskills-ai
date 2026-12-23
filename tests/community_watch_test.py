@@ -25,6 +25,20 @@ class WatchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 cw.post({**p,**bad},day)
 
+    def test_chinese_sources_are_canonical(self):
+        for url in ['https://juejin.cn/post/7619524626254987305',
+                    'https://www.cnblogs.com/abc/articles/12345678',
+                    'https://blog.csdn.net/test/article/details/123456',
+                    'https://zhuanlan.zhihu.com/p/123456',
+                    'https://mp.weixin.qq.com/s/abcd1234567890xyzab']:
+            self.assertTrue(cw.source(url))
+            with self.assertRaises(ValueError):
+                cw.source(url+'?key=private')
+        xml=b'<rss><channel><item><link>https://juejin.cn/post/7619524626254987305?tag=hi</link><pubDate>Wed, 23 Dec 2026 09:14:48 GMT</pubDate></item></channel></rss>'
+        self.assertEqual(list(cw.rss_rows(xml))[0]['url'],'https://juejin.cn/post/7619524626254987305')
+        with self.assertRaises(ValueError):
+            list(cw.rss_rows(b'<!DOCTYPE foo>'+xml))
+
     def test_pinned_manifest_gate(self):
         sha='f'*40
         evidence=dict(repo='author/project',kind='demo',url='https://www.bilibili.com/video/BV11urFBrEc4/',date='2026-12-01',platform='Bilibili|B 站')

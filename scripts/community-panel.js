@@ -28,9 +28,10 @@ function render({L,T,esc}){
   const exact=matches.find(x=>x.social.url===p.url);
   const skill=p.repos.length===1?exact:null;
   const labels=p.repos.map(r=>r.endsWith('/skills')?r:r.split('/')[1]);
-  const title=skill?L(skill.headline):labels.slice(0,2).join(' · ')+(labels.length>2?' +'+(labels.length-2):'');
+  const title=skill?L(skill.headline):labels.length>1?labels.length+L(' featured projects| 个相关项目'):labels[0];
+  const detail=p.repos.length>1?'<small>'+labels.map(x=>esc(x)).join(' · ')+'</small>':'';
   const metric=p.views!=null?p.views.toLocaleString('en-US')+T(' views| 播放'):p.replies!=null?p.replies+T(' replies| 回复'):p.votes!=null?p.votes+T(' votes| 票'):T('View post|看原帖');
-  return row(title,link(p.url,L(p.platform)+' · '+p.date),metric,skill);
+  return row(title,link(p.url,L(p.platform)+' · '+p.date)+detail,metric,skill);
  };
  const repo=x=>row(x.repo,link('https://github.com/'+x.repo,T('View project|查看项目')),'+'+x.gain.toLocaleString('en-US')+' ★',ext.list.find(s=>s.social&&s.url.toLowerCase().startsWith('https://github.com/'+x.repo.toLowerCase()+'/')));
  const sets=[

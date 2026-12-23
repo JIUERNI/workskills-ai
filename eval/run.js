@@ -41,15 +41,15 @@ async function run(options,pack){
   }
   async function ask(prompt){
     const payload={model:v.server?name:v.model,messages:[{role:'user',content:prompt}],temperature:0,seed:42,max_tokens:4,stream:false,
-      ...(v.server?{grammar:'root ::= "Yes" | "No"',cache_prompt:false,chat_template_kwargs:{enable_thinking:false}}:{})};
+      ...(v.server?{grammar:pack?.choice?'root ::= "A" | "B"':'root ::= "Yes" | "No"',cache_prompt:false,chat_template_kwargs:{enable_thinking:false}}:{})};
     const start=performance.now();
     const response=await fetch(root+'/v1/chat/completions',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json',...(localKey?{Authorization:'Bearer '+localKey}:{})},body:JSON.stringify(payload),signal:AbortSignal.timeout(60000)});
     if(!response.ok)throw Error('Inference returned '+response.status+' '+(await response.text()).slice(0,180));
     const data=await response.json(),ms=Math.round((performance.now()-start)*10)/10;
     const value=data.choices?.[0]?.message?.content?.trim()?.toUpperCase();
-    return {answer:({YES:'Y',NO:'N'})[value]||'INVALID',ms,tokens:data.usage?.prompt_tokens??null};
+    return {answer:(pack?.choice?{A:'Y',B:'N'}:{YES:'Y',NO:'N'})[value]||'INVALID',ms,tokens:data.usage?.prompt_tokens??null};
   }
-  await ask('Respond with Yes.');
+  await ask(pack?.choice?'Respond with A.':'Respond with Yes.');
   for(const {prompt,...item} of all){
     const result=await ask(prompt);rows.push({...item,...result});
     if(!pack&&rows.length%24===0)console.log(name,rows.length+'/'+all.length);

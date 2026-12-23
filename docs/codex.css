@@ -67,6 +67,17 @@ html[data-theme=night] :is(#cxPage,#cxBar,#cxMatches){--cxInk:#f5f1ff;--cxText:#
 #cxPage .extWatch{background:var(--cxTint);border-radius:14px;padding:13px 16px}
 #cxPage .extWatch ul,#cxPage .extLedger ol{padding:0;list-style:none}
 #cxPage .extWatch li,#cxPage .extLedger li{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;border-top:1px solid var(--cxLine);padding:6px 0;font-size:.91rem}
+#cxPage .choiceLinks{display:flex;gap:10px;flex-wrap:wrap}
+#cxPage .choiceLinks a,#cxPage .scoreLink{background:var(--cxTint);border-radius:12px;padding:10px 14px;font-weight:650;text-align:center}
+#cxPage .choiceLinks a:last-child{color:var(--cxTeal);background:var(--cxMint)}
+#cxPage .choiceLinks a{flex:1 1 auto}
+#cxPage .scoreLink{margin-bottom:12px}
+#cxPage .choiceScore,#cxPage .choiceHelp{padding:12px 0;border-top:1px solid var(--cxLine);scroll-margin-top:90px}
+#cxPage .choiceScore summary strong{display:inline-block;color:var(--cxTeal);padding-left:8px}
+#cxPage .choiceRuntime{padding:10px 12px;background:var(--cxTint);border-radius:12px;margin:10px 0}
+#cxPage .choiceRuntime div{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;margin:10px 0 4px;font-size:.94rem}
+#cxPage .choiceRuntime small{width:100%}
+#cxPage #extCount{scroll-margin-top:100px}
 #cxPage .trendPanel{padding:clamp(12px,2vw,22px);background:var(--cxBg);border:1px solid var(--cxLine);border-radius:18px;margin:16px 0;scroll-margin-top:90px}
 #cxPage .trendTitle,#cxPage .trendTabs,#cxPage .trendPanel li{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
 #cxPage .trendTitle b{font-size:1.16rem}

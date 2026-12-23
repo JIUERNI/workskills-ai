@@ -112,6 +112,147 @@
       }
     },
     {
+      "name": "xhs-prepublish-check",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "openclaw"
+      ],
+      "groups": [
+        3,
+        13
+      ],
+      "headline": "Catch issues before publishing a Xiaohongshu post|发小红书前，检查标题、封面和正文",
+      "needs": "Review your own draft locally. Check claims before publishing.|使用自己的草稿，发布前自行核实内容。",
+      "terms": "灵造 自媒体 发文检查 小红书 atian-create lingzao-skill 社区选录 Cnblogs 博主推荐 博客园",
+      "url": "https://github.com/atian-create/lingzao-skill/blob/1727b3a1acf83aa6754d08f0e3552be8550c5cb9/skills/xhs-prepublish-check/SKILL.md",
+      "id": "social-xhs-prepublish-check",
+      "type": "skill",
+      "license": "MIT-0",
+      "licenseUrl": "https://github.com/atian-create/lingzao-skill/blob/1727b3a1acf83aa6754d08f0e3552be8550c5cb9/LICENSE",
+      "social": {
+        "url": "https://www.cnblogs.com/AKaii/articles/24010565",
+        "date": "2026-12-18",
+        "platform": "Cnblogs|博客园",
+        "kind": "recommendation",
+        "stars": 317,
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "name": "xhs-title-writer",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "openclaw"
+      ],
+      "groups": [
+        3,
+        13
+      ],
+      "headline": "Try alternate headlines for one topic|给同一篇小红书笔记试几个标题",
+      "needs": "Supply a topic and audience. Verify all figures in the headline.|准备选题和受众，核实标题里的数字。",
+      "terms": "灵造 标题 SEO 文案 atian-create lingzao-skill 社区选录 Cnblogs 博主推荐 博客园",
+      "url": "https://github.com/atian-create/lingzao-skill/blob/1727b3a1acf83aa6754d08f0e3552be8550c5cb9/skills/xhs-title-writer/SKILL.md",
+      "id": "social-xhs-title-writer",
+      "type": "skill",
+      "license": "MIT-0",
+      "licenseUrl": "https://github.com/atian-create/lingzao-skill/blob/1727b3a1acf83aa6754d08f0e3552be8550c5cb9/LICENSE",
+      "social": {
+        "url": "https://www.cnblogs.com/AKaii/articles/24010565",
+        "date": "2026-12-18",
+        "platform": "Cnblogs|博客园",
+        "kind": "recommendation",
+        "stars": 317,
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "name": "xhs-keyword-design",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "openclaw"
+      ],
+      "groups": [
+        3,
+        9
+      ],
+      "headline": "Choose search terms for a Xiaohongshu draft|给小红书笔记选搜索关键词",
+      "needs": "Requires a topic and reader intent. Search volume is unverified.|提供主题和读者需求，关键词没有真实搜索量保证。",
+      "terms": "灵造 关键词 SEO 搜索 atian-create lingzao-skill 社区选录 Cnblogs 博主推荐 博客园",
+      "url": "https://github.com/atian-create/lingzao-skill/blob/1727b3a1acf83aa6754d08f0e3552be8550c5cb9/skills/xhs-keyword-design/SKILL.md",
+      "id": "social-xhs-keyword-design",
+      "type": "skill",
+      "license": "MIT-0",
+      "licenseUrl": "https://github.com/atian-create/lingzao-skill/blob/1727b3a1acf83aa6754d08f0e3552be8550c5cb9/LICENSE",
+      "social": {
+        "url": "https://www.cnblogs.com/AKaii/articles/24010565",
+        "date": "2026-12-18",
+        "platform": "Cnblogs|博客园",
+        "kind": "recommendation",
+        "stars": 317,
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "name": "xhs-postpublish-review",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "openclaw"
+      ],
+      "groups": [
+        1,
+        3,
+        9
+      ],
+      "headline": "Review a post after publication|用发布数据复盘小红书笔记",
+      "needs": "Provide anonymized aggregate counts. Keep account details private.|只提供脱敏汇总数字，别上传账号资料。",
+      "terms": "灵造 数据分析 运营 复盘 atian-create lingzao-skill 社区选录 Cnblogs 博主推荐 博客园",
+      "url": "https://github.com/atian-create/lingzao-skill/blob/1727b3a1acf83aa6754d08f0e3552be8550c5cb9/skills/xhs-postpublish-review/SKILL.md",
+      "id": "social-xhs-postpublish-review",
+      "type": "skill",
+      "license": "MIT-0",
+      "licenseUrl": "https://github.com/atian-create/lingzao-skill/blob/1727b3a1acf83aa6754d08f0e3552be8550c5cb9/LICENSE",
+      "social": {
+        "url": "https://www.cnblogs.com/AKaii/articles/24010565",
+        "date": "2026-12-18",
+        "platform": "Cnblogs|博客园",
+        "kind": "recommendation",
+        "stars": 317,
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "name": "xhs-writer",
+      "agents": [
+        "claudeCode",
+        "openclaw"
+      ],
+      "groups": [
+        3,
+        13,
+        16
+      ],
+      "headline": "Draft Xiaohongshu cards and short video scripts|把素材编成竖版卡片和短视频分镜",
+      "needs": "Use licensed assets. Check output files and optional image service charges.|使用有授权的素材，检查输出目录和可选生图费用。",
+      "terms": "小红书 分镜 自媒体 图文 JuneYaooo xhs-writer-skill 社区选录 Cnblogs 博主推荐 博客园",
+      "url": "https://github.com/JuneYaooo/xhs-writer-skill/blob/63f81ff2e173c4d648989d2f70d8b7a29013e70e/SKILL.md",
+      "id": "social-xhs-writer",
+      "type": "skill",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/JuneYaooo/xhs-writer-skill/blob/63f81ff2e173c4d648989d2f70d8b7a29013e70e/LICENSE",
+      "social": {
+        "url": "https://www.cnblogs.com/AKaii/articles/24010565",
+        "date": "2026-12-18",
+        "platform": "Cnblogs|博客园",
+        "kind": "recommendation",
+        "stars": 241,
+        "checked": "2026-12-23"
+      }
+    },
+    {
       "id": "social-flyer-carousel",
       "name": "flyer-carousel",
       "agents": [
@@ -949,6 +1090,87 @@
         "platform": "Reddit",
         "kind": "discussion",
         "stars": 26542
+      }
+    },
+    {
+      "name": "design-taste-frontend",
+      "agents": [
+        "claudeCode",
+        "codex"
+      ],
+      "groups": [
+        4,
+        16
+      ],
+      "headline": "Review the visual style of a landing page|帮落地页找出不协调的设计",
+      "needs": "Check project access and review the diff before applying edits.|核对项目读写范围，应用前先看改动。",
+      "terms": "前端审美 网页设计 设计感 去AI味 Leonxlnx taste-skill 社区选录 Juejin 博主推荐 掘金",
+      "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/SKILL.md",
+      "id": "social-design-taste-frontend",
+      "type": "skill",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/LICENSE",
+      "social": {
+        "url": "https://juejin.cn/post/7619524626254987305",
+        "date": "2026-03-22",
+        "platform": "Juejin|掘金",
+        "kind": "recommendation",
+        "stars": 132651,
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "name": "taste-copywriting",
+      "agents": [
+        "claudeCode",
+        "codex"
+      ],
+      "groups": [
+        13,
+        4
+      ],
+      "headline": "Replace vague web copy with concrete actions|把网页套话改成用户看得懂的操作",
+      "needs": "Use public web copy. Verify product claims and prices.|使用可公开的文案，人工核实价格和功能。",
+      "terms": "去AI味 写作 文案 润色 Leonxlnx taste-skill 社区选录 Juejin 博主推荐 掘金",
+      "url": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-copywriting/SKILL.md",
+      "id": "social-taste-copywriting",
+      "type": "skill",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/LICENSE",
+      "social": {
+        "url": "https://juejin.cn/post/7619524626254987305",
+        "date": "2026-03-22",
+        "platform": "Juejin|掘金",
+        "kind": "recommendation",
+        "stars": 132651,
+        "checked": "2026-12-23"
+      }
+    },
+    {
+      "name": "claudian",
+      "agents": [
+        "claudeCode",
+        "codex"
+      ],
+      "groups": [
+        1,
+        6
+      ],
+      "headline": "Use a coding assistant inside Obsidian|在 Obsidian 侧栏整理笔记",
+      "needs": "Needs Obsidian and an agent. Can modify files and run commands. Use a test vault. Your provider may receive notes and bill usage.|需要 Obsidian 和编程助手，可改文件和执行命令。用测试库，笔记可能发给模型服务商并产生费用。",
+      "terms": "双链 知识库 笔记 插件 YishenTu claudian 社区选录 Bilibili 博主推荐 B站",
+      "url": "https://github.com/YishenTu/claudian/blob/9386be0ec07ce6a4e6f9923bc09f4e5e4c728269/manifest.json",
+      "id": "social-claudian",
+      "type": "plugin",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/YishenTu/claudian/blob/9386be0ec07ce6a4e6f9923bc09f4e5e4c728269/LICENSE",
+      "social": {
+        "url": "https://www.bilibili.com/video/BV1pVAwzAEJV/",
+        "date": "2026-03-21",
+        "platform": "Bilibili|B 站",
+        "kind": "demo",
+        "stars": 16365,
+        "checked": "2026-12-23"
       }
     },
     {

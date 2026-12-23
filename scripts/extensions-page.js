@@ -1,6 +1,9 @@
 'use strict';
 const ext=require('../docs/extensions');
 const community=require('./community-panel');
+const skillTests=require('./skill-choice-page');
+const tested=new Set(require('../docs/data/skill-choice.json').runs.map(x=>'social-'+x.id));
+const domestic=ext.list.filter(x=>x.social&&!['Reddit','YouTube','Hacker News','GitHub'].includes(x.social.platform));
 module.exports=({page,L,T,lang,esc})=>{
  const options=values=>Object.entries(values).map(([k,v])=>'<option value="'+k+'">'+T(v)+'</option>').join('');
  const registry=ext.registry;
@@ -29,11 +32,12 @@ module.exports=({page,L,T,lang,esc})=>{
   const a=x.audit,terms=a.licenseUrl||x.licenseUrl;
   const license=esc(a.license||L('Check terms|待核对'))+(a.scope==='repository'?T(' (repo)|（仓库）'):a.scope==='package'?T(' (package)|（目录）'):'');
   const ledger=['skill','plugin','integration'].includes(x.type)?`<details class="extLedger"><summary>${T('My usage & cost|我的试用与费用')} <small data-total>${T('No records|暂无记录')}</small></summary><div data-panel></div></details>`:'';
-  return `<article id="${x.id}" data-type="${x.type}">
+  return `<article id="${x.id}" data-type="${x.type}"${tested.has(x.id)?' data-tested':''}${domestic.includes(x)?' data-domestic':''}>
    <div class="cxBy"><span>${T(ext.types[x.type])}</span>${platform}</div>
    <h2>${T(x.headline)}</h2><b>${esc(x.name)}</b>
    <p class="cxNeeds">${T(x.needs)}</p>
    ${origin(x)}
+   ${tested.has(x.id)?'<a class="scoreLink" href="?filter=tested#score-'+x.name+'">'+T('Before & after ↗|查看前后对照 ↗')+'</a>':''}
    <div class="extAudit"><span class="${x.review||a.state==='stale'?'extWarn':''}">${T(states[a.state])}</span> · ${a.version?esc(a.version)+' · ':''}${esc(source)}
    <br>${T('License|授权')} · ${terms?'<a href="'+esc(terms)+'" target="_blank" rel="noopener noreferrer">'+license+' ↗</a>':license}
    <br>${T('Costs|费用')} · ${T(x.billing)}${a.access?' '+T(a.access):''}</div>
@@ -48,7 +52,9 @@ module.exports=({page,L,T,lang,esc})=>{
  <a href="../../?lang=${lang}&amp;mode=work">← ${T('Back to home|返回首页')}</a>
  <h1>${T('Skills and plugins|技能与插件')}</h1>
  <p>${T('Choose an assistant or enter a task. Check which client you need before opening the source.|选常用助手，也可以直接搜任务。先看需要哪个客户端，再打开来源。')}</p>
+ <div class="choiceLinks"><a href="?filter=domestic#extCount">${T('Chinese sources|国内博主推荐')} · ${domestic.length}</a><a href="?filter=tested#skill-tests">${T('Skill tests|热门技能实测')} · ${tested.size}</a></div>
  ${community.render({L,T,esc})}
+ ${skillTests.render({T,esc})}
  <div class="socialIntro">
  <button id="socialButton" type="button" aria-pressed="false">${T('Community picks|社区选录')} · ${ext.social.items.length}</button>
  <span>${T('Some posts cover a whole collection. Repository stars do not measure individual results.|部分单项选自原帖介绍的工具包。仓库星数不代表单项实测效果。')}</span></div>
@@ -58,13 +64,13 @@ module.exports=({page,L,T,lang,esc})=>{
  <div class="cxTabs">
  <select id="extAgent" aria-label="${T('Assistant|助手')}"><option value="">${T('All assistants|全部助手')}</option>${options(ext.platforms)}</select>
  <select id="extType" aria-label="${T('Type|类型')}"><option value="">${T('All types|全部类型')}</option>${options(ext.types)}</select>
- <select id="extFilter" aria-label="${T('Screen by|筛选')}">${options({all:'All entries|全部状态',social:'Community picks|社区选录',added:'Reviewed additions|新收录',watch:'Tracked sources|自动跟踪',license:'License identified|有授权标识',review:'Needs review|待复核',mine:'Tried by me|我试过的'})}</select>
+ <select id="extFilter" aria-label="${T('Screen by|筛选')}">${options({all:'All entries|全部状态',social:'Community picks|社区选录',domestic:'Chinese sources|国内博主推荐',tested:'Skill tests|热门技能实测',added:'Reviewed additions|新收录',watch:'Tracked sources|自动跟踪',license:'License identified|有授权标识',review:'Needs review|待复核',mine:'Tried by me|我试过的'})}</select>
  <input id="cxQuery" type="search" maxlength="120" aria-label="${T('Find extensions|搜索扩展')}" placeholder="${T('Try code review or PDF|试试「会议纪要」或「代码审查」')}">
  <button id="extReset">${T('Reset|重置')}</button></div>
  <strong id="extCount" role="status"></strong>
  <p class="cxNote">${T('Source links only. Repository terms may differ from individual files. No verified bill means cost is unknown. Your logs stay in this browser.|本站只提供介绍与原链接。仓库授权不一定涵盖每个文件。没有账单时，费用未知。试用记录只存在本浏览器。')}</p>
  <p id="cxEmpty" hidden>${T('No matches. Change the filters or reset to see all assistants.|没有匹配项。换个筛选条件，或点「重置」查看全部。')}</p>
  <div class="cxGrid">${rows}</div></div>`,
- {'@type':'CollectionPage'},'<link rel="stylesheet" href="/workskills-ai/codex.css?v=6"><script defer src="/workskills-ai/codex-picks.js?v=2"></script><script defer src="/workskills-ai/extensions.js?v=3"></script><script defer src="/workskills-ai/extensions-page.js?v=4"></script>');
+ {'@type':'CollectionPage'},'<link rel="stylesheet" href="/workskills-ai/codex.css?v=7"><script defer src="/workskills-ai/codex-picks.js?v=2"></script><script defer src="/workskills-ai/extensions.js?v=3"></script><script defer src="/workskills-ai/extensions-page.js?v=5"></script>');
 };
 module.exports.embed=()=>'<script type="application/json" id="socialData">'+JSON.stringify(ext.social).replaceAll('<','\\u003c')+'</script>'+'<script type="application/json" id="extensionData">'+JSON.stringify(ext.registry).replaceAll('<','\\u003c')+'</script>';

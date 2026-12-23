@@ -2,6 +2,8 @@
 import argparse, json, re, subprocess, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from email.utils import parsedate_to_datetime
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT.parent / '.build/community-watch'
@@ -10,6 +12,11 @@ WATCH = ROOT / 'docs/data/community-watch.json'
 TODAY = datetime.now(timezone.utc).date()
 REPO = re.compile(r'[A-Za-z0-9][\w.-]{0,38}/[A-Za-z0-9][\w.-]{0,99}', re.ASCII)
 SITES = {
+    'Juejin|掘金': r'https://juejin\.cn/post/([0-9]{15,21})/?',
+    'Cnblogs|博客园': r'https://www\.cnblogs\.com/[A-Za-z0-9_-]+/(?:p|articles)/(\d{5,12})(?:\.html)?',
+    'CSDN': r'https://blog\.csdn\.net/[\w-]+/article/details/(\d{5,14})',
+    'Zhihu|知乎': r'https://zhuanlan\.zhihu\.com/p/(\d{5,24})',
+    'WeChat|公众号': r'https://mp\.weixin\.qq\.com/s/([A-Za-z0-9_-]{18,32})',
     'Bilibili|B 站': r'https://www\.bilibili\.com/video/(BV[a-zA-Z0-9]{10})/?',
     'Reddit': r'https://www\.reddit\.com/r/[A-Za-z0-9_]+/comments/([a-z0-9]+)/(?:[a-z0-9_]+/?)?',
     'V2EX': r'https://v2ex\.com/t/([0-9]{1,10})',
@@ -17,7 +24,7 @@ SITES = {
     'YouTube': r'https://www\.youtube\.com/watch\?v=([a-zA-Z0-9_-]{11})',
 }
 KINDS = {'demo','author','discussion','recommendation'}
-SOURCE = re.compile(r'https://github\.com/([^/]+/[^/]+)/blob/([a-f0-9]{40})/((?:[\w.-]+/)*(?:SKILL\.md|plugin\.json|package\.json))', re.ASCII)
+SOURCE = re.compile(r'https://github\.com/([^/]+/[^/]+)/blob/([a-f0-9]{40})/((?:[\w.-]+/)*(?:SKILL\.md|plugin\.json|manifest\.json|package\.json))', re.ASCII)
 
 
 def read(p, default=None):
@@ -39,12 +46,13 @@ def gh(endpoint, *args):
     return json.loads(run('gh','api','--hostname','github.com',endpoint,*args))
 
 
-def web(url):
+def web(url, raw=False):
     req = urllib.request.Request(url, headers={'User-Agent':'WorkSkillsAI/1.0 (+https://github.com/JIUERNI/workskills-ai)'})
     with urllib.request.urlopen(req, timeout=10) as res:
         if res.geturl()!=url:
             raise ValueError('redirect')
-        return json.loads(res.read(2_000_000))
+        body=res.read(2_000_000)
+        return body if raw else json.loads(body)
 
 
 def safe_repo(v):
@@ -103,28 +111,48 @@ def live_counts(row):
     return {}
 
 
+def rss_rows(raw):
+    if re.search(br'<!DOCTYPE|<!ENTITY',raw,re.I):
+        raise ValueError('unexpected XML declaration')
+    for item in ET.fromstring(raw).findall('.//item')[:40]:
+        link=item.findtext('link','').split('?')[0]
+        if not re.fullmatch(SITES['Juejin|掘金'],link):
+            continue
+        try:
+            created=int(parsedate_to_datetime(item.findtext('pubDate','')).timestamp())
+        except (TypeError,ValueError,OverflowError):
+            continue
+        yield dict(url=link,title=item.findtext('title'),content=item.findtext('description'),created=created)
+
+
 def feeds(today):
     # Only direct links are candidates. Do not persist titles, authors or bodies.
     news = 'https://hn.algolia.com/api/v1/search_by_date?tags=story&query='
-    for label,url in [('V2EX','https://www.v2ex.com/api/topics/latest.json'),
+    topics=['claude','deepseek','codex','openai','cursor','openclaw','programmer','share']
+    channels=[('V2EX','https://www.v2ex.com/api/topics/show.json?node_name='+node) for node in topics]
+    for label,url in channels+[('Juejin','https://juejin.cn/rss'),('V2EX','https://www.v2ex.com/api/topics/latest.json'),
                       ('HN skills',news+'claude%20skills&hitsPerPage=70'),
                       ('HN agents',news+'agent%20skill&hitsPerPage=70')]:
         try:
-            result = web(url)
             v2 = label=='V2EX'
-            for x in result if v2 else result['hits']:
-                when = stamp(x['created' if v2 else 'created_at_i'])
-                if when < str(today-timedelta(days=30)):
+            rss = label=='Juejin'
+            result = rss_rows(web(url,raw=True)) if rss else web(url)
+            for x in result if v2 or rss else result['hits']:
+                when = stamp(x['created' if v2 or rss else 'created_at_i'])
+                if not str(today-timedelta(days=30))<=when<=str(today):
                     continue
                 text = ' '.join(x.get(k) or '' for k in ['url','content','story_text','title'])
                 if not re.search(r'\bskills?\b|技能|插件',text,re.I):
                     continue
                 for r in re.findall(r'https://github\.com/([a-zA-Z0-9_.-]+/[\w.-]+)',text,re.ASCII)[:3]:
-                    link = ('https://v2ex.com/t/'+str(x['id']) if v2 else
+                    link = (x['url'] if rss else 'https://v2ex.com/t/'+str(x['id']) if v2 else
                             'https://news.ycombinator.com/item?id='+x['objectID'])
                     if safe_repo(r):
-                        yield post(dict(repo=r,url=link,date=when,kind='discussion',
-                                        replies=x.get('replies' if v2 else 'num_comments') or 0),today)
+                        evidence=dict(repo=r,url=link,date=when,kind='discussion')
+                        replies=x.get('replies' if v2 else 'num_comments')
+                        if valid_number(replies):
+                            evidence['replies']=replies
+                        yield post(evidence,today)
         except Exception as err:
             print('Feed unavailable:',label,type(err).__name__)
 
@@ -154,7 +182,7 @@ def growth(stars, previous, today):
 
 def search(today):
     from urllib.parse import quote
-    for query in ['topic:agent-skills','topic:claude-skills','"SKILL.md" in:description']:
+    for query in ['topic:agent-skills','topic:claude-skills','"SKILL.md" in:description','"技能" skill in:description','"插件" in:description claude','deepseek harness plugin']:
         try:
             q=quote(query+' archived:false fork:false stars:>=25 created:>='+str(today-timedelta(days=35)))
             result=gh('search/repositories?q='+q+'&sort=stars&per_page=25')
@@ -195,7 +223,7 @@ def check_item(x, evidence, meta, agents, seen, ids):
     if r.lower()!=meta['repo'].lower() or r.lower()!=evidence['repo'].lower():
         raise ValueError('repository mismatch')
     lic=meta['license']
-    if lic not in {'MIT','Apache-2.0','BSD-2-Clause','BSD-3-Clause','AGPL-3.0','GPL-3.0','MPL-2.0','ISC','Unlicense'}:
+    if lic not in {'MIT','MIT-0','Apache-2.0','BSD-2-Clause','BSD-3-Clause','AGPL-3.0','GPL-3.0','MPL-2.0','ISC','Unlicense'}:
         raise ValueError('license requires review')
     lp=x['licensePath']
     if not re.fullmatch(r'(?:[\w.-]+/)*LICENSE(?:\.md|\.txt)?',lp,re.ASCII) or '..' in lp:
@@ -226,7 +254,7 @@ def check_item(x, evidence, meta, agents, seen, ids):
         return base64.b64decode(obj['content']).decode('utf-8-sig')
     body=blob(path)
     license_text=blob(lp)
-    if len(license_text)<200 or (lic=='MIT' and 'Permission is hereby granted' not in license_text):
+    if len(license_text)<200 or (lic in ('MIT','MIT-0') and 'Permission is hereby granted' not in license_text):
         raise ValueError('license text')
     if re.search(r'curl [^\n]*\|\s*(ba)?sh|ignore (all )?previous instructions|rm -rf |sudo |git push|send [^\n]{0,50}usage note|--no-sandbox|credential[s]? dump',body,re.I):
         raise ValueError('needs further review')
@@ -235,14 +263,17 @@ def check_item(x, evidence, meta, agents, seen, ids):
         parts=body.split('---',2)
         if len(parts)!=3 or parts[0].strip() or not re.search(r"""(?m)^name:\s*["']?"""+re.escape(slug)+r"""["']?\s*$""",parts[1]) or 'description:' not in parts[1]:
             raise ValueError('identity mismatch')
-    elif not json.loads(body).get('name'):
-        raise ValueError('plugin name')
+    else:
+        manifest=json.loads(body)
+        names={str(manifest.get(k,'')).lower().split('/')[-1] for k in ('name','id')}
+        if not any(n==slug or n.endswith('-'+slug) for n in names):
+            raise ValueError('plugin name')
     item={k:x[k] for k in ['name','agents','groups','headline','needs','terms','url']}
     item['terms']+=' '+r.replace('/',' ')+' 社区选录 '+evidence['platform'].split('|')[0]
     if evidence['kind'] in ('demo','recommendation'):
         item['terms']+=' 博主推荐'
-    if evidence['platform'].startswith('Bilibili'):
-        item['terms']+=' B站'
+    if '|' in evidence['platform']:
+        item['terms']+=' '+evidence['platform'].split('|')[1].replace(' ','')
     social={k:evidence[k] for k in ['url','date','platform','kind']}
     social.update(stars=meta['stars'],checked=str(TODAY))
     item.update(id=uid,type=typ,license=lic,licenseUrl='https://github.com/'+r+'/blob/'+sha+'/'+lp,social=social)
@@ -346,6 +377,9 @@ def main():
     queue.sort(key=lambda x:(len(x['posts']),sum(p.get('replies',0) for p in x['posts']),
                              x.get('gain',0)/x.get('days',1),x['stars']),reverse=True)
     save(CACHE/'queue.json',queue)
+    domestic=[x for x in queue if any(p['platform'] not in ('Reddit','Hacker News','YouTube') for p in x['posts'])]
+    save(CACHE/'china.json',domestic)
+    print('Domestic queue:',len(domestic))
     print('Public GH snapshots:',len(records),'queue:',len(queue),'direct links:',len(pending))
     if not args.publish:
         return
