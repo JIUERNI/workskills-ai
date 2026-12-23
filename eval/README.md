@@ -1,5 +1,11 @@
 # WorkSkills AI benchmark database
 
+The [combination comparison](https://jiuerni.github.io/workskills-ai/zh/results/#fx) rebuilds on every site build. SQLite table `effect_trials` records one decision per suite, task, question, assistant, skill and workflow. The browser exports aggregates as JSON. The same local model requests also appear in `trials`. Never add their counts together.
+
+The local arms use the unmodified input, a row summary or the task calculator. Timing covers one model request. API charge is zero for local execution and excludes power and hardware. Web arms are rescored from the archived [paired tests](paired/README.md) and [approval rounds](decision100/README.md). Missing time and charges stay null. The two approval rounds contain the same 100 cases.
+
+For private tests, expand the grading panel on a local task or sales report. Copy the current test prompts to the assistant or your own workflow. For batch import use the displayed JSON structure and exact test identifier, unique non-sensitive run IDs, elapsed milliseconds and an amount in CNY or USD (null when unknown). Imported timing and costs are supplied by the operator. The browser regrades the answers and stores at most 100 recent scores per test locally. Direct chat attempts, imported attempts and public trials stay separate.
+
 [Browse comparisons](https://jiuerni.github.io/workskills-ai/en/results/) · [按工作场景查分](https://jiuerni.github.io/workskills-ai/zh/results/)
 
 Build a fresh SQLite database from the checked-in observations with Node.js 24. No model or network access is needed for the export. Choose an unused output filename.

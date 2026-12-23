@@ -107,7 +107,7 @@ ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</sp
  require('./codex-page')({page,T,L,lang});
  require('./run-pages')({page,T,L,lang,site,esc});
  studio.pages({page,T,L,lang,action,share,site,esc});
- page(results,L('Agent skill benchmark database by model and task|按模型和工作场景对比 AI 技能的实测数据库'),L('Compare local models on purchase orders, stock, quote totals, support deadlines and ad clicks. Inspect each prompt and answer.|比较本地模型在采购、库存、报价、客服、广告五种场景下使用不同技能前后的表现，逐题查看输入和答案。'),require('./results')(db,L),{'@type':'CollectionPage'},'<script defer src="/workskills-ai/results.js"></script>');
+ page(results,L('Agent skill benchmark database by model and task|按模型和工作场景对比 AI 技能的实测数据库'),L('Compare local models on purchase orders, stock, quote totals, support deadlines and ad clicks. Inspect each prompt and answer.|比较本地模型在采购、库存、报价、客服、广告五种场景下使用不同技能前后的表现，逐题查看输入和答案。'),require('./results')(db,L),{'@type':'CollectionPage'},require('./effect-panel').includes+'<script defer src="/workskills-ai/results.js"></script>');
  page(models,L('Qwen2.5 vs SmolLM2 on purchase orders|Qwen2.5 和 SmolLM2 采购订单核对实测'),L('Explore all 288 local model answers on 24 sample orders. Compare raw CSV input with Order Check and test your own model for free.|三个模型读同样的 24 张模拟订单，先核对再回答能少犯多少错？逐题查看 288 次回答，也可以用自己的模型试试。'),lab.report(zh),{'@type':'WebPage'},'<script defer src="/workskills-ai/lab.js"></script>');
  page(base,L('Agent skills by task and test case|按工作任务查找 AI 技能与验收案例'),L('Choose a practical task, copy a sample prompt and evaluate an agent skill against a concrete acceptance criterion.|按采购、营销、客服、文档与开发任务查找技能，复制调用示例，按具体验收条件检查结果。'),
  `<div class="kicker">WORKSKILLS AI &nbsp; / &nbsp; ${items.length} SKILLS</div>

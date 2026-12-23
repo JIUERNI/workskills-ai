@@ -1,0 +1,30 @@
+#fx{--fx:#5138bf;--fxLine:#dfdded;--fxBg:#fff;--fxTint:#efecff;--fxText:#212039;--fxLight:#59586e;margin:12px 0 38px;padding:clamp(14px,3vw,32px);border-radius:22px;border:1px solid var(--fxLine);background:var(--fxBg);color:var(--fxText);scroll-margin-top:70px;overflow-wrap:anywhere}
+html[data-theme=night] #fx{--fx:#c7bcff;--fxLine:#524e69;--fxBg:#242234;--fxTint:#393654;--fxText:#fff;--fxLight:#d6d4e6}
+#fx .fxHead,#fxForm,#fxShort,#fx .fxOptions,#fx .fxMetrics{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#fx .fxHead{justify-content:space-between;color:var(--fx);font-weight:700;letter-spacing:.04em;font-size:.9rem}
+#fx h1{margin:10px 0 20px;font-size:clamp(1.65rem,4vw,2.4rem);color:inherit}
+#fx :is(input,select,textarea,button){max-width:100%;min-width:0;padding:10px 12px;border-radius:10px;background:var(--fxBg);border:1px solid var(--fxLine);font:inherit;color:var(--fxText);box-sizing:border-box}
+#fx :is(input,select,textarea){width:100%;display:block;margin:4px 0}
+#fxForm input{flex:1;min-width:140px}
+#fx button{cursor:pointer;color:var(--fx);font-weight:600}
+#fx button:hover{border-color:var(--fx)}
+#fxForm button,#fxTest button{background:var(--fx);color:var(--fxBg)}
+#fx #fxShort{gap:7px;margin:8px 0 18px}
+#fx #fxShort button,#fx #fxDownload{font-size:.88rem;padding:6px 10px;background:var(--fxTint)}
+#fx label{flex:1 1 180px;min-width:0;font-size:.92rem;font-weight:550;display:block;margin:6px 0}
+#fx .fxLead{background:linear-gradient(116deg,#232140,#383163);padding:clamp(15px,3vw,26px);border-radius:16px;color:white;margin:12px 0}
+#fx .fxLead :is(p,small,h2,label){color:inherit;margin:8px 0}
+#fx .fxLead h2{font-size:1.4rem}
+#fx .fxLead small{color:#d9d6ef;display:block}
+#fx .fxLead a{display:inline-block;color:#c7fb90;font-weight:650;margin-top:6px}
+#fx .fxMetrics{margin:14px 0;gap:12px 36px}
+#fx .fxMetrics strong{font-size:1.38rem;font-variant-numeric:tabular-nums}
+#fx .fxRow{display:grid;grid-template-columns:minmax(0,1fr) 24% 68px;gap:10px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--fxLine)}
+#fx .fxRow small{display:block;color:var(--fxLight);font-size:.87rem}
+#fx .fxRow>b{text-align:right;font-variant-numeric:tabular-nums}
+#fx .fxMeter{height:9px;background:var(--fxTint);border-radius:10px}
+#fx .fxMeter span{display:block;height:100%;background:var(--fx);border-radius:10px}
+#fx details{margin:16px 0 0;background:var(--fxTint);border:0;border-radius:12px;padding:12px 16px}
+#fx summary{cursor:pointer;color:var(--fx);font-weight:650}
+#fx output{display:block;margin:8px 0;font-weight:650}
+@media(max-width:620px){#fx .fxMeter{display:none}#fx .fxRow{grid-template-columns:minmax(0,1fr) 58px}#fx .fxOptions{gap:0 10px}#fx .fxOptions label{flex:1 1 42%}#fx .fxOptions label:first-child{flex-basis:100%}#fx .fxMetrics{gap:8px 18px}#fx .fxMetrics strong{font-size:1.1rem}#fx :is(input,select){padding:9px 6px}}

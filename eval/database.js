@@ -79,6 +79,7 @@ function exportDB(filename){
   for(const s of catalog.filter(x=>jobs.includes(x.id)||x.id==='row-brief'))skill.run(s.id,s.repo,s.sha,s.path);
   const stmt=db.prepare('INSERT INTO trials VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)');
   for(const x of rows)stmt.run(x.suite,x.date,x.completed,x.job,x.id,x.mode,x.model,x.claim,x.prompt,x.expected,x.answer,x.ms,x.tokens);
+  require('./effects').writeSQL(db,rows);
   db.exec('COMMIT');
   console.log(db.prepare('SELECT count(*) AS decisions FROM outcomes').get());
  }finally{db.close()}

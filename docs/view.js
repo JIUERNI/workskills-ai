@@ -239,6 +239,15 @@ function draw(){
   const kind=workflowUI.kind(),flowOnly=workflowUI.active();
   el('toolDock').hidden=spaces.life||!!q||bookmarksOnly||kind!=='all'||group!==-1||el('automatic').checked;
   const picks=extensionMatches(q,kind);
+  const effect=el('compareSetup'),job=EffectMatch.intent(q);
+  const matchedFlow=q&&!job&&!spaces.life?Pairing.rank(spaces.pool(),q,{mode:'work'})[0]?.flow:null;
+  effect.hidden=spaces.life||!q||(!job&&!matchedFlow)||bookmarksOnly;
+  if(!effect.hidden){
+   const params=new URLSearchParams(job?{task:job}:{flow:matchedFlow.id});
+   if(EffectMatch.free(q))params.set('priority','free');
+   effect.href=(zh?'zh/':'en/')+'results/?'+params+'#fx';
+   effect.textContent=job?t(EffectMatch.tasks[job])+t(' · Compare accuracy, time and cost →| · 比成功率、耗时和费用 →'):t(matchedFlow.title)+t(' · Compare options →| · 查看组合与费用 →');
+  }
   const humanCount=directoryMatches(q)+linkMatches(q);
   if(kind!=='all'){el('relatedMethods').hidden=true;el('linkResults').hidden=true}
   const key=[spaces.mode,kind,q,group,bookmarksOnly,sort,el('automatic').checked,el('ours').checked].join('|');
@@ -428,7 +437,7 @@ function language(){
 }
 function find(){
  const q=el('q').value.trim();
- if(!directAction(q)&&el('cxMatches').hidden&&workflowUI.kind()==='all'&&!spaces.life&&Planner.jobs(q).length===1&&splitTasks(q).length===1&&!/工作流|流程|组合|自动|workflow/i.test(q))studioLink(q);
+ if(el('compareSetup').hidden&&!directAction(q)&&el('cxMatches').hidden&&workflowUI.kind()==='all'&&!spaces.life&&Planner.jobs(q).length===1&&splitTasks(q).length===1&&!/工作流|流程|组合|自动|workflow/i.test(q))studioLink(q);
  else{draw();jump()}
 }
 el('q').oninput=draw;el('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)find()};
