@@ -1,5 +1,29 @@
 [
   {
+    "topic": "moving",
+    "url": "https://support.apple.com/zh-cn/102296",
+    "date": "2026-12-23",
+    "label": "Tick off each packed box in Notes|用备忘录逐箱勾选搬家物品"
+  },
+  {
+    "topic": "gift",
+    "url": "https://support.apple.com/zh-cn/118401",
+    "date": "2026-12-23",
+    "label": "Check how to send an app as a gift|从分享菜单查找赠送入口"
+  },
+  {
+    "topic": "economics",
+    "url": "https://support.microsoft.com/zh-cn/excel/calculate-an-average",
+    "date": "2026-12-23",
+    "label": "Weight unit prices by quantities|按采购数量算加权均价"
+  },
+  {
+    "topic": "economics",
+    "url": "https://support.microsoft.com/zh-cn/excel/functions/sumproduct-function",
+    "date": "2026-12-23",
+    "label": "Match quantity and price ranges|核对数量和单价的行数再相乘求和"
+  },
+  {
     "topic": "art",
     "url": "https://tieba.baidu.com/p/1516955750",
     "date": "2026-12-22",

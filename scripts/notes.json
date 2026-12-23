@@ -914,5 +914,35 @@
     "Design one short lesson backwards from an observable result. Give a scoring rule and one practice activity aligned with it.",
     "围绕一个可观察的学习结果倒推短课，先给评分标准，再安排与之对应的练习。",
     6
+  ],
+  "affaan-m/ECC/python-testing": [
+    "Python 参数化测试",
+    "Turn edge cases into pytest checks.",
+    "把边界条件写成可重复执行的测试。",
+    "函数规则与样例",
+    "Function rules and examples",
+    "List pytest cases with inputs and expected values. Include one boundary on either side.",
+    "写出 pytest 参数表和预期结果，覆盖阈值两侧及临界值。",
+    15
+  ],
+  "thedaviddias/Front-End-Checklist/accordion-accessibility": [
+    "折叠面板键盘检查",
+    "Check keyboard access to collapsible sections.",
+    "检查能否用键盘展开、收起面板。",
+    "折叠面板 HTML",
+    "Accordion HTML",
+    "Trace focus and expanded state while operating each heading with the keyboard.",
+    "用键盘依次操作标题，列出焦点位置和展开状态。",
+    4
+  ],
+  "thedaviddias/Front-End-Checklist/translation-strings": [
+    "多语言文案检查",
+    "Find UI text that breaks when translated.",
+    "找出翻译后会出现语序问题的界面文案。",
+    "界面文字和变量",
+    "UI strings and variables",
+    "Find split messages and suggest complete translations with named placeholders.",
+    "找出拆开拼接的句子，保留变量，给出完整的中英文文案。",
+    14
   ]
 }

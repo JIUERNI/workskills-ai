@@ -700,5 +700,23 @@
     "Require three full cartons and eight loose units. Include a worked example, independent attempt and final check within ten minutes.",
     "设计 10 分钟的装箱课，学员要算出 38 件货按每箱 10 件能装满几箱、余几件。",
     "验收答案为 3 个满箱、余 8 件，安排示范、独立试算与核对，总时长不超过 10 分钟。"
+  ],
+  "affaan-m/ECC/python-testing": [
+    "A discount starts at 50 units. Test orders around the threshold.",
+    "49 is ineligible. 50 and 51 qualify. Each case has an independent assertion.",
+    "满 50 件才打折，列出边界测试。",
+    "49 件不优惠，50 和 51 件有优惠，各有断言。"
+  ],
+  "thedaviddias/Front-End-Checklist/accordion-accessibility": [
+    "A clickable div reveals panel A only on a mouse click. Review keyboard behavior.",
+    "Use a focusable button. Enter and Space toggle A and update aria-expanded.",
+    "标题是只能点击的 div，如何用键盘打开面板 A？",
+    "改为可聚焦按钮，回车或空格切换面板，同步 aria-expanded。"
+  ],
+  "thedaviddias/Front-End-Checklist/translation-strings": [
+    "A cart label joins a count to the English word items. Support one and two.",
+    "Use one message key with a count parameter and plural rules for 1 item and 2 items.",
+    "购物车把数字与 items 拼在一起，怎样兼容单复数？",
+    "同一个文案键接收数量参数，用复数规则输出 1 item 和 2 items。"
   ]
 }

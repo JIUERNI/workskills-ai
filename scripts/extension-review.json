@@ -178,5 +178,32 @@
   "groups": "16 4",
   "terms": "图片 GIF 动画",
   "access": "Check local tools and file export access.|核对本地工具依赖和文件导出权限。"
+ },
+ {
+  "path": ".agents/skills/technical-writing/SKILL.md",
+  "fingerprint": "7a7b858ac92cd53594f128ae",
+  "source": "kimi",
+  "headline": "Edit a technical guide|改写技术文档",
+  "terms": "文档 README 写作",
+  "groups": "13 15",
+  "access": "Kimi project example. Invoke manually and check workspace access and model usage.|Kimi 项目示例，需手动调用，核对工作区权限与模型额度。"
+ },
+ {
+  "path": "skills/ios-accessibility-localization/SKILL.md",
+  "fingerprint": "d85a2a951b5fd9dfbe81ff6d",
+  "source": "copilot",
+  "headline": "Review VoiceOver labels and translations|检查 iOS 朗读标签与翻译",
+  "terms": "无障碍 iOS 多语言",
+  "groups": "4 14",
+  "access": "Review a code excerpt first. Device tests require Apple tools. Check Copilot usage.|先用代码片段审查。设备测试需苹果开发工具，核对 Copilot 额度。"
+ },
+ {
+  "path": "skills/swiftui/SKILL.md",
+  "fingerprint": "9b7b8841eea964c184f0b2c2",
+  "source": "copilot",
+  "headline": "Review SwiftUI navigation and layout|检查 SwiftUI 导航和布局",
+  "terms": "Swift 界面 组件",
+  "groups": "4 15",
+  "access": "Check access to project code, Apple tooling and Copilot quotas.|核对工程读取权限、苹果开发工具与 Copilot 额度。"
  }
 ]
