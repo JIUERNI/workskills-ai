@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 出错预警 · 按任务和常用助手选技能 · WorkSkills AI</title><meta name="description" content="输入工作任务，选择常用助手。查看实测中容易出错的地方、核对步骤，以及在两批模拟题中均有改善的技能。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/warnings/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/warnings/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/warnings/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/warnings/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/warnings/"><meta property="og:title" content="AI 出错预警 · 按任务和常用助手选技能 · WorkSkills AI"><meta property="og:description" content="输入工作任务，选择常用助手。查看实测中容易出错的地方、核对步骤，以及在两批模拟题中均有改善的技能。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"AI 出错预警 · 按任务和常用助手选技能","item":"https://jiuerni.github.io/workskills-ai/zh/warnings/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"AI 出错预警 · 按任务和常用助手选技能","description":"输入工作任务，选择常用助手。查看实测中容易出错的地方、核对步骤，以及在两批模拟题中均有改善的技能。","url":"https://jiuerni.github.io/workskills-ai/zh/warnings/","inLanguage":"zh-Hans","@type":"WebApplication","applicationCategory":"ProductivityApplication","operatingSystem":"Web"}</script>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="../../review.css?v=2"><link rel="stylesheet" href="../../warnings.css"><script defer src="../../warning-engine.js"></script><script defer src="../../warnings.js"></script></head>
+<body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">技能库</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/results/">评测</a>
+
+<a class="button" href="https://jiuerni.github.io/workskills-ai/en/warnings/">English</a></nav></div></header>
+<main class="wrap guide">
+
+<div id="review" class="warnPage">
+ <a class="bodylink" href="../model-errors/">查看模型错误数据库 →</a>
+ <h1>先看看 AI 容易错在哪</h1>
+ <p>简单说说你想做的事，不用贴合同或订单。匹配在浏览器内完成。</p>
+ <form id="waForm" autocomplete="off">
+ <label for="waText">我要做什么</label>
+ <div class="waSearch"><input type="search" id="waText" maxlength="400" placeholder="比如，看看扣掉预留后库存够不够"><button class="rvPrimary" id="waStart" type="submit" disabled>查看预警 →</button></div>
+ <div id="waSamples"><button type="button" data-sample="approval">采购审批</button><button type="button" data-sample="stock-gap">库存缺口</button><button type="button" data-sample="reply-deadline">客服首响</button></div>
+ <div class="rvGrid"><label>常用 AI<select id="waModel" disabled><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="codex">Codex</option><option value="claudeCode">Claude Code</option><option value="cursor">Cursor</option><option value="gemini">Gemini</option><option value="copilot">Copilot</option><option value="openclaw">OpenClaw</option><option value="deepseek">DeepSeek</option><option value="doubao">豆包</option><option value="kimi">Kimi</option><option value="qwen">通义千问</option><option value="workbuddy">WorkBuddy</option><option value="trae">Trae</option><option value="coze">扣子</option></select></label>
+ <label>工作场景<select id="waTask" disabled></select></label></div>
+ <p id="waNote" role="status">正在准备…</p>
+ </form>
+ <noscript>请开启 JavaScript 进行匹配。</noscript>
+ <section id="waReport" aria-live="polite" hidden></section>
+ <details class="waMethod"><summary>什么情况下会推荐技能？</summary>
+ <p>只比较同一本地模型、任务和核算脚本，在日常题库和另一批 32 张新表上分别核对。两批都要满足以下条件。每批至少 24 组，是与否各不少于 10 题。加技能后正确率至少 75%，改对比改错至少多 2 题，改错占全部题目不超过 15%，且无无效回答。</p>
+ <p>这是本站为模拟题设置的筛选门槛。核算脚本先给出中间结果，测的是模型能否读对结果。未测试自动调用工具的能力。网页版模型和内置工具可能变化，小样本只提供核对线索。</p>
+ <p>优先读取这台设备上办公首页的常用 AI。此页切换不会修改首页设置。</p>
+ </details></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/rights/">版权与纠错</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

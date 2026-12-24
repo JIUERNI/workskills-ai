@@ -2,6 +2,12 @@
 
 按工作任务找 AI 技能，搭配工作流，用样例验证结果。
 
+[**AI 出错预警**](https://jiuerni.github.io/workskills-ai/zh/warnings/) · [English](https://jiuerni.github.io/workskills-ai/en/warnings/) · [本机库存核对示例](https://jiuerni.github.io/workskills-ai/zh/warnings/?task=stock-gap&model=Qwen2.5-1.5B-Instruct)
+
+在首页搜索任务，按已选助手查看容易出错的步骤。指定助手优先于首页偏好。无精确实测时只显示检查建议或明确标注相近任务。网页版通义千问与不同本地权重分别统计。
+
+推荐试用须同时通过日常表格集和另制的五行表格集。后者在 4 个任务各用 32 张不同表，正反判断各半，每张只问一题。核算脚本将原表转换成中间记录，模型只读结果。每套至少 24 对、两种预期各不少于 10 题，使用技能后正确率至少 75%，净改对至少 2 题，改错不超过全部样本的 15%，没有无效答案。这是模拟数据上的产品筛选规则，不能保证实际表现。见 [生成与校验](eval/warning-check.js) 和 [原始判断](docs/data/risk-check.json)。构建只复算已有记录。
+
 [**模型错误数据库**](https://jiuerni.github.io/workskills-ai/zh/model-errors/) · [下载逐题 JSON](docs/data/model-errors.json) · [English](https://jiuerni.github.io/workskills-ai/en/model-errors/)
 
 查看同一题使用技能前后出现的具体错误、反复答错的题和原始依据。每次站点构建都会用已有公开记录重新生成索引。运行 `node eval/error-index.js output.sqlite` 导出到新文件。查询 `summary` 查看各组结果，按 `errors.pair_id = pairs.id` 关联具体错误。一个对照组可涉及多个字段，统计题数时应按题号和模型、方法、轮次去重。

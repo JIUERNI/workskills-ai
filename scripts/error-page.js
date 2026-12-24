@@ -5,10 +5,10 @@ module.exports=({page,L,T,index})=>{
  page(l=>l+'/model-errors/',L('AI error database by model, task and Skill|模型错误数据库 · 按任务查看 AI 的失误与修正'),
  L('Compare errors with and without a Skill. Inspect missed approvals, false approvals and individual mismatches on simulated tasks.|按助手和任务对比使用技能前后的错误，查看误放行、误拦截和具体字段差异，逐题复查标准答案。'),
  `<div id="review" class="errPage">
- <a class="errBack" href="../review-board/">← ${T('Review an answer|审查我的回答')}</a>
+ <a class="errBack" href="../review-board/">← ${T('Review an answer|审查我的回答')}</a>　<a class="errBack" href="../warnings/">${T('Check risks before starting|按任务查看预警')} →</a>
  <h1>${T('Where did the AI go wrong?|模型错误数据库')}</h1>
  <p>${T('Compare the same question before and after adding a Skill.|同一道题，加上技能后，哪些改对了，哪些反而答错了？')}</p>
- <p class="errStamp">${T(names.size+' assistants · '+tasks.size+' tasks · '+index.total+' pairs|'+names.size+' 个助手与模型 · '+tasks.size+' 个场景 · '+index.total+' 组对照')} <span style="white-space:nowrap">· ${T('Through|截至')} ${index.through}</span></p>
+ <p class="errStamp">${T(names.size+' configurations · '+tasks.size+' tasks · '+index.total+' pairs|'+names.size+' 种助手与模型配置 · '+tasks.size+' 个场景 · '+index.total+' 组对照')} <span style="white-space:nowrap">· ${T('Through|截至')} ${index.through}</span></p>
  <noscript>${T('Enable JavaScript for interactive filters.|请开启 JavaScript 使用筛选。')}</noscript>
  <p role="status" id="errLoading">${T('Loading paired answers…|正在读取逐题记录…')}</p>
  <div id="errReady" hidden>
@@ -44,5 +44,5 @@ module.exports=({page,L,T,index})=>{
  </details>
  </div></div>`,
  {'@type':'WebApplication',applicationCategory:'ProductivityApplication',operatingSystem:'Web'},
- '<link rel="stylesheet" href="../../review.css?v=2"><link rel="stylesheet" href="../../errors.css"><script defer src="../../error-stats.js"></script><script defer src="../../errors.js"></script>');
+ '<link rel="stylesheet" href="../../review.css?v=2"><link rel="stylesheet" href="../../errors.css"><script defer src="../../error-stats.js"></script><script defer src="../../errors.js?v=2"></script>');
 };

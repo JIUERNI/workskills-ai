@@ -67,6 +67,8 @@ function fileIndex(out){
 function build(db=read('summary')){
  const groups=[];
  approvalIndex(groups);fileIndex(groups);localIndex(db,groups);
+ require('./extra-errors').field(groups);
+ require('./extra-errors').fresh(db,groups);
  analytics.validate(groups);
  const total=groups.reduce((n,g)=>n+g.records.length,0);
  return {version:1,through:groups.flatMap(g=>g.records.map(r=>r.date)).sort().at(-1),total,groups};

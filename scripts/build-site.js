@@ -13,6 +13,7 @@ write('audit/tools.js',require('./audit-tools')());
 const db=require('../eval/database').build(),ranking=require('../docs/ranking'),signals=require('../docs/signals.json');
 const errorIndex=require('../eval/error-index').build(db);
 write('data/model-errors.json',JSON.stringify(errorIndex));
+write('data/warnings.json',JSON.stringify({version:1,through:errorIndex.through,rows:require('../eval/warning-summary')(errorIndex.groups)}));
 const results=l=>l+'/results/';
 const samples={"quote-math":"id,units,unit_cents,quoted_cents\nA,12,850,9600","stock-gap":"id,on_hand,reserved,demand\nB,42,9,34","reply-deadline":"id,received_min,replied_min,limit_min\nC,625,655,30","click-target":"id,clicks,impressions,target_pct\nD,29,1000,3","row-brief":"id,field_one,field_two,field_three\nE,7,9,12"};
 for(const id of Object.keys(samples)){
@@ -71,7 +72,7 @@ for(const lang of languages){
  const row=(s)=>'<a href="'+site+detail(lang,s)+'"><b>'+T(s.title)+' ↗</b><p>'+T(s.desc)+'</p></a>';
  const page=(addr,title,description,body,schema,scripts='')=>{
    const url=addr(lang),other=addr(zh?'en':'zh');
-   const desk=/\/(workbench|model-errors|review-board|field-test|purchase-check|extensions|codex|tools|community|methods|topics|join|anime|experience)\//.test(url);
+   const desk=/\/(workbench|warnings|model-errors|review-board|field-test|purchase-check|extensions|codex|tools|community|methods|topics|join|anime|experience)\//.test(url);
    const navLink=(label,slug)=>'<a class="bodylink"'+(url===lang+slug?' aria-current="page"':'')+' href="'+site+lang+slug+'">'+T(label)+'</a>';
    const crumbs=[{name:'WorkSkills AI',item:site},{name:L('Skill guides|技能指南'),item:site+base(lang)}];
    if(url!==base(lang))crumbs.push({name:title,item:site+url});
@@ -102,6 +103,7 @@ ${body}</main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</sp
  require('./rights-page')({page,T,L,gh});
  require('./experience')({page,T,L,lang,site,esc});
  require('./topics')({page,T,L,lang,site,esc,items});
+ require('./warning-page')({page,T,L});
  require('./error-page')({page,L,T,index:errorIndex});
  require('./review-page')({page,T,L,lang});
  require('./field-page')({page,T,L,lang});

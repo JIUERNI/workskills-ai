@@ -242,6 +242,11 @@ function draw(){
   const kind=workflowUI.kind(),flowOnly=workflowUI.active();
   el('toolDock').hidden=spaces.life||!!q||bookmarksOnly||kind!=='all'||group!==-1||el('automatic').checked;
   const picks=extensionMatches(q,kind);
+  const warningLink=el('warningsLink');
+  if(warningLink){
+   warningLink.hidden=spaces.life||(!bookmarksOnly&&!!q&&typeof WarningEngine!=='undefined'&&!!WarningEngine.detect(q));warningLink.href=(zh?'zh/':'en/')+'warnings/';
+   if(typeof WorkWarnings!=='undefined')WorkWarnings.home(q,spaces.settings.agents,zh,spaces.life||bookmarksOnly);
+  }
   const effect=el('compareSetup'),job=EffectMatch.intent(q);
   const matchedFlow=q&&!job&&!spaces.life?Pairing.rank(spaces.pool(),q,{mode:'work'})[0]?.flow:null;
   effect.hidden=spaces.life||!q||(!job&&!matchedFlow)||bookmarksOnly;
@@ -440,7 +445,7 @@ function language(){
 }
 function find(){
  const q=el('q').value.trim();
- if(el('compareSetup').hidden&&!directAction(q)&&el('cxMatches').hidden&&workflowUI.kind()==='all'&&!spaces.life&&Planner.jobs(q).length===1&&splitTasks(q).length===1&&!/工作流|流程|组合|自动|workflow/i.test(q))studioLink(q);
+ if(el('waInline')?.hidden!==false&&el('compareSetup').hidden&&!directAction(q)&&el('cxMatches').hidden&&workflowUI.kind()==='all'&&!spaces.life&&Planner.jobs(q).length===1&&splitTasks(q).length===1&&!/工作流|流程|组合|自动|workflow/i.test(q))studioLink(q);
  else{draw();jump()}
 }
 el('q').oninput=draw;el('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)find()};

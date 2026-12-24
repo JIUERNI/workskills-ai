@@ -7,7 +7,7 @@ test('published pairs reproduce the raw runs, including records with no errors',
  assert.deepEqual(index,published);
  const summary=require('../docs/data/summary.json');
  const local=summary.results.filter(x=>x.mode!=='direct').reduce((n,r)=>n+r.total,0);
- assert.equal(index.total,400+24+local);
+ assert.equal(index.total,400+24+local+812+384);
  for(const g of index.groups){
   const m=s.measure(g.records);
   assert.equal(m.after-m.before,m.lost-m.fixed);

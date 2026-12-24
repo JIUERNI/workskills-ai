@@ -42,6 +42,7 @@
   const delta=s.after-s.before;
   $('Headline').textContent=delta===0?t('错误次数不变','Same number of errors'):delta>0?t('加技能后，多错了 '+delta+' 次','With Skill: '+delta+' more errors'):t('加技能后，少错了 '+(-delta)+' 次','With Skill: '+(-delta)+' fewer errors');
   $('Headline').className=delta>0?'more':delta<0?'less':'';
+  if(selection.source==='field')$('Headline').textContent=$('Headline').textContent.replace('加技能','加提示').replace('With Skill','With checklist');
   $('Size').textContent=t('同题对照 '+s.total+' 组',s.total+' matched pairs');
   $('Bars').replaceChildren();
   for(const [label,n] of [[t('直接问','Direct'),s.before],[t('加技能','With Skill'),s.after]]){
@@ -60,6 +61,8 @@
    $('Repeat').textContent=t('每题测两轮。'+repeat.questions+' 道题中，两轮都错的题从 '+repeat.before.size+' 道变为 '+repeat.after.size+' 道，其中 '+common+' 道在两种问法下都连续答错。',repeat.questions+' questions, two rounds each. Wrong in both rounds: '+repeat.before.size+' direct, '+repeat.after.size+' with Skill. '+common+' wrong in all four attempts.');
   }else $('Repeat').textContent=files?t('仅 4 道多字段题，任一字段有误就算该题答错。','Only four tasks. One incorrect field fails the entire task.'):t('本地模型模拟题。不同技能共用同题的直接回答，不合并计算。','Local simulation. Skills share the same baseline. Do not add the comparisons together.');
   $('Alt').replaceChildren();
+  if(selection.source==='field')$('Repeat').textContent=t('仅测试一句复核提示，未执行外部技能。成对的两题只改一个条件，答案相反。','A checklist prompt only. No external Skill was run. Paired variants change one condition and have opposite answers.');
+  if(selection.source==='retest')$('Repeat').textContent=t('独立复测的 32 张新表，每张仅问一题。技能先生成核算结果，再由模型回答。','32 additional five-row sheets, one question per sheet. The model reads the calculated result.');
   if(web){
    if(common){
     const btn=make('button',t('查这 '+common+' 道反复答错的题 →','Inspect '+common+' repeated failures →'));
@@ -129,6 +132,14 @@
      if(!item.open||box.childElementCount)return;
      box.textContent=t('读取题面中…','Loading…');
      try{
+      if(source==='field'){
+       const pack=await get('field/cases'),q=pack.rows.find(x=>x.id===r.qid),c=pack.cases.find(x=>x.id===q.caseId);
+       if(q.expected!==r.expected||pack.version!==selectionVersion)throw Error();
+       box.replaceChildren(make('b',c.title),make('p',q.question),make('p',c.why),make('p',pack.hint));return;
+      }
+      if(source==='retest'){
+       box.replaceChildren(make('pre',r.prompt),make('pre',r.withTool));return;
+      }
       const data=await get(source==='local'?'data/'+job:'audit/decision100');
       if(source==='web'){
        const g=data.groups.find(x=>x.key===job),q=g.rows.find(x=>x.id===r.id);
