@@ -944,5 +944,85 @@
     "Find split messages and suggest complete translations with named placeholders.",
     "找出拆开拼接的句子，保留变量，给出完整的中英文文案。",
     14
+  ],
+  "affaan-m/ECC/rust-testing": [
+    "Rust 边界测试",
+    "Cover both ends of a Rust validation rule.",
+    "用少量 Rust 测试检查边界有没有算错。",
+    "函数签名和取值范围",
+    "Function signature and allowed range",
+    "Write table-driven Rust tests for both endpoints and the nearest rejected values.",
+    "写成表驱动测试，覆盖两个端点和刚好越界的值。",
+    15
+  ],
+  "mohitagw15856/pm-claude-skills/customer-success-plan": [
+    "客户上线计划",
+    "Agree on a measurable rollout with a customer.",
+    "把客户上线目标拆成双方能核对的里程碑。",
+    "上线目标、双方分工和期限",
+    "Launch target, responsibilities and deadline",
+    "Draft a joint plan with owners, dates and evidence for each milestone.",
+    "按双方分工写出时间表，列出每一步由谁验收、看什么证据。",
+    2
+  ],
+  "affaan-m/ECC/rust-patterns": [
+    "Rust 错误处理",
+    "Keep I/O errors distinct from invalid input in Rust.",
+    "给 Rust 读取函数分清文件错误和输入错误。",
+    "Rust 函数和错误样例",
+    "Rust function and sample failures",
+    "Trace each failure path and propose a typed error that keeps its cause.",
+    "逐条跟踪失败路径，设计能保留原始原因的错误类型。",
+    15
+  ],
+  "wondelai/skills/lean-analytics": [
+    "选出关键增长指标",
+    "Pick a metric tied to what users actually finish.",
+    "从注册和使用数据中挑出能说明用户完成任务的指标。",
+    "业务目标和同批用户数据",
+    "Goal and cohort counts",
+    "Choose one outcome metric, define its denominator and flag gaps in tracking.",
+    "选一个结果指标，写清分母、观察周期和漏记风险。",
+    3
+  ],
+  "mohitagw15856/pm-claude-skills/localization-brief": [
+    "多语言上线简报",
+    "List changes beyond translation for a new market.",
+    "整理跨地区上线时的日期、单位和界面适配事项。",
+    "目标地区和界面样例",
+    "Target locales and sample screens",
+    "List ambiguities by locale and give an acceptance example for each screen.",
+    "逐项找出容易误读的格式，给每个界面写一条验收样例。",
+    14
+  ],
+  "mohitagw15856/pm-claude-skills/novel-synopsis-writer": [
+    "小说投稿梗概",
+    "Condense a plot without hiding the ending.",
+    "围绕人物选择和结果写出包含结局的投稿梗概。",
+    "剧情节点和字数限制",
+    "Plot points and word limit",
+    "Keep the decisive choice, its cause and the ending within the requested length.",
+    "按字数要求保留关键选择、动机和结局，不增加新情节。",
+    13
+  ],
+  "mohitagw15856/pm-claude-skills/photography-quote-and-licence": [
+    "摄影报价拆分",
+    "Separate the shoot fee from the agreed image usage.",
+    "区分拍摄费和图片使用费，列清已约定的用途。",
+    "拍摄费用、媒体范围和期限",
+    "Shoot fee, media and duration",
+    "Itemize the quote and flag any unconfirmed usage without granting new rights.",
+    "分项报价并标出尚未确认的用途，保留原有范围。",
+    17
+  ],
+  "mohitagw15856/pm-claude-skills/trip-planner": [
+    "旅行日程留白",
+    "Build an itinerary that allows time to travel and rest.",
+    "把路程和休息算进去，避免行程冲突。",
+    "预约时间、路程和偏好",
+    "Reservations, travel times and preferences",
+    "Check every transfer against booking times and suggest a fallback for tight gaps.",
+    "逐段检查路程能否赶上预约，为时间紧的地方准备备选安排。",
+    20
   ]
 }

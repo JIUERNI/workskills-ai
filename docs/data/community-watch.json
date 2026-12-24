@@ -1,48 +1,52 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "repos": {
     "0xc00010ff/claude-clarity": {
       "repo": "0xc00010ff/claude-clarity",
-      "stars": 3
+      "stars": 3,
+      "gain": 0,
+      "days": 1
     },
     "addyosmani/agent-skills": {
       "repo": "addyosmani/agent-skills",
-      "stars": 126361,
-      "gain": 167,
+      "stars": 126537,
+      "gain": 176,
       "days": 1
     },
     "affaan-m/ecc": {
       "repo": "affaan-m/ECC",
-      "stars": 327116,
-      "gain": 501,
+      "stars": 327608,
+      "gain": 492,
       "days": 1
     },
     "agricidaniel/claude-obsidian": {
       "repo": "AgriciDaniel/claude-obsidian",
-      "stars": 17291,
-      "gain": 19,
+      "stars": 17299,
+      "gain": 8,
       "days": 1
     },
     "alchaincyf/huashu-design": {
       "repo": "alchaincyf/huashu-design",
-      "stars": 32721
+      "stars": 32767,
+      "gain": 46,
+      "days": 1
     },
     "alibaba/open-code-review": {
       "repo": "alibaba/open-code-review",
-      "stars": 60179,
-      "gain": 348,
+      "stars": 60553,
+      "gain": 374,
       "days": 1
     },
     "alirezarezvani/claude-skills": {
       "repo": "alirezarezvani/claude-skills",
-      "stars": 31563,
-      "gain": 28,
+      "stars": 31593,
+      "gain": 30,
       "days": 1
     },
     "anduin2017/howtocook": {
       "repo": "Anduin2017/HowToCook",
-      "stars": 105015,
-      "gain": 19,
+      "stars": 105031,
+      "gain": 16,
       "days": 1
     },
     "anlaiye/ark-ai-bid-agent": {
@@ -53,110 +57,122 @@
     },
     "anthropics/claude-plugins-official": {
       "repo": "anthropics/claude-plugins-official",
-      "stars": 50463,
-      "gain": 53,
+      "stars": 50522,
+      "gain": 59,
       "days": 1
     },
     "anthropics/knowledge-work-plugins": {
       "repo": "anthropics/knowledge-work-plugins",
-      "stars": 38556,
-      "gain": 15,
+      "stars": 38573,
+      "gain": 17,
       "days": 1
     },
     "anthropics/skills": {
       "repo": "anthropics/skills",
-      "stars": 211080
+      "stars": 211429,
+      "gain": 349,
+      "days": 1
     },
     "atharva557/teach-me-everything": {
       "repo": "atharva557/teach-me-everything",
-      "stars": 129
+      "stars": 145,
+      "gain": 16,
+      "days": 1
     },
     "atian-create/lingzao-skill": {
       "repo": "atian-create/lingzao-skill",
-      "stars": 317
+      "stars": 317,
+      "gain": 0,
+      "days": 1
     },
     "blader/humanizer": {
       "repo": "blader/humanizer",
-      "stars": 83728,
-      "gain": 286,
+      "stars": 83995,
+      "gain": 267,
       "days": 1
     },
     "cathrynlavery/diagram-design": {
       "repo": "cathrynlavery/diagram-design",
-      "stars": 83707,
-      "gain": 190,
+      "stars": 83843,
+      "gain": 136,
       "days": 1
     },
     "conardli/garden-skills": {
       "repo": "ConardLi/garden-skills",
-      "stars": 17069,
-      "gain": 28,
+      "stars": 17090,
+      "gain": 21,
       "days": 1
     },
     "coreyhaines31/marketingskills": {
       "repo": "coreyhaines31/marketingskills",
-      "stars": 67920,
-      "gain": 175,
+      "stars": 68188,
+      "gain": 268,
       "days": 1
     },
     "coze-dev/coze-studio": {
       "repo": "coze-dev/coze-studio",
-      "stars": 21865
-    },
-    "cursor/plugins": {
-      "repo": "cursor/plugins",
-      "stars": 27270
+      "stars": 21867,
+      "gain": 2,
+      "days": 1
     },
     "deathcats4/scientific-manuscript-editor": {
       "repo": "deathcats4/scientific-manuscript-editor",
-      "stars": 237
+      "stars": 241,
+      "gain": 4,
+      "days": 1
     },
     "deepseek-ai/deepseek-harness": {
       "repo": "deepseek-ai/deepseek-harness",
-      "stars": 299043
+      "stars": 299540,
+      "gain": 497,
+      "days": 1
     },
     "dodaios/ste80-humanizer": {
       "repo": "Dodaios/ste80-humanizer",
-      "stars": 1449,
+      "stars": 1455,
       "gain": 6,
       "days": 1
     },
     "emilkowalski/skills": {
       "repo": "emilkowalski/skills",
-      "stars": 67529,
-      "gain": 178,
+      "stars": 67797,
+      "gain": 268,
       "days": 1
     },
     "ericrisco/rsc-harness": {
       "repo": "ericrisco/rsc-harness",
-      "stars": 748,
+      "stars": 749,
       "gain": 1,
       "days": 1
     },
     "everyinc/compound-engineering-plugin": {
       "repo": "EveryInc/compound-engineering-plugin",
-      "stars": 26542
+      "stars": 26547,
+      "gain": 5,
+      "days": 1
     },
     "everyinfra/seo-skills": {
       "repo": "everyinfra/seo-skills",
-      "stars": 2095,
-      "gain": 109,
+      "stars": 2168,
+      "gain": 73,
       "days": 1
     },
     "expo/skills": {
       "repo": "expo/skills",
-      "stars": 4442,
-      "gain": 2,
+      "stars": 4453,
+      "gain": 11,
       "days": 1
     },
     "fission-ai/openspec": {
       "repo": "Fission-AI/OpenSpec",
-      "stars": 77676
+      "stars": 77721,
+      "gain": 45,
+      "days": 1
     },
     "gamedev-skills/awesome-gamedev-agent-skills": {
       "repo": "gamedev-skills/awesome-gamedev-agent-skills",
-      "stars": 17511,
-      "gain": 257,
+      "stars": 17708,
+      "gain": 197,
       "days": 1
     },
     "ganyuanran/aegis": {
@@ -167,41 +183,49 @@
     },
     "garrytan/gstack": {
       "repo": "garrytan/gstack",
-      "stars": 145481
+      "stars": 145590,
+      "gain": 109,
+      "days": 1
     },
     "gemini-cli-extensions/workspace": {
       "repo": "gemini-cli-extensions/workspace",
-      "stars": 662
+      "stars": 665,
+      "gain": 3,
+      "days": 1
     },
     "github/awesome-copilot": {
       "repo": "github/awesome-copilot",
-      "stars": 42376,
-      "gain": 29,
+      "stars": 42393,
+      "gain": 17,
       "days": 1
     },
     "googleworkspace/cli": {
       "repo": "googleworkspace/cli",
-      "stars": 32893,
-      "gain": 30,
+      "stars": 32902,
+      "gain": 9,
       "days": 1
     },
     "halfofthesky/beam": {
       "repo": "Halfofthesky/beam",
-      "stars": 4
+      "stars": 4,
+      "gain": 0,
+      "days": 1
     },
     "isjiamu/gzh-design-skill": {
       "repo": "isjiamu/gzh-design-skill",
-      "stars": 4667
+      "stars": 4674,
+      "gain": 7,
+      "days": 1
     },
     "jeremylongshore/tons-of-skills-marketplace": {
       "repo": "jeremylongshore/tons-of-skills-marketplace",
-      "stars": 3005,
+      "stars": 3007,
       "gain": 2,
       "days": 1
     },
     "jimliu/baoyu-skills": {
       "repo": "JimLiu/baoyu-skills",
-      "stars": 28657,
+      "stars": 28686,
       "gain": 29,
       "days": 1
     },
@@ -225,171 +249,201 @@
     },
     "juneyaooo/rea-video": {
       "repo": "JuneYaooo/rea-video",
-      "stars": 21246,
-      "gain": 231,
+      "stars": 21495,
+      "gain": 249,
       "days": 1
     },
     "juneyaooo/xhs-writer-skill": {
       "repo": "JuneYaooo/xhs-writer-skill",
-      "stars": 241
+      "stars": 242,
+      "gain": 1,
+      "days": 1
     },
     "k-dense-ai/scientific-agent-skills": {
       "repo": "K-Dense-AI/scientific-agent-skills",
-      "stars": 61464,
-      "gain": 116,
+      "stars": 61574,
+      "gain": 110,
       "days": 1
     },
     "kangarooking/cangjie-skill": {
       "repo": "kangarooking/cangjie-skill",
-      "stars": 13914
+      "stars": 13924,
+      "gain": 10,
+      "days": 1
     },
     "kirkchinese/citeciter": {
       "repo": "kirkchinese/CiteCiter",
-      "stars": 45
+      "stars": 45,
+      "gain": 0,
+      "days": 1
     },
     "kkkkhazix/khazix-skills": {
       "repo": "KKKKhazix/khazix-skills",
-      "stars": 24522,
-      "gain": 78,
+      "stars": 24596,
+      "gain": 74,
       "days": 1
     },
     "kyanitehq/flyer-carousel": {
       "repo": "KyaniteHQ/flyer-carousel",
-      "stars": 3
+      "stars": 4,
+      "gain": 1,
+      "days": 1
     },
     "leonxlnx/taste-skill": {
       "repo": "Leonxlnx/taste-skill",
-      "stars": 132651
+      "stars": 133051,
+      "gain": 400,
+      "days": 1
     },
     "lewislulu/html-ppt-skill": {
       "repo": "lewislulu/html-ppt-skill",
-      "stars": 9514
+      "stars": 9523,
+      "gain": 9,
+      "days": 1
     },
     "mattpocock/skills": {
       "repo": "mattpocock/skills",
-      "stars": 355793
+      "stars": 356473,
+      "gain": 680,
+      "days": 1
     },
     "moonshotai/kimi-code": {
       "repo": "MoonshotAI/kimi-code",
-      "stars": 8480
+      "stars": 8481,
+      "gain": 1,
+      "days": 1
     },
     "nagi-studio/skills": {
       "repo": "nagi-studio/skills",
-      "stars": 1143
+      "stars": 1159,
+      "gain": 16,
+      "days": 1
     },
     "nexscope-ai/amazon-skills": {
       "repo": "nexscope-ai/Amazon-Skills",
-      "stars": 983,
-      "gain": 7,
+      "stars": 986,
+      "gain": 3,
       "days": 1
     },
     "nextlevelbuilder/ui-ux-pro-max-skill": {
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "stars": 167836,
-      "gain": 1049,
+      "stars": 168927,
+      "gain": 1091,
       "days": 1
     },
     "nutlope/hallmark": {
       "repo": "Nutlope/hallmark",
-      "stars": 72216
+      "stars": 72411,
+      "gain": 195,
+      "days": 1
     },
     "obra/superpowers": {
       "repo": "obra/superpowers",
-      "stars": 342595,
-      "gain": 454,
+      "stars": 343033,
+      "gain": 438,
       "days": 1
     },
     "obsidianmd/obsidian-skills": {
       "repo": "obsidianmd/obsidian-skills",
-      "stars": 59688
+      "stars": 59768,
+      "gain": 80,
+      "days": 1
     },
     "op7418/guizang-ppt-skill": {
       "repo": "op7418/guizang-ppt-skill",
-      "stars": 31665
+      "stars": 31693,
+      "gain": 28,
+      "days": 1
     },
     "op7418/guizang-social-card-skill": {
       "repo": "op7418/guizang-social-card-skill",
-      "stars": 8634
-    },
-    "openai/plugins": {
-      "repo": "openai/plugins",
-      "stars": 12861
+      "stars": 8644,
+      "gain": 10,
+      "days": 1
     },
     "openai/skills": {
       "repo": "openai/skills",
-      "stars": 30725,
-      "gain": 26,
+      "stars": 30746,
+      "gain": 21,
       "days": 1
     },
     "openclaw/openclaw": {
       "repo": "openclaw/openclaw",
-      "stars": 396647
+      "stars": 396700,
+      "gain": 53,
+      "days": 1
     },
     "pbakaus/impeccable": {
       "repo": "pbakaus/impeccable",
-      "stars": 129930,
-      "gain": 384,
+      "stars": 130310,
+      "gain": 380,
       "days": 1
     },
     "phuryn/pm-skills": {
       "repo": "phuryn/pm-skills",
-      "stars": 28922,
-      "gain": 17,
+      "stars": 28936,
+      "gain": 14,
       "days": 1
     },
     "qwenlm/qwen-code": {
       "repo": "QwenLM/qwen-code",
-      "stars": 31538
+      "stars": 31549,
+      "gain": 11,
+      "days": 1
     },
     "rampstackco/claude-skills": {
       "repo": "rampstackco/claude-skills",
-      "stars": 1207,
-      "gain": 5,
+      "stars": 1209,
+      "gain": 2,
       "days": 1
     },
     "sickn33/agentic-awesome-skills": {
       "repo": "sickn33/agentic-awesome-skills",
-      "stars": 54447,
-      "gain": 417,
+      "stars": 54773,
+      "gain": 326,
       "days": 1
     },
     "tencentcloudbase/cloudbase-ai-toolkit": {
       "repo": "TencentCloudBase/CloudBase-AI-Toolkit",
-      "stars": 1180,
-      "gain": 0,
+      "stars": 1181,
+      "gain": 1,
       "days": 1
     },
     "thedaviddias/front-end-checklist": {
       "repo": "thedaviddias/Front-End-Checklist",
-      "stars": 75071
+      "stars": 75073,
+      "gain": 2,
+      "days": 1
     },
     "thu-maic/openmaic": {
       "repo": "THU-MAIC/OpenMAIC",
-      "stars": 48848,
-      "gain": 188,
+      "stars": 48994,
+      "gain": 146,
       "days": 1
     },
     "vincentwei1021/video-shotcraft": {
       "repo": "Vincentwei1021/video-shotcraft",
-      "stars": 28545,
-      "gain": 176,
+      "stars": 28714,
+      "gain": 169,
       "days": 1
     },
     "vuejs-ai/skills": {
       "repo": "vuejs-ai/skills",
       "stars": 3485,
-      "gain": 3,
+      "gain": 0,
       "days": 1
     },
     "wshobson/agents": {
       "repo": "wshobson/agents",
-      "stars": 44050,
-      "gain": 26,
+      "stars": 44078,
+      "gain": 28,
       "days": 1
     },
     "yishentu/claudian": {
       "repo": "YishenTu/claudian",
-      "stars": 16365
+      "stars": 16370,
+      "gain": 5,
+      "days": 1
     }
   },
   "posts": [
@@ -502,9 +556,9 @@
       "platform": "Bilibili|B 站",
       "date": "2026-12-05",
       "kind": "demo",
-      "views": 6411,
-      "observed": "2026-12-23",
-      "replies": 76
+      "views": 6566,
+      "observed": "2026-12-24",
+      "replies": 82
     },
     {
       "repo": "obra/superpowers",
@@ -587,8 +641,8 @@
       "platform": "Bilibili|B 站",
       "date": "2026-10-11",
       "kind": "demo",
-      "views": 135517,
-      "observed": "2026-12-23",
+      "views": 135766,
+      "observed": "2026-12-24",
       "replies": 305
     },
     {
@@ -597,8 +651,8 @@
       "platform": "Bilibili|B 站",
       "date": "2026-09-16",
       "kind": "demo",
-      "views": 5224,
-      "observed": "2026-12-23",
+      "views": 5226,
+      "observed": "2026-12-24",
       "replies": 56
     },
     {
@@ -607,8 +661,8 @@
       "platform": "Bilibili|B 站",
       "date": "2026-09-05",
       "kind": "demo",
-      "views": 2153,
-      "observed": "2026-12-23",
+      "views": 2154,
+      "observed": "2026-12-24",
       "replies": 2
     },
     {
@@ -617,8 +671,8 @@
       "platform": "Bilibili|B 站",
       "date": "2026-08-25",
       "kind": "demo",
-      "views": 23334,
-      "observed": "2026-12-23",
+      "views": 23355,
+      "observed": "2026-12-24",
       "replies": 60
     },
     {
@@ -627,8 +681,8 @@
       "platform": "Bilibili|B 站",
       "date": "2026-08-15",
       "kind": "demo",
-      "views": 71125,
-      "observed": "2026-12-23",
+      "views": 71167,
+      "observed": "2026-12-24",
       "replies": 202
     },
     {
@@ -637,8 +691,8 @@
       "platform": "Bilibili|B 站",
       "date": "2026-08-10",
       "kind": "demo",
-      "views": 3831,
-      "observed": "2026-12-23",
+      "views": 3835,
+      "observed": "2026-12-24",
       "replies": 9
     },
     {
@@ -663,8 +717,8 @@
       "platform": "Bilibili|B 站",
       "date": "2026-05-28",
       "kind": "demo",
-      "views": 15187,
-      "observed": "2026-12-23",
+      "views": 15194,
+      "observed": "2026-12-24",
       "replies": 49
     },
     {
@@ -674,7 +728,7 @@
       "date": "2026-05-13",
       "kind": "demo",
       "views": 16254,
-      "observed": "2026-12-23",
+      "observed": "2026-12-24",
       "replies": 37
     },
     {
@@ -684,7 +738,7 @@
       "date": "2026-05-13",
       "kind": "demo",
       "views": 16254,
-      "observed": "2026-12-23",
+      "observed": "2026-12-24",
       "replies": 37
     },
     {
@@ -693,8 +747,8 @@
       "platform": "Bilibili|B 站",
       "date": "2026-05-02",
       "kind": "demo",
-      "views": 24855,
-      "observed": "2026-12-23",
+      "views": 24870,
+      "observed": "2026-12-24",
       "replies": 61
     },
     {
@@ -724,8 +778,8 @@
       "platform": "Bilibili|B 站",
       "date": "2026-03-21",
       "kind": "demo",
-      "views": 24199,
-      "observed": "2026-12-23",
+      "views": 24208,
+      "observed": "2026-12-24",
       "replies": 115
     },
     {
@@ -734,8 +788,8 @@
       "platform": "Bilibili|B 站",
       "date": "2026-01-22",
       "kind": "demo",
-      "views": 147930,
-      "observed": "2026-12-23",
+      "views": 147932,
+      "observed": "2026-12-24",
       "replies": 79
     }
   ]

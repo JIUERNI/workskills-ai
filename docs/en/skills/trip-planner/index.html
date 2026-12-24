@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Planner — example and test · WorkSkills AI</title><meta name="description" content="Build an itinerary that allows time to travel and rest. A tour ends at 11:40. Lunch is booked at noon and the walk takes 35 minutes. Allow a 10-minute buffer.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/en/skills/trip-planner/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/skills/trip-planner/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/skills/trip-planner/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/skills/trip-planner/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/en/skills/trip-planner/"><meta property="og:title" content="Trip Planner — example and test · WorkSkills AI"><meta property="og:description" content="Build an itinerary that allows time to travel and rest. A tour ends at 11:40. Lunch is booked at noon and the walk takes 35 minutes. Allow a 10-minute buffer."><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"Trip Planner — example and test","item":"https://jiuerni.github.io/workskills-ai/en/skills/trip-planner/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Trip Planner — example and test","description":"Build an itinerary that allows time to travel and rest. A tour ends at 11:40. Lunch is booked at noon and the walk takes 35 minutes. Allow a 10-minute buffer.","url":"https://jiuerni.github.io/workskills-ai/en/skills/trip-planner/","inLanguage":"en","@type":"WebPage","about":{"@type":"SoftwareSourceCode","name":"trip-planner","codeRepository":"https://github.com/mohitagw15856/pm-claude-skills","url":"https://github.com/mohitagw15856/pm-claude-skills/blob/c7ccf0be4c30c9908065e49ea5b3355b68da323e/skills/trip-planner/SKILL.md"}}</script>
+<script defer src="/workskills-ai/guide.js"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/results/">Test database</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">Guides</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/zh/skills/trip-planner/">简体中文</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Find skills</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">All guides</a></div>
+<div class="kicker">Travel &nbsp; / &nbsp; THIRD-PARTY SKILL</div>
+  <h1>Trip Planner</h1><p class="introtext">Build an itinerary that allows time to travel and rest.</p>
+  <div class="guideStats"><span>Repo ★ 1720</span><span>7d activity 7</span><span>ZIP downloads —</span><span>Upstream update 2026-11-07</span><b class="r0">Unrated · no model tests yet</b></div>
+  <div class="actions"><a class="button primary" href="https://github.com/mohitagw15856/pm-claude-skills/blob/c7ccf0be4c30c9908065e49ea5b3355b68da323e/skills/trip-planner/SKILL.md">Read the original guide ↗</a><a class="button" href="https://jiuerni.github.io/workskills-ai/en/">All skills</a><button data-copy="url">Copy page link</button></div>
+
+  <div class="grid2"><div class="stack">
+  <div class="taskbox"><div class="kicker">TRY IT   /   01</div><h2>Try this example</h2>
+  <p>A tour ends at 11:40. Lunch is booked at noon and the walk takes 35 minutes. Allow a 10-minute buffer.</p><h3>What to check</h3><p>Flag the conflict, show arrival at 12:15 and suggest lunch at 12:25 or later.</p></div>
+  <div class="panel"><h2>Sample prompt</h2><p class="copytext" id="prompt">Use trip-planner. A tour ends at 11:40. Lunch is booked at noon and the walk takes 35 minutes. Allow a 10-minute buffer. Ask for missing inputs before proceeding. Do not invent facts or send data externally.</p>
+  <button data-copy="prompt" class="primary">Copy prompt</button>
+  <p class="muted">Use in an agent with this skill installed. Use synthetic inputs for your first test.</p></div>
+  </div><div class="stack"><div class="panel">
+  <h2>Before you start</h2>
+  <dl><dt>Input</dt><dd>Reservations, travel times and preferences</dd><dt>Setup</dt><dd>See upstream setup and permissions.</dd><dt>Limits</dt><dd>Automatically indexed, not run or audited.</dd>
+  <dt>Project and revision</dt><dd><a class="bodylink" href="https://github.com/mohitagw15856/pm-claude-skills">mohitagw15856/pm-claude-skills</a> · <a class="bodylink" href="https://github.com/mohitagw15856/pm-claude-skills/blob/c7ccf0be4c30c9908065e49ea5b3355b68da323e/skills/trip-planner/SKILL.md">c7ccf0be</a></dd>
+  <dt>License</dt><dd><a class="bodylink" href="https://github.com/mohitagw15856/pm-claude-skills/blob/c7ccf0be4c30c9908065e49ea5b3355b68da323e/skills/trip-planner/SKILL.md">Repository only · MIT</a></dd></dl></div>
+  <div class="panel"><h2>Test notes</h2>
+  <p>Example designed by WorkSkills AI. We have not tested this third-party skill. Check its permissions and license at the source.</p>
+  <div class="actions"><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md&amp;title=%5BTrial%5D%20trip-planner%20%40%20c7ccf0be">Report a test result ↗</a></div><p class="muted">Public GitHub issue. Use fictional data only.</p></div></div></div>
+  <h2>Related tasks</h2><div class="related"><a href="https://jiuerni.github.io/workskills-ai/en/skills/inventory-planner/"><b>Inventory Planner ↗</b><p>Compare recent sales windows and identify items for a restock review.</p></a><a href="https://jiuerni.github.io/workskills-ai/en/skills/po-confirmation-check/"><b>Order Check ↗</b><p>Check each PO line against the supplier reply and draft a follow-up.</p></a><a href="https://jiuerni.github.io/workskills-ai/en/skills/quote-audit/"><b>Quote audit ↗</b><p>Check quote arithmetic and spot hidden rows or internal costs before sharing.</p></a></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/rights/">Copyright &amp; corrections</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">Request a skill ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

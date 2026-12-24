@@ -718,5 +718,53 @@
     "Use one message key with a count parameter and plural rules for 1 item and 2 items.",
     "购物车把数字与 items 拼在一起，怎样兼容单复数？",
     "同一个文案键接收数量参数，用复数规则输出 1 item 和 2 items。"
+  ],
+  "affaan-m/ECC/rust-testing": [
+    "A Rust function accepts 1 through 50 items inclusive. Pick four boundary cases.",
+    "Accept 1 and 50. Reject 0 and 51. Check each result in a test.",
+    "Rust 函数只接受 1 至 50 件，包含两端。设计四个边界测试。",
+    "分别断言 1 和 50 通过，0 和 51 拒绝。"
+  ],
+  "mohitagw15856/pm-claude-skills/customer-success-plan": [
+    "The client sends 10 accounts by Monday. Support must activate 8 by Friday. Draft the handoff.",
+    "Assign the list to the client and activation to support. Verify at least 8 of the 10 with a Friday activation log.",
+    "客户周一前提供 10 个账号，客服周五前开通至少 8 个。怎么交接？",
+    "客户交清单，客服负责开通。周五按开通记录核对清单中至少 8 个账号。"
+  ],
+  "affaan-m/ECC/rust-patterns": [
+    "A Rust port reader unwraps file access and integer parsing. What if the file is missing or contains abc?",
+    "Return separate I/O and parse errors with their causes. Neither input should panic.",
+    "Rust 读取端口时两次 unwrap。文件不存在和内容为 abc 时分别怎么处理？",
+    "分别返回文件读取和数字解析错误，保留原始原因，两种情况都不应崩溃。"
+  ],
+  "wondelai/skills/lean-analytics": [
+    "Of 200 signups last week, 60 made a first export within 24 hours. Measure activation by completed exports.",
+    "Use the signup cohort with a full 24 hours of observation. Report 60 of 200, or 30%, for that window.",
+    "上周注册的 200 人都已观察满一天，60 人在注册后一天内首次导出。按这个动作计算激活率。",
+    "分母为同批注册的 200 人，24 小时内首次导出的 60 人占 30%。"
+  ],
+  "mohitagw15856/pm-claude-skills/localization-brief": [
+    "A US screen says 03/04/2026 for March 4. Adapt it for a UK audience.",
+    "Show 4 March 2026 or 04/03/2026 and check that the stored date stays March 4.",
+    "美国版的 03/04/2026 表示 3 月 4 日。英国版怎么显示？",
+    "显示 4 March 2026 或 04/03/2026，检查存储日期仍为 3 月 4 日。"
+  ],
+  "mohitagw15856/pm-claude-skills/novel-synopsis-writer": [
+    "Lin finds a lost letter, returns it instead of selling it, and reunites two sisters. Write a one-sentence synopsis.",
+    "Include the letter, the choice to return it and the reunion in one sentence without a cliffhanger.",
+    "小林拾到信，决定归还而不出售，让姐妹重聚。写一句投稿梗概。",
+    "一句话交代拾信、选择归还和姐妹重聚，不把结局写成悬念。"
+  ],
+  "mohitagw15856/pm-claude-skills/photography-quote-and-licence": [
+    "A shoot costs 800 and three months of website use costs 200. Print is undecided. Summarize the quote.",
+    "Show 800 plus 200 for a total of 1000, limit use to the website for three months and mark print as pending.",
+    "拍摄 800 元，官网使用三个月 200 元，印刷另议。整理报价。",
+    "列明两项合计 1000 元，使用范围为官网三个月，印刷待确认。"
+  ],
+  "mohitagw15856/pm-claude-skills/trip-planner": [
+    "A tour ends at 11:40. Lunch is booked at noon and the walk takes 35 minutes. Allow a 10-minute buffer.",
+    "Flag the conflict, show arrival at 12:15 and suggest lunch at 12:25 or later.",
+    "参观 11:40 结束，午餐订在 12 点，步行要 35 分钟，还想留 10 分钟余量。怎么排？",
+    "指出原安排冲突，预计 12:15 抵达，午餐建议改至 12:25 或之后。"
   ]
 }
