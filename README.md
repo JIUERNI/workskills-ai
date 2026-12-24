@@ -2,6 +2,10 @@
 
 按工作任务找 AI 技能，搭配工作流，用样例验证结果。
 
+[**模型错误数据库**](https://jiuerni.github.io/workskills-ai/zh/model-errors/) · [下载逐题 JSON](docs/data/model-errors.json) · [English](https://jiuerni.github.io/workskills-ai/en/model-errors/)
+
+查看同一题使用技能前后出现的具体错误、反复答错的题和原始依据。每次站点构建都会用已有公开记录重新生成索引。运行 `node eval/error-index.js output.sqlite` 导出到新文件。查询 `summary` 查看各组结果，按 `errors.pair_id = pairs.id` 关联具体错误。一个对照组可涉及多个字段，统计题数时应按题号和模型、方法、轮次去重。
+
 [**审查 AI 回答**](https://jiuerni.github.io/workskills-ai/zh/review-board/) · [查看 400 组对照结果](https://jiuerni.github.io/workskills-ai/zh/review-board/#cases) · [English](https://jiuerni.github.io/workskills-ai/en/review-board/)
 
 粘贴原始要求和一到两版回答，在浏览器内核对数字、限制条件和必留词句。需要独立意见时可复制脱敏后的材料，另开对话复核。仅在你选择保存后记录分类和判断，不上传原文。

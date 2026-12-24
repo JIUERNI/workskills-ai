@@ -1,0 +1,51 @@
+#review.errPage{max-width:930px}
+#review .errBack{display:inline-block;margin-bottom:19px;color:var(--tone);font-weight:650}
+#review .errStamp{font-size:.9rem;margin:6px 0 25px}
+#review .errControls{display:grid;grid-template-columns:1.15fr 1.1fr 1fr;gap:14px;margin-bottom:20px}
+#review .errControls select{font-weight:600}
+#review .errControls select:disabled{appearance:none;opacity:1;color:var(--muted-ink)}
+#review.errPage section{border:1px solid var(--edge);border-radius:18px;padding:clamp(15px,3vw,28px);background:var(--paper);margin:16px 0}
+#review.errPage .more,#review .lost{color:var(--wrong)}
+#review.errPage .less,#review .fixed{color:var(--ok)}
+#review #errHeadline{font-size:clamp(1.25rem,3vw,1.6rem)}
+#errSize{color:var(--muted-ink);font-size:.92rem}
+#errBars{display:grid;gap:12px;margin:22px 0}
+.errBar{display:grid;align-items:center;grid-template-columns:5em 1fr 8.5em;gap:14px;font-variant-numeric:tabular-nums}
+.errBar b{text-align:right}
+.errBar div,.errBar i{height:15px;border-radius:4px;display:block}
+.errBar div{background:var(--soft)}
+.errBar i{background:#8177a7}
+.errBar+.errBar i{background:var(--tone)}
+#errBridge{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+#review #errBridge button{font-variant-numeric:tabular-nums}
+#review #errBridge button.fixed{color:var(--ok)}
+#review #errBridge button.lost{color:var(--wrong)}
+#errAlt:not(:empty){margin-top:16px}
+#review #errKinds{margin-top:15px}
+#review .errKind{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));align-items:center;width:100%;gap:6px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-size:1rem;padding:12px 10px;border:0;border-bottom:1px solid var(--edge);border-radius:0}
+#review .errKind :first-child{text-align:left;overflow-wrap:anywhere}
+#review #errKinds div.errKind{font-size:.88rem;color:var(--muted-ink);border-radius:8px 8px 0 0;background:var(--soft)}
+#review .errKind span:nth-child(3){font-weight:750}
+#review .errKind span:nth-child(4){color:var(--ok)}
+#review .errKind span:nth-child(5){color:var(--wrong)}
+#review #errCount{margin:10px 0}
+#errRows summary span{margin-left:12px}
+#errRows summary{overflow-wrap:anywhere}
+#review .errAnswer{display:grid;grid-template-columns:6em minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--edge)}
+#review.errPage code,#review.errPage pre{font: .9rem/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#review.errPage pre{background:var(--soft);padding:12px;border-radius:8px}
+#review #errRows p,#review .errNotes p{margin:9px 0}
+#review .errNotes a{color:var(--tone);text-decoration:underline}
+@media(max-width:690px){
+ #review .errControls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+ #review .errControls label:first-child{grid-column:1/-1}
+ #review .errControls select{padding:10px 5px;font-size:.91rem}
+ #review .errKind{padding:11px 1px;font-size:.86rem;gap:3px;grid-template-columns:1.6fr repeat(4,1fr)}
+ #review #errKinds div.errKind{font-size:.8rem}
+ #review.errPage .errBar{grid-template-columns:3.65em minmax(0,1fr) 7.5em;gap:6px;font-size:.9rem}
+ #review #errBridge{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #review #errBridge button{font-size:.9rem;padding:7px 3px}
+ #review .errAnswer{grid-template-columns:4.5em minmax(0,1fr);font-size:.9rem}
+ #review .errAnswer span{grid-column:2}
+ #review #errRows summary{font-size:.92rem}
+}

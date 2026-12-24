@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型错误数据库 · 按任务查看 AI 的失误与修正 · WorkSkills AI</title><meta name="description" content="按助手和任务对比使用技能前后的错误，查看误放行、误拦截和具体字段差异，逐题复查标准答案。">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/zh/model-errors/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/model-errors/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/model-errors/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/model-errors/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/zh/model-errors/"><meta property="og:title" content="模型错误数据库 · 按任务查看 AI 的失误与修正 · WorkSkills AI"><meta property="og:description" content="按助手和任务对比使用技能前后的错误，查看误放行、误拦截和具体字段差异，逐题复查标准答案。"><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"模型错误数据库 · 按任务查看 AI 的失误与修正","item":"https://jiuerni.github.io/workskills-ai/zh/model-errors/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"模型错误数据库 · 按任务查看 AI 的失误与修正","description":"按助手和任务对比使用技能前后的错误，查看误放行、误拦截和具体字段差异，逐题复查标准答案。","url":"https://jiuerni.github.io/workskills-ai/zh/model-errors/","inLanguage":"zh-Hans","@type":"WebApplication","applicationCategory":"ProductivityApplication","operatingSystem":"Web"}</script>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="../../review.css?v=2"><link rel="stylesheet" href="../../errors.css"><script defer src="../../error-stats.js"></script><script defer src="../../errors.js"></script></head>
+<body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">技能库</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/results/">评测</a>
+
+<a class="button" href="https://jiuerni.github.io/workskills-ai/en/model-errors/">English</a></nav></div></header>
+<main class="wrap guide">
+
+<div id="review" class="errPage">
+ <a class="errBack" href="../review-board/">← 审查我的回答</a>
+ <h1>模型错误数据库</h1>
+ <p>同一道题，加上技能后，哪些改对了，哪些反而答错了？</p>
+ <p class="errStamp">5 个助手与模型 · 18 个场景 · 1240 组对照 <span style="white-space:nowrap">· 截至 2026-12-24</span></p>
+ <noscript>请开启 JavaScript 使用筛选。</noscript>
+ <p role="status" id="errLoading">正在读取逐题记录…</p>
+ <div id="errReady" hidden>
+ <div class="errControls">
+ <label>助手或模型<select id="errModel"></select></label>
+ <label>工作场景<select id="errJob"></select></label>
+ <label>加入的技能<select id="errSkill"></select></label>
+ </div>
+ <section id="errSummary" aria-live="polite">
+ <div class="rvLine"><h2 id="errHeadline"></h2><span id="errSize"></span></div>
+ <div id="errBars"></div>
+ <div id="errBridge"></div>
+ <p id="errRepeat"></p>
+ <div id="errAlt"></div>
+ </section>
+ <section id="errTypes">
+ <h2>哪类错误变了？</h2>
+ <p id="errExplain"></p>
+ <div id="errKinds"></div>
+ </section>
+ <section id="errList">
+ <div class="rvLine"><h2>逐题复查</h2><button id="errExport">导出筛选结果 ↓</button></div>
+ <div class="rvGrid">
+ <label>前后变化<select id="errOutcome"></select></label>
+ <label>错误类型（任一版）<select id="errKind"></select></label>
+ </div>
+ <p id="errCount" role="status"></p><div id="errRows"></div><button id="errMore">再看 8 组</button>
+ </section>
+ <details class="errNotes"><summary>统计口径和数据来源</summary>
+ <p>每组匹配同一模型、同一场景、同一题和同一轮次。一份直接回答可能用于多种技能对照。对照组数不代表独立样本数或真人评价。</p>
+ <p>全部使用模拟材料。平台版本、内置工具可能变化。观察到的差异不能证明由技能引起，也不能直接预测实际工作表现。原始证据保留题面语言。</p>
+ <div class="rvRow"><a href="../field-test/#decision100">百题审批</a><a href="../field-test/#audit">文件核对</a><a href="../results/">本地评测</a><a href="../../data/model-errors.json" download>全部对照 JSON ↓</a></div>
+ </details>
+ </div></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/rights/">版权与纠错</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">提需求 ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

@@ -9,7 +9,7 @@ module.exports=({page,T,L,lang})=>{
  page(l=>l+'/review-board/',L('AI answer review and paired Skill tests|AI 独立评审团 · 核对回答与技能效果'),
  L('Compare a draft with its source, check changed numbers and conditions, and explore 400 paired decisions by Doubao and DeepSeek.|粘贴原始要求和 AI 答案，在浏览器中检查数字和条件变化。逐题对照豆包、DeepSeek 加技能前后的 400 组判断。'),
  `<div id="review">
- <div class="rvTitle"><div><h1>${T('Check an AI answer|AI 独立评审团')}</h1><p>${T('Check the details. Ask for a second opinion when it matters.|先查数字和条件，有疑问再请其他 AI 复核。')}</p></div>
+ <div class="rvTitle"><div><h1>${T('Check an AI answer|AI 独立评审团')}</h1><p>${T('Check the details. Ask for a second opinion when it matters.|先查数字和条件，有疑问再请其他 AI 复核。')}</p><a class="bodylink" href="../model-errors/">${T('Explore the AI error database|查看模型错误数据库')} →</a></div>
  <svg aria-hidden="true" viewBox="0 0 130 98" width="125" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><g transform="rotate(-11 54 49)"><rect x="15" y="10" width="62" height="76" rx="9" fill="#dcd4ff" stroke="#6452bc"/><path d="M29 29h31M29 42h21M29 55h10" stroke="#6452bc"/></g><path d="M94 67l21 19" stroke="#38305d" stroke-width="12"/><circle cx="76" cy="48" r="28" fill="#fff" stroke="#38305d" stroke-width="5"/><path d="M63 49l8 8 17-19" stroke="#00856a" stroke-width="6"/></svg></div>
  <nav class="rvNav" aria-label="${T('Review sections|评审栏目')}"><a href="#check">${T('Check an answer|查回答')}</a><a href="#cases">${T('400 pairs|实测 400 组')}</a><a href="#daily">${T('Local tests|每日评测')}</a><a href="#history">${T('My log|我的记录')}</a></nav>
  <noscript>${T('Enable JavaScript for local checks.|请开启 JavaScript 进行本地核对。')}</noscript>
