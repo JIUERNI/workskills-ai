@@ -36,7 +36,7 @@ module.exports=({page,T,L,lang})=>{
  `<div id="quickTools">
  <h1>${T('Quick tools|快捷工具')}</h1>
  <p class="qtIntro">${T('Change the examples to get a result and a reply draft. No sign-in or uploads.|换成自己的数字，算完就能拟回复。免登录，数据留在本页。')}</p>
- <p><a class="button" href="../purchase-check/">${T('Check orders in Excel|Excel 批量核对采购单')} →</a>　<a href="../field-test/#audit">${T('Check files and AI answers|用文件核对 AI 答案')} →</a></p>
+ <p><a class="button" href="../review-board/">${T('Review an AI answer|审查 AI 回答')} →</a>　<a class="button" href="../purchase-check/">${T('Check orders in Excel|Excel 批量核对采购单')} →</a>　<a href="../field-test/#audit">${T('Check files and AI answers|用文件核对 AI 答案')} →</a></p>
  <div class="qtCards" role="group" aria-label="${T('Choose a tool|选择工具')}">${cards}</div>
  <div class="qtGrid"><section class="qtBox">
  <div class="qtActions"><strong id="qtState"></strong><button id="qtSample">${T('Load example|填入样例')}</button><button id="qtClear">${T('Clear|清空')}</button></div>

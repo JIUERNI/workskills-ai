@@ -25,6 +25,7 @@ function createWorkflows(){
   el('quickLink').hidden=spaces.life;
   el('quickLink').href='#toolDock';
   el('fieldTest').hidden=spaces.life;
+  if(el('reviewLink')){el('reviewLink').hidden=spaces.life;el('reviewLink').href=lang()+'/review-board/';}
   el('fieldTest').href=lang()+'/field-test/';
   el('runPrice').hidden=spaces.life||!el('toolDock').querySelector('[data-group="0"]');
   el('runPrice').href=RunUI.root()+'price-check/';

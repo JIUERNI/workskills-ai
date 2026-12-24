@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI answer review and paired Skill tests · WorkSkills AI</title><meta name="description" content="Compare a draft with its source, check changed numbers and conditions, and explore 400 paired decisions by Doubao and DeepSeek.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/en/review-board/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/review-board/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/review-board/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/review-board/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/en/review-board/"><meta property="og:title" content="AI answer review and paired Skill tests · WorkSkills AI"><meta property="og:description" content="Compare a draft with its source, check changed numbers and conditions, and explore 400 paired decisions by Doubao and DeepSeek."><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"AI answer review and paired Skill tests","item":"https://jiuerni.github.io/workskills-ai/en/review-board/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"AI answer review and paired Skill tests","description":"Compare a draft with its source, check changed numbers and conditions, and explore 400 paired decisions by Doubao and DeepSeek.","url":"https://jiuerni.github.io/workskills-ai/en/review-board/","inLanguage":"en","@type":"WebApplication","applicationCategory":"ProductivityApplication","operatingSystem":"Web"}</script>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="../../review.css"><script defer src="../../audit/decisions.js"></script><script defer src="../../review-core.js"></script><script defer src="../../review.js"></script></head>
+<body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Skills</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/results/">Tests</a>
+
+<a class="button" href="https://jiuerni.github.io/workskills-ai/zh/review-board/">简体中文</a></nav></div></header>
+<main class="wrap guide">
+
+<div id="review">
+ <div class="rvTitle"><div><h1>Check an AI answer</h1><p>Check the details. Ask for a second opinion when it matters.</p></div>
+ <svg aria-hidden="true" viewBox="0 0 130 98" width="125" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><g transform="rotate(-11 54 49)"><rect x="15" y="10" width="62" height="76" rx="9" fill="#dcd4ff" stroke="#6452bc"/><path d="M29 29h31M29 42h21M29 55h10" stroke="#6452bc"/></g><path d="M94 67l21 19" stroke="#38305d" stroke-width="12"/><circle cx="76" cy="48" r="28" fill="#fff" stroke="#38305d" stroke-width="5"/><path d="M63 49l8 8 17-19" stroke="#00856a" stroke-width="6"/></svg></div>
+ <nav class="rvNav" aria-label="Review sections"><a href="#check">Check an answer</a><a href="#cases">400 pairs</a><a href="#daily">Local tests</a><a href="#history">My log</a></nav>
+ <noscript>Enable JavaScript for local checks.</noscript>
+ <section id="check">
+ <form id="rvForm" autocomplete="off">
+ <div class="rvLine"><h2>What should the answer say?</h2><div class="rvRow"><button id="rvExample" type="button">Try an example</button><button type="reset">Clear</button></div></div>
+ <div class="rvGrid">
+ <label>Original facts or requirements<textarea id="rvSource" maxlength="6000" required placeholder="Include dates, prices and conditions."></textarea></label>
+ <label>AI answer<textarea id="rvAnswer" maxlength="6000" required placeholder="Paste the first answer here."></textarea></label></div>
+ <label>Phrases to keep · optional<input id="rvRequired" maxlength="450" placeholder="Separate phrases with commas"></label>
+ <details id="rvMore"><summary>Compare a second answer</summary>
+ <label>Revised answer to the same request<textarea id="rvAfter" maxlength="6000"></textarea></label></details>
+ <div class="rvLine"><p>Local rules only. No uploads or model calls. Omit private data.</p><button class="rvPrimary">Check now →</button></div>
+ </form>
+ <div id="rvReport" hidden>
+ <h2 id="rvRisk" tabindex="-1"></h2><p>Signals only. Check meaning, arithmetic and exceptions yourself.</p>
+ <div id="rvFindings"></div>
+ <details><summary>Get independent opinions</summary>
+ <p>Preview the brief, remove private details, then copy it into separate new chats. Keep the first opinion hidden from the second. Check their evidence before deciding.</p>
+ <textarea readonly id="rvBrief" aria-label="Review brief"></textarea><button id="rvCopy">Copy brief</button><span id="rvCopied" role="status"></span></details>
+ <details><summary>Record your verdict</summary>
+ <p>Keep the same model and task for both answers. Save only categories, verdict and time in this browser.</p>
+ <form id="rvSave"><div class="rvGrid">
+ <label>Assistant<select id="rvModel"><option value="">Select…</option><option value="deepseek">DeepSeek</option><option value="doubao">Doubao</option><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="qwen">Qwen</option><option value="other">Other / unknown</option></select></label>
+ <label>Skill used<select id="rvSkill"><option value="">Select…</option><option value="none">No added rules</option><option value="writing">Writing rules</option><option value="math">Calculation record</option><option value="list">Checklist</option><option value="other">Other</option></select></label>
+ <label>First answer<select id="rvFirst" required><option value="">Select…</option><option value="yes">Correct</option><option value="no">Wrong</option></select></label>
+ <label id="rvSecondLabel">Second answer<select id="rvSecond"><option value="">Select…</option><option value="yes">Correct</option><option value="no">Wrong</option></select></label>
+ <label>Main issue across answers<select id="rvIssue"><option value="">Select…</option><option value="number">Number or unit</option><option value="limit">Condition</option><option value="fact">Fact</option><option value="other">Other</option><option value="ok">No error</option></select></label></div>
+ <button class="rvPrimary">Save locally</button><p id="rvSaved" role="status"></p></form></details>
+ </div></section>
+ <section id="cases" hidden><h2>Did the Skill help?</h2>
+ <p>100 simulated orders × two rounds × two platforms. Select a topic or round to recalculate.</p>
+ <div class="rvGrid"><label>Task<select id="rvGroup"><option value="">All tasks</option></select></label>
+ <label>Round<select id="rvRound"><option value="">Both rounds</option><option value="1">First</option><option value="2">Second</option></select></label></div>
+ <div id="rvScores" class="rvGrid"></div><p id="rvContrast" role="status"></p>
+ <div class="rvGrid"><label>Inspect answers by<select id="rvPlatform"><option value="doubao">Doubao</option><option value="deepseek">DeepSeek</option></select></label>
+ <label>Outcome<select id="rvStatus"><option value="lost">Broke</option><option value="fixed">Fixed</option><option value="both">Both correct</option><option value="neither">Both wrong</option><option value="">All</option></select></label></div>
+ <div id="rvRows"></div><button id="rvNext">Show more</button>
+ <p class="rvNote">Recorded on Dec 23, 2026. All 100 prompts were sent together per condition. Repeated questions are correlated. Built-in tools and model versions could vary. No causal claim. Original task evidence is in Chinese.</p><a href="../field-test/#decision100">Original benchmark ↗</a>　<a href="../review/">64 second-opinion tests ↗</a></section>
+ <section id="daily" hidden><h2>Which Skill helped on this task?</h2>
+ <p id="rvThrough" role="status"></p>
+ <p>Local models on simulated tables. Each result is paired with a direct answer to the same question. These tests are separate from the two web platforms and your personal log.</p>
+ <label>Choose a task<select id="rvJob" disabled></select></label>
+ <div id="rvLocal"></div><a href="../results/">Full benchmark data →</a></section>
+ <section id="history" hidden><h2>My review log</h2>
+ <p>Only verdicts you saved on this device. These never enter public statistics. Unpaired answers are excluded from comparisons.</p>
+ <div id="rvLog"></div><div class="rvRow"><button id="rvExport">Download CSV</button><button id="rvClear">Clear history</button></div><p id="rvNotice" role="status"></p></section></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/rights/">Copyright &amp; corrections</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">Request a skill ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

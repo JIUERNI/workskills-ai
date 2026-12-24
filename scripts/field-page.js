@@ -5,7 +5,7 @@ module.exports=({page,T,L,lang})=>{
  page(l=>l+'/field-test/',L('100 business scenarios across two local inference engines|100 个行业案例 · 跨平台对照评测'),
  L('Inspect 1,600 local judgments across 100 synthetic Chinese scenarios and compare paired responses with and without a checklist.|100 个中文模拟业务案例，每例只改一个条件。对照两种推理环境下的 1600 次判断，查改对、改错和漏判。'),
  `<div id="fieldLab">
- <a class="flBack" href="../results/">← ${T('All benchmarks|评测数据库')}</a>
+ <a class="flBack" href="../results/">← ${T('All benchmarks|评测数据库')}</a>　<a class="flBack" href="../review-board/#cases">${T('Explore 400 paired decisions|看 400 组回答，哪些改对或改错了？')} →</a>
  <section class="flHero"><div><small>WORKSKILLS AI　/　FIELD 100　·　V1</small>
  <h1>${T('One detail changes. Does the answer?|只改一个条件，AI 会改答案吗？')}</h1>
  <p>${T('100 fictional business cases in Chinese. Two questions per case with opposite answers. Each runs with and without a checklist.|100 个模拟业务案例，每例两题，正确答案相反。每题都测直接回答和加复核清单两种方式。')}</p></div>

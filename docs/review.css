@@ -1,0 +1,60 @@
+#review{--paper:#fff;--ink:#24233f;--muted-ink:#555571;--edge:#dfdfef;--tone:#5337bf;--soft:#efebff;--ok:#00765d;--wrong:#b73a28;max-width:920px;margin:36px auto 66px;color:var(--ink);line-height:1.65;font-size:1rem}
+html[data-theme=night] #review{--paper:#25233b;--ink:#f6f5ff;--muted-ink:#d2cfea;--edge:#514e70;--tone:#c6b9ff;--soft:#3e375f;--ok:#66e2c6;--wrong:#ffae9c}
+#review :is(p,label,summary,h2,h3,h1){color:inherit;letter-spacing:normal}
+#review p{font-size:.95rem;color:var(--muted-ink);margin:0}
+#review :is(.rvLine,.rvRow,.rvTitle,.rvNav){display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#review :is(.rvLine,.rvTitle){justify-content:space-between}
+#review .rvTitle{flex-wrap:nowrap;padding:0 4px 19px}
+#review h1{margin:0 0 10px;font-size:clamp(1.75rem,4.8vw,2.6rem);letter-spacing:-.025em}
+#review .rvTitle p{font-size:1.08rem}
+#review .rvNav{gap:0;margin-bottom:20px;border-bottom:1px solid var(--edge)}
+#review .rvNav a{font-size:1rem;font-weight:700;padding:12px 18px;border-bottom:3px solid transparent;color:var(--muted-ink);text-decoration:none}
+#review .rvNav a[aria-current]{border-color:var(--tone);color:var(--tone)}
+#review :is(section,#rvReport){scroll-margin-top:145px}
+#review :is(#rvForm,#rvReport,#cases,#history){padding:clamp(16px,3vw,30px);background:var(--paper);border:1px solid var(--edge);border-radius:20px;box-shadow:0 9px 35px #29266307}
+#review h2{margin:0;font-size:1.32rem}
+#review h2+p{margin-top:8px}
+#review label{display:block;font-size:.96rem;font-weight:650}
+#review :is(textarea,input,select){display:block;background:var(--paper);color:var(--ink);border:1px solid #9694ae;border-radius:10px;font-family:inherit;font-weight:400;font-size:1rem;line-height:1.6;width:100%;padding:10px 13px;margin:6px 0 0;min-width:0}
+#review :is(textarea,input)::placeholder{color:var(--muted-ink);opacity:.86}
+#review textarea{min-height:130px;resize:vertical}
+#review :is(input,textarea,select,summary,button,a):focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+#review .rvGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+#review button{white-space:normal;color:var(--tone);border:1px solid var(--edge);padding:9px 15px;background:var(--paper);border-radius:10px;font-size:.94rem}
+#review button:hover,#review #rvExample{background:var(--soft);color:var(--tone)}
+#review button.rvPrimary{background:#5438c3;color:white;border:0;padding:12px 21px;font-size:1rem}
+#review button.rvPrimary:hover{background:#4126a6;color:#fff}
+#review button:disabled{opacity:.55;cursor:default}
+#review details{border:0;border-top:1px solid var(--edge);padding:15px 0;margin:0;background:none;border-radius:0}
+#review #rvMore{border-top:none}
+#review summary{color:var(--tone);cursor:pointer;font-weight:650}
+#review details[open] summary{margin-bottom:10px}
+#review .rvLine:last-child{padding-top:18px;border-top:1px solid var(--edge)}
+#review .rvLine p{flex:1 1 280px;font-size:.875rem}
+#review #rvReport{margin-top:18px}
+#review #rvBrief{margin:10px 0;min-height:180px}
+#review article{background:var(--paper);border:1px solid var(--edge);border-radius:13px;padding:17px}
+#review #rvFindings article,#review #rvLog article{margin:14px 0}
+#review #rvLog,#review #rvLocal article,#review #daily label{margin:20px 0}
+#review #rvLocal .rvLine{padding:10px 0;border-top:1px solid var(--edge);margin-top:8px}
+#review .warn{border-left:5px solid var(--wrong)}
+#review .clean{border-left:5px solid var(--ok)}
+#review #rvScores strong{font-size:clamp(1.45rem,3.8vw,2rem);font-variant-numeric:tabular-nums}
+#review .rvBar{display:flex;height:13px;overflow:hidden;margin:10px 0 12px;border-radius:5px}
+#review .rvKey{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-weight:650;font-size:.93rem}
+#review .fixed{--shade:var(--ok)}#review .lost{--shade:var(--wrong)}#review .both{--shade:#8578d2}#review .neither{--shade:#9996ad}
+#review .rvBar i,#review .rvKey span:before{background:var(--shade)}
+#review .rvKey span:before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px}
+#review #rvRows h3{margin:20px 0 12px}
+#review .rvNote{margin:20px 0 8px}
+#review section a{color:var(--tone);text-decoration:underline}
+@media(max-width:650px){
+ #review{margin:22px auto 45px}
+ #review .rvGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #review .rvTitle svg{display:none}
+ #review .rvNav{gap:2px} #review .rvNav a{font-size:.86rem;padding:12px 2px;text-align:center;flex:1 1 auto}
+ #review .rvTitle p{font-size:.95rem}
+ #review textarea{min-height:102px}
+ #review button.rvPrimary{width:100%}
+ #review .rvLine:first-child{gap:8px}
+}
