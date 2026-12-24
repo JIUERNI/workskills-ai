@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"AI 独立评审团 · 核对回答与技能效果","item":"https://jiuerni.github.io/workskills-ai/zh/review-board/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","name":"AI 独立评审团 · 核对回答与技能效果","description":"粘贴原始要求和 AI 答案，在浏览器中检查数字和条件变化。逐题对照豆包、DeepSeek 加技能前后的 400 组判断。","url":"https://jiuerni.github.io/workskills-ai/zh/review-board/","inLanguage":"zh-Hans","@type":"WebApplication","applicationCategory":"ProductivityApplication","operatingSystem":"Web"}</script>
-<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="../../review.css"><script defer src="../../audit/decisions.js"></script><script defer src="../../review-core.js"></script><script defer src="../../review.js"></script></head>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="../../review.css?v=2"><script defer src="../../audit/decisions.js"></script><script defer src="../../review-core.js"></script><script defer src="../../review.js?v=2"></script></head>
 <body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">技能库</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
@@ -28,14 +28,14 @@
  <noscript>请开启 JavaScript 进行本地核对。</noscript>
  <section id="check">
  <form id="rvForm" autocomplete="off">
- <div class="rvLine"><h2>把原文和答案放一起</h2><div class="rvRow"><button id="rvExample" type="button">填入示例</button><button type="reset">清空</button></div></div>
+ <div class="rvLine"><h2>把原文和答案放一起</h2><div class="rvRow"><button id="rvExample" type="button" disabled>填入示例</button><button type="reset">清空</button></div></div>
  <div class="rvGrid">
  <label>原始事实或要求<textarea id="rvSource" maxlength="6000" required placeholder="写清时间、金额、限制条件。"></textarea></label>
  <label>AI 给出的答案<textarea id="rvAnswer" maxlength="6000" required placeholder="把第一版回答粘贴到这里。"></textarea></label></div>
  <label>必须保留的词句（选填）<input id="rvRequired" maxlength="450" placeholder="多个词句用逗号分开"></label>
  <details id="rvMore"><summary>再对比一版加了技能的回答</summary>
  <label>同一要求下的第二版答案<textarea id="rvAfter" maxlength="6000"></textarea></label></details>
- <div class="rvLine"><p>仅在浏览器内按规则核对，不上传、不调用云端模型。请先去除隐私信息。</p><button class="rvPrimary">开始核对 →</button></div>
+ <div class="rvLine"><p>仅在浏览器内按规则核对，不上传、不调用云端模型。请先去除隐私信息。</p><button id="rvStart" class="rvPrimary" disabled data-ready="开始核对 →">正在加载…</button></div>
  </form>
  <div id="rvReport" hidden>
  <h2 id="rvRisk" tabindex="-1"></h2><p>提示只看字面差异。金额算得对不对、原意有没有变，还要结合原文判断。</p>

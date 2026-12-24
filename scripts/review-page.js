@@ -15,14 +15,14 @@ module.exports=({page,T,L,lang})=>{
  <noscript>${T('Enable JavaScript for local checks.|请开启 JavaScript 进行本地核对。')}</noscript>
  <section id="check">
  <form id="rvForm" autocomplete="off">
- <div class="rvLine"><h2>${T('What should the answer say?|把原文和答案放一起')}</h2><div class="rvRow"><button id="rvExample" type="button">${T('Try an example|填入示例')}</button><button type="reset">${T('Clear|清空')}</button></div></div>
+ <div class="rvLine"><h2>${T('What should the answer say?|把原文和答案放一起')}</h2><div class="rvRow"><button id="rvExample" type="button" disabled>${T('Try an example|填入示例')}</button><button type="reset">${T('Clear|清空')}</button></div></div>
  <div class="rvGrid">
  <label>${T('Original facts or requirements|原始事实或要求')}<textarea id="rvSource" maxlength="6000" required placeholder="${T('Include dates, prices and conditions.|写清时间、金额、限制条件。')}"></textarea></label>
  <label>${T('AI answer|AI 给出的答案')}<textarea id="rvAnswer" maxlength="6000" required placeholder="${T('Paste the first answer here.|把第一版回答粘贴到这里。')}"></textarea></label></div>
  <label>${T('Phrases to keep · optional|必须保留的词句（选填）')}<input id="rvRequired" maxlength="450" placeholder="${T('Separate phrases with commas|多个词句用逗号分开')}"></label>
  <details id="rvMore"><summary>${T('Compare a second answer|再对比一版加了技能的回答')}</summary>
  <label>${T('Revised answer to the same request|同一要求下的第二版答案')}<textarea id="rvAfter" maxlength="6000"></textarea></label></details>
- <div class="rvLine"><p>${T('Local rules only. No uploads or model calls. Omit private data.|仅在浏览器内按规则核对，不上传、不调用云端模型。请先去除隐私信息。')}</p><button class="rvPrimary">${T('Check now|开始核对')} →</button></div>
+ <div class="rvLine"><p>${T('Local rules only. No uploads or model calls. Omit private data.|仅在浏览器内按规则核对，不上传、不调用云端模型。请先去除隐私信息。')}</p><button id="rvStart" class="rvPrimary" disabled data-ready="${T('Check now|开始核对')} →">${T('Loading…|正在加载…')}</button></div>
  </form>
  <div id="rvReport" hidden>
  <h2 id="rvRisk" tabindex="-1"></h2><p>${T('Signals only. Check meaning, arithmetic and exceptions yourself.|提示只看字面差异。金额算得对不对、原意有没有变，还要结合原文判断。')}</p>
@@ -58,5 +58,5 @@ module.exports=({page,T,L,lang})=>{
  <p>${T('Only verdicts you saved on this device. These never enter public statistics. Unpaired answers are excluded from comparisons.|只看你在本机主动保存的判断，不计入公开榜单。单条记录不参与前后对比。')}</p>
  <div id="rvLog"></div><div class="rvRow"><button id="rvExport">${T('Download CSV|导出 CSV')}</button><button id="rvClear">${T('Clear history|清空记录')}</button></div><p id="rvNotice" role="status"></p></section></div>`,
  {'@type':'WebApplication',applicationCategory:'ProductivityApplication',operatingSystem:'Web'},
- '<link rel="stylesheet" href="../../review.css"><script defer src="../../audit/decisions.js"></script><script defer src="../../review-core.js"></script><script defer src="../../review.js"></script>');
+ '<link rel="stylesheet" href="../../review.css?v=2"><script defer src="../../audit/decisions.js"></script><script defer src="../../review-core.js"></script><script defer src="../../review.js?v=2"></script>');
 };

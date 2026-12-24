@@ -86,7 +86,7 @@
    for(const [name,items] of groups){
     const s=ReviewCore.stats(items.filter(x=>x.verdict!=='unpaired').map(x=>({status:x.verdict})));
     const group=el('article','');group.append(el('h3',name));
-    group.append(el('p',t('共 '+items.length+' 条，配对 '+s.total+' 组，改对 '+s.fixed+'，改错 '+s.lost,items.length+(items.length===1?' entry · ':' entries · ')+s.total+(s.total===1?' pair · ':' pairs · ')+s.fixed+' fixed · '+s.lost+' broke')));
+    group.append(el('p',t('共 '+items.length+' 条，配对 '+s.total+' 组，改对 '+s.fixed+'，改错 '+s.lost,items.length+(items.length===1?' entry · ':' entries · ')+s.total+(s.total===1?' pair · ':' pairs · ')+s.fixed+' fixed · '+s.lost+' regressed')));
     const detail=el('details','');detail.append(el('summary',t('查看逐条判断','See individual verdicts')));
     for(const r of items.reverse())detail.append(el('p',[new Date(r.time).toLocaleDateString(),options('rvIssue',r.issue),r.verdict==='unpaired'?t('单条','Single'):options('rvStatus',r.verdict)].join(' · ')));
     group.append(detail);box.append(group);
@@ -195,4 +195,6 @@
   if(current==='#history')historyView();
  }
  window.addEventListener('hashchange',change);change();
+ $('rvStart').textContent=$('rvStart').dataset.ready;
+ $('rvStart').disabled=$('rvExample').disabled=false;
 })();

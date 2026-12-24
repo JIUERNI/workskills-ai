@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"AI answer review and paired Skill tests","item":"https://jiuerni.github.io/workskills-ai/en/review-board/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","name":"AI answer review and paired Skill tests","description":"Compare a draft with its source, check changed numbers and conditions, and explore 400 paired decisions by Doubao and DeepSeek.","url":"https://jiuerni.github.io/workskills-ai/en/review-board/","inLanguage":"en","@type":"WebApplication","applicationCategory":"ProductivityApplication","operatingSystem":"Web"}</script>
-<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="../../review.css"><script defer src="../../audit/decisions.js"></script><script defer src="../../review-core.js"></script><script defer src="../../review.js"></script></head>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="../../review.css?v=2"><script defer src="../../audit/decisions.js"></script><script defer src="../../review-core.js"></script><script defer src="../../review.js?v=2"></script></head>
 <body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Skills</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
@@ -28,14 +28,14 @@
  <noscript>Enable JavaScript for local checks.</noscript>
  <section id="check">
  <form id="rvForm" autocomplete="off">
- <div class="rvLine"><h2>What should the answer say?</h2><div class="rvRow"><button id="rvExample" type="button">Try an example</button><button type="reset">Clear</button></div></div>
+ <div class="rvLine"><h2>What should the answer say?</h2><div class="rvRow"><button id="rvExample" type="button" disabled>Try an example</button><button type="reset">Clear</button></div></div>
  <div class="rvGrid">
  <label>Original facts or requirements<textarea id="rvSource" maxlength="6000" required placeholder="Include dates, prices and conditions."></textarea></label>
  <label>AI answer<textarea id="rvAnswer" maxlength="6000" required placeholder="Paste the first answer here."></textarea></label></div>
  <label>Phrases to keep · optional<input id="rvRequired" maxlength="450" placeholder="Separate phrases with commas"></label>
  <details id="rvMore"><summary>Compare a second answer</summary>
  <label>Revised answer to the same request<textarea id="rvAfter" maxlength="6000"></textarea></label></details>
- <div class="rvLine"><p>Local rules only. No uploads or model calls. Omit private data.</p><button class="rvPrimary">Check now →</button></div>
+ <div class="rvLine"><p>Local rules only. No uploads or model calls. Omit private data.</p><button id="rvStart" class="rvPrimary" disabled data-ready="Check now →">Loading…</button></div>
  </form>
  <div id="rvReport" hidden>
  <h2 id="rvRisk" tabindex="-1"></h2><p>Signals only. Check meaning, arithmetic and exceptions yourself.</p>

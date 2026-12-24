@@ -24,7 +24,7 @@ html[data-theme=night] #review{--paper:#25233b;--ink:#f6f5ff;--muted-ink:#d2cfea
 #review button:hover,#review #rvExample{background:var(--soft);color:var(--tone)}
 #review button.rvPrimary{background:#5438c3;color:white;border:0;padding:12px 21px;font-size:1rem}
 #review button.rvPrimary:hover{background:#4126a6;color:#fff}
-#review button:disabled{opacity:.55;cursor:default}
+#review button:disabled{opacity:.65;cursor:default}
 #review details{border:0;border-top:1px solid var(--edge);padding:15px 0;margin:0;background:none;border-radius:0}
 #review #rvMore{border-top:none}
 #review summary{color:var(--tone);cursor:pointer;font-weight:650}
