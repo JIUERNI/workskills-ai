@@ -1,5 +1,77 @@
 [
   {
+    "topic": "reading",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph17bf340c1/27/ios/27",
+    "date": "2026-12-25",
+    "label": "Find highlights and notes in Books|在图书里集中查看阅读笔记"
+  },
+  {
+    "topic": "reading",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph73ca5c8e6/27/ios/27",
+    "date": "2026-12-25",
+    "label": "Highlight a PDF passage in Preview|在预览中标出阅读重点"
+  },
+  {
+    "topic": "support",
+    "url": "https://support.microsoft.com/zh-cn/outlook/create-email-templates-in-outlook",
+    "date": "2026-12-25",
+    "label": "Save common support replies in Outlook|把常用客服回复存为短语"
+  },
+  {
+    "topic": "management",
+    "url": "https://support.microsoft.com/zh-cn/teams/shifts/request-open-shifts-swap-or-offer-shifts-in-shifts",
+    "date": "2026-12-25",
+    "label": "Track a shift swap through approval|查看调班申请批到哪一步"
+  },
+  {
+    "topic": "law",
+    "url": "https://support.microsoft.com/zh-cn/word/combine-document-revisions",
+    "date": "2026-12-25",
+    "label": "Merge edits from several contract reviewers|合并多位审阅人的合同修改"
+  },
+  {
+    "topic": "photography",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/-iph3dc593597/ios",
+    "date": "2026-12-25",
+    "label": "Choose the focus point before a photo|拍照前点选对焦位置"
+  },
+  {
+    "topic": "sports",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iphbcd56be45/27/ios/27",
+    "date": "2026-12-25",
+    "label": "Repeat run and recovery intervals with Apple Watch|用配对手表设置跑步与恢复间歇"
+  },
+  {
+    "topic": "dinner",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph80ba26e1f/27/ios/27",
+    "date": "2026-12-25",
+    "label": "Sort dinner ingredients by grocery aisle|把晚餐食材按品类分组"
+  },
+  {
+    "topic": "support",
+    "url": "https://support.microsoft.com/zh-cn/outlook/download-add-and-share-templates-as-oft-files-in-outlook",
+    "date": "2026-12-25",
+    "label": "Import a shared Outlook reply template|导入团队共享的客服邮件模板"
+  },
+  {
+    "topic": "management",
+    "url": "https://support.microsoft.com/zh-cn/teams/shifts/schedule-staff-shifts",
+    "date": "2026-12-25",
+    "label": "Fill gaps on the team shift schedule|给排班表补上空缺班次"
+  },
+  {
+    "topic": "law",
+    "url": "https://support.microsoft.com/zh-cn/word/compare-document-differences-using-the-legal-blackline-option",
+    "date": "2026-12-25",
+    "label": "Show contract changes in a separate document|在新文档中对照合同版本"
+  },
+  {
+    "topic": "photography",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/ipha0706e2bc/27/ios/27",
+    "date": "2026-12-25",
+    "label": "Switch subjects while filming in Cinematic mode|拍摄时把焦点切到另一人"
+  },
+  {
     "topic": "moving",
     "url": "https://support.apple.com/zh-cn/102296",
     "date": "2026-12-23",

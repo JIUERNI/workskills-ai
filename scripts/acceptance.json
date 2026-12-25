@@ -766,5 +766,23 @@
     "Flag the conflict, show arrival at 12:15 and suggest lunch at 12:25 or later.",
     "参观 11:40 结束，午餐订在 12 点，步行要 35 分钟，还想留 10 分钟余量。怎么排？",
     "指出原安排冲突，预计 12:15 抵达，午餐建议改至 12:25 或之后。"
+  ],
+  "affaan-m/ECC/typescript-patterns": [
+    "A function accepts an unknown value and returns its uppercase text, or null for non-strings. Test 'ok', 5 and null.",
+    "Check for a string before calling toUpperCase. The results are OK, null and null, with no type assertion.",
+    "函数接收未知类型，字符串转大写，其余返回 null。检查输入 'ok'、5 和 null。",
+    "先判断是否为字符串再调用 toUpperCase，不强制断言类型。结果依次为 OK、null、null。"
+  ],
+  "addyosmani/agent-skills/documentation-and-adrs": [
+    "The handbook promises instant exports. Jobs take 40 seconds, requests time out at 15, and the team has switched to a queue. Record the decision.",
+    "Explain why a synchronous response times out, record the queue and its wait time tradeoff, and replace the instant promise with a pending state.",
+    "手册写着立即导出。导出要 40 秒，请求 15 秒超时，团队已改用队列。整理决策。",
+    "指出 40 秒超过 15 秒，说明排队方案需要等待，把立即导出改为已提交、等待完成。"
+  ],
+  "K-Dense-AI/scientific-agent-skills/pptx-posters": [
+    "Plan a single landscape slide, 90 cm wide and 60 cm high. Charts A and B are approved. Only A has a caption.",
+    "Keep one 90 by 60 cm slide, use editable headings and captions, place A with its caption and flag B for input without inventing results.",
+    "做一页宽 90 厘米、高 60 厘米的横版海报。已确认图 A 和图 B，只有 A 有图注。",
+    "保留一页 90 × 60 厘米横版，标题和图注可编辑。A 对应已有图注，B 标待补，不编造结果。"
   ]
 }

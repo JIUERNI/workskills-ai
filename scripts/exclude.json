@@ -49,5 +49,16 @@
   "agentara/skills/video-character-design",
   "agentara/skills/video-poster-design",
   "wondelai/skills/conversion-optimization",
-  "zenstory-ai/novel-to-game/game-design"
+  "zenstory-ai/novel-to-game/game-design",
+  "nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max",
+  "k-dense-ai/scientific-agent-skills/nwb-conversion",
+  "k-dense-ai/scientific-agent-skills/primer-design",
+  "alirezarezvani/claude-skills/cold-email",
+  "googleworkspace/cli/recipe-email-drive-link",
+  "thu-maic/openmaic/k12-core-literacy-planning",
+  "aperivue/medsci-skills/design-ai-benchmarking",
+  "aperivue/medsci-skills/design-study",
+  "cotal-ai/cotal/cstack-design-change",
+  "cotal-ai/cotal/cstack-refactor",
+  "cotal-ai/cotal/cstack-why-this-design"
 ]

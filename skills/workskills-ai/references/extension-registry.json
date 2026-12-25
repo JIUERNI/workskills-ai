@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "sources": [
   {
    "id": "codex",
@@ -12,7 +12,7 @@
    "count": 62,
    "excluded": 3,
    "status": "ok",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "delta": {
     "added": 0,
     "removed": 0,
@@ -30,7 +30,7 @@
    "count": 55,
    "excluded": 261,
    "status": "ok",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "delta": null
   },
   {
@@ -44,7 +44,7 @@
    "count": 22,
    "excluded": 101,
    "status": "ok",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "delta": null
   },
   {
@@ -53,14 +53,14 @@
    "agents": [
     "cursor"
    ],
-   "revision": "b4dd22336193349fc85f21956cda8abb8e7ae0cb",
+   "revision": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
    "market": ".cursor-plugin/marketplace.json",
-   "count": 469,
+   "count": 507,
    "excluded": 0,
    "status": "ok",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "delta": {
-    "added": 48,
+    "added": 38,
     "removed": 0,
     "changed": 0
    }
@@ -76,7 +76,7 @@
    "count": 605,
    "excluded": 167,
    "status": "ok",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "delta": {
     "added": 10,
     "removed": 0,
@@ -95,7 +95,7 @@
    "count": 19,
    "excluded": 0,
    "status": "ok",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "delta": {
     "added": 0,
     "removed": 0,
@@ -113,7 +113,7 @@
    "count": 7,
    "excluded": 0,
    "status": "ok",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "delta": {
     "added": 0,
     "removed": 0,
@@ -131,7 +131,7 @@
    "count": 7,
    "excluded": 0,
    "status": "ok",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "delta": null
   },
   {
@@ -140,12 +140,12 @@
    "agents": [
     "openclaw"
    ],
-   "revision": "c89acd222823c7473e5de8632081b8b2b17ce2d9",
+   "revision": "e620fcd3059bfa780918f3ebb7005f4ba7f4f5e1",
    "market": "",
    "count": 52,
    "excluded": 0,
    "status": "ok",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "delta": {
     "added": 0,
     "removed": 0,
@@ -158,12 +158,12 @@
    "agents": [
     "kimi"
    ],
-   "revision": "d1a4c751bcfd842d3d766ad3a566840bc5a479bb",
+   "revision": "a298f2e0b84cfc9a527d65037c7096915d8caceb",
    "market": "",
    "count": 63,
    "excluded": 0,
    "status": "ok",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "delta": {
     "added": 0,
     "removed": 0,
@@ -176,12 +176,12 @@
    "agents": [
     "qwen"
    ],
-   "revision": "7ef7373c11d1828d0adc4dc6ad63f87ef1c455ff",
+   "revision": "76ac2b66c4faff4e200e7bfe5c93c98982908ee2",
    "market": "",
    "count": 22,
    "excluded": 0,
    "status": "ok",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "delta": {
     "added": 0,
     "removed": 0,
@@ -199,7 +199,7 @@
    "count": 18,
    "excluded": 0,
    "status": "ok",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "delta": null
   }
  ],
@@ -436,6 +436,28 @@
    "terms": "文档 README 写作"
   },
   {
+   "id": "auto-kimi-skill-benchmark-checklist",
+   "name": "benchmark-checklist",
+   "agents": "kimi",
+   "client": "kimiProject",
+   "type": "skill",
+   "url": "https://github.com/MoonshotAI/kimi-code/blob/a298f2e0b84cfc9a527d65037c7096915d8caceb/.agents/skills/benchmark-checklist/SKILL.md",
+   "headline": "Check whether a speedup holds up on repeat runs|核对性能提升能否重复出现",
+   "groups": "15 4",
+   "terms": "benchmark latency 性能测试 耗时 对照 复测"
+  },
+  {
+   "id": "auto-kimi-skill-principle-test-behavior-not-implementation",
+   "name": "principle-test-behavior-not-implementation",
+   "agents": "kimi",
+   "client": "kimiProject",
+   "type": "skill",
+   "url": "https://github.com/MoonshotAI/kimi-code/blob/a298f2e0b84cfc9a527d65037c7096915d8caceb/.agents/skills/principle-test-behavior-not-implementation/SKILL.md",
+   "headline": "Check what a failing test actually detects|检查测试能否发现用户看得见的错误",
+   "groups": "15 4",
+   "terms": "regression testing 单元测试 重构 回归测试"
+  },
+  {
    "id": "auto-qwen-skill-bugfix",
    "name": "bugfix",
    "agents": "qwen",
@@ -468,7 +490,7 @@
   "cx-superpowers": {
    "pin": "84267b5457bcc380c35113b68caf6599099c31b5",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "ec22a3483d14534f633a50d2",
    "state": "ok",
    "scope": "package",
@@ -477,28 +499,28 @@
   "cx-product-design": {
    "pin": "84267b5457bcc380c35113b68caf6599099c31b5",
    "license": null,
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "6a4ef99ec1c554f2b93476dd",
    "state": "ok"
   },
   "cx-build-web-apps": {
    "pin": "84267b5457bcc380c35113b68caf6599099c31b5",
    "license": null,
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "e70dbf0698e9dfae9c3d7cd7",
    "state": "ok"
   },
   "cx-data-analytics": {
    "pin": "84267b5457bcc380c35113b68caf6599099c31b5",
    "license": null,
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "5aaed579c9e55567508967ce",
    "state": "ok"
   },
   "cx-build-web-data-visualization": {
    "pin": "84267b5457bcc380c35113b68caf6599099c31b5",
    "license": null,
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "1df1bbc53196180d756113ac",
    "state": "ok"
   },
@@ -510,12 +532,12 @@
    "fingerprint": "d56c12e0a845e2167af4b268",
    "version": "1.0.2",
    "scope": "package",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "cc-code-review": {
    "pin": "c9308d8f85c0dd11919e9c9620743e5246980241",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "ccc8e3c1cf96cb23afc9919f",
    "state": "ok",
    "scope": "package",
@@ -524,7 +546,7 @@
   "cc-feature-dev": {
    "pin": "c9308d8f85c0dd11919e9c9620743e5246980241",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "98c5527e1f495f54ae53dfbf",
    "state": "ok",
    "scope": "package",
@@ -533,7 +555,7 @@
   "cc-frontend-design": {
    "pin": "c9308d8f85c0dd11919e9c9620743e5246980241",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "f55f409db3deb66bd5161adb",
    "state": "ok",
    "scope": "package",
@@ -542,7 +564,7 @@
   "cc-code-simplifier": {
    "pin": "c9308d8f85c0dd11919e9c9620743e5246980241",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "5a1a39fe1c0d6a8cbedc5773",
    "state": "ok",
    "scope": "package",
@@ -551,7 +573,7 @@
   "cc-commit-commands": {
    "pin": "c9308d8f85c0dd11919e9c9620743e5246980241",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "5c7821515169205c299304ed",
    "state": "ok",
    "scope": "package",
@@ -560,7 +582,7 @@
   "cc-skill-creator": {
    "pin": "c9308d8f85c0dd11919e9c9620743e5246980241",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "c49e59e23b254c7f767b3a04",
    "state": "ok",
    "scope": "package",
@@ -569,13 +591,13 @@
   "cc-claude-for-manufacturing": {
    "pin": "c9308d8f85c0dd11919e9c9620743e5246980241",
    "license": null,
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "missing"
   },
   "cc-pr-review-toolkit": {
    "pin": "c9308d8f85c0dd11919e9c9620743e5246980241",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "7e5aafb8700451aa531dbfdb",
    "state": "ok",
    "scope": "package",
@@ -589,7 +611,7 @@
    "fingerprint": "da241901729d687b710032f1",
    "version": "1.0.1",
    "scope": "package",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-code-plugin-claude-md-management": {
    "state": "ok",
@@ -599,12 +621,12 @@
    "fingerprint": "778c0b5ec7419e30a4d83492",
    "version": "1.0.0",
    "scope": "package",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "kw-customer-support": {
    "pin": "cda82fc853026cda5cfac488ea6d931cf5c89859",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "a6896a3617af4e1ac7c28015",
    "state": "ok",
    "scope": "package",
@@ -613,7 +635,7 @@
   "kw-sales": {
    "pin": "cda82fc853026cda5cfac488ea6d931cf5c89859",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "560929635b7188a676d55c80",
    "state": "ok",
    "scope": "package",
@@ -622,7 +644,7 @@
   "kw-finance": {
    "pin": "cda82fc853026cda5cfac488ea6d931cf5c89859",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "c71396e874f8271c5104a67d",
    "state": "ok",
    "scope": "package",
@@ -631,7 +653,7 @@
   "kw-legal": {
    "pin": "cda82fc853026cda5cfac488ea6d931cf5c89859",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "6c8799ab59e4e32f97e8e3d7",
    "state": "ok",
    "scope": "package",
@@ -640,7 +662,7 @@
   "kw-marketing": {
    "pin": "cda82fc853026cda5cfac488ea6d931cf5c89859",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "5c303e7de53ef6cfdbd811cb",
    "state": "ok",
    "scope": "package",
@@ -649,7 +671,7 @@
   "kw-product-management": {
    "pin": "cda82fc853026cda5cfac488ea6d931cf5c89859",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "7b2fbde1f0a4d9becae9f9a4",
    "state": "ok",
    "scope": "package",
@@ -658,7 +680,7 @@
   "kw-data": {
    "pin": "cda82fc853026cda5cfac488ea6d931cf5c89859",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "97dec6ec1a9bcdca77f83ce5",
    "state": "ok",
    "scope": "package",
@@ -667,7 +689,7 @@
   "kw-design": {
    "pin": "cda82fc853026cda5cfac488ea6d931cf5c89859",
    "license": null,
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "4dc7316373e412e19b21b9a8",
    "state": "ok",
    "licenseUrl": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/LICENSE"
@@ -680,7 +702,7 @@
    "fingerprint": "01be2be566a84e6d0e70c89e",
    "version": "1.3.1",
    "scope": "package",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-cowork-plugin-enterprise-search": {
    "state": "ok",
@@ -690,7 +712,7 @@
    "fingerprint": "d6b268d8ca194ff833b744de",
    "version": "1.3.0",
    "scope": "package",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-cowork-plugin-pdf-viewer": {
    "state": "ok",
@@ -700,12 +722,12 @@
    "fingerprint": "20a4fc9fe11b3bf278f2a9ca",
    "version": "0.2.0",
    "scope": "package",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "cu-pr-review-canvas": {
    "pin": "559923e0c8236ab1ca43d0ccf56a634248053548",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "package",
    "licenseUrl": "https://github.com/cursor/plugins/blob/559923e0c8236ab1ca43d0ccf56a634248053548/pr-review-canvas/LICENSE"
@@ -713,7 +735,7 @@
   "cu-docs-canvas": {
    "pin": "559923e0c8236ab1ca43d0ccf56a634248053548",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "package",
    "licenseUrl": "https://github.com/cursor/plugins/blob/559923e0c8236ab1ca43d0ccf56a634248053548/docs-canvas/LICENSE"
@@ -721,7 +743,7 @@
   "cu-create-plugin": {
    "pin": "559923e0c8236ab1ca43d0ccf56a634248053548",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "package",
    "licenseUrl": "https://github.com/cursor/plugins/blob/559923e0c8236ab1ca43d0ccf56a634248053548/create-plugin/LICENSE"
@@ -729,7 +751,7 @@
   "cu-continual-learning": {
    "pin": "559923e0c8236ab1ca43d0ccf56a634248053548",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "package",
    "licenseUrl": "https://github.com/cursor/plugins/blob/559923e0c8236ab1ca43d0ccf56a634248053548/continual-learning/LICENSE"
@@ -737,7 +759,7 @@
   "cu-agent-compatibility": {
    "pin": "559923e0c8236ab1ca43d0ccf56a634248053548",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "package",
    "licenseUrl": "https://github.com/cursor/plugins/blob/559923e0c8236ab1ca43d0ccf56a634248053548/agent-compatibility/LICENSE"
@@ -750,12 +772,12 @@
    "fingerprint": "8f3b733d700821af613ca8e4",
    "version": "1.0.0",
    "scope": "package",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "cp-create-readme": {
    "pin": "162f673bfd07588d9b5ae48517b5327cbe93dc54",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "d463da8e3ce6a83e382df8dd",
    "state": "ok",
    "scope": "repository",
@@ -764,7 +786,7 @@
   "cp-refactor-plan": {
    "pin": "162f673bfd07588d9b5ae48517b5327cbe93dc54",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "a56ace8b94445eaa81559cc8",
    "state": "ok",
    "scope": "repository",
@@ -773,7 +795,7 @@
   "cp-architecture-blueprint": {
    "pin": "162f673bfd07588d9b5ae48517b5327cbe93dc54",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "8b930fef3f1cc50b1da41681",
    "state": "ok",
    "scope": "repository",
@@ -782,7 +804,7 @@
   "cp-ad-campaign-analyzer": {
    "pin": "162f673bfd07588d9b5ae48517b5327cbe93dc54",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "239f9902b5cdbc9d9067920a",
    "state": "ok",
    "scope": "repository",
@@ -791,7 +813,7 @@
   "cp-markdown-to-word": {
    "pin": "162f673bfd07588d9b5ae48517b5327cbe93dc54",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "477e736c6b7eb9be46094d40",
    "state": "ok",
    "scope": "repository",
@@ -805,7 +827,7 @@
    "fingerprint": "28a2c0e5ca0046156bef40a8",
    "version": "1.0.1",
    "scope": "repository",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-copilot-plugin-database-data-management": {
    "state": "ok",
@@ -815,7 +837,7 @@
    "fingerprint": "556c102b356cf5cfe207f2e8",
    "version": "1.0.1",
    "scope": "repository",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-copilot-skill-ios-accessibility-localization": {
    "state": "ok",
@@ -825,7 +847,7 @@
    "fingerprint": "d85a2a951b5fd9dfbe81ff6d",
    "version": null,
    "scope": "repository",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-copilot-skill-swiftui": {
    "state": "ok",
@@ -835,19 +857,19 @@
    "fingerprint": "9b7b8841eea964c184f0b2c2",
    "version": null,
    "scope": "repository",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "as-doc-coauthoring": {
    "pin": "c82f95bc9d46711013adb11f692bcd915f559ce0",
    "license": null,
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "bac648a85cdc43f59751b3ff",
    "state": "ok"
   },
   "as-webapp-testing": {
    "pin": "c82f95bc9d46711013adb11f692bcd915f559ce0",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "d99b11b9bcaf1503988f1043",
    "state": "ok",
    "scope": "package",
@@ -856,7 +878,7 @@
   "as-brand-guidelines": {
    "pin": "c82f95bc9d46711013adb11f692bcd915f559ce0",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "31f26294c7ddfb1634565d00",
    "state": "ok",
    "scope": "package",
@@ -865,7 +887,7 @@
   "as-xlsx": {
    "pin": "c82f95bc9d46711013adb11f692bcd915f559ce0",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "e7c45989130cd50b8be3b4e3",
    "state": "ok",
    "scope": "package",
@@ -874,7 +896,7 @@
   "as-pptx": {
    "pin": "c82f95bc9d46711013adb11f692bcd915f559ce0",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "7e45ea03a0c691b70b028c3d",
    "state": "ok",
    "scope": "package",
@@ -883,7 +905,7 @@
   "as-pdf": {
    "pin": "c82f95bc9d46711013adb11f692bcd915f559ce0",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "fc111b72f82575d0c22fbebe",
    "state": "ok",
    "scope": "package",
@@ -892,7 +914,7 @@
   "as-mcp-builder": {
    "pin": "c82f95bc9d46711013adb11f692bcd915f559ce0",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "479069b28cb12904b9fdc73e",
    "state": "ok",
    "scope": "package",
@@ -901,7 +923,7 @@
   "as-skill-creator": {
    "pin": "c82f95bc9d46711013adb11f692bcd915f559ce0",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "fbea13e37b76ede01f305ac0",
    "state": "ok",
    "scope": "package",
@@ -910,7 +932,7 @@
   "cx-frontend-design": {
    "pin": "c82f95bc9d46711013adb11f692bcd915f559ce0",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "2e93c59643f53dcee0b5e45b",
    "state": "ok",
    "scope": "package",
@@ -924,7 +946,7 @@
    "fingerprint": "f5b138f8c13a22f17c3a1213",
    "version": null,
    "scope": "package",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-claude-skill-theme-factory": {
    "state": "ok",
@@ -934,7 +956,7 @@
    "fingerprint": "df0e263d37d7359dc39b89c7",
    "version": null,
    "scope": "package",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-claude-skill-algorithmic-art": {
    "state": "ok",
@@ -944,7 +966,7 @@
    "fingerprint": "52fef8ecc819a20afd6f97c2",
    "version": null,
    "scope": "package",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-claude-skill-canvas-design": {
    "state": "ok",
@@ -954,7 +976,7 @@
    "fingerprint": "f30edfdcc92ba2c68965d28d",
    "version": null,
    "scope": "package",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-claude-skill-slack-gif-creator": {
    "state": "ok",
@@ -964,12 +986,12 @@
    "fingerprint": "182bdca0bd8fe483d0adbed5",
    "version": null,
    "scope": "package",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "ds-office": {
    "pin": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "8a093649e78156d008f25570",
    "state": "ok",
    "scope": "repository",
@@ -978,7 +1000,7 @@
   "ds-dsh-docs": {
    "pin": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "7775954ced77c79529f94f68",
    "state": "changed",
    "scope": "repository",
@@ -987,7 +1009,7 @@
   "ds-dsh-upgrade-plugin": {
    "pin": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "3496437d49f4f8369c4c7f3a",
    "state": "ok",
    "scope": "repository",
@@ -996,7 +1018,7 @@
   "ds-feishu": {
    "pin": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "1c9d4e801ae6aa82cea3721b",
    "state": "ok",
    "scope": "repository",
@@ -1005,7 +1027,7 @@
   "ds-tencent-meeting": {
    "pin": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "90de1de2b4b40439fc4e3642",
    "state": "ok",
    "scope": "repository",
@@ -1014,7 +1036,7 @@
   "ds-wecom": {
    "pin": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "b93a07d2d58f857aba01dbba",
    "state": "ok",
    "scope": "repository",
@@ -1023,7 +1045,7 @@
   "ds-dingtalk": {
    "pin": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "b2d42b41e6587bf1444df8d9",
    "state": "ok",
    "scope": "repository",
@@ -1032,7 +1054,7 @@
   "gw-google-sheets": {
    "pin": "089927ead01433f38c65c12cdcd2ed9a18165277",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "e3e49ca195746e350ff631f4",
    "state": "ok",
    "scope": "repository",
@@ -1041,7 +1063,7 @@
   "gw-google-docs": {
    "pin": "089927ead01433f38c65c12cdcd2ed9a18165277",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "a09c8c95c436e39d421d3949",
    "state": "ok",
    "scope": "repository",
@@ -1050,7 +1072,7 @@
   "gw-gmail": {
    "pin": "089927ead01433f38c65c12cdcd2ed9a18165277",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "2711db4be9037e716dc30166",
    "state": "ok",
    "scope": "repository",
@@ -1059,7 +1081,7 @@
   "gw-google-calendar": {
    "pin": "089927ead01433f38c65c12cdcd2ed9a18165277",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "aee65a702ff19bf45ccd1e77",
    "state": "ok",
    "scope": "repository",
@@ -1068,7 +1090,7 @@
   "gw-google-slides": {
    "pin": "089927ead01433f38c65c12cdcd2ed9a18165277",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "82254d5bcf186dde333406db",
    "state": "ok",
    "scope": "repository",
@@ -1077,7 +1099,7 @@
   "gw-google-chat": {
    "pin": "089927ead01433f38c65c12cdcd2ed9a18165277",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "4cb23a15bfd2b53f62e56035",
    "state": "ok",
    "scope": "repository",
@@ -1086,7 +1108,7 @@
   "oc-summarize": {
    "pin": "061cd163157765f394b8c2c5233945057a177c7d",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "repository",
    "licenseUrl": "https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/LICENSE"
@@ -1094,7 +1116,7 @@
   "oc-notion": {
    "pin": "061cd163157765f394b8c2c5233945057a177c7d",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "repository",
    "licenseUrl": "https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/LICENSE"
@@ -1102,7 +1124,7 @@
   "oc-obsidian": {
    "pin": "061cd163157765f394b8c2c5233945057a177c7d",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "repository",
    "licenseUrl": "https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/LICENSE"
@@ -1110,7 +1132,7 @@
   "oc-github": {
    "pin": "061cd163157765f394b8c2c5233945057a177c7d",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "repository",
    "licenseUrl": "https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/LICENSE"
@@ -1118,7 +1140,7 @@
   "oc-whisper": {
    "pin": "061cd163157765f394b8c2c5233945057a177c7d",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "repository",
    "licenseUrl": "https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/LICENSE"
@@ -1126,7 +1148,7 @@
   "oc-trello": {
    "pin": "061cd163157765f394b8c2c5233945057a177c7d",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "repository",
    "licenseUrl": "https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/LICENSE"
@@ -1134,7 +1156,7 @@
   "oc-diagram-maker": {
    "pin": "061cd163157765f394b8c2c5233945057a177c7d",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "repository",
    "licenseUrl": "https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/LICENSE"
@@ -1142,7 +1164,7 @@
   "oc-nano-pdf": {
    "pin": "061cd163157765f394b8c2c5233945057a177c7d",
    "license": "MIT",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "repository",
    "licenseUrl": "https://github.com/openclaw/openclaw/blob/061cd163157765f394b8c2c5233945057a177c7d/LICENSE"
@@ -1155,7 +1177,7 @@
    "fingerprint": "e09fa7e89044b8fa5ef4a1f2",
    "version": null,
    "scope": "repository",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-claw-skill-apple-notes": {
    "state": "ok",
@@ -1165,7 +1187,7 @@
    "fingerprint": "33db7b8a5fc727764892d082",
    "version": null,
    "scope": "repository",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-claw-skill-apple-reminders": {
    "state": "ok",
@@ -1175,7 +1197,7 @@
    "fingerprint": "53965348d05fad7de11fe2cd",
    "version": null,
    "scope": "repository",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-kimi-skill-use-kimi-code": {
    "state": "ok",
@@ -1185,7 +1207,7 @@
    "fingerprint": "0d6c6b0b1c650c6427ae11c3",
    "version": null,
    "scope": "repository",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-kimi-skill-technical-writing": {
    "state": "ok",
@@ -1195,12 +1217,32 @@
    "fingerprint": "7a7b858ac92cd53594f128ae",
    "version": null,
    "scope": "repository",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
+  },
+  "auto-kimi-skill-benchmark-checklist": {
+   "state": "ok",
+   "license": "MIT",
+   "licenseUrl": "https://github.com/MoonshotAI/kimi-code/blob/a298f2e0b84cfc9a527d65037c7096915d8caceb/LICENSE",
+   "access": "Manual Kimi Code skill. Reads test output. Approve commands and compute usage first. Model fees may apply.|在 Kimi Code 手动调用，读取测试结果。跑命令前确认算力用量，模型可能收费。",
+   "fingerprint": "7e5de30e22f303f11edfef30",
+   "version": null,
+   "scope": "repository",
+   "checked": "2026-12-25"
+  },
+  "auto-kimi-skill-principle-test-behavior-not-implementation": {
+   "state": "ok",
+   "license": "MIT",
+   "licenseUrl": "https://github.com/MoonshotAI/kimi-code/blob/a298f2e0b84cfc9a527d65037c7096915d8caceb/LICENSE",
+   "access": "Invoke manually in Kimi Code. Reads code and tests. Confirm edits or test runs first. Check model charges.|在 Kimi Code 手动调用，读取代码和测试。修改或运行前先确认，注意模型费用。",
+   "fingerprint": "eb394404eee8c0bb5e474e01",
+   "version": null,
+   "scope": "repository",
+   "checked": "2026-12-25"
   },
   "qw-structured-debugging": {
    "pin": "6d03f7a7465f70c2ac9cc2a5ff5f545256877c6e",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "repository",
    "licenseUrl": "https://github.com/QwenLM/qwen-code/blob/6d03f7a7465f70c2ac9cc2a5ff5f545256877c6e/LICENSE"
@@ -1208,7 +1250,7 @@
   "qw-docs-update": {
    "pin": "6d03f7a7465f70c2ac9cc2a5ff5f545256877c6e",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "repository",
    "licenseUrl": "https://github.com/QwenLM/qwen-code/blob/6d03f7a7465f70c2ac9cc2a5ff5f545256877c6e/LICENSE"
@@ -1216,7 +1258,7 @@
   "qw-e2e-testing": {
    "pin": "6d03f7a7465f70c2ac9cc2a5ff5f545256877c6e",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "state": "pinned",
    "scope": "repository",
    "licenseUrl": "https://github.com/QwenLM/qwen-code/blob/6d03f7a7465f70c2ac9cc2a5ff5f545256877c6e/LICENSE"
@@ -1229,7 +1271,7 @@
    "fingerprint": "5ef93bdccaa6a801245b48d7",
    "version": null,
    "scope": "repository",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "auto-qwen-skill-find-simplifications": {
    "state": "ok",
@@ -1239,12 +1281,12 @@
    "fingerprint": "df79345b93111071a22459fc",
    "version": null,
    "scope": "repository",
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   "cz-lark-sheets": {
    "pin": "fefb05ff27be1da939612fbf9faf5db62583b8ae",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "60df6a5d9ca7b400489965ab",
    "state": "ok",
    "scope": "repository",
@@ -1253,7 +1295,7 @@
   "cz-lark-calendar": {
    "pin": "fefb05ff27be1da939612fbf9faf5db62583b8ae",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "9202d2b517df0d88ce391835",
    "state": "ok",
    "scope": "repository",
@@ -1262,7 +1304,7 @@
   "cz-lark-wiki": {
    "pin": "fefb05ff27be1da939612fbf9faf5db62583b8ae",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "97166f4b9479359dcca0ac2c",
    "state": "ok",
    "scope": "repository",
@@ -1271,7 +1313,7 @@
   "cz-lark-tasks": {
    "pin": "fefb05ff27be1da939612fbf9faf5db62583b8ae",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "30f14a4e66580f6d21c594a9",
    "state": "ok",
    "scope": "repository",
@@ -1280,7 +1322,7 @@
   "cz-image-compression": {
    "pin": "fefb05ff27be1da939612fbf9faf5db62583b8ae",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "3f892345bfbc2f57dcf89e0c",
    "state": "ok",
    "scope": "repository",
@@ -1289,7 +1331,7 @@
   "cz-bocha-search": {
    "pin": "fefb05ff27be1da939612fbf9faf5db62583b8ae",
    "license": "Apache-2.0",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "fingerprint": "ea15dd02b49213c8f59f0a46",
    "state": "ok",
    "scope": "repository",

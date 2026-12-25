@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typescript Patterns — example and test · WorkSkills AI</title><meta name="description" content="Check how TypeScript code handles uncertain inputs before using their values. A function accepts an unknown value and returns its uppercase text, or null for non-strings. Test 'ok', 5 and null.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://jiuerni.github.io/workskills-ai/en/skills/typescript-patterns/">
+<link rel="alternate" hreflang="en" href="https://jiuerni.github.io/workskills-ai/en/skills/typescript-patterns/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jiuerni.github.io/workskills-ai/zh/skills/typescript-patterns/">
+<link rel="alternate" hreflang="x-default" href="https://jiuerni.github.io/workskills-ai/en/skills/typescript-patterns/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="WorkSkills AI"><meta property="og:url" content="https://jiuerni.github.io/workskills-ai/en/skills/typescript-patterns/"><meta property="og:title" content="Typescript Patterns — example and test · WorkSkills AI"><meta property="og:description" content="Check how TypeScript code handles uncertain inputs before using their values. A function accepts an unknown value and returns its uppercase text, or null for non-strings. Test 'ok', 5 and null."><meta property="og:image" content="https://jiuerni.github.io/workskills-ai/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/workskills-ai/mark.svg"><link rel="stylesheet" href="/workskills-ai/site.css"><link rel="stylesheet" href="/workskills-ai/guide.css"><link rel="stylesheet" href="/workskills-ai/studio.css"><link rel="stylesheet" href="/workskills-ai/studio/app.css">
+<link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"Typescript Patterns — example and test","item":"https://jiuerni.github.io/workskills-ai/en/skills/typescript-patterns/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Typescript Patterns — example and test","description":"Check how TypeScript code handles uncertain inputs before using their values. A function accepts an unknown value and returns its uppercase text, or null for non-strings. Test 'ok', 5 and null.","url":"https://jiuerni.github.io/workskills-ai/en/skills/typescript-patterns/","inLanguage":"en","@type":"WebPage","about":{"@type":"SoftwareSourceCode","name":"typescript-patterns","codeRepository":"https://github.com/affaan-m/ECC","url":"https://github.com/affaan-m/ECC/blob/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/typescript-patterns/SKILL.md"}}</script>
+<script defer src="/workskills-ai/guide.js"></script></head>
+<body class="guidePage"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/results/">Test database</a>
+<a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">Guides</a>
+<a class="button" href="https://jiuerni.github.io/workskills-ai/zh/skills/typescript-patterns/">简体中文</a></nav></div></header>
+<main class="wrap guide">
+<div class="crumb"><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Find skills</a> / <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/">All guides</a></div>
+<div class="kicker">Programming &nbsp; / &nbsp; THIRD-PARTY SKILL</div>
+  <h1>Typescript Patterns</h1><p class="introtext">Check how TypeScript code handles uncertain inputs before using their values.</p>
+  <div class="guideStats"><span>Repo ★ 328317</span><span>7d activity 157</span><span>ZIP downloads —</span><span>Upstream update 2026-12-14</span><b class="r0">Unrated · no model tests yet</b></div>
+  <div class="actions"><a class="button primary" href="https://github.com/affaan-m/ECC/blob/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/typescript-patterns/SKILL.md">Read the original guide ↗</a><a class="button" href="https://jiuerni.github.io/workskills-ai/en/">All skills</a><button data-copy="url">Copy page link</button></div>
+
+  <div class="grid2"><div class="stack">
+  <div class="taskbox"><div class="kicker">TRY IT   /   01</div><h2>Try this example</h2>
+  <p>A function accepts an unknown value and returns its uppercase text, or null for non-strings. Test 'ok', 5 and null.</p><h3>What to check</h3><p>Check for a string before calling toUpperCase. The results are OK, null and null, with no type assertion.</p></div>
+  <div class="panel"><h2>Sample prompt</h2><p class="copytext" id="prompt">Use typescript-patterns. A function accepts an unknown value and returns its uppercase text, or null for non-strings. Test 'ok', 5 and null. Ask for missing inputs before proceeding. Do not invent facts or send data externally.</p>
+  <button data-copy="prompt" class="primary">Copy prompt</button>
+  <p class="muted">Use in an agent with this skill installed. Use synthetic inputs for your first test.</p></div>
+  </div><div class="stack"><div class="panel">
+  <h2>Before you start</h2>
+  <dl><dt>Input</dt><dd>Type declarations and sample inputs</dd><dt>Setup</dt><dd>See upstream setup and permissions.</dd><dt>Limits</dt><dd>Automatically indexed, not run or audited.</dd>
+  <dt>Project and revision</dt><dd><a class="bodylink" href="https://github.com/affaan-m/ECC">affaan-m/ECC</a> · <a class="bodylink" href="https://github.com/affaan-m/ECC/blob/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/typescript-patterns/SKILL.md">88e768f5</a></dd>
+  <dt>License</dt><dd><a class="bodylink" href="https://github.com/affaan-m/ECC/blob/88e768f5966094ce7ee163d205ce61c0a566ae31/skills/typescript-patterns/SKILL.md">Repository only · MIT</a></dd></dl></div>
+  <div class="panel"><h2>Test notes</h2>
+  <p>Example designed by WorkSkills AI. We have not tested this third-party skill. Check its permissions and license at the source.</p>
+  <div class="actions"><a class="button" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=trial.md&amp;title=%5BTrial%5D%20typescript-patterns%20%40%2088e768f5">Report a test result ↗</a></div><p class="muted">Public GitHub issue. Use fictional data only.</p></div></div></div>
+  <h2>Related tasks</h2><div class="related"><a href="https://jiuerni.github.io/workskills-ai/en/skills/python-patterns/"><b>Python Patterns ↗</b><p>Make missing values, type hints and error handling explicit in Python transformations.</p></a><a href="https://jiuerni.github.io/workskills-ai/en/skills/rust-patterns/"><b>Rust Patterns ↗</b><p>Keep I/O errors distinct from invalid input in Rust.</p></a><a href="https://jiuerni.github.io/workskills-ai/en/skills/kotlin-patterns/"><b>Kotlin Patterns ↗</b><p>Model nullable inputs and express fallback rules without force unwrapping.</p></a></div></main><footer class="wrap flex guide"><span>WorkSkills AI · JIUERNI</span><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/rights/">Copyright &amp; corrections</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai/issues/new?template=request.md">Request a skill ↗</a><a class="bodylink" href="https://github.com/JIUERNI/workskills-ai">GitHub ↗</a></footer></body></html>

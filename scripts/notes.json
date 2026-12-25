@@ -1024,5 +1024,35 @@
     "Check every transfer against booking times and suggest a fallback for tight gaps.",
     "逐段检查路程能否赶上预约，为时间紧的地方准备备选安排。",
     20
+  ],
+  "affaan-m/ECC/typescript-patterns": [
+    "检查 TypeScript 类型边界",
+    "Check how TypeScript code handles uncertain inputs before using their values.",
+    "检查外部数据进入 TypeScript 后，哪些值还需要判断类型。",
+    "类型声明和输入样例",
+    "Type declarations and sample inputs",
+    "Trace an unknown value into the function. Show where to narrow its type and give a failing input.",
+    "沿着输入找出需要判断类型的位置，给一个会出错的例子和修正写法。",
+    15
+  ],
+  "addyosmani/agent-skills/documentation-and-adrs": [
+    "记录架构决策",
+    "Write down a technical choice and flag documentation left behind by a change.",
+    "记录方案取舍，标出与现有实现不一致的说明。",
+    "备选方案、约束和现有文档",
+    "Options, constraints and existing docs",
+    "Explain which constraint decided the choice, one drawback and the exact sentence that needs updating.",
+    "写清决定选择的约束、需要承担的代价，以及旧说明中该改的那一句。",
+    4
+  ],
+  "K-Dense-AI/scientific-agent-skills/pptx-posters": [
+    "检查学术海报版面",
+    "Plan a PowerPoint research poster with editable text and approved figures.",
+    "根据已确认的图表规划学术海报，检查文字能否单独编辑。",
+    "海报尺寸、图表和图注",
+    "Poster dimensions, figures and captions",
+    "Map each figure to its caption. Flag missing credits and list which elements must stay editable in PowerPoint.",
+    "为每张图配对图注，标出缺失的来源，并列出在 PowerPoint 中需要保留编辑能力的内容。",
+    1
   ]
 }

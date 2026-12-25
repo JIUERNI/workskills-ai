@@ -205,5 +205,23 @@
   "terms": "Swift 界面 组件",
   "groups": "4 15",
   "access": "Check access to project code, Apple tooling and Copilot quotas.|核对工程读取权限、苹果开发工具与 Copilot 额度。"
+ },
+ {
+  "source": "kimi",
+  "path": ".agents/skills/benchmark-checklist/SKILL.md",
+  "fingerprint": "7e5de30e22f303f11edfef30",
+  "headline": "Check whether a speedup holds up on repeat runs|核对性能提升能否重复出现",
+  "groups": "15 4",
+  "terms": "benchmark latency 性能测试 耗时 对照 复测",
+  "access": "Manual Kimi Code skill. Reads test output. Approve commands and compute usage first. Model fees may apply.|在 Kimi Code 手动调用，读取测试结果。跑命令前确认算力用量，模型可能收费。"
+ },
+ {
+  "source": "kimi",
+  "path": ".agents/skills/principle-test-behavior-not-implementation/SKILL.md",
+  "fingerprint": "eb394404eee8c0bb5e474e01",
+  "headline": "Check what a failing test actually detects|检查测试能否发现用户看得见的错误",
+  "groups": "15 4",
+  "terms": "regression testing 单元测试 重构 回归测试",
+  "access": "Invoke manually in Kimi Code. Reads code and tests. Confirm edits or test runs first. Check model charges.|在 Kimi Code 手动调用，读取代码和测试。修改或运行前先确认，注意模型费用。"
  }
 ]

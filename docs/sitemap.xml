@@ -227,6 +227,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/design-critique/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/design-handoff/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/diagram-design/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/documentation-and-adrs/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/draft-response/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/draw-io-diagram-generator/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/email-drafter/</loc></url>
@@ -274,6 +275,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/planning-oracle-to-postgres-migration-integration-testing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/po-confirmation-check/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/postgresql-table-design/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/pptx-posters/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/pricing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/procurement/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/python-patterns/</loc></url>
@@ -307,6 +309,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/transcribe/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/translation-strings/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/trip-planner/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/typescript-patterns/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/ui-design/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/understanding-by-design/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/user-research/</loc></url>
@@ -568,6 +571,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/design-critique/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/design-handoff/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/diagram-design/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/documentation-and-adrs/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/draft-response/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/draw-io-diagram-generator/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/email-drafter/</loc></url>
@@ -615,6 +619,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/planning-oracle-to-postgres-migration-integration-testing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/po-confirmation-check/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/postgresql-table-design/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/pptx-posters/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/pricing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/procurement/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/python-patterns/</loc></url>
@@ -648,6 +653,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/transcribe/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/translation-strings/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/trip-planner/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/typescript-patterns/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/ui-design/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/understanding-by-design/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/user-research/</loc></url>
