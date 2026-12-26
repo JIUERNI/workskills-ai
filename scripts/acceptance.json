@@ -784,5 +784,17 @@
     "Keep one 90 by 60 cm slide, use editable headings and captions, place A with its caption and flag B for input without inventing results.",
     "做一页宽 90 厘米、高 60 厘米的横版海报。已确认图 A 和图 B，只有 A 有图注。",
     "保留一页 90 × 60 厘米横版，标题和图注可编辑。A 对应已有图注，B 标待补，不编造结果。"
+  ],
+  "github/awesome-copilot/ios-testing-debugging": [
+    "A Swift function accepts up to 5 items but checks count < 5. Propose tests for 4, 5 and 6.",
+    "Expect true, true and false. Only 5 fails with the current check. Recommend count <= 5.",
+    "Swift 函数规定最多选 5 件，代码判断 count < 5。给 4、5、6 各设计一条测试。",
+    "期望依次为真、真、假。当前仅 5 失败，建议改为 count <= 5。"
+  ],
+  "paperclipai/paperclip/simplified-english": [
+    "Make this clear to a new user. After clicking Save and waiting for Ready, press Export only if the light is green.",
+    "Save comes first. Wait for Ready. Keep the green light as a condition for Export. Preserve all three interface labels.",
+    "把这句英文改成易懂的步骤。After clicking Save and waiting for Ready, press Export only if the light is green.",
+    "先点 Save，再等 Ready，只有绿灯亮才能点 Export。三个界面词均保留原样。"
   ]
 }

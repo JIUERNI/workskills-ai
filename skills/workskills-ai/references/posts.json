@@ -1,5 +1,101 @@
 [
   {
+    "topic": "retro",
+    "url": "https://support.microsoft.com/zh-cn/onenote/onenote-help-and-learning/insert-outlook-meeting-details-into-onenote",
+    "date": "2026-12-26",
+    "label": "Add meeting details to review notes|把会议资料带入复盘笔记"
+  },
+  {
+    "topic": "trade",
+    "url": "https://support.microsoft.com/zh-cn/excel/combine-data-from-multiple-sheets",
+    "date": "2026-12-26",
+    "label": "Combine matching order rows across sheets|按相同标签汇总多张订单表"
+  },
+  {
+    "topic": "coding",
+    "url": "https://support.microsoft.com/zh-cn/excel/python/create-plots-and-charts-with-python-in-excel",
+    "date": "2026-12-26",
+    "label": "Preview a Python chart in a cell|预览单元格中的 Python 图表"
+  },
+  {
+    "topic": "art",
+    "url": "https://support.apple.com/zh-cn/119875",
+    "date": "2026-12-26",
+    "label": "Move a sketch selection with the lasso|用套索移动局部线稿"
+  },
+  {
+    "topic": "travel",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph0a53d4d7f/ios",
+    "date": "2026-12-26",
+    "label": "Group trip stops in a custom guide|把沿途地点存进同一份指南"
+  },
+  {
+    "topic": "speaking",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iphd74cb450f/27/ios/27",
+    "date": "2026-12-26",
+    "label": "Save languages for offline translation|预先下载语言以便离线翻译"
+  },
+  {
+    "topic": "languages",
+    "url": "https://support.microsoft.com/zh-cn/office/languages/translate-text-into-a-different-language",
+    "date": "2026-12-26",
+    "label": "Translate a selected passage in Office|只翻译选中的段落"
+  },
+  {
+    "topic": "handoff",
+    "url": "https://support.microsoft.com/zh-cn/teams/teams-channels/make-someone-a-team-owner-in-microsoft-teams",
+    "date": "2026-12-26",
+    "label": "Check who owns a team before handoff|交接前核对团队所有者"
+  },
+  {
+    "topic": "chores",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph3735c6147/27/ios/27",
+    "date": "2026-12-26",
+    "label": "Turn a recurring chore list into a template|把每周家务清单存成模板"
+  },
+  {
+    "topic": "retro",
+    "url": "https://support.microsoft.com/zh-cn/onenote/onenote-help-and-learning/search-for-tagged-notes-in-onenote",
+    "date": "2026-12-26",
+    "label": "Find tagged notes for a project review|按标记找回复盘要点"
+  },
+  {
+    "topic": "coding",
+    "url": "https://support.microsoft.com/zh-cn/excel/python/get-started-with-python-in-excel",
+    "date": "2026-12-26",
+    "label": "Start a Python formula in Excel|在 Excel 单元格里写第一条 Python 公式"
+  },
+  {
+    "topic": "art",
+    "url": "https://support.apple.com/zh-cn/guide/ipad/ipad6350b8dc/27/ipados/27",
+    "date": "2026-12-26",
+    "label": "Sketch with the iPad pencil tool|用 iPad 铅笔工具起稿"
+  },
+  {
+    "topic": "travel",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph837d13d03/27/ios/27",
+    "date": "2026-12-26",
+    "label": "Reorder stops on a route|调整沿途停靠顺序"
+  },
+  {
+    "topic": "speaking",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/n4pjjxr31uel/27/ios/27",
+    "date": "2026-12-26",
+    "label": "Use two-way captions for a conversation|面对面交流时分屏看译文"
+  },
+  {
+    "topic": "languages",
+    "url": "https://support.microsoft.com/zh-cn/word/check-spelling-and-grammar-in-a-different-language",
+    "date": "2026-12-26",
+    "label": "Set the proofing language for a paragraph|指定段落的校对语言"
+  },
+  {
+    "topic": "chores",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph46445b490/ios",
+    "date": "2026-12-26",
+    "label": "Print a household checklist from Reminders|从提醒事项打印家务清单"
+  },
+  {
     "topic": "reading",
     "url": "https://support.apple.com/zh-cn/guide/iphone/iph17bf340c1/27/ios/27",
     "date": "2026-12-25",

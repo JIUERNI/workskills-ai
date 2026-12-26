@@ -223,5 +223,14 @@
   "groups": "15 4",
   "terms": "regression testing 单元测试 重构 回归测试",
   "access": "Invoke manually in Kimi Code. Reads code and tests. Confirm edits or test runs first. Check model charges.|在 Kimi Code 手动调用，读取代码和测试。修改或运行前先确认，注意模型费用。"
+ },
+ {
+  "source": "claude",
+  "path": "skills/discernment-nudge/SKILL.md",
+  "fingerprint": "75619ae7cfef35b13e638b39",
+  "headline": "Spot assumptions to check before using a draft|用草稿前先核对关键假设",
+  "groups": "12 6 1",
+  "terms": "Claude 核对 提问 推理 复核 假设 fact check review",
+  "access": "Uses the current reply to suggest checks. No extra tools required. Check Claude plan limits before sharing sensitive details.|基于当前回答提出核查问题，无需额外工具。请先脱敏，费用和额度看 Claude 套餐。"
  }
 ]

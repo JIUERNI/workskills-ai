@@ -1054,5 +1054,25 @@
     "Map each figure to its caption. Flag missing credits and list which elements must stay editable in PowerPoint.",
     "为每张图配对图注，标出缺失的来源，并列出在 PowerPoint 中需要保留编辑能力的内容。",
     1
+  ],
+  "github/awesome-copilot/ios-testing-debugging": [
+    "设计 Swift 边界测试",
+    "Plan Swift tests that catch a mistake at a boundary value.",
+    "根据 Swift 函数的预期行为，设计能发现边界错误的测试。",
+    "函数片段、输入范围和预期结果",
+    "Swift snippet, input range and expected results",
+    "Choose inputs on both sides of the boundary and at the boundary itself. Show the expected value and which test would fail.",
+    "分别选取临界值及两侧的输入，写出期望结果，指出哪条测试会失败。",
+    15
+  ],
+  "paperclipai/paperclip/simplified-english": [
+    "简明英文操作说明",
+    "Turn dense instructions into short steps, using one term for each item.",
+    "把英文说明拆成短步骤，同一按钮始终使用同一名称。",
+    "英文原稿和界面用词",
+    "English draft and interface labels",
+    "Rewrite each action as a separate instruction. Keep all button names, warnings and conditions intact.",
+    "把操作拆成短句，每句写一个动作，保留按钮原名、警告和前提条件。",
+    14
   ]
 }
