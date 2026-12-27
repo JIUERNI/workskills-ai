@@ -1,4 +1,13 @@
 #review.errPage{max-width:930px}
+#web-batch,#errReady{scroll-margin-top:90px}
+#web-batch table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}
+#web-batch th,#web-batch td{min-width:0;position:static;text-align:center;padding:0;border-bottom:1px solid var(--edge)}
+#web-batch th:first-child{text-align:left}
+#web-batch thead th{font-size:.9rem;padding:6px 0;color:var(--muted-ink)}
+#web-batch td a{display:block;padding:11px 2px;font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#web-batch td a:hover{background:var(--edge)}
+#web-batch summary{font-size:.92rem;cursor:pointer}
+@media(max-width:440px){#web-batch table{font-size:.9rem}}
 #review .errBack{display:inline-block;margin-bottom:19px;color:var(--tone);font-weight:650}
 #review .errStamp{font-size:.9rem;margin:6px 0 25px}
 #review .errControls{display:grid;grid-template-columns:1.15fr 1.1fr 1fr;gap:14px;margin-bottom:20px}

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"技能指南","item":"https://jiuerni.github.io/workskills-ai/zh/"},{"@type":"ListItem","position":3,"name":"模型错误数据库 · 按任务查看 AI 的失误与修正","item":"https://jiuerni.github.io/workskills-ai/zh/model-errors/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","name":"模型错误数据库 · 按任务查看 AI 的失误与修正","description":"按助手和任务对比使用技能前后的错误，查看误放行、误拦截和具体字段差异，逐题复查标准答案。","url":"https://jiuerni.github.io/workskills-ai/zh/model-errors/","inLanguage":"zh-Hans","@type":"WebApplication","applicationCategory":"ProductivityApplication","operatingSystem":"Web"}</script>
-<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="../../review.css?v=2"><link rel="stylesheet" href="../../errors.css"><script defer src="../../error-stats.js"></script><script defer src="../../errors.js?v=2"></script></head>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="../../review.css?v=2"><link rel="stylesheet" href="../../errors.css?v=2"><script defer src="../../error-stats.js"></script><script defer src="../../errors.js?v=3"></script></head>
 <body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=zh"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=zh">技能库</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/workbench/">工作台</a>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/zh/community/">社区</a>
@@ -25,7 +25,17 @@
  <a class="errBack" href="../review-board/">← 审查我的回答</a>　<a class="errBack" href="../warnings/">按任务查看预警 →</a>
  <h1>模型错误数据库</h1>
  <p>同一道题，加上技能后，哪些改对了，哪些反而答错了？</p>
- <p class="errStamp">6 种助手与模型配置 · 28 个场景 · 2724 组对照 <span style="white-space:nowrap">· 截至 2026-12-27</span></p>
+ <p class="errStamp">6 种助手与模型配置 · 28 个场景 · 3012 组对照 <span style="white-space:nowrap">· 截至 2026-12-27</span></p>
+ <section id="web-batch">
+ <h2>网页实测 · 给 AI 看核算数字，能少出错吗？</h2>
+ <p>每项 48 笔，数字越小越好。直接问 → 附核算数字，点数字看错在哪。</p>
+ <table><thead><tr><th scope="col">任务</th><th scope="col">豆包</th><th scope="col">DeepSeek</th></tr></thead>
+ <tbody><tr><th scope="row">报价核对</th><td><a href="?model=doubao&amp;job=quote-math&amp;skill=partial-quote-math#errReady" class="less">19 → 11</a></td><td><a href="?model=deepseek&amp;job=quote-math&amp;skill=partial-quote-math#errReady" class="less">21 → 17</a></td></tr><tr><th scope="row">库存判断</th><td><a href="?model=doubao&amp;job=stock-gap&amp;skill=partial-stock-gap#errReady" class="more">22 → 33</a></td><td><a href="?model=deepseek&amp;job=stock-gap&amp;skill=partial-stock-gap#errReady" class="less">24 → 22</a></td></tr><tr><th scope="row">首响时限</th><td><a href="?model=doubao&amp;job=reply-deadline&amp;skill=partial-reply-deadline#errReady" class="less">23 → 18</a></td><td><a href="?model=deepseek&amp;job=reply-deadline&amp;skill=partial-reply-deadline#errReady" class="more">27 → 33</a></td></tr></tbody></table>
+ <details><summary>这 8 次对话怎么测的？</summary>
+ <p>两批模拟数据，每批 72 笔，三项任务各 24 笔。每个助手用新对话分别做两版，第二批调换顺序。技能脚本只附金额、库存或耗时，隐藏结论。同一份回答可能成片出错。</p>
+ <p>三个核算脚本直接判断时，144 笔都与标准答案一致。模拟题按相同规则生成，未覆盖真实文件里的单位混用或缺列。</p>
+ <p>2026-12-27 · 豆包快速模式，DeepSeek 关闭深度思考和搜索。换模式或改成单笔，结果可能不同。 <a href="https://github.com/JIUERNI/workskills-ai/blob/main/eval/web-arithmetic.md">题面和答卷 ↗</a></p>
+ </details></section>
  <noscript>请开启 JavaScript 使用筛选。</noscript>
  <p role="status" id="errLoading">正在读取逐题记录…</p>
  <div id="errReady" hidden>

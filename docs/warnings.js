@@ -45,6 +45,18 @@ const WorkWarnings=(()=>{
    const issue=before.length?t('直接问时，'+l(labels[before[0].kind]||before[0].kind)+' '+before[0].before+' 次。','Direct answers: '+before[0].before+' cases of '+l(labels[before[0].kind]||before[0].kind)+'. '):'';
    message=scope+' · '+l(m.title)+t('，共 '+m.total+' 组。',' · '+m.total+' pairs. ')+issue+(m.total<10?t('样本很少，只供参考。',' Small pilot only.'):effect);
   }
+  if(m?.source==='batch'){
+   message=t('两批共 '+m.total+' 笔，直接问错 '+m.before+' 笔，'+l(m.name)+'后错 '+m.after+' 笔。',
+    'Two web batches, '+m.total+' rows. '+l(m.name)+' gave '+m.after+' errors vs '+m.before+' when asked directly.');
+   const issue=kind=>m.issues.find(x=>x.kind===kind)||{before:0,after:0};
+   const show=kind=>issue(kind).before+' → '+issue(kind).after;
+   const risk={
+    'quote-math':[t('错误报价通过','Mismatch accepted'),t('正确报价被拒','Correct quote rejected')],
+    'stock-gap':[t('缺货判够','Shortage missed'),t('够用判缺货','False shortage')],
+    'reply-deadline':[t('超时判达标','Late marked on time'),t('按时判超时','On time marked late')]
+   }[task];
+   message+=t(' ',' Direct → with figures. ')+risk[0]+' '+show('falseYes')+' · '+risk[1]+' '+show('falseNo')+t('。','.');
+  }
   return {main:m,test,verified,fallback,message};
  }
  function home(text,agents,cn,hidden=false){
@@ -106,6 +118,8 @@ const WorkWarnings=(()=>{
      el('p',t('两批模拟题都有改善。先用核算脚本处理数据，再让同一模型读取结果，最后人工复算关键行。','Improved on both samples. Run the calculator first, use the same model to read it, and verify critical rows manually.')),
      link(t('用示例表免费试算 →','Try the sample table →'),'../skills/'+m.skill+'/#inputCSV'));
     out.append(box);
+   }else if(m?.source==='batch'){
+    out.append(el('p',t('每次混合处理 72 笔，只附核算数字，由助手做判断。'+(m.after>m.before?'加了数字反而多错，':'仍有把正确答案改错的情况，')+'请直接用核算工具逐行复核。','Each response covers 72 mixed rows. The assistant only saw intermediate figures. Some correct answers became wrong. Check each row with the calculator.')));
    }else if(m){
     out.append(el('p',test?t('未通过两批验证，暂不推荐自动采用。','Did not meet the two-sample criteria.'):t('没有两批符合条件的核算实测，暂不推荐技能。','No qualifying second calculation test. No Skill endorsed.')));
    }

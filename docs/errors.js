@@ -40,12 +40,14 @@
   selection=selected[0];rows=selected.flatMap(g=>g.records.map(r=>({...r,job:g.job,title:g.title})));
   const web=selection.source==='web',files=selection.source==='files',s=ErrorStats.measure(rows);
   const delta=s.after-s.before;
+  const batch=selection.source==='batch';
   $('Headline').textContent=delta===0?t('错误次数不变','Same number of errors'):delta>0?t('加技能后，多错了 '+delta+' 次','With Skill: '+delta+' more errors'):t('加技能后，少错了 '+(-delta)+' 次','With Skill: '+(-delta)+' fewer errors');
   $('Headline').className=delta>0?'more':delta<0?'less':'';
   if(selection.source==='field')$('Headline').textContent=$('Headline').textContent.replace('加技能','加提示').replace('With Skill','With checklist');
+  if(batch)$('Headline').textContent=$('Headline').textContent.replace('加技能','附核算数字').replace('With Skill','With figures');
   $('Size').textContent=t('同题对照 '+s.total+' 组',s.total+' matched pairs');
   $('Bars').replaceChildren();
-  for(const [label,n] of [[t('直接问','Direct'),s.before],[t('加技能','With Skill'),s.after]]){
+  for(const [label,n] of [[t('直接问','Direct'),s.before],[batch?t('附数字','Figures'):t('加技能','With Skill'),s.after]]){
    const line=make('div','','errBar'),track=make('div',''),fill=make('i','');
    fill.style.width=(100*n/s.total)+'%';track.append(fill);
    line.append(make('span',label),track,make('b',t('错 '+n+' / '+s.total,n+' / '+s.total+' wrong')));$('Bars').append(line);
@@ -60,6 +62,13 @@
   if(web){
    $('Repeat').textContent=t('每题测两轮。'+repeat.questions+' 道题中，两轮都错的题从 '+repeat.before.size+' 道变为 '+repeat.after.size+' 道，其中 '+common+' 道在两种问法下都连续答错。',repeat.questions+' questions, two rounds each. Wrong in both rounds: '+repeat.before.size+' direct, '+repeat.after.size+' with Skill. '+common+' wrong in all four attempts.');
   }else $('Repeat').textContent=files?t('仅 4 道多字段题，任一字段有误就算该题答错。','Only four tasks. One incorrect field fails the entire task.'):t('本地模型模拟题。不同技能共用同题的直接回答，不合并计算。','Local simulation. Skills share the same baseline. Do not add the comparisons together.');
+  if(batch){
+   const scores=[1,2].map(b=>{
+    const m=ErrorStats.measure(rows.filter(r=>r.batch===b));
+    return t('第 '+b+' 批错 ','Batch '+b+' errors ')+m.before+' → '+m.after;
+   });
+   $('Repeat').textContent=scores.join(' · ')+t('。每批该任务 24 笔，混在 72 笔中一次回答。仅提供中间值，最终判断由助手给出。',' · 24 of 72 mixed rows per batch. The assistant made the decision using intermediate values.');
+  }
   $('Alt').replaceChildren();
   if(selection.source==='field')$('Repeat').textContent=t('仅测试一句复核提示，未执行外部技能。成对的两题只改一个条件，答案相反。','A checklist prompt only. No external Skill was run. Paired variants change one condition and have opposite answers.');
   if(selection.source==='retest')$('Repeat').textContent=t('独立复测的 32 张新表，每张仅问一题。技能先生成核算结果，再由模型回答。','32 additional five-row sheets, one question per sheet. The model reads the calculated result.');
@@ -79,15 +88,21 @@
   const kinds=ErrorStats.counts(rows);
   $('Kinds').replaceChildren();
   const head=make('div','','errKind');
-  for(const k of [t('错误','Error'),t('直接问','Direct'),t('加技能','Skill'),t('消除','Removed'),t('新增','New')])head.append(make('span',k));
+  for(const k of [t('错误','Error'),t('直接问','Direct'),batch?t('附数字','Figures'):t('加技能','Skill'),t('消除','Removed'),t('新增','New')])head.append(make('span',k));
   $('Kinds').append(head);
+  const risk=batch&&{
+   'quote-math':[t('错误报价通过','Mismatch accepted'),t('正确报价被拒','Correct quote rejected')],
+   'stock-gap':[t('缺货判够','Shortage missed'),t('够用判缺货','False shortage')],
+   'reply-deadline':[t('超时判达标','Late marked on time'),t('按时判超时','On time marked late')]
+  }[selection.job];
+  const describe=id=>risk?risk[+(id==='falseNo')]:kind(id);
   for(const k of kinds){
    const b=make('button','','errKind');
-   b.append(make('strong',kind(k.kind)),make('span',k.before),make('span',k.after),make('span',k.removed,'less'),make('span',k.added,'more'));
+   b.append(make('strong',describe(k.kind)),make('span',k.before),make('span',k.after),make('span',k.removed,'less'),make('span',k.added,'more'));
    b.onclick=()=>jump('errors',k.kind);$('Kinds').append(b);
   }
   if(!kinds.length)$('Kinds').append(make('p',t('这一组没有观察到错误。','No errors observed in this sample.')));
-  options('Kind',[['',t('全部类型','All types')],...kinds.map(x=>[x.kind,kind(x.kind)])]);
+  options('Kind',[['',t('全部类型','All types')],...kinds.map(x=>[x.kind,describe(x.kind)])]);
   options('Outcome',['errors',...outcomes,...web?['repeat','persistent']:[],'all'].map(id=>[id,labels[id]]));
   filter();
  }
@@ -117,7 +132,7 @@
    const round=selection.source==='web'?t('第 '+r.round+' 轮','Round '+r.round):r.date;
    const sum=make('summary',r.id+' · '+local(r.title)+' · '+round);
    sum.append(make('span',labels[status],status));item.append(sum);
-   for(const [label,value,errors] of [[t('直接问','Direct'),r.before,r.old],[t('加技能','With Skill'),r.after,r.now],[t('标准答案','Reference'),r.expected,null]]){
+   for(const [label,value,errors] of [[t('直接问','Direct'),r.before,r.old],[selection.source==='batch'?t('附数字','Figures'):t('加技能','With Skill'),r.after,r.now],[t('标准答案','Reference'),r.expected,null]]){
     const line=make('div','','errAnswer');
     line.append(make('b',label),make('code',answers[value]||value));
     if(errors)line.append(make('span',errors.length?errors.map(kind).join(' / '):t('正确','Correct'),errors.length?'more':'less'));
@@ -132,6 +147,15 @@
      if(!item.open||box.childElementCount)return;
      box.textContent=t('读取题面中…','Loading…');
      try{
+      if(source==='batch'){
+       const [a,b,c]=r.v;
+       const [question,equation]={
+        'quote-math':[t('数量 × 单价是否等于报价总额（分）？','Does quantity × unit price match the quote in cents?'),a+' × '+b+' = '+r.part+'  ·  '+r.part+' = '+c],
+        'stock-gap':[t('现存扣除预留，是否够用？','Does stock minus reservations cover demand?'),a+' − '+b+' = '+r.part+'  ·  '+r.part+' ≥ '+c],
+        'reply-deadline':[t('回复时间减收到时间，是否在时限内（分钟）？','Is the first reply within the time limit in minutes?'),b+' − '+a+' = '+r.part+'  ·  '+r.part+' ≤ '+c]
+       }[job];
+       box.replaceChildren(make('b',question),make('p',equation+' ?  '+answers[r.expected]));return;
+      }
       if(source==='field'){
        const pack=await get('field/cases'),q=pack.rows.find(x=>x.id===r.qid),c=pack.cases.find(x=>x.id===q.caseId);
        if(q.expected!==r.expected||pack.version!==selectionVersion)throw Error();
@@ -188,6 +212,7 @@
    if([...$(id).options].some(o=>o.value===value))$(id).value=value;
   }
   filter();$('Loading').hidden=true;$('Ready').hidden=false;
+  if(location.hash==='#errReady')$('Ready').scrollIntoView({block:'start'});
  }
  start().catch(()=>{$('Loading').textContent=t('暂时无法读取完整记录，请刷新重试。','Incomplete data. Please refresh to retry.')});
 })();

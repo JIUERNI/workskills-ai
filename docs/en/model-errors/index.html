@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/workskills-ai/studio/desk.css"><link rel="stylesheet" href="/workskills-ai/display.css"><script src="/workskills-ai/display.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WorkSkills AI","item":"https://jiuerni.github.io/workskills-ai/"},{"@type":"ListItem","position":2,"name":"Skill guides","item":"https://jiuerni.github.io/workskills-ai/en/"},{"@type":"ListItem","position":3,"name":"AI error database by model, task and Skill","item":"https://jiuerni.github.io/workskills-ai/en/model-errors/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","name":"AI error database by model, task and Skill","description":"Compare errors with and without a Skill. Inspect missed approvals, false approvals and individual mismatches on simulated tasks.","url":"https://jiuerni.github.io/workskills-ai/en/model-errors/","inLanguage":"en","@type":"WebApplication","applicationCategory":"ProductivityApplication","operatingSystem":"Web"}</script>
-<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="../../review.css?v=2"><link rel="stylesheet" href="../../errors.css"><script defer src="../../error-stats.js"></script><script defer src="../../errors.js?v=2"></script></head>
+<script defer src="/workskills-ai/guide.js"></script><link rel="stylesheet" href="../../review.css?v=2"><link rel="stylesheet" href="../../errors.css?v=2"><script defer src="../../error-stats.js"></script><script defer src="../../errors.js?v=3"></script></head>
 <body class="guidePage workspace"><header><div class="wrap flex guide"><a class="brand" href="https://jiuerni.github.io/workskills-ai/?lang=en"><img src="/workskills-ai/mark.svg" width="36" height="36" alt="">WorkSkills <i>AI</i></a><nav>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/?lang=en">Skills</a><a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/workbench/">Workbench</a>
 <a class="bodylink" href="https://jiuerni.github.io/workskills-ai/en/community/">Community</a>
@@ -25,7 +25,17 @@
  <a class="errBack" href="../review-board/">← Review an answer</a>　<a class="errBack" href="../warnings/">Check risks before starting →</a>
  <h1>Where did the AI go wrong?</h1>
  <p>Compare the same question before and after adding a Skill.</p>
- <p class="errStamp">6 configurations · 28 tasks · 2724 pairs <span style="white-space:nowrap">· Through 2026-12-27</span></p>
+ <p class="errStamp">6 configurations · 28 tasks · 3012 pairs <span style="white-space:nowrap">· Through 2026-12-27</span></p>
+ <section id="web-batch">
+ <h2>Web tests · Does showing the calculation help?</h2>
+ <p>Errors per 48 rows, direct → with calculated figures. Select a result to inspect the answers.</p>
+ <table><thead><tr><th scope="col">Task</th><th scope="col">Doubao</th><th scope="col">DeepSeek</th></tr></thead>
+ <tbody><tr><th scope="row">Quote totals</th><td><a href="?model=doubao&amp;job=quote-math&amp;skill=partial-quote-math#errReady" class="less">19 → 11</a></td><td><a href="?model=deepseek&amp;job=quote-math&amp;skill=partial-quote-math#errReady" class="less">21 → 17</a></td></tr><tr><th scope="row">Stock</th><td><a href="?model=doubao&amp;job=stock-gap&amp;skill=partial-stock-gap#errReady" class="more">22 → 33</a></td><td><a href="?model=deepseek&amp;job=stock-gap&amp;skill=partial-stock-gap#errReady" class="less">24 → 22</a></td></tr><tr><th scope="row">First reply</th><td><a href="?model=doubao&amp;job=reply-deadline&amp;skill=partial-reply-deadline#errReady" class="less">23 → 18</a></td><td><a href="?model=deepseek&amp;job=reply-deadline&amp;skill=partial-reply-deadline#errReady" class="more">27 → 33</a></td></tr></tbody></table>
+ <details><summary>How we ran the 8 chats</summary>
+ <p>Two batches of 72 simulated rows, each with 24 rows per task. Both assistants received the same inputs in fresh chats with and without intermediate figures. We reversed the order in batch two. The scripts withheld the verdict. Rows in one reply can fail together.</p>
+ <p>The three calculators alone matched the reference on all 144 simulated rows. These simple rules also define the test data. Real files may have different units or missing columns.</p>
+ <p>2026-12-27 · Doubao Quick mode, DeepSeek without deep thinking or search. Results may change with the mode or batch size. <a href="https://github.com/JIUERNI/workskills-ai/blob/main/eval/web-arithmetic.md">Inputs and answers ↗</a></p>
+ </details></section>
  <noscript>Enable JavaScript for interactive filters.</noscript>
  <p role="status" id="errLoading">Loading paired answers…</p>
  <div id="errReady" hidden>

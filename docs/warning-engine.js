@@ -39,7 +39,7 @@ const WarningEngine=(()=>{
   const groups=index.filter(g=>g.model===model);
   let job=task;
   if(model==='doubao'||model==='deepseek'){
-   if(task==='stock-gap')job='restock';
+   if(task==='stock-gap'&&!groups.some(g=>g.job===task))job='restock';
    if(task==='po-confirmation-check')job='field-orders';
   }
   return groups.filter(g=>g.job===job);

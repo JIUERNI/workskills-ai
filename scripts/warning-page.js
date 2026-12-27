@@ -22,5 +22,5 @@ module.exports=({page,T,L})=>{
  <p>${T('Saved assistant preferences come from the work homepage on this device. Changing this page does not alter your preferences.|优先读取这台设备上办公首页的常用 AI。此页切换不会修改首页设置。')}</p>
  </details></div>`,
  {'@type':'WebApplication',applicationCategory:'ProductivityApplication',operatingSystem:'Web'},
- '<link rel="stylesheet" href="../../review.css?v=2"><link rel="stylesheet" href="../../warnings.css"><script defer src="../../warning-engine.js"></script><script defer src="../../warnings.js"></script>');
+ '<link rel="stylesheet" href="../../review.css?v=2"><link rel="stylesheet" href="../../warnings.css"><script defer src="../../warning-engine.js?v=2"></script><script defer src="../../warnings.js?v=2"></script>');
 };

@@ -69,6 +69,7 @@ function build(db=read('summary')){
  approvalIndex(groups);fileIndex(groups);localIndex(db,groups);
  require('./extra-errors').field(groups);
  require('./extra-errors').fresh(db,groups);
+ groups.push(...require('./web-arithmetic').groups());
  analytics.validate(groups);
  const total=groups.reduce((n,g)=>n+g.records.length,0);
  return {version:1,through:groups.flatMap(g=>g.records.map(r=>r.date)).sort().at(-1),total,groups};

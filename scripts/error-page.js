@@ -1,5 +1,15 @@
 'use strict';
 module.exports=({page,L,T,index})=>{
+ const batches=index.groups.filter(g=>g.suite==='web-arithmetic-v1');
+ const batchRow=(task,label)=>{
+  const cells=['doubao','deepseek'].map(model=>{
+   const g=batches.find(x=>x.model===model&&x.job===task);
+   const m=require('../docs/error-stats').measure(g.records);
+   const params=new URLSearchParams({model,job:task,skill:g.skill});
+   return `<td><a href="?${params.toString().replaceAll('&','&amp;')}#errReady" class="${m.after<m.before?'less':m.after>m.before?'more':''}">${m.before} → ${m.after}</a></td>`;
+  });
+  return `<tr><th scope="row">${T(label)}</th>${cells.join('')}</tr>`;
+ };
  const names=new Set(index.groups.map(g=>g.model));
  const tasks=new Set(index.groups.map(g=>g.job));
  page(l=>l+'/model-errors/',L('AI error database by model, task and Skill|模型错误数据库 · 按任务查看 AI 的失误与修正'),
@@ -9,6 +19,16 @@ module.exports=({page,L,T,index})=>{
  <h1>${T('Where did the AI go wrong?|模型错误数据库')}</h1>
  <p>${T('Compare the same question before and after adding a Skill.|同一道题，加上技能后，哪些改对了，哪些反而答错了？')}</p>
  <p class="errStamp">${T(names.size+' configurations · '+tasks.size+' tasks · '+index.total+' pairs|'+names.size+' 种助手与模型配置 · '+tasks.size+' 个场景 · '+index.total+' 组对照')} <span style="white-space:nowrap">· ${T('Through|截至')} ${index.through}</span></p>
+ <section id="web-batch">
+ <h2>${T('Web tests · Does showing the calculation help?|网页实测 · 给 AI 看核算数字，能少出错吗？')}</h2>
+ <p>${T('Errors per 48 rows, direct → with calculated figures. Select a result to inspect the answers.|每项 48 笔，数字越小越好。直接问 → 附核算数字，点数字看错在哪。')}</p>
+ <table><thead><tr><th scope="col">${T('Task|任务')}</th><th scope="col">${T('Doubao|豆包')}</th><th scope="col">DeepSeek</th></tr></thead>
+ <tbody>${batchRow('quote-math','Quote totals|报价核对')}${batchRow('stock-gap','Stock|库存判断')}${batchRow('reply-deadline','First reply|首响时限')}</tbody></table>
+ <details><summary>${T('How we ran the 8 chats|这 8 次对话怎么测的？')}</summary>
+ <p>${T('Two batches of 72 simulated rows, each with 24 rows per task. Both assistants received the same inputs in fresh chats with and without intermediate figures. We reversed the order in batch two. The scripts withheld the verdict. Rows in one reply can fail together.|两批模拟数据，每批 72 笔，三项任务各 24 笔。每个助手用新对话分别做两版，第二批调换顺序。技能脚本只附金额、库存或耗时，隐藏结论。同一份回答可能成片出错。')}</p>
+ <p>${T('The three calculators alone matched the reference on all 144 simulated rows. These simple rules also define the test data. Real files may have different units or missing columns.|三个核算脚本直接判断时，144 笔都与标准答案一致。模拟题按相同规则生成，未覆盖真实文件里的单位混用或缺列。')}</p>
+ <p>2026-12-27 · ${T('Doubao Quick mode, DeepSeek without deep thinking or search. Results may change with the mode or batch size.|豆包快速模式，DeepSeek 关闭深度思考和搜索。换模式或改成单笔，结果可能不同。')} <a href="https://github.com/JIUERNI/workskills-ai/blob/main/eval/web-arithmetic.md">${T('Inputs and answers|题面和答卷')} ↗</a></p>
+ </details></section>
  <noscript>${T('Enable JavaScript for interactive filters.|请开启 JavaScript 使用筛选。')}</noscript>
  <p role="status" id="errLoading">${T('Loading paired answers…|正在读取逐题记录…')}</p>
  <div id="errReady" hidden>
@@ -44,5 +64,5 @@ module.exports=({page,L,T,index})=>{
  </details>
  </div></div>`,
  {'@type':'WebApplication',applicationCategory:'ProductivityApplication',operatingSystem:'Web'},
- '<link rel="stylesheet" href="../../review.css?v=2"><link rel="stylesheet" href="../../errors.css"><script defer src="../../error-stats.js"></script><script defer src="../../errors.js?v=2"></script>');
+ '<link rel="stylesheet" href="../../review.css?v=2"><link rel="stylesheet" href="../../errors.css?v=2"><script defer src="../../error-stats.js"></script><script defer src="../../errors.js?v=3"></script>');
 };
