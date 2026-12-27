@@ -69,5 +69,8 @@
   "buildfastwithai/gen-ai-experiments/react-screenshot-recreator",
   "buildfastwithai/gen-ai-experiments/ui-ux-pro-max",
   "morluto/rea/rea-tool-design",
-  "lemonface0309/charles-skills/charles-analytics-deep-dive"
+  "lemonface0309/charles-skills/charles-analytics-deep-dive",
+  "garrytan/gstack/plan-design-review",
+  "nexu-io/open-design/figma-generate-design",
+  "nexu-io/open-design/hand-drawn-diagrams"
 ]

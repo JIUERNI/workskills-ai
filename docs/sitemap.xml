@@ -241,6 +241,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/experimental-design/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/exploratory-data-analysis/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/expo-design-system/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/faq-page/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/frontend-ui-engineering/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/golang-testing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/humanizer/</loc></url>
@@ -249,6 +250,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/inventory-planner/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/invoice-builder/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/ios-testing-debugging/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/java-refactoring-extract-method/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/kotlin-patterns/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/kotlin-testing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/kpi-dashboard-design/</loc></url>
@@ -309,6 +311,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/test-driven-development/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/ticket-triage/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/transcribe/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/translation-l10n/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/translation-strings/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/trip-planner/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/typescript-patterns/</loc></url>
@@ -587,6 +590,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/experimental-design/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/exploratory-data-analysis/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/expo-design-system/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/faq-page/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/frontend-ui-engineering/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/golang-testing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/humanizer/</loc></url>
@@ -595,6 +599,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/inventory-planner/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/invoice-builder/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/ios-testing-debugging/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/java-refactoring-extract-method/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/kotlin-patterns/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/kotlin-testing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/kpi-dashboard-design/</loc></url>
@@ -655,6 +660,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/test-driven-development/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/ticket-triage/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/transcribe/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/translation-l10n/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/translation-strings/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/trip-planner/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/typescript-patterns/</loc></url>

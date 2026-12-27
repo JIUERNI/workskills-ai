@@ -232,5 +232,14 @@
   "groups": "12 6 1",
   "terms": "Claude 核对 提问 推理 复核 假设 fact check review",
   "access": "Uses the current reply to suggest checks. No extra tools required. Check Claude plan limits before sharing sensitive details.|基于当前回答提出核查问题，无需额外工具。请先脱敏，费用和额度看 Claude 套餐。"
+ },
+ {
+  "source": "qwen",
+  "path": ".qwen/skills/docs-audit-and-refresh/SKILL.md",
+  "fingerprint": "a3ea4303cb192db2fdf09842",
+  "headline": "Check Qwen Code docs against the current code|对照代码找出过时的 Qwen Code 文档",
+  "groups": "15 4",
+  "terms": "Qwen Code 文档审查 说明书 命令 参数 更新 documentation audit",
+  "access": "For the Qwen Code repository layout. Reads code and edits docs. Review changes and check your model plan.|按 Qwen Code 仓库结构设计，会读取代码并修改文档。请复核改动，模型费用取决于套餐。"
  }
 ]

@@ -1074,5 +1074,35 @@
     "Rewrite each action as a separate instruction. Keep all button names, warnings and conditions intact.",
     "把操作拆成短句，每句写一个动作，保留按钮原名、警告和前提条件。",
     14
+  ],
+  "nexu-io/open-design/faq-page": [
+    "搭建可搜索的帮助页",
+    "Turn approved answers into a searchable FAQ with category filters and expandable questions.",
+    "将已确认的答复整理成能搜索、按分类筛选、展开查看的帮助页。",
+    "已确认的问答和分类",
+    "Approved questions, answers and categories",
+    "Group my answers by category. Show how search and filters work together. Leave missing answers for review.",
+    "按主题整理我提供的问答，演示搜索和分类如何一起使用。没有答案的先标为待确认。",
+    2
+  ],
+  "ericrisco/rsc-harness/translation-l10n": [
+    "排查多语言界面问题",
+    "Find broken plural forms, truncated labels and layout issues in translated interfaces.",
+    "检查界面切换语言后，数量表达是否正确、按钮文字是否被截断。",
+    "界面文案、目标语言和宽度限制",
+    "Interface strings, target languages and width limits",
+    "Test zero, one and two items in each language. Flag labels that overflow and suggest a layout fix.",
+    "分别把数量设为 0、1 和 2，检查各语言的显示，指出文字溢出的位置和布局改法。",
+    14
+  ],
+  "github/awesome-copilot/java-refactoring-extract-method": [
+    "拆分 Java 长方法",
+    "Extract a small Java method and check that its behavior stays the same.",
+    "把一段独立逻辑提取为 Java 方法，检查改动前后的结果是否一致。",
+    "Java 方法、预期结果和已有测试",
+    "Java method, expected results and existing tests",
+    "Identify the inputs and return value for one extraction. Propose a small diff and list the boundary cases before running anything.",
+    "选一段逻辑，列出输入和返回值，给出最小修改和边界测试。先不执行命令。",
+    15
   ]
 }

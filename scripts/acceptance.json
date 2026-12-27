@@ -796,5 +796,23 @@
     "Save comes first. Wait for Ready. Keep the green light as a condition for Export. Preserve all three interface labels.",
     "把这句英文改成易懂的步骤。After clicking Save and waiting for Ready, press Export only if the light is green.",
     "先点 Save，再等 Ready，只有绿灯亮才能点 Export。三个界面词均保留原样。"
+  ],
+  "nexu-io/open-design/faq-page": [
+    "Shipping covers tracking and delivery time. Billing covers invoices. Filter by Shipping and search for invoices, then clear the filter.",
+    "Show no matches first. Clearing only the category reveals the invoice question. Do not invent a delivery time.",
+    "配送类有物流查询和送达时间，账单类有发票。选配送并搜索发票，再清除分类。",
+    "先显示无匹配，只清除分类后应出现发票问题，不虚构送达时间。"
+  ],
+  "ericrisco/rsc-harness/translation-l10n": [
+    "The English cart displays 1 items. The German button needs 112 px but only has 88 px. Check counts 0, 1 and 2 and the button.",
+    "Expect 0 items, 1 item and 2 items. Identify the 24 px shortfall and allow wrapping or use a wider button.",
+    "英文购物车显示 1 items。德文按钮文字需要 112 像素，却只有 88 像素。检查数量 0、1、2 和按钮布局。",
+    "依次应为 0 items、1 item、2 items。按钮少了 24 像素，建议允许换行或加宽。"
+  ],
+  "github/awesome-copilot/java-refactoring-extract-method": [
+    "Extract a fee rule from Java code. Orders of at least 50 units pay zero, all others pay 4. Check 49, 50 and 51.",
+    "The extracted method takes the quantity and returns 4, 0 and 0 for the three inputs. The calling method must charge only once.",
+    "从 Java 方法中提取费用规则。满 50 件免收，否则收 4 元。核对 49、50、51 件。",
+    "新方法接收数量，三种输入依次返回 4、0、0。调用方只能计费一次。"
   ]
 }

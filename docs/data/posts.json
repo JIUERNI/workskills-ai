@@ -1,5 +1,95 @@
 [
   {
+    "topic": "literature",
+    "url": "https://support.microsoft.com/zh-cn/word/add-chapter-numbers-to-captions-in-word",
+    "date": "2026-12-27",
+    "label": "Number illustrations by chapter in Word|让插图编号跟随章节"
+  },
+  {
+    "topic": "moving",
+    "url": "https://support.apple.com/zh-cn/102484",
+    "date": "2026-12-27",
+    "label": "Set a reminder for arrival at a new home|搬家时到达新住址再提醒"
+  },
+  {
+    "topic": "pets",
+    "url": "https://support.apple.com/zh-cn/105081",
+    "date": "2026-12-27",
+    "label": "Check why pet photos are still missing|检查宠物照片是否仍在识别"
+  },
+  {
+    "topic": "gift",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/-iph89a9c71d8/ios",
+    "date": "2026-12-27",
+    "label": "Record birthdays for gift planning|提前记下生日方便准备礼物"
+  },
+  {
+    "topic": "dinner",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph8241d6b2a/27/ios/27",
+    "date": "2026-12-27",
+    "label": "Name a separate timer for each dish|给每道菜单独设定计时器"
+  },
+  {
+    "topic": "trade",
+    "url": "https://support.microsoft.com/zh-cn/excel/find-and-remove-duplicates",
+    "date": "2026-12-27",
+    "label": "Highlight duplicate order IDs before cleanup|先标出重复订单号再核对"
+  },
+  {
+    "topic": "photos",
+    "url": "https://support.apple.com/zh-cn/148570",
+    "date": "2026-12-27",
+    "label": "Save shared photos to your own library|把共享照片存入个人图库"
+  },
+  {
+    "topic": "chart",
+    "url": "https://support.microsoft.com/zh-cn/excel/add-and-format-a-chart-legend",
+    "date": "2026-12-27",
+    "label": "Adjust the chart legend to fit a small space|在小图表里调整图例位置"
+  },
+  {
+    "topic": "meeting",
+    "url": "https://support.microsoft.com/zh-cn/teams/meetings/manage-breakout-rooms-in-microsoft-teams",
+    "date": "2026-12-27",
+    "label": "Set time limits for breakout discussions|为分组讨论设置时限"
+  },
+  {
+    "topic": "literature",
+    "url": "https://support.microsoft.com/zh-cn/word/use-the-navigation-pane-in-word",
+    "date": "2026-12-27",
+    "label": "Jump between chapters with Word headings|用导航窗格在章节间跳转"
+  },
+  {
+    "topic": "trade",
+    "url": "https://support.microsoft.com/zh-cn/excel/functions/xlookup-function",
+    "date": "2026-12-27",
+    "label": "Look up a quoted price by part number|按零件编号查找报价"
+  },
+  {
+    "topic": "photos",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph1978d9c23/27/ios/27",
+    "date": "2026-12-27",
+    "label": "Review duplicate photos before merging|合并前逐对核对重复照片"
+  },
+  {
+    "topic": "chart",
+    "url": "https://support.microsoft.com/zh-cn/office/excelexp/add-a-trend-or-moving-average-line-to-a-chart",
+    "date": "2026-12-27",
+    "label": "Add a trendline to one chart series|给指定数据系列加趋势线"
+  },
+  {
+    "topic": "meeting",
+    "url": "https://support.microsoft.com/zh-cn/teams/meetings/manage-meeting-attendance-reports-in-microsoft-teams",
+    "date": "2026-12-27",
+    "label": "Check meeting join and leave times in Teams|查看参会者加入和离开的时间"
+  },
+  {
+    "topic": "literature",
+    "url": "https://tieba.baidu.com/p/3114936580",
+    "date": "2026-12-27",
+    "label": "Plan a posting pace using chapters in reserve|按存稿量安排连载节奏"
+  },
+  {
     "topic": "retro",
     "url": "https://support.microsoft.com/zh-cn/onenote/onenote-help-and-learning/insert-outlook-meeting-details-into-onenote",
     "date": "2026-12-26",
