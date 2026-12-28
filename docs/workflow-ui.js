@@ -48,7 +48,7 @@ function createWorkflows(){
   const ag=el('agentShortcut');
   ag.textContent=ids.length?agentLabel(ids[0])+(ids.length===1?'':' +'+(ids.length-1))+' ▾':t('Choose agents|选常用 Agent');
   ag.onclick=openAgents;
-  el('heroFlows').textContent=t('Explore workflows →|逛逛工作流 →');
+  el('heroFlows').textContent=t('Workflows|工作流');
   el('heroFlows').onclick=e=>{e.preventDefault();changeKind('flows',true)};
   if(!flows)return;
   function options(id,choices,value,fn){

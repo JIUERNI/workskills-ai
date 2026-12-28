@@ -41,6 +41,9 @@ const customIcons=new Map(Object.entries({
  'po-confirmation-check':4,'quote-audit':2,'stock-gap':0,'quote-math':2,'supplier-quote-request':8,
  'reply-deadline':6,'click-target':7,'pdf-review':4,'draft-response':8,'slides':7
 }));
+function iconSprite(id){
+ return !spaces.life&&[0,1,2,3,4,6,7,8,9,10,12].includes(id)?'studio/desk-icons.svg#i'+id:'studio/icons.svg#i'+id;
+}
 const icons=[0,4,8,7,10,10,8,3,1,7,4,1,6,4,8,10,10,10,11,5,3];
 function tag(p,name,text='',cls=''){
   const n=document.createElement(name);n.textContent=text;n.className=cls;p.append(n);return n;
@@ -159,14 +162,14 @@ function renderShortcuts(){
  if(spaces.life)return;
  const rows=Shortcuts.pick(spaces.settings,starters.work);
  const hero=tag(dock,'div','','checkEntry'),rest=tag(dock,'div','','toolRow');
- const symbols={booking:6,'issue-board':0,'lead-clean':4,'meeting-note':6,sheet:4,slides:7,resume:0,'po-match':0,rfq:2,'stock-abc':0,delivery:6,'quote-shift':4,csat:8,'draft-response':3,'reply-deadline':6,'ticket-triage':0};
+ const symbols={booking:6,'issue-board':0,'lead-clean':4,'meeting-note':6,sheet:4,slides:7,resume:12,'po-match':0,rfq:2,'stock-abc':0,delivery:6,'quote-shift':4,csat:8,'draft-response':3,'reply-deadline':6,'ticket-triage':0};
  for(const [i,x] of rows.entries()){
   const a=tag(i?rest:hero,'a');a.href=shortcutURL(x);a.dataset.group=x.group;a.dataset.shortcut=x.id;
   a.dataset.toolRoute=x.path;
   const pic=symbols[x.id]??icons[x.group]??4;
-  a.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><use href="studio/icons.svg#i'+pic+'"/></svg>';
+  a.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><use href="'+iconSprite(pic)+'"/></svg>';
   const body=tag(a,'span');
-  tag(body,'b',t(x.title)+(i?'':' →'));tag(body,'small',t(x.note));
+  tag(body,'b',t(x.title));tag(body,'small',t(x.note));
   if(x.query)a.onclick=e=>{
    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
    e.preventDefault();search(t(x.query));find();
@@ -323,7 +326,7 @@ function draw(){
     const card=tag(el('cards'),'article','','g'+item.group+(selected?' selected':''));
     const row=tag(card,'div','','flex'),icon=tag(row,'span','','icon');
     const pic=customIcons.get(item.id)??icons[item.group]??4;
-    icon.innerHTML='<svg aria-hidden="true" width="38" height="38"><use href="studio/icons.svg#i'+pic+'"/></svg>';
+    icon.innerHTML='<svg aria-hidden="true" width="38" height="38"><use href="'+iconSprite(pic)+'"/></svg>';
     const tools=tag(row,'div','','quick');
     const fav=button(tools,saved.has(item.id)?'♥':'♡',()=>favorite(item),'heart');
     fav.setAttribute('aria-pressed',saved.has(item.id));fav.setAttribute('aria-label',t('Save |收藏 ')+t(item.title));

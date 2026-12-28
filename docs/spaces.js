@@ -358,10 +358,13 @@ function createSpaces(){
   document.body.dataset.mode=mode;
   el('workMode').hidden=!life;
   el('heroFlows').hidden=life;
-  el('welcomeLine').replaceChildren();
-  const [a,b,c]=life?(zh?['今天想','玩点什么','？']:['What sounds ','fun',' today?']):(zh?['今天先','忙哪件事','？']:['What’s ','first',' today?']);
-  el('welcomeLine').append(a);tag(el('welcomeLine'),'em',b);el('welcomeLine').append(c);
-  el('invite').textContent=t(life?'Sketch a comic, pack a bag or find a new favorite dish.|画一页漫画，做道没试过的菜，给自己留点时间。':'Check an order, compare quotes or find a skill for your next task.|说说你的任务，或直接用工具。');
+  const welcome=el('welcomeLine');
+  welcome.textContent=t('What’s first today?|今天想完成什么？');
+  if(life){
+   welcome.textContent=t('What sounds |今天想');
+   tag(welcome,'em',t('fun|玩点什么'));welcome.append(t(' today?|？'));
+  }
+  el('invite').textContent=t(life?'Sketch a comic, pack a bag or find a new favorite dish.|画一页漫画，做道没试过的菜，给自己留点时间。':'Describe your task to find AI skills, tools and workflows.|说说你要做的事，帮你找合适的 AI 技能和工具。');
   el('getSkill').setAttribute('aria-label',t('Get Skill|获取 Skill'));
   const interests=choices();
   if(interests.length){
@@ -381,9 +384,9 @@ function createSpaces(){
     button(entry,'Skip|跳过',()=>{job.dismissed=true;persist();entry.hidden=true},'link');
    }
   }
-  const cat=document.querySelector('.companion');cat.src='studio/'+(life?'holiday':'companion')+'.svg';
-  el('q').placeholder=t(life?'Try “plan a comic”|比如，想画个四格漫画':'Try “organize my meeting notes”|比如，帮我整理会议纪要');
-  el('q').setAttribute('aria-label',el('q').placeholder);
+  const cat=document.querySelector('.companion');cat.src='studio/'+(life?'holiday':'file-cat')+'.svg';
+  el('q').placeholder=t(life?'Try “plan a comic”|比如，想画个四格漫画':'Meeting notes|比如，整理会议纪要');
+  el('q').setAttribute('aria-label',t('Search by task or skill|按任务或技能搜索'));
   el('browseLabel').textContent=t(life?'Life & hobbies|生活灵感':'Work skills|办公技能');
   el('examples').replaceChildren();tag(el('examples'),'span',t(prefs[mode].quick.length?'Pinned|常用':'Try|试试'));
   for(const word of prefs[mode].keywords)button(el('examples'),word,()=>{bookmarksOnly=false;search(word);jump()},'myTerm');
@@ -471,14 +474,14 @@ function createSpaces(){
  }
  function customize(first=false){
   const title=mode==='life'?'Your life page|定制生活首页':'Your work page|定制办公首页';
-  const body=openPanel(t(first?'Make this homepage yours|先定制你的首页':title));
+  const body=openPanel(t(first?'What do you work on?|你平时常做哪些事？':title));
   // Remember the prompt separately. Skipping, Esc and × must not save the draft.
   welcomeSeen(true);
   const draft={...prefs[mode],agents:[...prefs[mode].agents],topics:[...choices()],quick:[...prefs[mode].quick],hidden:[...prefs[mode].hidden]};
   let start=prefs.start;
   function render(){
    body.replaceChildren();const form=tag(body,'div','',first?'tune welcomeHome':'tune');
-   if(first)tag(form,'p',t('Pick your interests. Change them later in Customize.|选你常做的事，随时可以改。'),'welcomeIntro');
+   if(first)tag(form,'p',t('Pick a few areas to get tools that fit your work.|选几个方向，把用得上的工具放到首页。'),'welcomeIntro');
    if(first&&mode==='work'){
     const field=tag(form,'label',t('Your role (optional)|职业（选填）'),'welcomeRole');
     const role=tag(field,'select');role.id='welcomeRole';
@@ -505,13 +508,13 @@ function createSpaces(){
     return field;
    }
    function toggle(list,id){if(list.includes(id))list.splice(list.indexOf(id),1);else list.push(id)}
-   row('1 · Choose interests|① 先选大类（可多选）',topics[mode].map(n=>[n,groups[n]]),n=>draft.topics.includes(n),n=>{
+   row('Choose areas|选择方向（可多选）',topics[mode].map(n=>[n,groups[n]]),n=>draft.topics.includes(n),n=>{
     toggle(draft.topics,n);
     draft.quick=draft.quick.filter(i=>draft.topics.includes(starters[mode][i][1]));
     renderTasks();
    },form,'multi');
    const head=tag(form,'div','','taskHead');
-   tag(head,'b',t('2 · Pin frequent tasks|② 再挑常用任务'));
+   tag(head,'b',t('Pin frequent tasks|再选常用任务'));
    const total=tag(head,'span');total.setAttribute('role','status');
    const sub=tag(form,'div','','subTasks'),note=tag(form,'small');note.setAttribute('role','status');
    function count(){total.textContent=draft.quick.length+' / '+pinLimit}

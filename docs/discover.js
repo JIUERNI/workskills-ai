@@ -20,7 +20,7 @@ function setupDiscovery(){
   const a=tag(box,'a','','editorial '+art);a.href=slug.startsWith('?')?slug+'&lang='+(zh?'zh':'en'):(zh?'zh/':'en/')+slug;
   const copy=tag(a,'div');tag(copy,'h3',t(title));tag(copy,'p',t(desc));tag(copy,'b',t(action));
   if(art==='train'){const img=tag(a,'img');img.alt='';img.src='studio/train.svg'}
-  else a.insertAdjacentHTML('beforeend','<svg class="tileImage" aria-hidden="true" viewBox="0 0 64 64"><use href="studio/icons.svg#i'+icon+'"/></svg>');
+  else a.insertAdjacentHTML('beforeend','<svg class="tileImage" aria-hidden="true" viewBox="0 0 64 64"><use href="'+iconSprite(icon)+'"/></svg>');
   const dots=tag(box,'div','','dots');dots.setAttribute('aria-hidden','true');
   features.forEach((_,i)=>tag(dots,'i','',i===pick?'current':''));
  }
@@ -59,7 +59,7 @@ function setupDiscovery(){
    const row=button(box,'',()=>{bookmarksOnly=false;search(project.repo);jump()},'trendRow');
    const [caption,img]=(spaces.life?hobbies:captions)[project.repo]||[project.items[0].title,icons[project.items[0].group]||4];
    tag(row,'span',String(index+1).padStart(2,'0'),'pos');
-   row.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="35" height="35"><use href="studio/icons.svg#i'+img+'"/></svg>');
+   row.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="35" height="35"><use href="'+iconSprite(img)+'"/></svg>');
    const copy=tag(row,'span','','trendCopy');
    tag(copy,'b',t(caption));tag(copy,'span',project.repo.split('/')[1],'caption');
    const num=tag(row,'em',project.activity.toLocaleString());num.title=t('New issues and PRs|新增 Issue 和 PR');
@@ -69,7 +69,7 @@ function setupDiscovery(){
  function greet(){
   const h=new Date().getHours();
   el('timeIcon').textContent=h<6||h>=18?'☾':'☀';
-  el('hello').textContent=t(h<6?'Still up? Take it easy.|夜深了，也记得休息呀。':h<12?'Good morning!|早上好，慢慢来。':h<18?'Good afternoon!|下午好，歇口气吧。':'Good evening!|晚上好，辛苦啦。');
+  el('hello').textContent=t(h<6?'Still up? Take it easy.|夜深了，也记得休息呀。':h<12?'Good morning!|早上好！':h<18?'Good afternoon!|下午好！':'Good evening!|晚上好！');
   el('prevPick').setAttribute('aria-label',t('Previous pick|上一条推荐'));
   el('nextPick').setAttribute('aria-label',t('Next pick|下一条推荐'));
   const selected=spaces.choices();

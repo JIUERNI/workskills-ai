@@ -1,0 +1,243 @@
+/* WorkSkills home. The search field and the four shortcuts share one reading edge. */
+body.libraryPage {
+  --blue:#2855da; --navy:#142b50; --slate:#506280; --edge:#dce4f0;
+  --sky:#deecff; --paper:#fff; --link-ink:#204abe;
+  font-family:"Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+}
+html[data-theme=day] body.libraryPage{background:#f7f9fd;color:var(--navy)}
+html[data-theme=paper] body.libraryPage{--sky:#f1ebd6;--edge:#ddd6c1;--paper:#fffdf7}
+html[data-theme=night] body.libraryPage{
+  --sky:#1c3153;--edge:#424e67;--paper:#222c42;--navy:#f8faff;--slate:#c5d1e4;--link-ink:#abc8ff;
+}
+.libraryPage[data-mode=work]{--accent:var(--link-ink);--purple:var(--link-ink);--line:var(--edge);--muted:var(--slate);--soft:#e6eeff}
+.libraryPage header{border-color:var(--edge)}
+.libraryPage header .brand{letter-spacing:-.045em;font-weight:750;font-size:1.45rem}
+.libraryPage header .brand i{color:var(--link-ink)}
+.libraryPage .topnav a{color:var(--slate);font-weight:600}
+.libraryPage header nav a[aria-current]{color:var(--link-ink)}
+.libraryPage .topnav #getSkill{border:0;color:var(--link-ink);background:#eaf0ff;border-radius:10px}
+.libraryPage .topnav #getSkill:hover{background:#d7e5ff}
+.libraryPage .topnav :is(#lang,#settings){border-color:var(--edge);border-radius:10px}
+@media(min-width:981px){
+  .libraryPage header .wrap{min-height:74px;gap:clamp(40px,7vw,94px)}
+  .libraryPage .topnav{flex:1;gap:12px}
+  .libraryPage .topnav a{position:relative;font-size:.98rem;padding:10px 12px}
+  .libraryPage .topnav a:hover{text-decoration:none;color:var(--link-ink)}
+  .libraryPage .topnav a[aria-current]::after{content:"";background:var(--link-ink);position:absolute;bottom:0;left:25%;width:50%;height:3px;border-radius:3px}
+  .libraryPage header #getSkill{margin-left:auto}
+}
+.libraryPage[data-mode=work] .discoverHero{
+  border:0;background:var(--sky);border-radius:24px;margin:24px 0 0;
+}
+.libraryPage[data-mode=work] .discoverHero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;
+  background-image:linear-gradient(#658cd820 1px,transparent 1px),linear-gradient(90deg,#658cd820 1px,transparent 1px);
+  background-size:32px 32px;mask-image:linear-gradient(102deg,transparent 28%,#000 98%);
+}
+.libraryPage[data-mode=work] .discoverHero .lead{width:58%;padding:36px 0 33px 4.3%;text-align:left}
+.libraryPage[data-mode=work] .discoverHero .companion{width:46%;height:100%;right:.5%;top:0;object-fit:contain}
+.libraryPage[data-mode=work] .discoverHero .greet{font-size:1rem;color:var(--link-ink);gap:9px}
+.libraryPage[data-mode=work] #timeIcon{color:#e98709;font-size:1.48rem}
+.libraryPage[data-mode=work] .lead #welcomeLine{
+  color:var(--navy);font-size:clamp(2.15rem,3.7vw,3rem);line-height:1.26;
+  font-weight:800;letter-spacing:-.038em;margin:9px 0 0;text-wrap:balance
+}
+.libraryPage[data-mode=work] #invite{font-size:1.025rem;margin-top:10px;line-height:1.65;color:var(--slate)}
+.libraryPage[data-mode=work] .discoverHero .lead .find{
+  width:100%;max-width:none;border:1px solid #fff;background:white;border-radius:16px;
+  padding:7px 7px 7px 19px;gap:12px;margin-top:23px;box-shadow:0 5px 0 #b9cef677,0 7px 20px #17366e0d
+}
+.libraryPage[data-mode=work] .discoverHero .find:focus-within{outline:3px solid #5482f2;outline-offset:3px}
+.libraryPage[data-mode=work] .find svg{color:var(--blue);stroke:var(--blue);flex:none}
+.libraryPage[data-mode=work] .find #q{font-size:1.05rem;padding-inline:0;color:var(--navy)}
+.libraryPage[data-mode=work] #q::placeholder{color:#667793}
+.libraryPage[data-mode=work] .find #go,#panel .tune .primary{
+  border-radius:11px;color:white;background:var(--blue);padding:13px 25px;white-space:nowrap;border:0;box-shadow:none;font-weight:650;font-size:1rem
+}
+.libraryPage[data-mode=work] .find #go:hover,#panel .tune .primary:hover{background:#153fb9}
+.libraryPage[data-mode=work] .lead #examples{margin:17px 0 0;gap:2px 6px;width:100%;color:var(--slate);font-size:.88rem}
+.libraryPage[data-mode=work] #examples button{
+  color:var(--link-ink);font-size:.88rem;font-weight:550;line-height:1.5;border:0;
+  background:transparent!important;border-radius:6px;padding:5px 8px;overflow-wrap:anywhere
+}
+.libraryPage[data-mode=work] #examples button:hover{text-decoration:underline;text-underline-offset:4px}
+.libraryPage .modeBar{margin:25px 0 11px;gap:8px;flex-wrap:wrap}
+.libraryPage .modeBar .toolShortcuts{display:flex;align-items:center;gap:18px}
+.libraryPage .modeBar #quickLink{
+  display:inline-flex;align-items:center;color:var(--navy);font-weight:750;font-size:1.25rem;
+  gap:7px;line-height:1.4;background:transparent;padding:4px 0;border:0
+}
+.libraryPage #quickLink svg:first-child{color:var(--blue);fill:currentColor;stroke-width:1}
+.libraryPage #quickLink .seeTools{width:16px;color:var(--slate)}
+.libraryPage .modeBar :is(#makeCard,#heroFlows,#customize){color:var(--slate);font-weight:550;font-size:.92rem}
+.libraryPage .modeBar #customize{padding-right:0}
+.libraryPage .modeBar #customize:hover{background:transparent}
+.libraryPage .modeBar :is(#makeCard,#heroFlows,#customize,#quickLink):hover{color:var(--link-ink);text-decoration:underline;text-underline-offset:4px}
+.libraryPage #toolDock{
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border:0;
+  background:none;margin:0;padding:0;border-radius:0
+}
+.libraryPage #toolDock .toolRow{display:contents}
+.libraryPage #toolDock :is(.checkEntry,.toolRow a){
+  background:var(--paper);border:1px solid var(--edge);border-radius:15px;
+  padding:17px clamp(10px,1.3vw,20px);flex-direction:row;justify-content:flex-start;text-align:left;gap:12px
+}
+.libraryPage #toolDock .checkEntry{flex-wrap:wrap;gap:5px 10px}
+.libraryPage #toolDock .checkEntry a:first-child{min-width:0;flex:1 0 100%}
+.libraryPage #toolDock .checkEntry a+a{font-size:.8rem;padding:4px 9px;min-height:32px;color:var(--link-ink)}
+.libraryPage #toolDock a[data-shortcut]{color:var(--navy);overflow-wrap:anywhere}
+.libraryPage #toolDock a[data-shortcut] b{font-size:1.04rem;font-weight:700}
+.libraryPage #toolDock a[data-shortcut] small{display:block;color:var(--slate);font-size:.86rem;margin-top:5px}
+.libraryPage #toolDock a[data-shortcut] svg{width:42px;height:42px}
+.libraryPage #toolDock :is(.checkEntry,.toolRow a):hover{border-color:#83a7ee;box-shadow:0 4px 14px #193d7c0b}
+.libraryPage #toolDock a[data-shortcut]:hover b{color:var(--link-ink);text-decoration:none}
+.libraryPage #showcase{margin:25px 0;gap:20px}
+.libraryPage #showcase :is(.rack,.taskTile){box-shadow:none;border-color:var(--edge);border-radius:18px;background:var(--paper);padding:21px 24px}
+.libraryPage #showcase .trendTitle h2{font-size:1.24rem;letter-spacing:-.025em;color:var(--navy)}
+.libraryPage #showcase .trendRow{border-color:var(--edge)}
+.libraryPage #showcase .trendRow b{color:var(--navy);font-size:1rem}
+.libraryPage #showcase .trendRow em{font-variant-numeric:tabular-nums;color:var(--link-ink)}
+.libraryPage #showcase :is(.caption,.subline,.period){color:var(--slate)}
+.libraryPage #showcase .trendRow:hover b{color:var(--link-ink)}
+.libraryPage[data-mode=work] #showcase :is(.twink,#toggleTrends){color:var(--link-ink)}
+.libraryPage[data-mode=work] #postcard .editorial{background:#eaf1ff;border-radius:14px}
+.libraryPage[data-mode=work] #postcard .editorial h3{color:var(--navy)}
+.libraryPage[data-mode=work] #postcard .editorial b{color:#214bb5;box-shadow:none}
+.libraryPage[data-mode=work] #postcard .editorial:hover b{background:#204bc6;color:#fff}
+.libraryPage[data-mode=work] #postcard .tileImage{width:26%;filter:none;right:7%}
+.libraryPage[data-mode=work] #postcard .dots .current{background:var(--blue)}
+.libraryPage[data-mode=work] #tabs .on{background:var(--blue);color:white}
+.libraryPage[data-mode=work] #sorts button[aria-pressed=true]{background:#e3edff;color:var(--link-ink)}
+.libraryPage :focus-visible{outline:3px solid #558bfa;outline-offset:3px}
+
+.libraryPage[data-mode=work] #showcase .pos{font-style:normal;font-weight:750;letter-spacing:-.03em}
+.libraryPage[data-mode=work] #showcase .trendRow b{font-weight:650}
+.libraryPage[data-mode=work] #cxBar{gap:12px;background:var(--paper);border-color:var(--edge);padding:18px}
+.libraryPage[data-mode=work] #cxBar a{color:var(--link-ink)}
+.libraryPage[data-mode=work] #cxBar a:not(:last-child){background:transparent;border-radius:10px}
+.libraryPage[data-mode=work] #cxBar a:has(small){padding:13px;background:#f1f6ff;color:var(--navy)}
+.libraryPage[data-mode=work] #cxBar a:hover{background:#d8e7ff;color:#163f9a}
+.libraryPage[data-mode=work] #cxBar a small{color:var(--slate)}
+@media(min-width:761px){
+ .libraryPage #cxBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .libraryPage #cxBar b{grid-column:1/3;font-size:1.13rem}
+ .libraryPage #cxBar select{grid-column:3/-1;justify-self:end}
+ .libraryPage #cxBar a:last-child{grid-column:4;justify-self:end}
+ .libraryPage #cxBar a{margin:0}
+}
+.libraryPage[data-mode=work] #cards article{border-color:var(--edge);box-shadow:none}
+.libraryPage[data-mode=work] #cards article:hover{border-color:#84aef9}
+.libraryPage[data-mode=work] .primary{background:var(--blue);box-shadow:none}
+.libraryPage[data-mode=work] #tabs button.on{background:var(--blue)}
+.libraryPage[data-mode=work] .runLinks a{font-weight:550}
+html[data-theme=night] .libraryPage[data-mode=work] .discoverHero{background:var(--sky)!important}
+html[data-theme=night] .libraryPage[data-mode=work] .find svg{stroke:#b7ccff}
+html[data-theme=night] .libraryPage[data-mode=work] .discoverHero .lead .find{box-shadow:0 4px 10px #15254045}
+html[data-theme=night] .libraryPage[data-mode=work] #cxBar a:has(small){background:#313e5b}
+html[data-theme=night] .libraryPage[data-mode=work] #cxBar a:hover{background:#3b4d6f;color:#fff}
+html[data-theme=night] .libraryPage[data-mode=work] #customize{padding-inline:10px}
+html[data-theme=night] .libraryPage[data-mode=work] #quickLink svg:first-child{color:#98bbff}
+/* The first visit uses the same visual language as the workspace. */
+.libraryPage #panel:has(.welcomeHome){width:min(660px,95vw);padding:0;border-radius:23px;background:var(--paper);color:var(--navy)}
+.libraryPage #panel:has(.welcomeHome)::backdrop{background:#10203b75;backdrop-filter:blur(5px)}
+.libraryPage #panel:has(.welcomeHome)>form{position:absolute;right:20px;top:18px;z-index:2}
+.libraryPage #panel:has(.welcomeHome) #heading{margin:0;background:var(--sky);padding:26px 155px 10px 28px;font-size:1.55rem;letter-spacing:-.03em}
+.libraryPage #panel:has(.welcomeHome) #heading:before{content:"";position:absolute;top:6px;right:68px;width:130px;height:98px;background:url(studio/file-cat.svg) no-repeat center/contain}
+.libraryPage #panel .welcomeHome{padding:0 28px;margin:0}
+.libraryPage #panel .welcomeHome .welcomeIntro{background:var(--sky);padding:0 165px 23px 28px;margin:0 -28px 20px;color:var(--slate);font-size:.94rem}
+.libraryPage #panel .welcomeHome .welcomeRole{margin:0}
+.libraryPage #panel .tune .multi>div{gap:9px}
+.libraryPage #panel .tune fieldset.multi button{padding:9px 12px;border-color:var(--edge);border-radius:10px;justify-content:center}
+.libraryPage #panel .tune fieldset.multi button[aria-pressed=true]{background:var(--blue)!important;border-color:var(--blue)!important}
+.libraryPage #panel .tune fieldset button:hover{box-shadow:none;border-color:var(--blue)}
+.libraryPage #panel .tune .multi button:before{opacity:.75}
+.libraryPage #panel .welcomeHome .actions{background:var(--paper);bottom:0;margin:12px 0 0;padding:15px 0 18px}
+.libraryPage #panel .welcomeHome .actions #skipWelcome{color:var(--slate)}
+@media(max-width:1100px){
+  .libraryPage #toolDock{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .libraryPage #toolDock :is(.checkEntry,.toolRow a){padding:13px 16px}
+  .libraryPage[data-mode=work] .discoverHero .lead{padding:28px 0 25px 3.6%;width:61%}
+  .libraryPage[data-mode=work] .discoverHero .companion{width:43%;right:-1%}
+  .libraryPage[data-mode=work] #invite{font-size:.94rem}
+  .libraryPage[data-mode=work] .lead #examples{gap:2px}
+  .libraryPage[data-mode=work] #examples button{padding:5px 6px}
+  .libraryPage #showcase{gap:14px}
+  .libraryPage #showcase :is(.rack,.taskTile){padding:17px}
+}
+@media(max-width:760px){
+  .libraryPage[data-mode=work] .discoverHero{margin-top:15px;border-radius:18px}
+  .libraryPage[data-mode=work] .discoverHero .lead{width:100%;padding:24px 20px 17px}
+  .libraryPage[data-mode=work] .discoverHero .companion{width:40%;height:57%;right:0;top:2%;object-position:center}
+  .libraryPage[data-mode=work] .lead #welcomeLine{font-size:clamp(1.32rem,4.5vw,2rem);width:66%;margin:6px 0}
+  .libraryPage[data-mode=work] #invite{width:62%;font-size:.87rem;margin-top:6px;line-height:1.55}
+  .libraryPage[data-mode=work] .discoverHero .lead .find{margin-top:19px;padding:6px 6px 6px 12px;gap:8px;border-radius:13px}
+  .libraryPage[data-mode=work] .discoverHero .find #go{padding:11px 14px!important;font-size:.94rem}
+  .libraryPage[data-mode=work] .discoverHero .find #q{font-size:1rem}
+  .libraryPage[data-mode=work] .lead #examples{gap:0 7px;margin-top:11px}
+  .libraryPage[data-mode=work] #examples button{font-size:.84rem;padding:6px 4px}
+  .libraryPage .modeBar{margin:15px 0 9px}
+  .libraryPage .modeBar .toolShortcuts{gap:12px}
+  .libraryPage .modeBar #quickLink,.libraryPage #showcase .trendTitle h2{font-size:1.1rem}
+  .libraryPage .modeBar :is(#customize,#makeCard,#heroFlows){font-size:.84rem;padding:5px 0}
+  .libraryPage #showcase{margin-top:17px;grid-template-columns:1fr}
+  .libraryPage #toolDock a[data-shortcut] b{font-size:.93rem}
+  .libraryPage #toolDock a[data-shortcut] small{font-size:.79rem}
+  .libraryPage #toolDock a[data-shortcut] svg{width:34px;height:34px}
+  .libraryPage #panel .welcomeHome{padding:0 18px}
+  .libraryPage #panel:has(.welcomeHome) #heading{font-size:1.29rem;padding:20px 58px 7px 18px}
+  .libraryPage #panel:has(.welcomeHome) #heading:before{content:none}
+  .libraryPage #panel .welcomeHome .welcomeIntro{padding:0 18px 18px;margin:0 -18px 15px}
+  .libraryPage #panel:has(.welcomeHome)>form{top:12px;right:12px}
+  .libraryPage #panel .tune fieldset.multi button{padding:9px 5px}
+}
+@media(max-width:520px){
+  .libraryPage[data-mode=work] .discoverHero .lead{padding:17px 14px 11px}
+  .libraryPage[data-mode=work] .discoverHero .greet{font-size:.84rem}
+  .libraryPage[data-mode=work] #timeIcon{font-size:1.13rem}
+  .libraryPage[data-mode=work] .discoverHero .companion{top:12px;height:105px;width:44%;right:-1%}
+  .libraryPage[data-mode=work] .lead #examples{justify-content:space-between;gap:0 4px}
+  .libraryPage[data-mode=work] #examples button{font-size:.79rem;padding:6px 2px}
+  .libraryPage[data-mode=work] .find svg{width:19px}
+  .libraryPage[data-mode=work] .find #q::placeholder{font-size:.85rem}
+  .libraryPage .modeBar .toolShortcuts{gap:9px}
+  .libraryPage .modeBar :is(#customize,#makeCard,#heroFlows){font-size:.8rem}
+  .libraryPage #toolDock :is(.checkEntry,.toolRow a){padding:12px 9px;gap:7px;border-radius:13px}
+  .libraryPage #toolDock a[data-shortcut] svg{width:29px;height:29px}
+  .libraryPage #toolDock a[data-shortcut] small{font-size:.75rem;margin-top:3px}
+  .libraryPage #toolDock a[data-shortcut] b{font-size:.88rem}
+}
+@media(max-width:370px){
+  .libraryPage #toolDock{grid-template-columns:1fr}
+}
+
+/* Keep a single toolbar at increased text sizes on tablets. */
+@media(min-width:701px) and (max-width:1190px){
+  .libraryPage header .wrap{gap:16px}
+  .libraryPage header .topnav{gap:9px}
+  .libraryPage header nav.topnav a{padding-inline:5px}
+  .libraryPage header .topnav #settings span{display:none}
+  .libraryPage header .topnav #settings{padding-inline:8px}
+}
+@media(min-width:701px) and (max-width:975px){
+  .libraryPage header .topnav #getSkill span{display:none}
+  .libraryPage header .topnav #getSkill{padding-inline:9px}
+  .libraryPage header .topnav a{font-size:.87rem}
+  .libraryPage header .brand{font-size:1.2rem}
+}
+@media(max-width:520px){
+  .libraryPage .modeBar .personalNav{gap:13px}
+  .libraryPage .modeBar #customize{min-height:36px}
+  .libraryPage #toolDock .toolRow a[data-shortcut]{gap:8px}
+  .libraryPage[data-mode=work] #invite{width:60%}
+  .libraryPage[data-mode=work] .lead .find #q::placeholder{text-overflow:ellipsis}
+  html[data-scale="130"] .libraryPage[data-mode=work] .discoverHero .find>svg{display:none}
+  .libraryPage[data-mode=work] .discoverHero .find #go{padding-inline:11px!important}
+}
+@media(max-width:365px){
+  .libraryPage[data-mode=work] .discoverHero .find>svg{display:none}
+  .libraryPage[data-mode=work] .discoverHero .lead #welcomeLine{font-size:1.15rem}
+}
+@media(max-width:420px){
+  html[data-scale="130"] .libraryPage[data-mode=work] #toolDock{grid-template-columns:1fr}
+  html[data-scale="130"] .libraryPage[data-mode=work] .lead #welcomeLine{font-size:1.05rem}
+}
