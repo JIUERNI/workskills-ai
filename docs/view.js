@@ -80,6 +80,7 @@ function show(item){
   if(rights.url)link(body,rights.label,rights.url,'link');
   tag(body,'p',metadata(item)+' · '+Ranking.reason(metadataFor(item),t),'meta');
   const actions=tag(body,'div','','actions');
+  desktop.pinButton(actions,item,true);
   if(!item.atlas)link(actions,'Worked example ↗|看完整示例 ↗',guideURL(item));
   if(item.atlas)button(actions,'Copy link|复制链接',async()=>{const url=new URL(guideURL(item),location.href).href;try{await navigator.clipboard.writeText(url);el('heading').textContent=t('Link copied|链接已复制')}catch{window.prompt(t('Link|链接'),url)}});
   if(own){
@@ -121,6 +122,7 @@ function compare(){
   button(body,'Clear selection|清空选择',()=>{chosen.clear();panel.close();draw()},'link');
 }
 const spaces=createSpaces(),linkMatches=createBookmarks(spaces),discovery=setupDiscovery(),workflowUI=createWorkflows();
+const desktop=createDesktop();
 let practiceOffset=0;
 function daily(){
  const list=spaces.practice(),entry=list[practiceOffset%list.length];
@@ -158,27 +160,9 @@ function shortcutURL(x){
  return lang+'/'+x.path;
 }
 function renderShortcuts(){
- const dock=el('toolDock');dock.replaceChildren();
+ desktop.render();
  if(spaces.life)return;
  const rows=Shortcuts.pick(spaces.settings,starters.work);
- const hero=tag(dock,'div','','checkEntry'),rest=tag(dock,'div','','toolRow');
- const symbols={booking:6,'issue-board':0,'lead-clean':4,'meeting-note':6,sheet:4,slides:7,resume:12,'po-match':0,rfq:2,'stock-abc':0,delivery:6,'quote-shift':4,csat:8,'draft-response':3,'reply-deadline':6,'ticket-triage':0};
- for(const [i,x] of rows.entries()){
-  const a=tag(i?rest:hero,'a');a.href=shortcutURL(x);a.dataset.group=x.group;a.dataset.shortcut=x.id;
-  a.dataset.toolRoute=x.path;
-  const pic=symbols[x.id]??icons[x.group]??4;
-  a.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><use href="'+iconSprite(pic)+'"/></svg>';
-  const body=tag(a,'span');
-  tag(body,'b',t(x.title));tag(body,'small',t(x.note));
-  if(x.query)a.onclick=e=>{
-   if(e.ctrlKey||e.metaKey||e.shiftKey)return;
-   e.preventDefault();search(t(x.query));find();
-  };
- }
- if(rows[0]?.id==='po-match'){
-  const demo=tag(hero,'a',t('Run 4 examples|试算 4 笔示例'));
-  demo.dataset.toolRoute='purchase-check/?demo=1';demo.href=shortcutURL(rows[0])+'?demo=1';
- }
  const prefs=spaces.settings;
  const topics=[...new Set([...prefs.topics,...rows.map(x=>x.group)])];
  const hints={...prefs,topics,keywords:[...prefs.keywords,...prefs.quick.map(i=>t(starters.work[i][0]))]};
@@ -244,6 +228,7 @@ function draw(){
   if(!q&&!bookmarksOnly&&!workflowUI.active())daily();
   const kind=workflowUI.kind(),flowOnly=workflowUI.active();
   el('toolDock').hidden=spaces.life||!!q||bookmarksOnly||kind!=='all'||group!==-1||el('automatic').checked;
+  el('backDesk').hidden=spaces.life||!el('toolDock').hidden;
   const picks=extensionMatches(q,kind);
   const warningLink=el('warningsLink');
   if(warningLink){
@@ -328,6 +313,7 @@ function draw(){
     const pic=customIcons.get(item.id)??icons[item.group]??4;
     icon.innerHTML='<svg aria-hidden="true" width="38" height="38"><use href="'+iconSprite(pic)+'"/></svg>';
     const tools=tag(row,'div','','quick');
+    desktop.pinButton(tools,item);
     const fav=button(tools,saved.has(item.id)?'♥':'♡',()=>favorite(item),'heart');
     fav.setAttribute('aria-pressed',saved.has(item.id));fav.setAttribute('aria-label',t('Save |收藏 ')+t(item.title));
     const choose=button(tools,selected?'✓ Selected|✓ 已选择':'+ Compare|＋ 对比',()=>{
@@ -529,6 +515,7 @@ async function loadCatalog(){
     catalog.push(...Atlas.expand(await res.json(),catalog));
   }catch{atlasError=true}
   indexTasks(catalog);
+  desktop.loaded();
   const item=catalog.find(x=>x.id===param.get('skill'));
   if(item?.atlas){if(!spaces.own(item))spaces.change(Atlas.space(item),'',false);show(item)}
   if(!spaces.life&&/^\d+$/.test(param.get('pin'))&&starters.work[param.get('pin')]&&!el('q').value){

@@ -359,20 +359,20 @@ function createSpaces(){
   el('workMode').hidden=!life;
   el('heroFlows').hidden=life;
   const welcome=el('welcomeLine');
-  welcome.textContent=t('What’s first today?|今天想完成什么？');
+  welcome.textContent=t('What’s first today?|今天先做什么？');
   if(life){
    welcome.textContent=t('What sounds |今天想');
    tag(welcome,'em',t('fun|玩点什么'));welcome.append(t(' today?|？'));
   }
-  el('invite').textContent=t(life?'Sketch a comic, pack a bag or find a new favorite dish.|画一页漫画，做道没试过的菜，给自己留点时间。':'Describe your task to find AI skills, tools and workflows.|说说你要做的事，帮你找合适的 AI 技能和工具。');
+  el('invite').textContent=t(life?'Sketch a comic, pack a bag or find a new favorite dish.|画一页漫画，做道没试过的菜，给自己留点时间。':'Describe your task to find AI skills, tools and workflows.|输入任务，查找工具、技能和工作流。');
   el('getSkill').setAttribute('aria-label',t('Get Skill|获取 Skill'));
   const interests=choices();
   if(interests.length){
    const names=interests.slice(0,2).map(i=>t(groups[i])).join(zh?'、':' & ');
-   el('invite').textContent=zh?'把你喜欢的「'+names+'」放在了前面，看看有没有用得上的。':'Your picks in '+names+' come first. What would you like to try?';
+   el('invite').textContent=zh?'优先显示「'+names+'」相关内容。':'Your picks in '+names+' come first. What would you like to try?';
   }
   const entry=el('profileStart'),job=prefs.work.job;
-  if(!life&&job.task)el('invite').textContent=zh?'把「'+t(WorkProfile.tasks[job.task][0])+'」放在前面了。今天还想做什么？':t(WorkProfile.tasks[job.task][0])+' comes first. What else can we help with?';
+  if(!life&&job.task)el('invite').textContent=zh?'优先显示「'+t(WorkProfile.tasks[job.task][0])+'」相关技能。':t(WorkProfile.tasks[job.task][0])+' comes first. What else can we help with?';
   entry.replaceChildren();
   if(!life){
    if(job.task||job.role){
@@ -380,7 +380,7 @@ function createSpaces(){
     tag(entry,'b',t('My work · |我的工作 · ')+t(label));
     button(entry,'Edit|修改',profile,'link');
    }else if(!job.dismissed){
-    button(entry,'What takes the most time? Get job-specific picks →|哪件事最费时间？按岗位找工具 →',profile,'link');
+    button(entry,'What takes the most time? Get job-specific picks →|按职业选工具 →',profile,'link');
     button(entry,'Skip|跳过',()=>{job.dismissed=true;persist();entry.hidden=true},'link');
    }
   }
@@ -453,7 +453,7 @@ function createSpaces(){
    role=role===id?'':id;if(!WorkProfile.options(role).includes(task))task='';fillTasks();
   });
   const fillTasks=choices('2 · What takes the most time?|② 哪件事最费时间？','jobTasks',()=>WorkProfile.options(role).map(k=>[k,WorkProfile.tasks[k][0]]),id=>task===id,id=>{task=task===id?'':id});
-  choices('3 · Which assistants do you use?|③ 常用哪些 AI 工具？（可多选）','jobAgents',()=>Object.entries(Pairing.agents).map(([k,[v]])=>[k,v]),id=>agents.includes(id),id=>{if(agents.includes(id))agents.splice(agents.indexOf(id),1);else agents.push(id)},true);
+  choices('3 · Which assistants do you use?|③ 常用的 AI 助手（可多选）','jobAgents',()=>Object.entries(Pairing.agents).map(([k,[v]])=>[k,v]),id=>agents.includes(id),id=>{if(agents.includes(id))agents.splice(agents.indexOf(id),1);else agents.push(id)},true);
   const actions=tag(form,'div','','actions');
   button(actions,'Cancel|取消',()=>{
    if(prev){body.replaceChildren(...prev.content);el('heading').textContent=prev.title}
@@ -473,15 +473,15 @@ function createSpaces(){
   if(!panel.open&&shouldWelcome(param,location.hash,hasHome||saved.size>0||welcomeSeen()))customize(true);
  }
  function customize(first=false){
-  const title=mode==='life'?'Your life page|定制生活首页':'Your work page|定制办公首页';
-  const body=openPanel(t(first?'What do you work on?|你平时常做哪些事？':title));
+  const title=mode==='life'?'Your life page|定制生活首页':'Your work page|推荐偏好';
+  const body=openPanel(t(first?'What do you work on?|你平时做什么工作？':title));
   // Remember the prompt separately. Skipping, Esc and × must not save the draft.
   welcomeSeen(true);
   const draft={...prefs[mode],agents:[...prefs[mode].agents],topics:[...choices()],quick:[...prefs[mode].quick],hidden:[...prefs[mode].hidden]};
   let start=prefs.start;
   function render(){
    body.replaceChildren();const form=tag(body,'div','',first?'tune welcomeHome':'tune');
-   if(first)tag(form,'p',t('Pick a few areas to get tools that fit your work.|选几个方向，把用得上的工具放到首页。'),'welcomeIntro');
+   if(first)tag(form,'p',t('Pick a few areas to get tools that fit your work.|选好方向，首页会推荐相关工具。'),'welcomeIntro');
    if(first&&mode==='work'){
     const field=tag(form,'label',t('Your role (optional)|职业（选填）'),'welcomeRole');
     const role=tag(field,'select');role.id='welcomeRole';
@@ -490,7 +490,7 @@ function createSpaces(){
     role.value=draft.job.role;
     role.onchange=()=>{draft.job=WorkProfile.clean({role:role.value})};
    }
-   if(!first&&mode==='work')button(form,'Work preferences →|岗位与耗时任务 →',()=>{
+   if(!first&&mode==='work')button(form,'Work preferences →|职业和常做的事 →',()=>{
     if(!describe()){keywords.focus();return}
     draft.keywords=parsed();draft.hot=show.checked;
     profile(draft,start);
@@ -521,7 +521,7 @@ function createSpaces(){
    function renderTasks(){
     note.textContent='';count();sub.replaceChildren();
     if(first)head.hidden=sub.hidden=!draft.topics.length;
-    if(!draft.topics.length)tag(sub,'p',t('Select a category above to see its tasks.|选好大类，这里就会出现对应的小项。'));
+    if(!draft.topics.length)tag(sub,'p',t('Select a category above to see its tasks.|先选方向，再选常做的事。'));
     for(const group of draft.topics){
      const items=starters[mode].flatMap(([name,g],i)=>g===group?[[i,name]]:[]);
      row(groups[group].split('|').map(n=>n+' · '+items.length).join('|'),items,i=>draft.quick.includes(i),i=>{
@@ -533,17 +533,17 @@ function createSpaces(){
    renderTasks();
    const options=first?tag(form,'details','','welcomeOptions'):form;
    if(first)tag(options,'summary',t('AI assistants and more preferences|常用 AI 助手和更多偏好'));
-   row('3 · What would you prefer?|③ 你更想看到什么？',[['all','A mix|都看看'],['ready','Ready to try|直接能用'],['agent','Agent skills|AI 技能'],['tested','Model tested|有模型实测']],id=>draft.format===id,id=>{draft.format=id;describeFormat()},options,'formatOptions');
+   row('3 · What would you prefer?|优先看什么？',[['all','A mix|都看看'],['ready','Ready to try|直接能用'],['agent','Agent skills|AI 技能'],['tested','Model tested|有模型实测']],id=>draft.format===id,id=>{draft.format=id;describeFormat()},options,'formatOptions');
    const hint=tag(options,'p','','formatHint');hint.setAttribute('role','status');
    function describeFormat(){
     const labels={all:'Mix skills and guides|技能和指南都推荐',ready:'Show tools and guides first|优先看工具和操作指南',agent:'Show AI skills first|优先看 AI 技能',tested:'Show skills with model results first|优先看有实测结果的技能'};
     const none=draft.format==='tested'&&db&&!pool().some(x=>metadataFor(x).tested);
-    hint.textContent=none?t('No model results here yet. Showing a mix for now.|这里暂时没有实测结果，先为你综合推荐。'):t(labels[draft.format])+t(' · Applies to the default sort| · 在综合排序中生效');
+    hint.textContent=none?t('No model results here yet. Showing a mix for now.|暂无实测结果，先按综合排序显示。'):t(labels[draft.format])+t(' · Applies to the default sort| · 在综合排序中生效');
    }
    describeFormat();
-   row('4 · Assistants you use|④ 常用 Agent（可多选）',Object.entries(Pairing.agents).map(([id,[name]])=>[id,name]),id=>draft.agents.includes(id),id=>toggle(draft.agents,id),options,'multi').id='agentChoices';
-   tag(options,'p',t('Choose your favorites in order. We suggest matching tasks. This does not connect your accounts.|先选最常用的助手。只影响组合推荐，不连接账号。'),'formatHint');
-   const labelWords=tag(options,'label',t('Topics I follow · up to three|我还想看（选填，最多三个关键词）'),'wordLabel');
+   row('4 · Assistants you use|常用的 AI 助手（可多选）',Object.entries(Pairing.agents).map(([id,[name]])=>[id,name]),id=>draft.agents.includes(id),id=>toggle(draft.agents,id),options,'multi').id='agentChoices';
+   tag(options,'p',t('Choose your favorites in order. We suggest matching tasks. This does not connect your accounts.|最常用的先选。这里只用来推荐组合，不会登录你的账号。'),'formatHint');
+   const labelWords=tag(options,'label',t('Topics I follow · up to three|关注的关键词（最多 3 个）'),'wordLabel');
    const keywords=tag(labelWords,'input');keywords.type='text';keywords.id='myKeywords';keywords.maxLength=90;keywords.autocomplete='off';
    keywords.placeholder=t(mode==='work'?'Excel, translation, PDF|例如 Excel、翻译、周报':'Photos, anime, dinner|例如 动漫、旅行、番茄炒蛋');
    keywords.value=draft.keywords.join(zh?'、':', ');
@@ -566,11 +566,11 @@ function createSpaces(){
     restore.textContent=t('Restore hidden items · |恢复已隐藏的内容 · ')+draft.hidden.length;
    }
    const display=tag(options,'details');
-   tag(display,'summary',t('Startup preferences|启动偏好'));
+   tag(display,'summary',t('Startup preferences|打开首页时显示什么'));
    row('Open on|每次打开先看',[['last','Last used|上次浏览'],['work','Work|办公'],['life','Life|生活']],id=>start===id,id=>start=id,display);
    const label=tag(options,'label'),show=tag(label,'input');show.type='checkbox';show.checked=draft.hot;
    label.append(t(' Show trending projects| 显示热门榜单'));
-   tag(form,'p',t(first?'Saved only in this browser. Edit later under Customize.|仅保存在此浏览器，可在「定制首页」修改。':'Your preferences stay in this browser.|偏好只保存在当前浏览器。'));
+   tag(form,'p',t(first?'Saved only in this browser. Edit later in Preferences.|只保存在当前浏览器，随时可以在「推荐偏好」里修改。':'Your preferences stay in this browser.|偏好只保存在当前浏览器。'));
    const actions=tag(form,'div','','actions');
    if(first)button(actions,'Skip for now|先跳过',()=>panel.close(),'link').id='skipWelcome';
    else button(actions,'Reset this page|恢复本页默认',()=>{Object.assign(draft,defaults());start='work';render()});

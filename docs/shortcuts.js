@@ -19,7 +19,7 @@ const Shortcuts=(()=>{
  add(0,'quote-shift','Price change|报价涨幅','Cost difference|这批多花多少？','tools/#change','quote-math quote-audit');
  add(0,'delivery','Delivery dates|交期变更','Check delays|赶得上用货吗？','tools/#delivery','delivery-followup');
  job(0,'stock-abc','stock-gap','Check stock|查库存与补货','Check availability|算可用库存和缺口');
- guide(1,'sheet','Tidy a spreadsheet|规范表格填写','Add a dropdown|做个下拉框','row-brief');
+ guide(1,'sheet','Tidy a spreadsheet|表格下拉菜单','Add a dropdown|限定可填的选项','row-brief');
  guide(1,'slides','Outline slides|做 PPT 提纲','Explain in 3 slides|三页讲清方案');
  guide(1,'chart','Choose a chart|选数据图表','Start with a question|用图表回答问题','data-visualization');
  skill(1,'validate-data','Check data|检查数据','Spot inconsistencies|看校验示例');

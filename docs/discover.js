@@ -6,10 +6,10 @@ function setupDiscovery(){
   ['anime/','A paper train at midnight|如果末班车是纸做的呢？','A clockmaker is late. Time freezes. How would you end this four-panel comic?|钟表匠没赶上车，时间却突然停了。换个结局，写下你的四格漫画。','Write the ending →|我来写结局 →','train',5,10],
   ['methods/scale-recipe/','Two more for dinner?|今晚多来两位朋友','A recipe for four, a table for six. See what to add.|四人份的蛋糕，六个人一起吃。改一下人数，看看还得加多少面粉。','Scale a recipe →|算算用量 →','dinner',8,1],
   ['methods/pack-light/','One bag for the weekend|周末，只背一个包出门','Got the charger? Tick off your essentials before you zip up.|衣服塞好了，充电线还在床头吗？拉上拉链前，再对一次清单。','Check my bag →|看看少带了什么 →','trip',7,3],
-  ['methods/meeting-actions/','Who’s doing what by Friday?|周五之前，谁来跟进？','“Let’s circle back” is easy to forget. Give each action an owner and a date.|会上说了好几个“回头跟进”。趁还记得，写清楚谁来做、哪天交。','Tidy my notes →|整理会议纪要 →','notes',6,8],
-  ['workbench/?job=stock-gap','Can we ship all 34?|这笔订单，接得下吗？','42 in stock, 9 on hold. Check before you reply.|仓库还有 42 件，别人预订了 9 件。客户现在要 34 件，先算清再回消息。','Check stock →|算算库存 →','stock',0,0],
-  ['skills/build-dashboard/','A story in a spreadsheet|表格里藏着什么趋势？','Start with one question. Pick the chart that answers it.|汇报不用把整张表都贴上去。选一个最想说清楚的问题，试着画成图。','Plan a chart →|看看怎么做 →','trip',1,4],
-  ['skills/draft-response/','A reply worth sending|这封回信，怎么开头？','A customer is waiting. Explain what you know and what you’ll check next.|客户又来问进度了。把已确认的事说清楚，再给个下次回复的时间。','Draft a reply →|看看回信示例 →','dinner',2,8],
+  ['methods/meeting-actions/','Who’s doing what by Friday?|把会议记录整理成待办','“Let’s circle back” is easy to forget. Give each action an owner and a date.|逐项列出谁来做、哪天交。没定下来的，单独标出来。','Tidy my notes →|整理会议纪要 →','notes',6,8],
+  ['workbench/?job=stock-gap','Can we ship all 34?|这笔订单，接得下吗？','42 in stock, 9 on hold. Check before you reply.|库存 42 件，已预订 9 件。还能发出 34 件吗？','Check stock →|算算库存 →','stock',0,0],
+  ['skills/build-dashboard/','A story in a spreadsheet|表格里藏着什么趋势？','Start with one question. Pick the chart that answers it.|要看每月销量，还是各地差距？先选问题，再选图表。','Plan a chart →|看图表示例 →','trip',1,4],
+  ['skills/draft-response/','A reply worth sending|这封回信，怎么开头？','A customer is waiting. Explain what you know and what you’ll check next.|客户催进度时，先说已经查到什么，再约好下次回复的时间。','Draft a reply →|看看回信示例 →','dinner',2,8],
   ['workbench/?job=click-target','How did that ad do?|这组广告达标了吗？','Enter clicks and impressions to check your target.|填入展示和点击次数，看看离目标还有多远。','Check the numbers →|算算点击率 →','stock',3,7],
   ['?skill=impeccable','Make room to breathe|页面看着有点挤？','Try a small change to color, type or spacing.|先挑一个按钮，看看字号、对比度和留白能怎么改。','Explore the skill →|看看界面打磨 →','notes',4,10],
   ['?skill=analyze-feature-requests','What do users ask for?|大家最想要什么功能？','Group repeated requests before planning the next release.|把散落在反馈里的相似需求归在一起，再决定下个版本做什么。','Organize feedback →|整理需求 →','trip',9,9]
@@ -69,7 +69,7 @@ function setupDiscovery(){
  function greet(){
   const h=new Date().getHours();
   el('timeIcon').textContent=h<6||h>=18?'☾':'☀';
-  el('hello').textContent=t(h<6?'Still up? Take it easy.|夜深了，也记得休息呀。':h<12?'Good morning!|早上好！':h<18?'Good afternoon!|下午好！':'Good evening!|晚上好！');
+  el('hello').textContent=new Date().toLocaleDateString(zh?'zh-CN':'en-US',{month:'short',day:'numeric',weekday:'short'});
   el('prevPick').setAttribute('aria-label',t('Previous pick|上一条推荐'));
   el('nextPick').setAttribute('aria-label',t('Next pick|下一条推荐'));
   const selected=spaces.choices();

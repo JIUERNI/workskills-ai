@@ -12,9 +12,10 @@ function createWorkflows(){
   const url=new URL(location.href);
   if(next==='all')url.searchParams.delete('kind');else url.searchParams.set('kind',next);
   for(const p of ['workflow','skill','customize','pair','agent'])url.searchParams.delete(p);
-  if(reset)url.searchParams.delete('topic');
-  url.searchParams.set('mode',spaces.mode);url.searchParams.set('lang',lang());url.hash='browse';
-  history.replaceState(null,'',url);draw();jump();
+  if(reset){url.searchParams.delete('topic');url.searchParams.delete('pin')}
+  url.searchParams.set('mode',spaces.mode);url.searchParams.set('lang',lang());url.hash=next==='all'&&reset?'toolDock':'browse';
+  history.replaceState(null,'',url);draw();
+  if(url.hash==='#toolDock')el('toolDock').scrollIntoView({block:'center'});else jump();
  }
  function agentLabel(id){return t(Pairing.agents[id][0])}
  const openAgents=()=>{el('customize').click();const section=el('agentChoices');section.scrollIntoView({block:'center'});section.querySelector('button').focus({preventScroll:true})};
@@ -22,6 +23,7 @@ function createWorkflows(){
   if(mode!==spaces.mode){mode=spaces.mode;filter=cost=agentFilter='';offset=0}
   if(agentFilter&&(!spaces.settings.agents.length||agentFilter!=='mine'&&!spaces.settings.agents.includes(agentFilter)))agentFilter='';
   const flows=active();
+  el('backDesk').onclick=()=>changeKind('all',true);
   el('quickLink').hidden=spaces.life;
   el('quickLink').href='#toolDock';
   el('fieldTest').hidden=spaces.life;
@@ -46,7 +48,7 @@ function createWorkflows(){
   }
   const ids=spaces.settings.agents;
   const ag=el('agentShortcut');
-  ag.textContent=ids.length?agentLabel(ids[0])+(ids.length===1?'':' +'+(ids.length-1))+' ▾':t('Choose agents|选常用 Agent');
+  ag.textContent=ids.length?agentLabel(ids[0])+(ids.length===1?'':' +'+(ids.length-1))+' ▾':t('Choose agents|常用助手');
   ag.onclick=openAgents;
   el('heroFlows').textContent=t('Workflows|工作流');
   el('heroFlows').onclick=e=>{e.preventDefault();changeKind('flows',true)};
