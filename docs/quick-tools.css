@@ -64,11 +64,11 @@ aside.qtBox{border-color:#d8cef8}
  .qtActions{gap:4px}
  .qtActions button,.qtActions strong{font-size:.8rem;padding:6px}
 }
-[data-theme=night] #quickTools{--ink:#f2efff;--sub:#ccc6e0;--border:#534d68}
-[data-theme=night] .qtBox{background:#262339}
-[data-theme=night] .qtOffers legend,[data-theme=night] .qtNext a{color:#cfbeff}
+[data-theme=night] #quickTools{--ink:#f2efff;--sub:#b5cbe2;--border:#2c415c}
+[data-theme=night] .qtBox{background:#101a2b}
+[data-theme=night] .qtOffers legend,[data-theme=night] .qtNext a{color:#74e5ff}
 [data-theme=night] .qtOffers fieldset+fieldset legend{color:#8fe7c7}
-[data-theme=night] #qtOutput strong,[data-theme=night] .qtActions strong{background:#3d335c;color:#e1d8ff}
-[data-theme=night] #qtOutput>div,[data-theme=night] .qtNext{border-color:#534d68}
+[data-theme=night] #qtOutput strong,[data-theme=night] .qtActions strong{background:#172c45;color:#b4eaff}
+[data-theme=night] #qtOutput>div,[data-theme=night] .qtNext{border-color:#2c415c}
 [data-theme=night] #qtCopied{color:#95edc3}
 [data-theme=night] #quickTools .qtCards [aria-pressed=true] small{color:white!important}

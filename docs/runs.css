@@ -34,9 +34,9 @@
 .runShare pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
 .runSection .bodylink{display:inline-block;margin:6px 0}
 .runRow .runShare{margin:8px 0}
-[data-theme=night] :is(.runMetrics>div,.runSection,.runLine,.priceAnswer,.runInvite,.runEmpty){background:#302c43;color:#fafaff}
-[data-theme=night] :is(.runSection,.runPage) :is(legend,summary,.bodylink,small){color:#d8d0ff}
-[data-theme=night] .runTabs button[aria-pressed=true]{background:#644ac7!important;color:white!important}
+[data-theme=night] :is(.runMetrics>div,.runSection,.runLine,.priceAnswer,.runInvite,.runEmpty){background:#13233a;color:#fafaff}
+[data-theme=night] :is(.runSection,.runPage) :is(legend,summary,.bodylink,small){color:#b4eaff}
+[data-theme=night] .runTabs button[aria-pressed=true]{background:#276598!important;color:white!important}
 @media(max-width:540px){
  .runPage .offers{grid-template-columns:1fr;gap:0}.runPage fieldset{padding:12px}
  .runMetrics{grid-template-columns:1fr;gap:5px}

@@ -41,7 +41,7 @@
 html[data-theme=night] #pc .pcRow strong.pcOver{color:#ffcb76}
 #pc .pcTotals{margin:5px 0;white-space:pre-wrap}
 #pcReport>p{margin:16px 0 0}
-html[data-theme=night] #pc{--paper:#28263b;--bg:#211f33;--sub:#c5c4db;--edge:#514e6a;--on:#433967;--brand:#c4baff;--good:#74dfbd;color:#f6f4ff}
+html[data-theme=night] #pc{--paper:#101a2b;--bg:#13233a;--sub:#b5cbe2;--edge:#2c415c;--on:#172c45;--brand:#74e5ff;--good:#74dfbd;color:#f6f4ff}
 html[data-theme=night] #pc .error{--accent:#ff9e96}
 html[data-theme=night] #pc .pending{--accent:#ffcb76}
 @media(max-width:720px){

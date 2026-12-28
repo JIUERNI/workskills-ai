@@ -4,8 +4,8 @@
 #waInline p,#waInline span{grid-column:1/-1;margin:0;color:inherit;font-size:.93rem}
 #waInline span{color:var(--muted);font-size:.86rem}
 #waInline a{color:var(--purple);font-weight:700;text-decoration:underline}
-html[data-theme=night] #waInline{background:#25233b;color:#faf9ff;border-color:#60567e}
-html[data-theme=night] #waInline span,html[data-theme=night] #waInline a{color:#d6cdfc}
+html[data-theme=night] #waInline{background:#101a2b;color:#faf9ff;border-color:#276598}
+html[data-theme=night] #waInline span,html[data-theme=night] #waInline a{color:#b4eaff}
 #review.warnPage h1{margin-top:19px}
 #waForm,#waReport{padding:clamp(16px,3vw,26px);background:var(--paper);border:1px solid var(--edge);border-radius:18px;margin:20px 0}
 #review .waSearch{display:flex;align-items:stretch;gap:9px;margin-top:6px}

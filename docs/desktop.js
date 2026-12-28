@@ -1,7 +1,7 @@
 'use strict';
 // Save stable identifiers only. Names, links and access notes come from the live catalog.
 const DeskLayout=(()=>{
- const themes={blue:'Sky|晴空',mint:'Mint|薄荷',peach:'Apricot|杏橙',lilac:'Lilac|藤紫'};
+ const themes={blue:'Ice blue|冰蓝',mint:'Mint|薄荷',peach:'Apricot|杏橙',lilac:'Lilac|藤紫'};
  function clean(value){
   const theme=typeof value?.theme==='string'&&Object.hasOwn(themes,value.theme)?value.theme:'blue';
   const auto=value?.auto!==false;

@@ -1,5 +1,5 @@
 #fx{--fx:#5138bf;--fxLine:#dfdded;--fxBg:#fff;--fxTint:#efecff;--fxText:#212039;--fxLight:#59586e;margin:12px 0 38px;padding:clamp(14px,3vw,32px);border-radius:22px;border:1px solid var(--fxLine);background:var(--fxBg);color:var(--fxText);scroll-margin-top:70px;overflow-wrap:anywhere}
-html[data-theme=night] #fx{--fx:#c7bcff;--fxLine:#524e69;--fxBg:#242234;--fxTint:#393654;--fxText:#fff;--fxLight:#d6d4e6}
+html[data-theme=night] #fx{--fx:#74e5ff;--fxLine:#2c415c;--fxBg:#101a2b;--fxTint:#172c45;--fxText:#fff;--fxLight:#b5cbe2}
 #fx .fxHead,#fxForm,#fxShort,#fx .fxOptions,#fx .fxMetrics{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #fx .fxHead{justify-content:space-between;color:var(--fx);font-weight:700;letter-spacing:.04em;font-size:.9rem}
 #fx h1{margin:10px 0 20px;font-size:clamp(1.65rem,4vw,2.4rem);color:inherit}

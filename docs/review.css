@@ -1,5 +1,5 @@
 #review{--paper:#fff;--ink:#24233f;--muted-ink:#555571;--edge:#dfdfef;--tone:#5337bf;--soft:#efebff;--ok:#00765d;--wrong:#b73a28;max-width:920px;margin:36px auto 66px;color:var(--ink);line-height:1.65;font-size:1rem}
-html[data-theme=night] #review{--paper:#25233b;--ink:#f6f5ff;--muted-ink:#d2cfea;--edge:#514e70;--tone:#c6b9ff;--soft:#3e375f;--ok:#66e2c6;--wrong:#ffae9c}
+html[data-theme=night] #review{--paper:#101a2b;--ink:#f6f5ff;--muted-ink:#b5cbe2;--edge:#2c415c;--tone:#74e5ff;--soft:#172c45;--ok:#66e2c6;--wrong:#ffae9c}
 #review :is(p,label,summary,h2,h3,h1){color:inherit;letter-spacing:normal}
 #review p{font-size:.95rem;color:var(--muted-ink);margin:0}
 #review :is(.rvLine,.rvRow,.rvTitle,.rvNav){display:flex;align-items:center;gap:12px;flex-wrap:wrap}

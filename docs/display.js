@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
  const root=document.documentElement,key='workskills:reading';
- const defaults={size:'100',theme:'day',spacing:'normal',motion:'auto'};
+ const defaults={size:'100',theme:'night',spacing:'normal',motion:'auto'};
  function read(){
   const state={...defaults};
   try{
@@ -38,10 +38,10 @@
   function render(){
    dlg.innerHTML='<div class="flex"><h2 id="readTitle">'+t('Display settings|显示设置')+'</h2><button class="closePrefs" aria-label="'+t('Close|关闭')+'">×</button></div>'+
     field('size','Text size|字体大小',[['90','Small|小'],['100','Default|标准'],['115','Large|大'],['130','Larger|特大']])+
-    field('theme','Theme|页面配色',[['day','Light|明亮'],['paper','Paper|暖纸'],['night','Dark|深色'],['system','Auto|随系统']])+
+    field('theme','Theme|页面配色',[['day','Light|明亮'],['paper','Paper|暖纸'],['night','Midnight|暗夜'],['system','Auto|随系统']])+
     field('spacing','Line spacing|正文行距',[['normal','Default|标准'],['loose','Roomy|宽松']])+
     field('motion','Motion|动效',[['auto','Default|跟随系统'],['off','Reduce|减少动效']])+
-    '<p id="readPreview">'+t('A quiet moment to learn something new. 123|今天也给好奇心留点时间。Aa 123')+'</p><div class="flex"><button class="link" id="restorePrefs">'+t('Reset|恢复默认')+'</button><button class="primary" id="donePrefs">'+t('Done|完成')+'</button></div><small role="status" id="prefsStatus"></small>';
+    '<p id="readPreview">'+t('Preview text · Aa 123|文字预览 · Aa 123')+'</p><div class="flex"><button class="link" id="restorePrefs">'+t('Reset|恢复默认')+'</button><button class="primary" id="donePrefs">'+t('Done|完成')+'</button></div><small role="status" id="prefsStatus"></small>';
    for(const n of dlg.querySelectorAll('input'))n.checked=n.value===state[n.name];
    dlg.querySelector('.closePrefs').onclick=dlg.querySelector('#donePrefs').onclick=()=>dlg.close();
    dlg.querySelector('#restorePrefs').onclick=()=>{state={...defaults};render();save()};

@@ -32,10 +32,10 @@
 #resultCard li{line-height:1.8}
 #formStatus{color:#a34221;font-weight:600}
 .practicePage small{color:var(--muted)}
-html[data-theme=night] .practicePage{--tone:#c9b6ff;--tint:#39324e}
+html[data-theme=night] .practicePage{--tone:#74e5ff;--tint:#172c45}
 html[data-theme=night] [data-mode=life] .practicePage{--tone:#9ff4d8;--tint:#1d413c}
 html[data-theme=night] .practicePage :is(.practiceIntro,.sampleCard){background:var(--tint)}
-html[data-theme=night] .practicePage .primary{background:#6846cb}
+html[data-theme=night] .practicePage .primary{background:#276598}
 html[data-theme=night] #formStatus{color:#ffbd98}
 @media(max-width:700px){
  .sampleGrid,.practicePage .fields{grid-template-columns:1fr;gap:8px}

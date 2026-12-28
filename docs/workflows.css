@@ -37,8 +37,8 @@
 .flowTrial output{font-weight:650}
 #panel .flowDetail .actions{justify-content:flex-start}
 #agentChoices{scroll-margin:55px}
-[data-theme=night] #combo,[data-theme=night] :is(.flowMeta span,.flowTrial,.flowNotice,#typeStrip){background:#342e4b}
-[data-theme=night] :is(.flowMeta b,.pairedSkill){color:#d6caff}
+[data-theme=night] #combo,[data-theme=night] :is(.flowMeta span,.flowTrial,.flowNotice,#typeStrip){background:#172c45}
+[data-theme=night] :is(.flowMeta b,.pairedSkill){color:#b4eaff}
 [data-theme=night] [data-mode=life] :is(.flowMeta b,.pairedSkill){color:#86ecc5}
 @media(max-width:600px){
  .flowMenu{gap:8px}#typeStrip{flex:1 0 100%;display:grid;grid-template-columns:repeat(4,1fr)}

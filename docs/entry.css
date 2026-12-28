@@ -1,6 +1,6 @@
 #compareSetup:not([hidden]){display:inline-flex;margin:10px 0 14px;background:#ede9ff;color:#4526a5;padding:10px 16px;font-weight:650;border-radius:12px}
 #toolDock,#directTool{--sheet:#e1f7ee;--forest:#0a614c;--panel:#fff;--rule:#e0def0;--copy:#242241;--secondary:#5c5975}
-[data-theme=night] :is(#toolDock,#directTool){--sheet:#143d36;--forest:#a3f1d3;--panel:#27253a;--rule:#4c495f;--copy:#faf8ff;--secondary:#ccc9df}
+[data-theme=night] :is(#toolDock,#directTool){--sheet:#143d36;--forest:#a3f1d3;--panel:#101a2b;--rule:#2c415c;--copy:#faf8ff;--secondary:#b5cbe2}
 #toolDock{display:grid;grid-template-columns:minmax(0,1fr) 1.35fr;align-items:stretch;margin:16px 0 20px;border-radius:20px;background:var(--panel);border:1px solid var(--rule);padding:6px}
 #toolDock .checkEntry,#toolDock a,#toolDock .toolRow{display:flex;align-items:center}
 #toolDock a{color:var(--copy);text-decoration:none;gap:12px;min-height:44px}
@@ -68,5 +68,5 @@
  #toolDock .toolRow a small{display:block;font-size:.72rem}
 }
 
-html[data-theme=night] #profileStart:not([hidden]){background:#343052;color:#e2dcff}
-html[data-theme=night] #profileStart .link{color:#e2dcff!important}
+html[data-theme=night] #profileStart:not([hidden]){background:#172c45;color:#b4eaff}
+html[data-theme=night] #profileStart .link{color:#b4eaff!important}

@@ -61,7 +61,7 @@
  #flFilters button{padding:8px}
 }
 @media(max-width:370px){#flScores{grid-template-columns:1fr}.flScore>strong{min-height:unset}.flLine small{width:auto}}
-[data-theme=night] #fieldLab{--panel:#272439;--border:#47425c;--sub:#cfcae0;--green:#80e1c4;--red:#ffb197;--shade:#393451}
+[data-theme=night] #fieldLab{--panel:#101a2b;--border:#2c415c;--sub:#b5cbe2;--green:#80e1c4;--red:#ffb197;--shade:#172c45}
 #doubao table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.94rem}
 #doubao caption{text-align:left;color:var(--sub);padding-bottom:10px;font-size:.88rem}
 #doubao th,#doubao td{text-align:center;padding:9px 4px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
@@ -93,7 +93,7 @@
 #flPair{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #fieldLab .flQuestion{display:flex;flex-direction:column;min-width:0;margin:0;border-radius:16px;border:1px solid var(--border);background:var(--panel);padding:16px}
 #fieldLab .flQuestion mark{background:#e9dfff;color:#421d91;padding:1px 2px;border-radius:4px;font-weight:750}
-[data-theme=night] #fieldLab .flQuestion mark{background:#604792;color:#fff}
+[data-theme=night] #fieldLab .flQuestion mark{background:#276598;color:#fff}
 #fieldLab .flQuestion p{font-size:1rem;line-height:1.7;margin:12px 0 7px;flex:1}
 .flQuestion .primary{font-size:.94rem;padding:9px 15px;min-height:41px}
 .flChoices{margin-top:13px;border-top:1px solid var(--border);padding-top:12px;gap:7px}

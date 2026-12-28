@@ -1,0 +1,106 @@
+/* The four desk palettes share the same ink, surfaces and type scale. */
+html[data-theme=night] body.libraryPage {
+ --paper:#101a2b;--edge:#263850;--sky:#142b47;--slate:#a8bdd6;--navy:#eef6ff;
+ --link-ink:#74e5ff;--blue:#195caa;--selection:#184865;--signal:var(--link-ink);
+ --glyph:#84ddff;--tint:#1d5583;--plate:#10223b;--detail:#d7faff;
+ background:#080e19;letter-spacing:normal
+}
+html[data-theme=night] body.libraryPage[data-mode=work][data-palette=mint]{--selection:#1a574c;--blue:#09695a}
+html[data-theme=night] body.libraryPage[data-mode=work][data-palette=peach]{--selection:#653821;--blue:#a54920}
+html[data-theme=night] body.libraryPage[data-mode=work][data-palette=lilac]{--selection:#493976;--blue:#6647b5}
+html[data-theme=night] body.libraryPage[data-mode=life]{--link-ink:#8af1ca;--sky:#173934;--selection:#165644}
+html[data-theme=night] .libraryPage .topnav :is(#lang,#settings){background:transparent!important}
+html[data-theme=night] .libraryPage .topnav #getSkill,
+html[data-theme=night] .libraryPage .modeBar #editDesk{
+ background:var(--sky)!important;color:var(--signal)!important;border:1px solid var(--selection)!important
+}
+html[data-theme=night] .libraryPage .modeBar :is(#customize,#backDesk){
+ background:transparent!important;color:var(--slate)!important
+}
+html[data-theme=night] .libraryPage .topnav :is(#lang,#settings,#getSkill):hover,
+html[data-theme=night] .libraryPage .modeBar #editDesk:hover{background:var(--selection)!important;border-color:var(--signal)!important}
+html[data-theme=night] .libraryPage .modeBar :is(#customize,#backDesk):hover{color:var(--signal)!important}
+
+/* Hero illustration and grid are confined to the workspace, behind the search controls. */
+html[data-theme=night] body.libraryPage[data-mode=work] .discoverHero{
+ background:radial-gradient(ellipse 47% 95% at 77% 44%,var(--sky),transparent),
+ linear-gradient(106deg,#101e33,#0b162a 58%,#121d39)!important;
+ border:1px solid #294462;border-radius:20px;
+}
+html[data-theme=night] .libraryPage[data-mode=work] .discoverHero::before{
+ background-image:linear-gradient(#69b9fa15 1px,transparent 1px),linear-gradient(90deg,#69b9fa15 1px,transparent 1px);
+ background-size:34px 34px;mask-image:linear-gradient(90deg,transparent 25%,black 84%)
+}
+html[data-theme=night] .libraryPage[data-mode=work] .companion{content:url(studio/night-cat.svg)}
+html[data-theme=night] .libraryPage #panel:has(.welcomeHome) #heading:before{background-image:url(studio/night-cat.svg)}
+html[data-theme=night] .libraryPage[data-mode=work] .discoverHero .greet{color:var(--signal)!important;font-weight:550;font-variant-numeric:tabular-nums}
+html[data-theme=night] .libraryPage[data-mode=work] .greet #timeIcon{color:var(--signal)}
+html[data-theme=night] .libraryPage #welcomeLine{letter-spacing:-.025em}
+html[data-theme=night] .libraryPage[data-mode=work] .discoverHero .lead .find{
+ background:#081426!important;border:1px solid #4d88ae!important;border-radius:13px;
+ box-shadow:0 0 0 4px #459eff0a,0 0 28px #2681df15
+}
+html[data-theme=night] .libraryPage[data-mode=work] .discoverHero .find:focus-within{outline:2px solid var(--signal);outline-offset:2px}
+html[data-theme=night] .libraryPage .discoverHero .find #q{background:transparent!important;border:0!important;box-shadow:none;caret-color:var(--signal)}
+html[data-theme=night] .libraryPage[data-mode=work] .find svg{stroke:var(--signal)}
+html[data-theme=night] .libraryPage[data-mode=work] .discoverHero .find #go,
+html[data-theme=night] .libraryPage #deskEditor .primary,
+html[data-theme=night] .libraryPage #panel .tune button.primary{
+ color:#041625!important;background:var(--signal);font-weight:750;border-radius:9px
+}
+html[data-theme=night] .libraryPage :is(#go,#deskEditor .primary,#panel .tune button.primary):hover{filter:brightness(1.13)}
+html[data-theme=night] .libraryPage #examples button{background:transparent!important;border:0!important;color:#c4d8ee!important}
+html[data-theme=night] .libraryPage #examples button:hover{color:var(--signal)!important}
+html[data-theme=night] .libraryPage #toolDock .deskTile a[data-shortcut]{
+ background:linear-gradient(110deg,#121f34,#101a2b);border-color:var(--edge);border-radius:13px
+}
+html[data-theme=night] .libraryPage #toolDock .deskTile a[data-shortcut]:hover{
+ background:var(--sky);border-color:var(--signal);box-shadow:0 3px 18px #2871d61a
+}
+html[data-theme=night] .libraryPage .deskIcon{filter:drop-shadow(0 0 7px #63cbff2b)}
+html[data-theme=night] .libraryPage :is([data-group="6"],[data-group="2"]){--glyph:#75dfff;--tint:#195780}
+html[data-theme=night] .libraryPage :is([data-shortcut="sheet"],[data-group="0"]){--glyph:#6aefca;--tint:#115b53}
+html[data-theme=night] .libraryPage :is([data-shortcut="slides"],[data-group="4"]){--glyph:#bba5ff;--tint:#483785}
+html[data-theme=night] .libraryPage :is([data-shortcut="resume"],[data-group="3"]){--glyph:#ffc488;--tint:#80462f}
+html[data-theme=night] .libraryPage #showcase .trendRow:hover{background:var(--sky)}
+html[data-theme=night] .libraryPage #showcase .trendRow em{color:var(--signal)!important}
+html[data-theme=night] .libraryPage #postcard .editorial{background:linear-gradient(115deg,#10233f,var(--sky))!important}
+html[data-theme=night] .libraryPage #postcard .editorial b{color:var(--signal);background:transparent;padding-left:0}
+html[data-theme=night] .libraryPage #postcard .editorial:hover b{color:white!important;text-decoration:underline}
+html[data-theme=night] .libraryPage #postcard .dots .current{background:var(--signal)!important}
+html[data-theme=night] .libraryPage #postcard .dots button:not(.current){background:#415675!important}
+html[data-theme=night] .libraryPage #panel .tune :is(button[aria-pressed=true],button.on),
+html[data-theme=night] .libraryPage #browse :is(#tabs button.on,button[aria-pressed=true],#saved[aria-pressed=true]){
+ color:var(--signal)!important;background:var(--selection)!important;border-color:var(--signal)!important
+}
+html[data-theme=night] .libraryPage #panel .tune button:not(.primary):hover,
+html[data-theme=night] .libraryPage #deskEditor button:not(:disabled,.primary):hover{border-color:var(--signal)!important;color:var(--signal)!important}
+html[data-theme=night] .libraryPage #deskEditor button[data-color=blue]::before{background:#74e5ff}
+html[data-theme=night] .libraryPage #deskEditor :is(.deskHead,.deskFoot){border-color:var(--edge)}
+html[data-theme=night] .libraryPage #panel .welcomeHome .actions{background:var(--paper)}
+html[data-theme=night] .libraryPage #panel .welcomeHome summary{color:var(--signal)}
+html[data-theme=night] .libraryPage #deskEditor .deskLabel svg{fill:var(--sky)}
+html[data-theme=night] .libraryPage #deskEditor .deskHint{color:var(--slate)}
+html[data-theme=night] .libraryPage #toast:not(:empty){background:#1b3048;border:1px solid #477394;color:#fff}
+
+/* Keep secondary controls legible alongside the active state. */
+html[data-theme=night] .libraryPage #toolDock .deskTile [data-shortcut] b{color:#f0f6ff}
+html[data-theme=night] .libraryPage #toolDock .deskTile [data-shortcut]:hover b{color:var(--signal)}
+html[data-theme=night] .libraryPage #showcase #projects .trendRow b{color:#e6f1ff!important}
+html[data-theme=night] .libraryPage #showcase #projects .trendRow:hover b{color:var(--signal)!important}
+html[data-theme=night] .libraryPage #showcase .trendRow .pos{color:#b3a2ff}
+html[data-theme=night] .libraryPage #showcase .trendRow:first-child .pos{color:#ff8966}
+html[data-theme=night] .libraryPage #showcase .trendRow:nth-child(2) .pos{color:#ffbc73}
+html[data-theme=night] .libraryPage #cxBar a:has(small){background:#182b45}
+html[data-theme=night] .libraryPage #cxBar a:has(small):hover{background:var(--selection)}
+html[data-theme=night] .libraryPage #browse :is(#typeStrip,.flowMeta span,.flowTrial,.flowNotice),html[data-theme=night] .libraryPage #profileStart:not([hidden]){background:#111f33}
+html[data-theme=night] .libraryPage #browse #combo{background:var(--sky);border:1px solid var(--edge)}
+html[data-theme=night] .libraryPage #browse #waInline{background:#12283c;border-color:#3682ac}
+html[data-theme=night] .libraryPage #method summary{color:var(--slate)}
+html[data-theme=night] .libraryPage #cards .quick button.choose:not([aria-pressed=true]){background:transparent;color:var(--signal)!important}
+html[data-theme=night] .libraryPage #browse #compareSetup{background:var(--sky);color:var(--signal)!important}
+html[data-theme=night] .libraryPage .shelf :is(#matrixLink,#benchLink,#guideLink){color:var(--signal);background:#142841}
+html[data-theme=night] .libraryPage #browse :is(#sorts,#tabs) button:not([aria-pressed=true],.on){background:transparent!important;border-color:transparent!important}
+html[data-theme=night] .libraryPage #browse :is(#sorts,#tabs) button:not([aria-pressed=true],.on):hover{color:var(--signal)!important;background:var(--sky)!important}
+html[data-theme=night] .libraryPage #browse #typeStrip button[aria-pressed=true]{background:var(--selection)!important;color:var(--signal)!important}
+html[data-theme=night] .libraryPage #browse article:hover{border-color:#46799c!important}

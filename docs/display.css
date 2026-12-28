@@ -8,14 +8,14 @@ body[data-mode=life]:not(.libraryPage){--purple:#09765e}
 html[data-theme=day] body[data-mode=life]:not(.libraryPage){background:#f5fbf5}
 html[data-theme=night] body.libraryPage[data-mode=life] .discoverHero{background:#183e3b!important;border-color:#476f69}
 html[data-theme=night] body.libraryPage[data-mode=life] #welcomeLine em{color:#85ebbf!important}
-html[data-theme=night] body.libraryPage .editorial{background:#393450!important;color:#fff!important;max-height:none}
-html[data-theme=night] body.libraryPage .editorial h3,html[data-theme=night] body.libraryPage .editorial p{color:#f2ecff!important}
+html[data-theme=night] body.libraryPage .editorial{background:#142640!important;color:#fff!important;max-height:none}
+html[data-theme=night] body.libraryPage .editorial h3,html[data-theme=night] body.libraryPage .editorial p{color:#e9f4ff!important}
 html[data-theme=night] body.libraryPage .editorial img{mask-image:linear-gradient(90deg,transparent 15%,black 58%)}
-html[data-theme=night] body.libraryPage #projects .trendRow{border-color:#504964!important}
-html[data-theme=night] body.libraryPage #projects .trendRow:hover{background:#393450}
+html[data-theme=night] body.libraryPage #projects .trendRow{border-color:#283952!important}
+html[data-theme=night] body.libraryPage #projects .trendRow:hover{background:#142640}
 html[data-theme=night] body.libraryPage #welcomeLine em{color:#c9b5ff!important}
-html[data-theme=night] .libraryPage .trendTitle .twink,html[data-theme=night] body.libraryPage .find>svg{color:#c5b6fa!important}
-html[data-theme=night] body .areaSwitch button[aria-pressed=true]{background:#6841cf!important}
+html[data-theme=night] .libraryPage .trendTitle .twink,html[data-theme=night] body.libraryPage .find>svg{color:var(--signal)!important}
+html[data-theme=night] body .areaSwitch button[aria-pressed=true]{background:#175397!important}
 html[data-theme=night] body[data-mode=life] .areaSwitch button[aria-pressed=true]{background:#08745a!important}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 #settings{background:transparent;gap:5px;color:#514b68;border:1px solid #dfddec;padding:8px 11px;font-size:.875rem;border-radius:12px;cursor:pointer;flex-shrink:0}
@@ -39,24 +39,24 @@ html[data-spacing=loose] :is(p,li,pre,.introtext,.by,.manual li,.entry,td,.meta,
 html[data-theme=paper] body{background:#f9f3e4;color:#413323}
 html[data-theme=paper] :is(header,article,.panel,.reading,.library a,#advanced,.topicList,.rack,dialog,.toc a,.related a,.taskTile){background-color:#fffdf4!important;border-color:#e9dbbe!important}
 html[data-theme=paper] .discoverHero{background:#fff0cf}
-html[data-theme=night]{color-scheme:dark}
-html[data-theme=night] body{background:#191825;color:#f2efff;--purple:#c4b3ff;--muted:#c4bed8;--line:#46425b}
-[data-theme=night] :is(header,article,.panel,.reading,.library a,.rack,#advanced,dialog,.toc a,.related a,.taskTile,#requests,.console,.filtersDB,.numbersDB,.comparison,.scores details,.entry,.question,.empty,.suggest,.shelf,.door,.doors a,#alternatives,.collection,details[open] summary,#sheet,.run,.directory a.button){background-color:#262339!important;border-color:#494560!important;color:#f4f1ff}
-[data-theme=night] :is(.libraryPage .discoverHero,.workspace #welcome){background:#302a49}
-[data-theme=night] :is(body nav a,.libraryPage .lead p,.guide p,.guide .introtext,.guide small,.guide label,.guide .muted,article .by,.guide .entry,.meta,.rating,.statsMore,footer,.line,.library span,#tabs button,#sorts button,.guide .kicker,.guide .label,.guide .notice,#sync,#aiInfo,#boardTime,#joinLink,#readPreview,.topicList a,.topicList small,.headerTools a,.workspace footer a.bodylink,#desk .tools .link,.guide .manual li,small,#modelHint,.libraryPage .smart,#start .private,.greet,.caption,.trendTitle small,.subline){color:#ccc6e0!important}
-[data-theme=night] :is(a:hover,.bodylink,.link,.entry a:first-child,article .by b,.guide .link,.moreTasks,.heart,.choose,.hit,.foot .link,#desk #saveResult,.trendRow b,.trendRow em,.discoverHero em,.topicList a,.guide .answer,.libraryPage nav [aria-current],.workspace nav [aria-current]){color:#c4afff!important}
-[data-theme=night] :is(input:not([type=checkbox],[type=radio]),select,textarea,.find,#ask,.queryBox,#advanced .suggestion,.guide .notice,.guide .copytext,.guide .scores pre,.pack label,.guide th,.manual li:before,#categories,#plan .step,code,pre,#readPreview,.empty button,button:not(.primary,.link,.heart,.choose,.trendRow),.button:not(.primary),#settings,#lang,#starters .example){background-color:#37324e!important;border-color:#5d5771!important;color:#f4f1ff!important}
-[data-theme=night] :is(.guide button[aria-pressed=true],.libraryPage #tabs .on,.libraryPage #sorts button[aria-pressed=true],#saved[aria-pressed=true],.pack label:has(:checked)){background:#704de2!important;color:white!important}
-[data-theme=night] :is(.guide #out,.guide #verdict,.guide .question pre,.guide #mini .notice,.guide .warning,.warning,.guide #out .wrong,.guide #out .right,.guide .grade,.guide .taskbox th,.guide .taskbox td){background:#383150!important;color:#eeeaff!important}
+html[data-theme=night]{color-scheme:dark;background:#080e19;--signal:#6ce5fa}
+html[data-theme=night] body{background:#080e19;color:#ecf4ff;--purple:var(--signal);--muted:#afc1d8;--line:#25364e}
+[data-theme=night] :is(header,article,.panel,.reading,.library a,.rack,#advanced,dialog,.toc a,.related a,.taskTile,#requests,.console,.filtersDB,.numbersDB,.comparison,.scores details,.entry,.question,.empty,.suggest,.shelf,.door,.doors a,#alternatives,.collection,details[open] summary,#sheet,.run,.directory a.button){background-color:#101a2b!important;border-color:#25364e!important;color:#ebf4ff}
+[data-theme=night] :is(.libraryPage .discoverHero,.workspace #welcome){background:#101f36}
+[data-theme=night] :is(body nav a,.libraryPage .lead p,.guide p,.guide .introtext,.guide small,.guide label,.guide .muted,article .by,.guide .entry,.meta,.rating,.statsMore,footer,.line,.library span,#tabs button,#sorts button,.guide .kicker,.guide .label,.guide .notice,#sync,#aiInfo,#boardTime,#joinLink,#readPreview,.topicList a,.topicList small,.headerTools a,.workspace footer a.bodylink,#desk .tools .link,.guide .manual li,small,#modelHint,.libraryPage .smart,#start .private,.greet,.caption,.trendTitle small,.subline){color:#afc1d8!important}
+[data-theme=night] :is(a:hover,.bodylink,.link,.entry a:first-child,article .by b,.guide .link,.moreTasks,.heart,.choose,.hit,.foot .link,#desk #saveResult,.trendRow b,.trendRow em,.discoverHero em,.topicList a,.guide .answer,.libraryPage nav [aria-current],.workspace nav [aria-current]){color:var(--signal)!important}
+[data-theme=night] :is(input:not([type=checkbox],[type=radio]),select,textarea,.find,#ask,.queryBox,#advanced .suggestion,.guide .notice,.guide .copytext,.guide .scores pre,.pack label,.guide th,.manual li:before,#categories,#plan .step,code,pre,#readPreview,.empty button,button:not(.primary,.link,.heart,.choose,.trendRow),.button:not(.primary),#settings,#lang,#starters .example){background-color:#142237!important;border-color:#30455f!important;color:#ebf4ff!important}
+[data-theme=night] :is(.guide button[aria-pressed=true],.libraryPage #tabs .on,.libraryPage #sorts button[aria-pressed=true],#saved[aria-pressed=true],.pack label:has(:checked)){background:#175397!important;color:white!important}
+[data-theme=night] :is(.guide #out,.guide #verdict,.guide .question pre,.guide #mini .notice,.guide .warning,.warning,.guide #out .wrong,.guide #out .right,.guide .grade,.guide .taskbox th,.guide .taskbox td){background:#182c47!important;color:#dfedff!important}
 [data-theme=night] :is(#out strong,#out div,.guide #verdict,.guide .right,.guide .wrong,#advanced .suggestion .link,.guide .score){color:#d3ffb4!important}
 [data-theme=night] :is(#out[data-state=warn] strong,#out[data-state=warn] div,#out .wrong,.guide .wrong){color:#ffc099!important}
-[data-theme=night] :is(input,textarea)::placeholder{color:#c7c2de!important}
-[data-theme=night] :is(#reading label span,.guide .flex,.guide td,.guide th,.topicList li,.trendRow,.line,.sorting,.foot){border-color:#494560}
-[data-theme=night] #reading input:checked+span{background:#7754e0}
-[data-theme=night] .guide #advanced .suggestion{background:#332e4b!important}
-[data-theme=night] #plan:not([hidden]){background:#2b2841!important;color:#eeeaff}
-[data-theme=night] :is(.taskTile .editorial,.trendRow:hover){background-color:#373250}
-[data-theme=night] :is(.examples button,#examples button){color:#f3ecff}
+[data-theme=night] :is(input,textarea)::placeholder{color:#90a6c3!important}
+[data-theme=night] :is(#reading label span,.guide .flex,.guide td,.guide th,.topicList li,.trendRow,.line,.sorting,.foot){border-color:#25364e}
+[data-theme=night] #reading input:checked+span{background:#175397}
+[data-theme=night] .guide #advanced .suggestion{background:#1a2b43!important}
+[data-theme=night] #plan:not([hidden]){background:#101f36!important;color:#dfedff}
+[data-theme=night] :is(.taskTile .editorial,.trendRow:hover){background-color:#172842}
+[data-theme=night] :is(.examples button,#examples button){color:#e9faff}
 html[data-scale="130"] header nav,html[data-scale="115"] header nav{gap:10px}
 @media(max-width:980px){
  #settings{padding:7px}
@@ -82,3 +82,35 @@ html[data-scale="130"] header nav,html[data-scale="115"] header nav{gap:10px}
 @media (scripting:enabled){
  body:not([data-mode]) :is(#hub .sampleGrid,#hub #references,#trials,.labStart .toc,#topic + .library){visibility:hidden}
 }
+
+/* Shared night theme, also used by static skill guides and tools. */
+html[data-theme=night] header .brand img{content:url(studio/night-mark.svg)}
+html[data-theme=night] :focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+html[data-theme=night] body header{background-color:#0a1220!important;border-color:#203149!important}
+html[data-theme=night] :is(.brand,.guide h1,.guide h2,.guide h3,.guide h4,.guide strong,article h3 a){color:#f1f7ff}
+html[data-theme=night] .brand i{color:var(--signal)}
+html[data-theme=night] :is(.brand,nav) a:hover{color:var(--signal)!important}
+html[data-theme=night] #reading label span{border-color:#364c67}
+html[data-theme=night] #reading input:checked+span{color:#061622;background:var(--signal);border-color:var(--signal)}
+html[data-theme=night] :is(button.primary,a.primary){background:#1762b2;color:#fff;border-color:#3177c3;box-shadow:none}
+html[data-theme=night] :is(button.primary,a.primary):hover{background:#2271c5;color:#fff!important}
+html[data-theme=night] :is(input,select,textarea){accent-color:#3acedf}
+html[data-theme=night] dialog::backdrop{background:#020814a8;backdrop-filter:blur(5px)}
+
+/* Data tables, worked examples, and the task console. */
+html[data-theme=night] body.guidePage .guide :is(.sheets span,.guideStats,.crumb,.domain,.panel dt,.r1,.r2,.r3,summary,summary span){color:#a8c9e7}
+html[data-theme=night] body.guidePage .guide :is(.guideStats b,.domain,dt){color:var(--signal)}
+html[data-theme=night] body.guidePage .guide :is(table,fieldset,.actions label,.sheets,.scroll td,.scroll th,td,#scoresDB){background:#101a2b;color:#e4efff;border-color:#304560}
+html[data-theme=night] .guidePage .guide :is(.taskbox,.spot,.fxLead){background:linear-gradient(115deg,#11243e,#173957)}
+html[data-theme=night] .guidePage .guide :is(dl>div,dt,dd,fieldset,.comparison,.sheets,th,tr,td){border-color:#283d57}
+html[data-theme=night] .guidePage #fx #fxForm button,html[data-theme=night] .workspace #ask button.primary{background:var(--signal)!important;color:#041625!important;border-color:var(--signal)!important}
+html[data-theme=night] body.workspace #welcome{background:radial-gradient(ellipse at center,#122b48,transparent 70%)}
+html[data-theme=night] body.workspace #welcome:before{filter:hue-rotate(-35deg) brightness(.92)}
+html[data-theme=night] body.workspace #ask{border-color:#417999!important;box-shadow:0 0 0 4px #1e537138}
+html[data-theme=night] body.workspace #ask>svg{color:var(--signal)}
+html[data-theme=night] body.workspace #ask:focus-within{outline:2px solid var(--signal);outline-offset:2px}
+html[data-theme=night] body.workspace #starters .example span{background:#102036}
+html[data-theme=night] body.workspace #starters .example:hover{border-color:var(--signal)!important}
+html[data-theme=night] body.workspace .wrap hr{border-color:#284158}
+html[data-theme=night] body.guidePage #play .rounds label:has(:checked){background:#164966;border-color:var(--signal)}
+html[data-theme=night] body.guidePage .guide .taskbox .kicker{color:var(--signal)}
