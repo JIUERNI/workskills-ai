@@ -2,6 +2,33 @@
   "checked": "2026-12-23",
   "items": [
     {
+      "name": "engineering-mentor",
+      "agents": [
+        "codex",
+        "claudeCode"
+      ],
+      "groups": [
+        15,
+        6
+      ],
+      "headline": "Predict what unfamiliar code will do before tracing it|先预测运行结果，再逐步读懂陌生代码",
+      "needs": "For Codex CLI or Claude Code. Reads examples or project files. Request explanation only to avoid edits. Model fees may apply.|适用 Codex CLI 和 Claude Code。读取示例或项目文件，只需讲解时请明确要求不改代码。模型费用依套餐而定。",
+      "terms": "代码阅读 调试练习 预测输出 结对学习 code walkthrough debugging O2eg prompt-and-agent-engineering 社区选录 GitHub",
+      "url": "https://github.com/O2eg/prompt-and-agent-engineering/blob/a0eb60718557e084e40d23f28d1cec55aeed3553/skills/engineering-mentor/SKILL.md",
+      "id": "social-engineering-mentor",
+      "type": "skill",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/O2eg/prompt-and-agent-engineering/blob/a0eb60718557e084e40d23f28d1cec55aeed3553/LICENSE",
+      "social": {
+        "url": "https://github.com/O2eg/prompt-and-agent-engineering/stargazers",
+        "date": "2026-12-28",
+        "platform": "GitHub",
+        "kind": "growth",
+        "stars": 1633,
+        "checked": "2026-12-28"
+      }
+    },
+    {
       "id": "social-teach-me-everything",
       "name": "teach-me-everything",
       "agents": [

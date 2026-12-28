@@ -814,5 +814,41 @@
     "The extracted method takes the quantity and returns 4, 0 and 0 for the three inputs. The calling method must charge only once.",
     "从 Java 方法中提取费用规则。满 50 件免收，否则收 4 元。核对 49、50、51 件。",
     "新方法接收数量，三种输入依次返回 4、0、0。调用方只能计费一次。"
+  ],
+  "paperclipai/paperclip/design-guide": [
+    "A Paperclip card uses 12px gaps and a hex color. The theme includes gap-3 for 12px and a foreground token. The card has no focus style.",
+    "Use gap-3 and the existing foreground token. Add a visible focus indicator without inventing a new palette.",
+    "Paperclip 卡片间距为 12px，文字颜色写死，缺少焦点样式。主题已有对应的 gap-3 和前景色变量。",
+    "复用 gap-3 和前景色变量，补上可见的焦点样式，不新增一套配色。"
+  ],
+  "heygen-com/hyperframes/slideshow": [
+    "Make two slides for a quiz. Show the question first, reveal the answer on a click and then advance. Keep a timing cue private.",
+    "Two slides. The first click reveals the answer on slide one. The next advances to slide two. Only the presenter sees the cue.",
+    "做两页问答演示。先给出题目，点击揭晓答案，再翻页。计时提示仅供讲者看。",
+    "共两页。第一次点击在第一页揭晓答案，第二次才翻到第二页。观众看不到计时提示。"
+  ],
+  "nexu-io/open-design/pricing-page": [
+    "Basic covers 2 seats for 9 per month. Team covers 8 seats for 90 per year. Extra seat pricing is unknown.",
+    "The tiers and comparison table agree on periods and seats. The FAQ marks extra seat pricing as unknown.",
+    "基础版每月 9 元含 2 席，团队版每年 90 元含 8 席，增购价未知。",
+    "套餐卡与对照表的周期和席位一致。常见问题里标明增购价格待确认。"
+  ],
+  "nexu-io/open-design/social-carousel": [
+    "A library opens a new reading room on Friday with 20 seats. Reservations open Thursday. End with a booking prompt.",
+    "Three numbered square cards distinguish Thursday booking from Friday opening. Keep 20 seats and put the prompt last.",
+    "图书馆周五开放新阅览室，共 20 席，周四开始预约。末页引导预约。",
+    "三张有序号的方图明确区分周四预约和周五开放，保留 20 席，末页给出预约提示。"
+  ],
+  "anthropics/claude-for-legal/legal-writing": [
+    "A practice memo lists a rule and jumps to its conclusion. The required page reference is missing. Give feedback only.",
+    "Point out the missing link between facts and rule and the missing page number. Do not invent a source or rewrite the memo.",
+    "练习稿列完规则便给出结论，引用也缺少要求标明的页码。请只给反馈。",
+    "指出事实与规则之间缺少分析，并标出引注缺页码，不虚构出处或代写正文。"
+  ],
+  "github/awesome-copilot/java-refactoring-remove-parameter": [
+    "A private Java method total(int n, int unused) returns n times 2. Its callers pass total(3, 0) and total(4, logVisit()).",
+    "Preserve the logVisit call exactly once before the second call. The simplified calls return 6 and 8.",
+    "私有 Java 方法 total(int n, int unused) 返回 n 的两倍。调用为 total(3, 0) 和 total(4, logVisit())。",
+    "移除第二个参数时保留第二处调用前的一次 logVisit 操作。两次返回值分别为 6 和 8。"
   ]
 }

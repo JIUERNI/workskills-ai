@@ -1104,5 +1104,65 @@
     "Identify the inputs and return value for one extraction. Propose a small diff and list the boundary cases before running anything.",
     "选一段逻辑，列出输入和返回值，给出最小修改和边界测试。先不执行命令。",
     15
+  ],
+  "paperclipai/paperclip/design-guide": [
+    "统一 Paperclip 界面样式",
+    "Check a Paperclip component against the project's type scale and design tokens.",
+    "对照 Paperclip 的字号和设计变量，检查组件风格是否一致。",
+    "组件片段、项目样式变量和目标状态",
+    "Component snippet, design tokens and target states",
+    "Match each hard-coded style to a supplied token. Flag missing states and give a minimal patch as text.",
+    "把写死的样式对应到已有变量，指出缺少的状态，用文字给出最小改法。",
+    4
+  ],
+  "heygen-com/hyperframes/slideshow": [
+    "制作可现场讲解的幻灯片",
+    "Plan an interactive HyperFrames presentation with staged reveals and presenter notes.",
+    "用 HyperFrames 编排现场演示，设置分步展示和讲者备注。",
+    "演示提纲、逐步展示顺序和讲解备注",
+    "Talk outline, reveal sequence and speaker notes",
+    "Plan each slide and click in order. Separate presenter notes from audience text and ask before starting a local server.",
+    "列出每页内容和点击顺序，区分观众文字与讲者备注，启动本地服务前先确认。",
+    1
+  ],
+  "nexu-io/open-design/pricing-page": [
+    "设计套餐对比页",
+    "Lay out plan prices, feature limits and common questions on one page.",
+    "把套餐价格、功能上限和常见问题放进同一张对比页。",
+    "套餐名、计费周期、额度和例外规则",
+    "Plans, billing periods, quotas and exceptions",
+    "Draft one comparison page. Repeat units next to prices and mark any unknown limits instead of guessing.",
+    "设计一页套餐对照，价格旁写清计费单位，未知上限标待确认。",
+    3
+  ],
+  "nexu-io/open-design/social-carousel": [
+    "设计三张社交轮播图",
+    "Plan three square social cards with a linked story and consistent branding.",
+    "把一条消息拆成三张方形轮播图，统一品牌标识和阅读顺序。",
+    "主题、品牌标识、三条事实和行动提示",
+    "Topic, brand mark, three facts and call to action",
+    "Plan three square cards. Give each a headline, visual focus, caption and sequence number. Keep the facts unchanged.",
+    "规划三张方图，逐张写出标题、视觉重点、配文和页码，保留事实。",
+    3
+  ],
+  "anthropics/claude-for-legal/legal-writing": [
+    "点评法学写作结构",
+    "Give a student feedback on the organization, reasoning and citations of a draft.",
+    "从结构、推理和引注三个方面点评法学练习稿，保留作者原文。",
+    "脱敏练习稿、作业要求和引注规范",
+    "Anonymized draft, assignment and citation style",
+    "Comment on the draft without rewriting it. Locate missing reasoning and incomplete citations, then ask revision questions.",
+    "只点评，不代写。定位推理跳步与引注缺项，列出作者修改时要回答的问题。",
+    10
+  ],
+  "github/awesome-copilot/java-refactoring-remove-parameter": [
+    "移除 Java 多余参数",
+    "Check whether a Java parameter can be removed without changing caller behavior.",
+    "检查 Java 方法参数能否移除，逐处确认调用方的行为保持不变。",
+    "方法签名、方法体、调用点和测试",
+    "Signature, method body, callers and tests",
+    "Trace the unused parameter through callers. Check for side effects and overrides before proposing a signature change.",
+    "追踪未使用参数的调用点，先排查实参副作用和方法重写，再提出签名修改建议。",
+    15
   ]
 }

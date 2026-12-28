@@ -1,5 +1,35 @@
 [
   {
+    "topic": "support",
+    "url": "https://support.microsoft.com/zh-cn/outlook/create-reply-to-or-forward-email-messages-in-outlook-on-the-web",
+    "date": "2026-12-28",
+    "label": "Check recipients before replying to a customer|回复客户前先确认收件范围"
+  },
+  {
+    "topic": "management",
+    "url": "https://support.microsoft.com/zh-cn/teams/shifts/locate-and-work-with-assigned-tasks",
+    "date": "2026-12-28",
+    "label": "Find tasks assigned to you in Teams|在 Teams 查看分给自己的班组任务"
+  },
+  {
+    "topic": "art",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iphe749c1957/27/ios/27",
+    "date": "2026-12-28",
+    "label": "Lasso part of a sketch to edit it in Freeform|用套索调整无边记中的局部线稿"
+  },
+  {
+    "topic": "sheet",
+    "url": "https://support.microsoft.com/zh-cn/excel/get-a-currency-exchange-rate",
+    "date": "2026-12-28",
+    "label": "Convert currency pairs into linked Excel columns|把货币对转成可刷新的汇率列"
+  },
+  {
+    "topic": "sheet",
+    "url": "https://support.microsoft.com/zh-cn/excel/quick-start-filter-data-by-using-an-autofilter",
+    "date": "2026-12-28",
+    "label": "Hide unmatched rows with an Excel filter|筛选表格时暂时隐藏无关行"
+  },
+  {
     "topic": "literature",
     "url": "https://support.microsoft.com/zh-cn/word/add-chapter-numbers-to-captions-in-word",
     "date": "2026-12-27",

@@ -241,5 +241,14 @@
   "groups": "15 4",
   "terms": "Qwen Code 文档审查 说明书 命令 参数 更新 documentation audit",
   "access": "For the Qwen Code repository layout. Reads code and edits docs. Review changes and check your model plan.|按 Qwen Code 仓库结构设计，会读取代码并修改文档。请复核改动，模型费用取决于套餐。"
+ },
+ {
+  "source": "kimi",
+  "path": "contributing/skills/translate-docs/SKILL.md",
+  "fingerprint": "e49f60e951931fb586d7ee48",
+  "headline": "Sync Chinese and English Kimi Code guides|同步 Kimi Code 中英文使用指南",
+  "groups": "14 1 15",
+  "terms": "Kimi Code 文档翻译 参数校对 双语 documentation translation",
+  "access": "Kimi Code repo only. Reads diffs and code, edits both locales and builds docs via pnpm. Check scripts and model fees.|适用于 Kimi Code 项目。读取改动与源码，编辑双语文档并用 pnpm 构建。先检查构建脚本，模型调用可能收费。"
  }
 ]

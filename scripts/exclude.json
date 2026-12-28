@@ -72,5 +72,20 @@
   "lemonface0309/charles-skills/charles-analytics-deep-dive",
   "garrytan/gstack/plan-design-review",
   "nexu-io/open-design/figma-generate-design",
-  "nexu-io/open-design/hand-drawn-diagrams"
+  "nexu-io/open-design/hand-drawn-diagrams",
+  "garrytan/gstack/design-taste",
+  "garrytan/gstack/diagram",
+  "garrytan/gstack/ios-design-review",
+  "nexu-io/open-design/figma-implement-design",
+  "hkuds/deeptutor/pptx",
+  "hkuds/deeptutor/xlsx",
+  "jakeschincariol/replica-skill/replica-design",
+  "jakeschincariol/replica-skill/replica-launch",
+  "tradermonty/claude-trading-skills/economic-calendar",
+  "tradermonty/claude-trading-skills/economic-calendar-fetcher",
+  "tradermonty/claude-trading-skills/edge-strategy-designer",
+  "tradermonty/claude-trading-skills/news-reaction-failure-analyzer",
+  "tradermonty/claude-trading-skills/strategy-pivot-designer",
+  "sergebulaev/linkedin-skills/linkedin-engager-analytics",
+  "sergebulaev/linkedin-skills/linkedin-humanizer"
 ]
