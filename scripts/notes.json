@@ -1164,5 +1164,55 @@
     "Trace the unused parameter through callers. Check for side effects and overrides before proposing a signature change.",
     "追踪未使用参数的调用点，先排查实参副作用和方法重写，再提出签名修改建议。",
     15
+  ],
+  "nexu-io/open-design/pptx-html-fidelity-audit": [
+    "核对网页幻灯片导出效果",
+    "Compare an HTML deck with its PowerPoint export and trace layout or text changes to the affected slide.",
+    "对照网页原稿与导出的 PPT，逐页找出裁切、溢出或文字样式变化。",
+    "同一页的原稿与导出截图、页面尺寸",
+    "Matching source and export screenshots, slide size",
+    "List each visible discrepancy by slide and location. Separate likely causes from observations and suggest a check after re-export.",
+    "按页码和位置列出肉眼可见的差异。把原因猜测单独写出，说明重新导出后怎么复查。",
+    1
+  ],
+  "nexu-io/open-design/social-media-dashboard": [
+    "分平台查看内容表现",
+    "Design a dashboard that keeps channel filters, totals and time ranges consistent.",
+    "按平台切换内容看板，让统计数字和日期范围跟着筛选条件一起变。",
+    "各平台同一时期的曝光和互动次数",
+    "Impressions and interactions by channel for one period",
+    "Sketch a channel switcher, metric cards and totals from the supplied figures. State the denominator and flag missing values.",
+    "用给定数据设计平台切换、指标卡和合计行。写清互动率的分母，缺失值单独标注。",
+    3
+  ],
+  "nexu-io/openmotion/openmotion-website-launch": [
+    "编排产品网页演示短片",
+    "Plan a short product walkthrough using approved site views and verified product copy.",
+    "根据获准使用的页面和已确认的功能，安排产品演示短片的镜头与时长。",
+    "可用截图、功能说明、片长和素材权限",
+    "Approved screenshots, feature notes, runtime and asset rights",
+    "Draft a timed shot list using only approved screens. Separate missing assets from available ones. Do not fetch media or publish anything.",
+    "仅用已授权页面写分镜和秒数，另列缺少的素材。不要抓取媒体或发布作品。",
+    3
+  ],
+  "rohitg00/awesome-claude-code-toolkit/accessibility-wcag": [
+    "检查表单的键盘操作",
+    "Review form labels, focus order and errors that might go unnoticed without a mouse.",
+    "检查表单标签、焦点次序，以及只靠颜色提示的错误。",
+    "表单结构、按键顺序和报错方式",
+    "Form controls, key sequence and validation behavior",
+    "Trace keyboard-only submission. For each issue give a control, correction and retest step. Distinguish inspection from tests actually run.",
+    "按只用键盘提交的顺序逐项检查，指出控件、修改办法和复查步骤。分清静态判断和实际运行的测试。",
+    4
+  ],
+  "rohitg00/awesome-claude-code-toolkit/saas-pricing-to-signup": [
+    "检查注册页是否保留套餐选择",
+    "Trace plan, billing period and quantity from a pricing page through signup and reload.",
+    "核对用户选的套餐、计费周期和数量，找出跳转或刷新后丢失的选项。",
+    "选择记录、注册页状态和刷新结果",
+    "Selected options, signup state and reload result",
+    "Compare the three states field by field. Locate the earliest mismatch for each field and give a repeatable check using mock data.",
+    "逐项对照三个状态，指出每个字段最早在哪里变化，给出用模拟数据复查的步骤。",
+    3
   ]
 }

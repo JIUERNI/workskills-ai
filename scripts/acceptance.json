@@ -850,5 +850,35 @@
     "Preserve the logVisit call exactly once before the second call. The simplified calls return 6 and 8.",
     "私有 Java 方法 total(int n, int unused) 返回 n 的两倍。调用为 total(3, 0) 和 total(4, logVisit())。",
     "移除第二个参数时保留第二处调用前的一次 logVisit 操作。两次返回值分别为 6 和 8。"
+  ],
+  "nexu-io/open-design/pptx-html-fidelity-audit": [
+    "Slide 3 is 720 pixels high. A footer ends at y=704 in HTML and y=732 in the export. The source subtitle is italic but the export is upright. What needs checking?",
+    "Identify 12 pixels of overflow on slide 3 and the lost italic style. Verify both the footer bounds and subtitle style after re-export. Do not infer a specific font failure.",
+    "第 3 页高 720 像素。原稿页脚下沿在 704，导出后在 732。副标题从斜体变成正体。请列出差异和复查方法。",
+    "第 3 页页脚超出 12 像素，副标题丢失斜体。重新导出后要核对下沿是否在页面内、斜体是否恢复。不能直接认定是字体缺失。"
+  ],
+  "nexu-io/open-design/social-media-dashboard": [
+    "This week, channel A recorded 900 impressions and 45 interactions. Channel B recorded 100 and 15. Show interactions per impression for each selection and for all channels.",
+    "Show A at 5%, B at 15% and all at 60 / 1000 = 6%. Retain the same week on switching. The mean of the two rates would be misleading.",
+    "同一周，甲平台曝光 900 次、互动 45 次，乙平台曝光 100 次、互动 15 次。按互动次数除以曝光次数，分别给出切换平台和查看全部时的数字。",
+    "甲为 5%，乙为 15%，全部为 60 除以 1000，即 6%。切换时保留周范围，不能直接取两个百分比的平均值。"
+  ],
+  "nexu-io/openmotion/openmotion-website-launch": [
+    "Plan a 20-second walkthrough. The only cleared screens show a task list, a date filter and the filtered result. An unrelated customer logo and claims of time saved are unverified.",
+    "Durations total 20 seconds. Show list, filter and outcome in order. Omit the unrelated logo and unsupported savings claim. No new footage is assumed.",
+    "策划一条 20 秒演示。获准展示的画面只有任务列表、日期筛选和筛选结果。另有客户标志和节省工时的数据，均未确认可用。",
+    "各镜头共 20 秒，顺序为列表、筛选、结果。排除客户标志和无依据的节省工时说法，不假设还有其他画面。"
+  ],
+  "rohitg00/awesome-claude-code-toolkit/accessibility-wcag": [
+    "A signup form uses a placeholder as the only email label, a clickable div for Submit and a red border as its only error. Propose a keyboard retest.",
+    "Require a persistent associated label, a native submit button and a text error associated with the field. Check tab order, focus visibility and keyboard submission. Do not claim a full audit.",
+    "注册页只有占位符提示邮箱，提交用可点击的 div，出错时只显示红框。请给出修改和键盘复查步骤。",
+    "补上与邮箱关联的常驻标签、原生提交按钮和关联的文字报错。复查 Tab 顺序、焦点可见性和键盘提交。不能据此宣称整站符合标准。"
+  ],
+  "rohitg00/awesome-claude-code-toolkit/saas-pricing-to-signup": [
+    "A visitor selects Team, yearly, 8 seats. Signup displays Team, monthly, 8 seats. Reloading shows Team, monthly, 1 seat. Identify the two losses.",
+    "The period first changes on navigation. The seat count first changes on reload. Team remains intact. Verify all three fields at both checkpoints without making a purchase.",
+    "访客选择团队版、年付、8 席。注册页显示团队版、月付、8 席。刷新后变成团队版、月付、1 席。请定位丢失的选择。",
+    "跳转时丢失年付选项，刷新时丢失席位数。套餐始终是团队版。复查跳转和刷新两个节点的全部字段，无需实际下单。"
   ]
 }

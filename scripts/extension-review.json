@@ -250,5 +250,23 @@
   "groups": "14 1 15",
   "terms": "Kimi Code 文档翻译 参数校对 双语 documentation translation",
   "access": "Kimi Code repo only. Reads diffs and code, edits both locales and builds docs via pnpm. Check scripts and model fees.|适用于 Kimi Code 项目。读取改动与源码，编辑双语文档并用 pnpm 构建。先检查构建脚本，模型调用可能收费。"
+ },
+ {
+  "source": "kimi",
+  "path": "contributing/skills/gen-docs/SKILL.md",
+  "fingerprint": "1ebaeefc6d267b76ed34079b",
+  "headline": "Decide which Kimi Code changes need a guide update|核对哪些 Kimi Code 改动需要更新指南",
+  "groups": "15 1",
+  "terms": "Kimi Code 变更说明 用户指南 迁移 文档更新 CLI docs migration",
+  "access": "Kimi Code repo only. Reads diffs and uncommitted changes, edits guides and may call translation steps. Check model charges.|限 Kimi Code 仓库。会读差异和未提交改动、编辑指南，可能衔接翻译步骤。先检查私有改动和模型费用。"
+ },
+ {
+  "source": "qwen",
+  "path": ".qwen/skills/deflake/SKILL.md",
+  "fingerprint": "45a42b5c4b094e85a7e3267b",
+  "headline": "Reproduce an intermittent Qwen Code test failure|定位 Qwen Code 测试偶发失败的原因",
+  "groups": "15 4",
+  "terms": "Qwen Code Vitest 测试 偶发失败 复现 flaky test",
+  "access": "Qwen Code repo. Reads issues, edits tests and reports, runs builds and Vitest via npx. Check scripts, downloads and model fees.|限 Qwen Code 仓库。读取问题说明，修改测试、写报告并运行构建和测试。先检查脚本、npx 下载和模型费用。"
  }
 ]

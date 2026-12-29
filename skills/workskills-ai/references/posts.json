@@ -1,5 +1,89 @@
 [
   {
+    "topic": "pack",
+    "url": "https://support.apple.com/zh-cn/119953",
+    "date": "2026-12-29",
+    "label": "Reuse a packing checklist without changing the template|把行李清单存成可复用的模板"
+  },
+  {
+    "topic": "sports",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iphf16df7c54/27/ios/27",
+    "date": "2026-12-29",
+    "label": "Log a missed workout with its original start time|按实际开始时间补记运动"
+  },
+  {
+    "topic": "handoff",
+    "url": "https://support.microsoft.com/zh-cn/teams/shifts/change-or-filter-the-schedule-view-in-shifts",
+    "date": "2026-12-29",
+    "label": "Narrow the shift calendar to a handoff window|切换日历范围核对交接班次"
+  },
+  {
+    "topic": "slides",
+    "url": "https://support.apple.com/zh-cn/guide/keynote/tand1a4ee7c/mac",
+    "date": "2026-12-29",
+    "label": "Keep speaker notes off Keynote slides|把讲稿放进观众看不到的备注区"
+  },
+  {
+    "topic": "resume",
+    "url": "https://support.microsoft.com/zh-cn/word/keep-cover-letters-with-your-resume-in-word",
+    "date": "2026-12-29",
+    "label": "Keep a cover letter and resume in separate sections|用分节符分开求职信和简历的版式"
+  },
+  {
+    "topic": "photos",
+    "url": "https://support.apple.com/zh-cn/guide/photos/pht304c2ace6/12.0/mac/27",
+    "date": "2026-12-29",
+    "label": "Crop and rotate a photo on Mac|通过旋转和裁剪调整照片构图"
+  },
+  {
+    "topic": "chart",
+    "url": "https://support.microsoft.com/zh-cn/excel/accessibility/video-create-more-accessible-charts-in-excel",
+    "date": "2026-12-29",
+    "label": "Describe Excel charts for screen readers|给图表补上读屏软件能读的说明"
+  },
+  {
+    "topic": "pack",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph2c6cf708e/27/ios/27",
+    "date": "2026-12-29",
+    "label": "Group and pin travel lists in Reminders|将出行清单分组后置顶"
+  },
+  {
+    "topic": "handoff",
+    "url": "https://support.microsoft.com/zh-cn/teams/shifts/turn-on-shift-based-tags-in-microsoft-teams",
+    "date": "2026-12-29",
+    "label": "Tag only the team on duty at handoff|交班时只通知当班同事"
+  },
+  {
+    "topic": "slides",
+    "url": "https://support.microsoft.com/zh-cn/powerpoint/training/record-a-slide-show-with-narration-and-slide-timings",
+    "date": "2026-12-29",
+    "label": "Record narration starting on a selected slide|从指定页开始录制幻灯片旁白"
+  },
+  {
+    "topic": "resume",
+    "url": "https://support.microsoft.com/zh-cn/word/use-a-template-to-create-a-resume",
+    "date": "2026-12-29",
+    "label": "Replace sample entries in a Word resume template|把简历模板的示例换成自己的经历"
+  },
+  {
+    "topic": "photos",
+    "url": "https://support.apple.com/zh-cn/guide/photos/phtcafe645b6/12.0/mac/27",
+    "date": "2026-12-29",
+    "label": "Adjust just one color in a photo|单独调整照片中一种颜色的亮度"
+  },
+  {
+    "topic": "chart",
+    "url": "https://support.microsoft.com/zh-cn/office/add-or-remove-data-labels-in-a-chart",
+    "date": "2026-12-29",
+    "label": "Link chart labels to spreadsheet values|让图表标签跟随表格数值更新"
+  },
+  {
+    "topic": "slides",
+    "url": "https://support.microsoft.com/zh-cn/powerpoint/training/rehearse-and-time-the-delivery-of-a-presentation",
+    "date": "2026-12-29",
+    "label": "Save timings from a PowerPoint rehearsal|排练后保留每页的放映时长"
+  },
+  {
     "topic": "support",
     "url": "https://support.microsoft.com/zh-cn/outlook/create-reply-to-or-forward-email-messages-in-outlook-on-the-web",
     "date": "2026-12-28",

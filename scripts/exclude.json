@@ -87,5 +87,9 @@
   "tradermonty/claude-trading-skills/news-reaction-failure-analyzer",
   "tradermonty/claude-trading-skills/strategy-pivot-designer",
   "sergebulaev/linkedin-skills/linkedin-engager-analytics",
-  "sergebulaev/linkedin-skills/linkedin-humanizer"
+  "sergebulaev/linkedin-skills/linkedin-humanizer",
+  "nexu-io/open-design/pptx-generator",
+  "nexu-io/openmotion/algorithmic-art",
+  "nexu-io/openmotion/canvas-design",
+  "nexu-io/openmotion/imagegen-frontend-mobile"
 ]
