@@ -1,34 +1,34 @@
 {
-  "date": "2026-12-29",
-  "since": "2026-12-23",
+  "date": "2026-12-30",
+  "since": "2026-12-24",
   "repos": {
     "AgriciDaniel/claude-obsidian": {
-      "stars": 17382,
-      "activity": 4,
+      "stars": 17399,
+      "activity": 2,
       "release": "v3.1.1",
-      "releaseDownloads": 178
+      "releaseDownloads": 193
     },
     "Anduin2017/HowToCook": {
-      "stars": 105119,
+      "stars": 105141,
       "activity": 2,
       "release": "1.6.0",
       "releaseDownloads": null
     },
     "ConardLi/garden-skills": {
-      "stars": 17243,
+      "stars": 17270,
       "activity": 1,
       "release": "sound-studio-v0.1.0",
-      "releaseDownloads": 463
+      "releaseDownloads": 493
     },
     "Dodaios/ste80-humanizer": {
-      "stars": 1468,
+      "stars": 1476,
       "activity": 0,
       "release": "v4.2.0",
-      "releaseDownloads": 20
+      "releaseDownloads": 26
     },
     "GanyuanRan/Aegis": {
-      "stars": 1480,
-      "activity": 2,
+      "stars": 1481,
+      "activity": 6,
       "release": "v2.18.0",
       "releaseDownloads": null
     },
@@ -45,32 +45,32 @@
       "releaseDownloads": null
     },
     "JimLiu/baoyu-skills": {
-      "stars": 28804,
+      "stars": 28826,
       "activity": 1,
       "release": "v2.5.2",
       "releaseDownloads": null
     },
     "JuneYaooo/rea-video": {
-      "stars": 22587,
-      "activity": 34,
+      "stars": 22828,
+      "activity": 33,
       "release": "v0.1.0",
       "releaseDownloads": null
     },
     "K-Dense-AI/scientific-agent-skills": {
-      "stars": 62043,
-      "activity": 26,
+      "stars": 62158,
+      "activity": 20,
       "release": "v2.72.0",
       "releaseDownloads": null
     },
     "KKKKhazix/khazix-skills": {
-      "stars": 24902,
-      "activity": 10,
+      "stars": 24956,
+      "activity": 11,
       "release": "v1.4.4",
-      "releaseDownloads": 195
+      "releaseDownloads": 231
     },
     "THU-MAIC/OpenMAIC": {
-      "stars": 49589,
-      "activity": 277,
+      "stars": 49696,
+      "activity": 234,
       "release": "v1.7.1",
       "releaseDownloads": null
     },
@@ -78,35 +78,35 @@
       "stars": 1186,
       "activity": 29,
       "release": "v2.40.0",
-      "releaseDownloads": 30
+      "releaseDownloads": 34
     },
     "Vincentwei1021/video-shotcraft": {
-      "stars": 29640,
-      "activity": 6,
+      "stars": 29841,
+      "activity": 10,
       "release": "showcase-media",
-      "releaseDownloads": 24284
+      "releaseDownloads": 24586
     },
     "addyosmani/agent-skills": {
-      "stars": 127201,
-      "activity": 42,
+      "stars": 127434,
+      "activity": 27,
       "release": "0.6.21",
       "releaseDownloads": null
     },
     "affaan-m/ECC": {
-      "stars": 331086,
-      "activity": 138,
+      "stars": 331750,
+      "activity": 112,
       "release": "v2.2.3",
       "releaseDownloads": null
     },
     "alibaba/open-code-review": {
-      "stars": 62267,
-      "activity": 122,
-      "release": "v1.15.4",
-      "releaseDownloads": 1038
+      "stars": 62343,
+      "activity": 116,
+      "release": "v1.15.5",
+      "releaseDownloads": 1316
     },
     "alirezarezvani/claude-skills": {
-      "stars": 31720,
-      "activity": 11,
+      "stars": 31760,
+      "activity": 10,
       "release": "v2.14.20",
       "releaseDownloads": null
     },
@@ -117,93 +117,105 @@
       "releaseDownloads": null
     },
     "anthropics/claude-for-legal": {
-      "stars": 10352,
-      "activity": 10,
+      "stars": 10366,
+      "activity": 7,
       "release": null,
       "releaseDownloads": null
     },
     "anthropics/claude-plugins-official": {
-      "stars": 50858,
-      "activity": 52,
+      "stars": 50920,
+      "activity": 17,
       "release": null,
       "releaseDownloads": null
     },
     "anthropics/knowledge-work-plugins": {
-      "stars": 38745,
-      "activity": 11,
+      "stars": 38782,
+      "activity": 4,
       "release": null,
       "releaseDownloads": null
     },
     "blader/humanizer": {
-      "stars": 85413,
-      "activity": 12,
+      "stars": 85746,
+      "activity": 6,
       "release": "v5.0.2",
       "releaseDownloads": null
     },
     "cathrynlavery/diagram-design": {
-      "stars": 84542,
-      "activity": 13,
+      "stars": 84723,
+      "activity": 10,
       "release": "v2.6.286",
-      "releaseDownloads": 375
+      "releaseDownloads": 607
     },
     "coreyhaines31/marketingskills": {
-      "stars": 69111,
-      "activity": 50,
-      "release": "v2.14.65",
+      "stars": 69444,
+      "activity": 53,
+      "release": "v2.14.66",
       "releaseDownloads": null
     },
     "emilkowalski/skills": {
-      "stars": 68991,
-      "activity": 10,
+      "stars": 69204,
+      "activity": 9,
       "release": null,
       "releaseDownloads": null
     },
     "ericrisco/rsc-harness": {
-      "stars": 758,
-      "activity": 11,
+      "stars": 760,
+      "activity": 8,
       "release": "v5.1.6",
       "releaseDownloads": null
     },
     "everyinfra/seo-skills": {
-      "stars": 2482,
+      "stars": 2543,
       "activity": 0,
       "release": "v0.48.5",
       "releaseDownloads": null
     },
     "expo/skills": {
-      "stars": 4480,
+      "stars": 4488,
       "activity": 1,
       "release": null,
       "releaseDownloads": null
     },
     "gamedev-skills/awesome-gamedev-agent-skills": {
-      "stars": 18941,
-      "activity": 29,
+      "stars": 19269,
+      "activity": 31,
       "release": "v3.1.0",
-      "releaseDownloads": 1909
+      "releaseDownloads": 2202
+    },
+    "genspark-ai/genoffice": {
+      "stars": 16177,
+      "activity": 190,
+      "release": "v0.15.893",
+      "releaseDownloads": 9999
     },
     "github/awesome-copilot": {
-      "stars": 42522,
-      "activity": 157,
+      "stars": 42556,
+      "activity": 153,
       "release": null,
       "releaseDownloads": null
     },
     "googleworkspace/cli": {
-      "stars": 32955,
+      "stars": 32966,
       "activity": 2,
       "release": "v0.22.5",
-      "releaseDownloads": 4081931
+      "releaseDownloads": 4098946
     },
     "heygen-com/hyperframes": {
-      "stars": 115688,
-      "activity": 474,
-      "release": "v0.10.80",
-      "releaseDownloads": 503
+      "stars": 116376,
+      "activity": 464,
+      "release": "v0.10.82",
+      "releaseDownloads": 23
     },
     "jeremylongshore/tons-of-skills-marketplace": {
-      "stars": 3011,
-      "activity": 32,
+      "stars": 3012,
+      "activity": 31,
       "release": "@intentsolutionsio/validate-plugin@1.0.5",
+      "releaseDownloads": null
+    },
+    "jezweb/claude-skills": {
+      "stars": 1166,
+      "activity": 4,
+      "release": "v12.0.0",
       "releaseDownloads": null
     },
     "jordan-partstrade/trade-agent-skills": {
@@ -212,105 +224,117 @@
       "release": null,
       "releaseDownloads": null
     },
+    "kaankiziltug/logo-design-skill": {
+      "stars": 10323,
+      "activity": 20,
+      "release": "v1.4.5",
+      "releaseDownloads": 19129
+    },
     "mohitagw15856/pm-claude-skills": {
-      "stars": 1744,
-      "activity": 21,
-      "release": "v97.0.0",
-      "releaseDownloads": 3
+      "stars": 1758,
+      "activity": 23,
+      "release": "v98.1.0",
+      "releaseDownloads": 2
     },
     "nexscope-ai/Amazon-Skills": {
-      "stars": 998,
+      "stars": 1001,
       "activity": 1,
       "release": null,
       "releaseDownloads": null
     },
     "nextlevelbuilder/ui-ux-pro-max-skill": {
-      "stars": 174825,
-      "activity": 160,
+      "stars": 175798,
+      "activity": 158,
       "release": "v2.15.0",
       "releaseDownloads": null
     },
     "nexu-io/open-design": {
-      "stars": 113869,
-      "activity": 170,
+      "stars": 114026,
+      "activity": 322,
       "release": "open-design-v0.27.4",
-      "releaseDownloads": 36991
+      "releaseDownloads": 38453
     },
     "nexu-io/openmotion": {
-      "stars": 21286,
-      "activity": 13,
+      "stars": 21580,
+      "activity": 10,
       "release": "v0.2.1",
       "releaseDownloads": null
     },
     "obra/superpowers": {
-      "stars": 345087,
-      "activity": 17,
+      "stars": 345599,
+      "activity": 11,
       "release": "v7.1.0",
       "releaseDownloads": null
     },
     "openai/skills": {
-      "stars": 30869,
-      "activity": 2,
+      "stars": 30897,
+      "activity": 1,
       "release": null,
       "releaseDownloads": null
     },
     "paperclipai/paperclip": {
-      "stars": 125033,
-      "activity": 834,
+      "stars": 125292,
+      "activity": 910,
       "release": "v2026.1221.0",
-      "releaseDownloads": 125
+      "releaseDownloads": 138
     },
     "pbakaus/impeccable": {
-      "stars": 132221,
-      "activity": 47,
-      "release": "ext-v1.5.8",
-      "releaseDownloads": 68
+      "stars": 133033,
+      "activity": 52,
+      "release": "engine-v0.1.58",
+      "releaseDownloads": 311
     },
     "phuryn/pm-skills": {
-      "stars": 29083,
-      "activity": 0,
+      "stars": 29112,
+      "activity": 1,
       "release": "v2.3.0",
       "releaseDownloads": null
     },
     "rampstackco/claude-skills": {
-      "stars": 1228,
+      "stars": 1230,
       "activity": 0,
       "release": "v1.2.0",
       "releaseDownloads": null
     },
     "rohitg00/awesome-claude-code-toolkit": {
-      "stars": 2947,
-      "activity": 342,
+      "stars": 2952,
+      "activity": 323,
       "release": "v0.5.0",
       "releaseDownloads": null
     },
     "sickn33/agentic-awesome-skills": {
-      "stars": 55750,
-      "activity": 226,
-      "release": "v23.7.0",
+      "stars": 55918,
+      "activity": 229,
+      "release": "v23.8.0",
       "releaseDownloads": null
     },
     "thedaviddias/Front-End-Checklist": {
-      "stars": 75111,
-      "activity": 4,
+      "stars": 75120,
+      "activity": 3,
       "release": "v2.0",
       "releaseDownloads": null
     },
+    "thedotmack/claude-mem": {
+      "stars": 124564,
+      "activity": 721,
+      "release": "v18.1.2",
+      "releaseDownloads": 27
+    },
     "vuejs-ai/skills": {
-      "stars": 3491,
-      "activity": 0,
+      "stars": 3493,
+      "activity": 1,
       "release": null,
       "releaseDownloads": null
     },
     "wondelai/skills": {
-      "stars": 4481,
+      "stars": 4654,
       "activity": 2,
       "release": "v1.11.0",
-      "releaseDownloads": 31
+      "releaseDownloads": 34
     },
     "wshobson/agents": {
-      "stars": 44220,
-      "activity": 49,
+      "stars": 44263,
+      "activity": 36,
       "release": null,
       "releaseDownloads": null
     }
@@ -320,883 +344,925 @@
       "source": "Dodaios/ste80-humanizer/SKILL.md",
       "downloads": null,
       "updated": "2026-12-21",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "receiving-code-review": {
       "source": "GanyuanRan/Aegis/skills/receiving-code-review/SKILL.md",
       "downloads": null,
       "updated": "2026-07-23",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "recording-architecture-decisions": {
       "source": "GanyuanRan/Aegis/skills/recording-architecture-decisions/SKILL.md",
       "downloads": null,
       "updated": "2026-08-05",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "requesting-code-review": {
       "source": "GanyuanRan/Aegis/skills/requesting-code-review/SKILL.md",
       "downloads": null,
       "updated": "2026-12-01",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "po-confirmation-check": {
       "source": "JIUERNI/order-check/skills/po-confirmation-check/SKILL.md",
       "downloads": 3,
       "updated": "2026-12-21",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "quote-math": {
       "source": "JIUERNI/workskills-ai/skills/quote-math/SKILL.md",
       "downloads": 2,
       "updated": "2026-12-21",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "stock-gap": {
       "source": "JIUERNI/workskills-ai/skills/stock-gap/SKILL.md",
       "downloads": 2,
       "updated": "2026-12-21",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "reply-deadline": {
       "source": "JIUERNI/workskills-ai/skills/reply-deadline/SKILL.md",
       "downloads": 2,
       "updated": "2026-12-21",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "click-target": {
       "source": "JIUERNI/workskills-ai/skills/click-target/SKILL.md",
       "downloads": 2,
       "updated": "2026-12-21",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "row-brief": {
       "source": "JIUERNI/workskills-ai/skills/row-brief/SKILL.md",
       "downloads": 2,
       "updated": "2026-12-21",
-      "checked": "2026-12-29"
-    },
-    "exploratory-data-analysis": {
-      "source": "K-Dense-AI/scientific-agent-skills/skills/exploratory-data-analysis/SKILL.md",
-      "downloads": null,
-      "updated": "2026-10-01",
-      "checked": "2026-12-29"
-    },
-    "scientific-visualization": {
-      "source": "K-Dense-AI/scientific-agent-skills/skills/scientific-visualization/SKILL.md",
-      "downloads": null,
-      "updated": "2026-10-01",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "market-research-reports": {
       "source": "K-Dense-AI/scientific-agent-skills/skills/market-research-reports/SKILL.md",
       "downloads": null,
       "updated": "2026-10-01",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "pptx-posters": {
       "source": "K-Dense-AI/scientific-agent-skills/skills/pptx-posters/SKILL.md",
       "downloads": null,
       "updated": "2026-10-01",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
+    },
+    "scientific-visualization": {
+      "source": "K-Dense-AI/scientific-agent-skills/skills/scientific-visualization/SKILL.md",
+      "downloads": null,
+      "updated": "2026-10-01",
+      "checked": "2026-12-30"
+    },
+    "exploratory-data-analysis": {
+      "source": "K-Dense-AI/scientific-agent-skills/skills/exploratory-data-analysis/SKILL.md",
+      "downloads": null,
+      "updated": "2026-10-01",
+      "checked": "2026-12-30"
     },
     "scientific-slides": {
       "source": "K-Dense-AI/scientific-agent-skills/skills/scientific-slides/SKILL.md",
       "downloads": null,
       "updated": "2026-10-01",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "experimental-design": {
       "source": "K-Dense-AI/scientific-agent-skills/skills/experimental-design/SKILL.md",
       "downloads": null,
       "updated": "2026-10-01",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "markdown-mermaid-writing": {
       "source": "K-Dense-AI/scientific-agent-skills/skills/markdown-mermaid-writing/SKILL.md",
       "downloads": null,
       "updated": "2026-10-01",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "understanding-by-design": {
       "source": "THU-MAIC/OpenMAIC/skills/agent-runtime/understanding-by-design/SKILL.md",
       "downloads": null,
       "updated": "2026-08-27",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "cloudbase-code-review": {
       "source": "TencentCloudBase/CloudBase-AI-Toolkit/connectors/cloudbase/skills/references/cloudbase-code-review/SKILL.md",
       "downloads": null,
       "updated": "2026-12-24",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "ui-design": {
       "source": "TencentCloudBase/CloudBase-AI-Toolkit/connectors/cloudbase/skills/references/ui-design/SKILL.md",
       "downloads": null,
       "updated": "2026-12-24",
-      "checked": "2026-12-29"
-    },
-    "accessibility-engineering": {
-      "source": "addyosmani/agent-skills/skills/accessibility-engineering/SKILL.md",
-      "downloads": null,
-      "updated": "2026-11-24",
-      "checked": "2026-12-29"
-    },
-    "code-simplification": {
-      "source": "addyosmani/agent-skills/skills/code-simplification/SKILL.md",
-      "downloads": null,
-      "updated": "2026-10-16",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "debugging-and-error-recovery": {
       "source": "addyosmani/agent-skills/skills/debugging-and-error-recovery/SKILL.md",
       "downloads": null,
       "updated": "2026-11-25",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "documentation-and-adrs": {
       "source": "addyosmani/agent-skills/skills/documentation-and-adrs/SKILL.md",
       "downloads": null,
       "updated": "2026-12-02",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "frontend-ui-engineering": {
       "source": "addyosmani/agent-skills/skills/frontend-ui-engineering/SKILL.md",
       "downloads": null,
       "updated": "2026-12-16",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "performance-optimization": {
       "source": "addyosmani/agent-skills/skills/performance-optimization/SKILL.md",
       "downloads": null,
       "updated": "2026-11-30",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "planning-and-task-breakdown": {
       "source": "addyosmani/agent-skills/skills/planning-and-task-breakdown/SKILL.md",
       "downloads": null,
       "updated": "2026-11-14",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
+    },
+    "accessibility-engineering": {
+      "source": "addyosmani/agent-skills/skills/accessibility-engineering/SKILL.md",
+      "downloads": null,
+      "updated": "2026-11-24",
+      "checked": "2026-12-30"
+    },
+    "code-simplification": {
+      "source": "addyosmani/agent-skills/skills/code-simplification/SKILL.md",
+      "downloads": null,
+      "updated": "2026-10-16",
+      "checked": "2026-12-30"
     },
     "code-review-and-quality": {
       "source": "addyosmani/agent-skills/skills/code-review-and-quality/SKILL.md",
       "downloads": null,
       "updated": "2026-11-25",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "browser-testing-with-devtools": {
       "source": "addyosmani/agent-skills/skills/browser-testing-with-devtools/SKILL.md",
       "downloads": null,
       "updated": "2026-11-28",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "api-and-interface-design": {
       "source": "addyosmani/agent-skills/skills/api-and-interface-design/SKILL.md",
       "downloads": null,
       "updated": "2026-12-20",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "python-patterns": {
       "source": "affaan-m/ECC/skills/python-patterns/SKILL.md",
       "downloads": null,
       "updated": "2026-08-12",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "python-testing": {
       "source": "affaan-m/ECC/skills/python-testing/SKILL.md",
       "downloads": null,
       "updated": "2026-10-20",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "rust-patterns": {
       "source": "affaan-m/ECC/skills/rust-patterns/SKILL.md",
       "downloads": null,
       "updated": "2026-08-12",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "rust-testing": {
       "source": "affaan-m/ECC/skills/rust-testing/SKILL.md",
       "downloads": null,
       "updated": "2026-08-12",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "typescript-patterns": {
       "source": "affaan-m/ECC/skills/typescript-patterns/SKILL.md",
       "downloads": null,
       "updated": "2026-12-14",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "kotlin-testing": {
       "source": "affaan-m/ECC/skills/kotlin-testing/SKILL.md",
       "downloads": null,
       "updated": "2026-08-12",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "kotlin-patterns": {
       "source": "affaan-m/ECC/skills/kotlin-patterns/SKILL.md",
       "downloads": null,
       "updated": "2026-08-12",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "golang-testing": {
       "source": "affaan-m/ECC/skills/golang-testing/SKILL.md",
       "downloads": null,
       "updated": "2026-08-12",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "inventory-demand-planning": {
       "source": "affaan-m/ECC/docs/zh-CN/skills/inventory-demand-planning/SKILL.md",
       "downloads": null,
       "updated": "2026-10-01",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "open-code-review": {
       "source": "alibaba/open-code-review/plugins/open-code-review/codex/skills/open-code-review/SKILL.md",
       "downloads": null,
       "updated": "2026-12-23",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "open-code-review-delegate": {
       "source": "alibaba/open-code-review/plugins/open-code-review/codex/skills/open-code-review-delegate/SKILL.md",
       "downloads": null,
       "updated": "2026-12-23",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "board-deck-builder": {
       "source": "alirezarezvani/claude-skills/c-level-advisor/skills/board-deck-builder/SKILL.md",
       "downloads": null,
       "updated": "2026-10-30",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "ark-bid-review": {
       "source": "anlaiye/ark-ai-bid-agent/skills/ark-bid-review/SKILL.md",
       "downloads": null,
       "updated": "2026-08-04",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "legal-writing": {
       "source": "anthropics/claude-for-legal/law-student/skills/legal-writing/SKILL.md",
       "downloads": null,
       "updated": "2026-05-11",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "supplier-quote-request": {
       "source": "anthropics/claude-plugins-official/plugins/claude-for-manufacturing/skills/supplier-quote-request/SKILL.md",
       "downloads": null,
       "updated": "2026-11-12",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "build-dashboard": {
       "source": "anthropics/knowledge-work-plugins/data/skills/build-dashboard/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "draft-response": {
       "source": "anthropics/knowledge-work-plugins/customer-support/skills/draft-response/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "validate-data": {
       "source": "anthropics/knowledge-work-plugins/data/skills/validate-data/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "ticket-triage": {
       "source": "anthropics/knowledge-work-plugins/customer-support/skills/ticket-triage/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "content-creation": {
       "source": "anthropics/knowledge-work-plugins/marketing/skills/content-creation/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "account-research": {
       "source": "anthropics/knowledge-work-plugins/partner-built/common-room/skills/account-research/SKILL.md",
       "downloads": null,
       "updated": "2026-12-08",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "capacity-plan": {
       "source": "anthropics/knowledge-work-plugins/operations/skills/capacity-plan/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "contract-review": {
       "source": "anthropics/knowledge-work-plugins/small-business/skills/contract-review/SKILL.md",
       "downloads": null,
       "updated": "2026-12-17",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "inventory-planner": {
       "source": "anthropics/knowledge-work-plugins/small-business/skills/inventory-planner/SKILL.md",
       "downloads": null,
       "updated": "2026-12-17",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "sprint-planning": {
       "source": "anthropics/knowledge-work-plugins/product-management/skills/sprint-planning/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "stakeholder-update": {
       "source": "anthropics/knowledge-work-plugins/product-management/skills/stakeholder-update/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "vendor-review": {
       "source": "anthropics/knowledge-work-plugins/operations/skills/vendor-review/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "accessibility-review": {
       "source": "anthropics/knowledge-work-plugins/design/skills/accessibility-review/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "data-visualization": {
       "source": "anthropics/knowledge-work-plugins/data/skills/data-visualization/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "design-critique": {
       "source": "anthropics/knowledge-work-plugins/design/skills/design-critique/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "design-handoff": {
       "source": "anthropics/knowledge-work-plugins/design/skills/design-handoff/SKILL.md",
       "downloads": null,
       "updated": "2026-03-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "user-research": {
       "source": "anthropics/knowledge-work-plugins/design/skills/user-research/SKILL.md",
       "downloads": null,
       "updated": "2026-02-24",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "humanizer": {
       "source": "blader/humanizer/SKILL.md",
       "downloads": null,
       "updated": "2026-12-19",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "diagram-design": {
       "source": "cathrynlavery/diagram-design/skills/diagram-design/SKILL.md",
-      "downloads": 375,
+      "downloads": 607,
       "updated": "2026-12-28",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "ad-creative": {
       "source": "coreyhaines31/marketingskills/skills/ad-creative/SKILL.md",
       "downloads": null,
       "updated": "2026-12-10",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "ai-seo": {
       "source": "coreyhaines31/marketingskills/skills/ai-seo/SKILL.md",
       "downloads": null,
       "updated": "2026-12-13",
-      "checked": "2026-12-29"
-    },
-    "pricing": {
-      "source": "coreyhaines31/marketingskills/skills/pricing/SKILL.md",
-      "downloads": null,
-      "updated": "2026-12-06",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "social": {
       "source": "coreyhaines31/marketingskills/skills/social/SKILL.md",
       "downloads": null,
       "updated": "2026-12-11",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
+    },
+    "pricing": {
+      "source": "coreyhaines31/marketingskills/skills/pricing/SKILL.md",
+      "downloads": null,
+      "updated": "2026-12-06",
+      "checked": "2026-12-30"
     },
     "emails": {
       "source": "coreyhaines31/marketingskills/skills/emails/SKILL.md",
       "downloads": null,
       "updated": "2026-12-11",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "customer-research": {
       "source": "coreyhaines31/marketingskills/skills/customer-research/SKILL.md",
       "downloads": null,
       "updated": "2026-11-23",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "copywriting": {
       "source": "coreyhaines31/marketingskills/skills/copywriting/SKILL.md",
       "downloads": null,
       "updated": "2026-12-09",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "copy-editing": {
       "source": "coreyhaines31/marketingskills/skills/copy-editing/SKILL.md",
       "downloads": null,
       "updated": "2026-12-13",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "churn-prevention": {
       "source": "coreyhaines31/marketingskills/skills/churn-prevention/SKILL.md",
       "downloads": null,
-      "updated": "2026-12-13",
-      "checked": "2026-12-29"
+      "updated": "2026-12-15",
+      "checked": "2026-12-30"
     },
     "content-strategy": {
       "source": "coreyhaines31/marketingskills/skills/content-strategy/SKILL.md",
       "downloads": null,
       "updated": "2026-12-11",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "animate": {
       "source": "emilkowalski/skills/skills/animate/SKILL.md",
       "downloads": null,
       "updated": "2026-12-25",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "animate-expo": {
       "source": "emilkowalski/skills/skills/animate-expo/SKILL.md",
       "downloads": null,
       "updated": "2026-12-25",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "apple-design": {
       "source": "emilkowalski/skills/skills/apple-design/SKILL.md",
       "downloads": null,
       "updated": "2026-12-26",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "emil-design-eng": {
       "source": "emilkowalski/skills/skills/emil-design-eng/SKILL.md",
       "downloads": null,
       "updated": "2026-12-26",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "customer-support": {
       "source": "ericrisco/rsc-harness/skills/customer-support/SKILL.md",
       "downloads": null,
       "updated": "2026-07-29",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "procurement": {
       "source": "ericrisco/rsc-harness/skills/procurement/SKILL.md",
       "downloads": null,
       "updated": "2026-07-29",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "translation-l10n": {
       "source": "ericrisco/rsc-harness/skills/translation-l10n/SKILL.md",
       "downloads": null,
       "updated": "2026-11-25",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "seo-suite": {
       "source": "everyinfra/seo-skills/skills/seo-suite/SKILL.md",
       "downloads": null,
       "updated": "2026-11-22",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "expo-design-system": {
       "source": "expo/skills/plugins/expo/skills/expo-design-system/SKILL.md",
       "downloads": null,
       "updated": "2026-11-24",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
-    "draw-io-diagram-generator": {
-      "source": "github/awesome-copilot/skills/draw-io-diagram-generator/SKILL.md",
-      "downloads": null,
-      "updated": "2026-03-27",
-      "checked": "2026-12-29"
-    },
-    "convert-excel-to-md": {
-      "source": "github/awesome-copilot/skills/convert-excel-to-md/SKILL.md",
-      "downloads": null,
-      "updated": "2026-07-15",
-      "checked": "2026-12-29"
-    },
-    "ios-testing-debugging": {
-      "source": "github/awesome-copilot/skills/ios-testing-debugging/SKILL.md",
-      "downloads": null,
-      "updated": "2026-12-22",
-      "checked": "2026-12-29"
-    },
-    "email-drafter": {
-      "source": "github/awesome-copilot/skills/email-drafter/SKILL.md",
-      "downloads": null,
-      "updated": "2026-03-26",
-      "checked": "2026-12-29"
-    },
-    "markdown-to-word-mermaid": {
-      "source": "github/awesome-copilot/skills/markdown-to-word-mermaid/SKILL.md",
+    "course-slides": {
+      "source": "genspark-ai/genoffice/skills/recommended/course-slides/SKILL.md",
       "downloads": null,
       "updated": "2026-10-22",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
+    },
+    "okr-planner": {
+      "source": "genspark-ai/genoffice/skills/recommended/okr-planner/SKILL.md",
+      "downloads": null,
+      "updated": "2026-10-22",
+      "checked": "2026-12-30"
+    },
+    "executive-deck": {
+      "source": "genspark-ai/genoffice/skills/recommended/executive-deck/SKILL.md",
+      "downloads": null,
+      "updated": "2026-10-22",
+      "checked": "2026-12-30"
     },
     "excalidraw-diagram-generator": {
       "source": "github/awesome-copilot/skills/excalidraw-diagram-generator/SKILL.md",
       "downloads": null,
       "updated": "2026-08-24",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
+    },
+    "draw-io-diagram-generator": {
+      "source": "github/awesome-copilot/skills/draw-io-diagram-generator/SKILL.md",
+      "downloads": null,
+      "updated": "2026-03-27",
+      "checked": "2026-12-30"
+    },
+    "convert-excel-to-md": {
+      "source": "github/awesome-copilot/skills/convert-excel-to-md/SKILL.md",
+      "downloads": null,
+      "updated": "2026-07-15",
+      "checked": "2026-12-30"
+    },
+    "ios-testing-debugging": {
+      "source": "github/awesome-copilot/skills/ios-testing-debugging/SKILL.md",
+      "downloads": null,
+      "updated": "2026-12-22",
+      "checked": "2026-12-30"
+    },
+    "email-drafter": {
+      "source": "github/awesome-copilot/skills/email-drafter/SKILL.md",
+      "downloads": null,
+      "updated": "2026-03-26",
+      "checked": "2026-12-30"
+    },
+    "markdown-to-word-mermaid": {
+      "source": "github/awesome-copilot/skills/markdown-to-word-mermaid/SKILL.md",
+      "downloads": null,
+      "updated": "2026-10-22",
+      "checked": "2026-12-30"
     },
     "oo-component-documentation": {
       "source": "github/awesome-copilot/skills/oo-component-documentation/SKILL.md",
       "downloads": null,
       "updated": "2026-03-15",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "penpot-uiux-design": {
       "source": "github/awesome-copilot/skills/penpot-uiux-design/SKILL.md",
       "downloads": null,
       "updated": "2026-02-03",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "planning-oracle-to-postgres-migration-integration-testing": {
       "source": "github/awesome-copilot/skills/planning-oracle-to-postgres-migration-integration-testing/SKILL.md",
       "downloads": null,
       "updated": "2026-07-14",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "java-refactoring-remove-parameter": {
       "source": "github/awesome-copilot/skills/java-refactoring-remove-parameter/SKILL.md",
       "downloads": null,
       "updated": "2026-10-14",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "java-refactoring-extract-method": {
       "source": "github/awesome-copilot/skills/java-refactoring-extract-method/SKILL.md",
       "downloads": null,
       "updated": "2026-10-15",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "slideshow": {
       "source": "heygen-com/hyperframes/skills/slideshow/SKILL.md",
       "downloads": null,
       "updated": "2026-12-21",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "exa-reference-architecture": {
       "source": "jeremylongshore/tons-of-skills-marketplace/skills/.curated/exa-reference-architecture/SKILL.md",
       "downloads": null,
       "updated": "2026-12-25",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "excel-dcf-modeler": {
       "source": "jeremylongshore/tons-of-skills-marketplace/skills/.curated/excel-dcf-modeler/SKILL.md",
       "downloads": null,
       "updated": "2026-12-15",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "excel-lbo-modeler": {
       "source": "jeremylongshore/tons-of-skills-marketplace/skills/.curated/excel-lbo-modeler/SKILL.md",
       "downloads": null,
       "updated": "2026-12-15",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "excel-variance-analyzer": {
       "source": "jeremylongshore/tons-of-skills-marketplace/skills/.curated/excel-variance-analyzer/SKILL.md",
       "downloads": null,
       "updated": "2026-12-15",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
+    },
+    "react-patterns": {
+      "source": "jezweb/claude-skills/plugins/frontend/skills/react-patterns/SKILL.md",
+      "downloads": null,
+      "updated": "2026-03-19",
+      "checked": "2026-12-30"
+    },
+    "seo-local-business": {
+      "source": "jezweb/claude-skills/plugins/web-design/skills/seo-local-business/SKILL.md",
+      "downloads": null,
+      "updated": "2026-05-13",
+      "checked": "2026-12-30"
     },
     "quote-audit": {
       "source": "jordan-partstrade/trade-agent-skills/skills/quote-audit/SKILL.md",
       "downloads": null,
       "updated": "2026-09-30",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "invoice-builder": {
       "source": "jordan-partstrade/trade-agent-skills/skills/invoice-builder/SKILL.md",
       "downloads": null,
       "updated": "2026-09-30",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "landed-cost": {
       "source": "jordan-partstrade/trade-agent-skills/skills/landed-cost/SKILL.md",
       "downloads": null,
       "updated": "2026-09-30",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "whatsapp-rfq": {
       "source": "jordan-partstrade/trade-agent-skills/skills/whatsapp-rfq/SKILL.md",
       "downloads": null,
       "updated": "2026-09-30",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
+    },
+    "logo-design": {
+      "source": "kaankiziltug/logo-design-skill/skills/logo-design/SKILL.md",
+      "downloads": 11959,
+      "updated": "2026-09-27",
+      "checked": "2026-12-30"
     },
     "customer-success-plan": {
       "source": "mohitagw15856/pm-claude-skills/plugins/pm-cs/skills/customer-success-plan/SKILL.md",
       "downloads": null,
       "updated": "2026-11-07",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "localization-brief": {
       "source": "mohitagw15856/pm-claude-skills/skills/localization-brief/SKILL.md",
       "downloads": null,
       "updated": "2026-11-07",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "novel-synopsis-writer": {
       "source": "mohitagw15856/pm-claude-skills/plugins/pm-authors/skills/novel-synopsis-writer/SKILL.md",
       "downloads": null,
       "updated": "2026-12-09",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "photography-quote-and-licence": {
       "source": "mohitagw15856/pm-claude-skills/skills/photography-quote-and-licence/SKILL.md",
       "downloads": null,
       "updated": "2026-12-09",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "trip-planner": {
       "source": "mohitagw15856/pm-claude-skills/skills/trip-planner/SKILL.md",
       "downloads": null,
       "updated": "2026-11-07",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "amazon-listing-optimization": {
       "source": "nexscope-ai/Amazon-Skills/amazon-listing-optimization/SKILL.md",
       "downloads": null,
       "updated": "2026-04-09",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "slides": {
       "source": "nextlevelbuilder/ui-ux-pro-max-skill/cli/assets/skills/slides/SKILL.md",
       "downloads": null,
       "updated": "2026-09-03",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "faq-page": {
       "source": "nexu-io/open-design/skills/faq-page/SKILL.md",
       "downloads": null,
       "updated": "2026-05-18",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "pptx-html-fidelity-audit": {
       "source": "nexu-io/open-design/skills/pptx-html-fidelity-audit/SKILL.md",
       "downloads": null,
       "updated": "2026-05-02",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "social-carousel": {
       "source": "nexu-io/open-design/design-templates/social-carousel/SKILL.md",
       "downloads": null,
       "updated": "2026-07-27",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "social-media-dashboard": {
       "source": "nexu-io/open-design/design-templates/social-media-dashboard/SKILL.md",
       "downloads": null,
       "updated": "2026-07-27",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "pricing-page": {
       "source": "nexu-io/open-design/design-templates/pricing-page/SKILL.md",
       "downloads": null,
       "updated": "2026-07-27",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "openmotion-website-launch": {
       "source": "nexu-io/openmotion/library/skills/openmotion-website-launch/SKILL.md",
       "downloads": null,
       "updated": "2026-11-18",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "systematic-debugging": {
       "source": "obra/superpowers/skills/systematic-debugging/SKILL.md",
       "downloads": null,
       "updated": "2026-12-12",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "test-driven-development": {
       "source": "obra/superpowers/skills/test-driven-development/SKILL.md",
       "downloads": null,
       "updated": "2026-09-19",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "pdf": {
       "source": "openai/skills/skills/.curated/pdf/SKILL.md",
       "downloads": null,
       "updated": "2026-01-30",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "transcribe": {
       "source": "openai/skills/skills/.curated/transcribe/SKILL.md",
       "downloads": null,
       "updated": "2026-01-31",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "design-guide": {
       "source": "paperclipai/paperclip/.claude/skills/design-guide/SKILL.md",
       "downloads": null,
       "updated": "2026-02-18",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "simplified-english": {
       "source": "paperclipai/paperclip/packages/skills-catalog/catalog/optional/content/simplified-english/SKILL.md",
       "downloads": null,
       "updated": "2026-07-30",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "impeccable": {
       "source": "pbakaus/impeccable/workspace/custom-skills/impeccable/SKILL.md",
       "downloads": null,
       "updated": "2026-12-26",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "art-direction": {
       "source": "rampstackco/claude-skills/dist/codex/.agents/skills/art-direction/SKILL.md",
       "downloads": null,
       "updated": "2026-09-15",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "okr-design": {
       "source": "rampstackco/claude-skills/dist/codex/.agents/skills/okr-design/SKILL.md",
       "downloads": null,
       "updated": "2026-09-15",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "vendor-evaluation": {
       "source": "rampstackco/claude-skills/dist/codex/.agents/skills/vendor-evaluation/SKILL.md",
       "downloads": null,
       "updated": "2026-09-15",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "accessibility-wcag": {
       "source": "rohitg00/awesome-claude-code-toolkit/skills/accessibility-wcag/SKILL.md",
       "downloads": null,
       "updated": "2026-02-04",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "saas-pricing-to-signup": {
       "source": "rohitg00/awesome-claude-code-toolkit/skills/saas-pricing-to-signup/SKILL.md",
       "downloads": null,
       "updated": "2026-12-23",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "nitrosend-email-platform-migration": {
       "source": "sickn33/agentic-awesome-skills/plugins/agentic-awesome-skills/skills/nitrosend-email-platform-migration/SKILL.md",
       "downloads": null,
       "updated": "2026-11-24",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "nitrosend-shopify-email-marketing": {
       "source": "sickn33/agentic-awesome-skills/plugins/agentic-awesome-skills/skills/nitrosend-shopify-email-marketing/SKILL.md",
       "downloads": null,
       "updated": "2026-11-24",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "observability-cloud-planning": {
       "source": "sickn33/agentic-awesome-skills/plugins/agentic-awesome-skills/skills/observability-cloud-planning/SKILL.md",
       "downloads": null,
       "updated": "2026-12-21",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "og-social-card-audit": {
       "source": "sickn33/agentic-awesome-skills/plugins/agentic-awesome-skills/skills/og-social-card-audit/SKILL.md",
       "downloads": null,
       "updated": "2026-12-16",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "accordion-accessibility": {
       "source": "thedaviddias/Front-End-Checklist/skills/accordion-accessibility/SKILL.md",
       "downloads": null,
       "updated": "2026-10-04",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "translation-strings": {
       "source": "thedaviddias/Front-End-Checklist/skills/translation-strings/SKILL.md",
       "downloads": null,
       "updated": "2026-10-04",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
+    },
+    "design-is": {
+      "source": "thedotmack/claude-mem/plugin/skills/design-is/SKILL.md",
+      "downloads": null,
+      "updated": "2026-12-29",
+      "checked": "2026-12-30"
     },
     "vue-best-practices": {
       "source": "vuejs-ai/skills/skills/vue-best-practices/SKILL.md",
       "downloads": null,
       "updated": "2026-10-23",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "vue-debug-guides": {
       "source": "vuejs-ai/skills/skills/vue-debug-guides/SKILL.md",
       "downloads": null,
       "updated": "2026-10-19",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "vue-pinia-best-practices": {
       "source": "vuejs-ai/skills/skills/vue-pinia-best-practices/SKILL.md",
       "downloads": null,
       "updated": "2026-01-28",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "vue-router-best-practices": {
       "source": "vuejs-ai/skills/skills/vue-router-best-practices/SKILL.md",
       "downloads": null,
       "updated": "2026-01-28",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "lean-analytics": {
       "source": "wondelai/skills/plugins/product-strategy/skills/lean-analytics/SKILL.md",
       "downloads": null,
       "updated": "2026-12-25",
-      "checked": "2026-12-29"
-    },
-    "react-native-architecture": {
-      "source": "wshobson/agents/plugins/frontend-mobile-development/skills/react-native-architecture/SKILL.md",
-      "downloads": null,
-      "updated": "2026-05-22",
-      "checked": "2026-12-29"
-    },
-    "nextjs-app-router-patterns": {
-      "source": "wshobson/agents/plugins/frontend-mobile-development/skills/nextjs-app-router-patterns/SKILL.md",
-      "downloads": null,
-      "updated": "2026-05-22",
-      "checked": "2026-12-29"
-    },
-    "react-modernization": {
-      "source": "wshobson/agents/plugins/framework-migration/skills/react-modernization/SKILL.md",
-      "downloads": null,
-      "updated": "2026-05-22",
-      "checked": "2026-12-29"
-    },
-    "postgresql-table-design": {
-      "source": "wshobson/agents/plugins/database-design/skills/postgresql-table-design/SKILL.md",
-      "downloads": null,
-      "updated": "2026-09-01",
-      "checked": "2026-12-29"
-    },
-    "api-design-principles": {
-      "source": "wshobson/agents/plugins/backend-development/skills/api-design-principles/SKILL.md",
-      "downloads": null,
-      "updated": "2026-05-22",
-      "checked": "2026-12-29"
-    },
-    "kpi-dashboard-design": {
-      "source": "wshobson/agents/plugins/business-analytics/skills/kpi-dashboard-design/SKILL.md",
-      "downloads": null,
-      "updated": "2026-12-23",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     },
     "react-state-management": {
       "source": "wshobson/agents/plugins/frontend-mobile-development/skills/react-state-management/SKILL.md",
       "downloads": null,
       "updated": "2026-05-22",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
+    },
+    "react-native-architecture": {
+      "source": "wshobson/agents/plugins/frontend-mobile-development/skills/react-native-architecture/SKILL.md",
+      "downloads": null,
+      "updated": "2026-05-22",
+      "checked": "2026-12-30"
+    },
+    "nextjs-app-router-patterns": {
+      "source": "wshobson/agents/plugins/frontend-mobile-development/skills/nextjs-app-router-patterns/SKILL.md",
+      "downloads": null,
+      "updated": "2026-05-22",
+      "checked": "2026-12-30"
+    },
+    "react-modernization": {
+      "source": "wshobson/agents/plugins/framework-migration/skills/react-modernization/SKILL.md",
+      "downloads": null,
+      "updated": "2026-05-22",
+      "checked": "2026-12-30"
+    },
+    "postgresql-table-design": {
+      "source": "wshobson/agents/plugins/database-design/skills/postgresql-table-design/SKILL.md",
+      "downloads": null,
+      "updated": "2026-09-01",
+      "checked": "2026-12-30"
+    },
+    "api-design-principles": {
+      "source": "wshobson/agents/plugins/backend-development/skills/api-design-principles/SKILL.md",
+      "downloads": null,
+      "updated": "2026-05-22",
+      "checked": "2026-12-30"
+    },
+    "kpi-dashboard-design": {
+      "source": "wshobson/agents/plugins/business-analytics/skills/kpi-dashboard-design/SKILL.md",
+      "downloads": null,
+      "updated": "2026-12-23",
+      "checked": "2026-12-30"
     },
     "tailwind-design-system": {
       "source": "wshobson/agents/plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
       "downloads": null,
       "updated": "2026-05-22",
-      "checked": "2026-12-29"
+      "checked": "2026-12-30"
     }
   }
 }

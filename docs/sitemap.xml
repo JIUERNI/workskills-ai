@@ -220,6 +220,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/convert-excel-to-md/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/copy-editing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/copywriting/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/course-slides/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/customer-research/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/customer-success-plan/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/customer-support/</loc></url>
@@ -228,6 +229,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/design-critique/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/design-guide/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/design-handoff/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/design-is/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/diagram-design/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/documentation-and-adrs/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/draft-response/</loc></url>
@@ -240,6 +242,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/excel-dcf-modeler/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/excel-lbo-modeler/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/excel-variance-analyzer/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/executive-deck/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/experimental-design/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/exploratory-data-analysis/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/expo-design-system/</loc></url>
@@ -261,6 +264,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/lean-analytics/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/legal-writing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/localization-brief/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/logo-design/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/markdown-mermaid-writing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/markdown-to-word-mermaid/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/market-research-reports/</loc></url>
@@ -271,6 +275,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/observability-cloud-planning/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/og-social-card-audit/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/okr-design/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/okr-planner/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/oo-component-documentation/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/open-code-review-delegate/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/open-code-review/</loc></url>
@@ -294,6 +299,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/quote-math/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/react-modernization/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/react-native-architecture/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/react-patterns/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/react-state-management/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/receiving-code-review/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/recording-architecture-decisions/</loc></url>
@@ -305,6 +311,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/saas-pricing-to-signup/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/scientific-slides/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/scientific-visualization/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/seo-local-business/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/seo-suite/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/simplified-english/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/en/skills/slides/</loc></url>
@@ -580,6 +587,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/convert-excel-to-md/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/copy-editing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/copywriting/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/course-slides/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/customer-research/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/customer-success-plan/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/customer-support/</loc></url>
@@ -588,6 +596,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/design-critique/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/design-guide/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/design-handoff/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/design-is/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/diagram-design/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/documentation-and-adrs/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/draft-response/</loc></url>
@@ -600,6 +609,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/excel-dcf-modeler/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/excel-lbo-modeler/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/excel-variance-analyzer/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/executive-deck/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/experimental-design/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/exploratory-data-analysis/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/expo-design-system/</loc></url>
@@ -621,6 +631,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/lean-analytics/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/legal-writing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/localization-brief/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/logo-design/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/markdown-mermaid-writing/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/markdown-to-word-mermaid/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/market-research-reports/</loc></url>
@@ -631,6 +642,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/observability-cloud-planning/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/og-social-card-audit/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/okr-design/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/okr-planner/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/oo-component-documentation/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/open-code-review-delegate/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/open-code-review/</loc></url>
@@ -654,6 +666,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/quote-math/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/react-modernization/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/react-native-architecture/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/react-patterns/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/react-state-management/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/receiving-code-review/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/recording-architecture-decisions/</loc></url>
@@ -665,6 +678,7 @@
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/saas-pricing-to-signup/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/scientific-slides/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/scientific-visualization/</loc></url>
+  <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/seo-local-business/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/seo-suite/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/simplified-english/</loc></url>
   <url><loc>https://jiuerni.github.io/workskills-ai/zh/skills/slides/</loc></url>

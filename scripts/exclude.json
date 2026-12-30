@@ -91,5 +91,9 @@
   "nexu-io/open-design/pptx-generator",
   "nexu-io/openmotion/algorithmic-art",
   "nexu-io/openmotion/canvas-design",
-  "nexu-io/openmotion/imagegen-frontend-mobile"
+  "nexu-io/openmotion/imagegen-frontend-mobile",
+  "topoteretes/cognee/personalized-email",
+  "blotato/contentskills/reaction-video",
+  "blotato/contentskills/seo-agent",
+  "blotato/contentskills/sound-design"
 ]

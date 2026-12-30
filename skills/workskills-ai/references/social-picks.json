@@ -2,6 +2,35 @@
   "checked": "2026-12-23",
   "items": [
     {
+      "name": "claymation",
+      "agents": [
+        "claudeCode",
+        "codex",
+        "cursor"
+      ],
+      "groups": [
+        16,
+        5,
+        4
+      ],
+      "headline": "Build a stop-motion clay scene in Three.js|用 Three.js 搭一个黏土定格动画场景",
+      "needs": "Reads and writes project files. Review native npm builds first. Needs Node 22.20 or later and FFmpeg for video. Model fees may apply.|读写项目文件，先检查 npm 原生依赖构建脚本。需要 Node 22.20 以上版本，导出视频另需 FFmpeg。模型可能收费。",
+      "terms": "黏土 定格动画 手工 clay stop motion Three.js fournarin claymation 社区选录 GitHub",
+      "url": "https://github.com/fournarin/claymation/blob/154332aa8e0e6b0e10a9e9e8c704589f1d6467c0/skills/claymation/SKILL.md",
+      "id": "social-claymation",
+      "type": "skill",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/fournarin/claymation/blob/154332aa8e0e6b0e10a9e9e8c704589f1d6467c0/LICENSE",
+      "social": {
+        "url": "https://github.com/fournarin/claymation/stargazers",
+        "date": "2026-12-30",
+        "platform": "GitHub",
+        "kind": "growth",
+        "stars": 1878,
+        "checked": "2026-12-30"
+      }
+    },
+    {
       "name": "engineering-mentor",
       "agents": [
         "codex",

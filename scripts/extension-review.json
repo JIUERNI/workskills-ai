@@ -245,16 +245,16 @@
  {
   "source": "kimi",
   "path": "contributing/skills/translate-docs/SKILL.md",
-  "fingerprint": "e49f60e951931fb586d7ee48",
+  "fingerprint": "4c747c7e324cf53671c915b0",
   "headline": "Sync Chinese and English Kimi Code guides|同步 Kimi Code 中英文使用指南",
   "groups": "14 1 15",
   "terms": "Kimi Code 文档翻译 参数校对 双语 documentation translation",
-  "access": "Kimi Code repo only. Reads diffs and code, edits both locales and builds docs via pnpm. Check scripts and model fees.|适用于 Kimi Code 项目。读取改动与源码，编辑双语文档并用 pnpm 构建。先检查构建脚本，模型调用可能收费。"
+  "access": "Reads Kimi Code diffs and code, edits both locales, tests with Node and builds with pnpm. Review scripts and model fees.|读取 Kimi Code 改动与源码，编辑双语文档，用 Node 测试、pnpm 构建。先检查脚本，模型调用可能收费。"
  },
  {
   "source": "kimi",
   "path": "contributing/skills/gen-docs/SKILL.md",
-  "fingerprint": "1ebaeefc6d267b76ed34079b",
+  "fingerprint": "69943210a49f2a04df891c00",
   "headline": "Decide which Kimi Code changes need a guide update|核对哪些 Kimi Code 改动需要更新指南",
   "groups": "15 1",
   "terms": "Kimi Code 变更说明 用户指南 迁移 文档更新 CLI docs migration",
@@ -268,5 +268,23 @@
   "groups": "15 4",
   "terms": "Qwen Code Vitest 测试 偶发失败 复现 flaky test",
   "access": "Qwen Code repo. Reads issues, edits tests and reports, runs builds and Vitest via npx. Check scripts, downloads and model fees.|限 Qwen Code 仓库。读取问题说明，修改测试、写报告并运行构建和测试。先检查脚本、npx 下载和模型费用。"
+ },
+ {
+  "source": "kimi",
+  "path": "contributing/skills/write-tui/SKILL.md",
+  "fingerprint": "c96d5c3a55f641a3d1e019ef",
+  "headline": "Edit the Kimi Code terminal interface|修改 Kimi Code 终端界面",
+  "groups": "15 4",
+  "terms": "Kimi Code TUI terminal 终端界面 组件 双语",
+  "access": "Reads and edits local Kimi Code TUI files. Check tests before running them. Model fees may apply.|读写 Kimi Code 项目的终端界面代码，运行前先检查测试脚本。模型调用可能收费。"
+ },
+ {
+  "source": "kimi",
+  "path": "contributing/skills/pre-changelog/SKILL.md",
+  "fingerprint": "e0e2d3e8b95ac9f5649e93ca",
+  "headline": "Draft Chinese release notes from a Kimi Code release PR|用 Kimi Code 发布请求起草中文更新说明",
+  "groups": "15 1",
+  "terms": "Kimi Code changelog CLI desktop 发行说明 桌面版 版本更新",
+  "access": "Reads the release PR via gh. Review local extraction scripts first. No publishing needed. Model fees may apply.|通过 gh 读取发布请求，先检查本地提取脚本。只拟稿，无需发布权限。模型调用可能收费。"
  }
 ]

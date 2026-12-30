@@ -1,5 +1,65 @@
 [
   {
+    "topic": "retro",
+    "url": "https://support.microsoft.com/zh-cn/teams/meetings/meeting-recap-app-teams",
+    "date": "2026-12-30",
+    "label": "Make an audio recap of Teams meetings|把几次 Teams 会议整理成语音回顾"
+  },
+  {
+    "topic": "comic",
+    "url": "https://support.apple.com/zh-cn/guide/ipad/ipad8869ac3a/27/ipados/27",
+    "date": "2026-12-30",
+    "label": "Add shapes to a storyboard on iPad|在 iPad 上为分镜添加图形"
+  },
+  {
+    "topic": "reading",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/-iphc1af7c57/ios",
+    "date": "2026-12-30",
+    "label": "Bookmark pages to revisit in Apple Books|给准备重读的书页加书签"
+  },
+  {
+    "topic": "law",
+    "url": "https://support.microsoft.com/zh-cn/word/recover-an-earlier-version-of-a-word-file",
+    "date": "2026-12-30",
+    "label": "Recover an unsaved contract draft in Word|找回 Word 里未保存的合同草稿"
+  },
+  {
+    "topic": "travel",
+    "url": "https://support.apple.com/zh-cn/guide/watch/-apd0111bf788/watchos",
+    "date": "2026-12-30",
+    "label": "Sync an offline map to Apple Watch|把离线地图同步到 Apple Watch"
+  },
+  {
+    "topic": "chores",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph88463e18/ios",
+    "date": "2026-12-30",
+    "label": "Schedule a reminder for a chore|给家务设个定时提醒"
+  },
+  {
+    "topic": "sheet",
+    "url": "https://support.microsoft.com/zh-cn/excel/create-a-pivottable-timeline-to-filter-dates",
+    "date": "2026-12-30",
+    "label": "Filter several PivotTables with one timeline|用一条时间线筛选多张同源透视表"
+  },
+  {
+    "topic": "comic",
+    "url": "https://support.apple.com/zh-cn/guide/ipad/ipada87a6078/27/ipados/27",
+    "date": "2026-12-30",
+    "label": "Move handwritten captions in iPad Notes|在 iPad 备忘录里挪动手写对白"
+  },
+  {
+    "topic": "reading",
+    "url": "https://support.microsoft.com/zh-cn/onenote/take-and-format-notes",
+    "date": "2026-12-30",
+    "label": "Link related reading notes in OneNote|把相关的 OneNote 读书笔记连起来"
+  },
+  {
+    "topic": "sheet",
+    "url": "https://support.microsoft.com/zh-cn/excel/filter-data-power-query",
+    "date": "2026-12-30",
+    "label": "Trim trailing rows with Power Query|用 Power Query 去掉表尾多余行"
+  },
+  {
     "topic": "pack",
     "url": "https://support.apple.com/zh-cn/119953",
     "date": "2026-12-29",

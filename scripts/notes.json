@@ -1214,5 +1214,75 @@
     "Compare the three states field by field. Locate the earliest mismatch for each field and give a repeatable check using mock data.",
     "逐项对照三个状态，指出每个字段最早在哪里变化，给出用模拟数据复查的步骤。",
     3
+  ],
+  "thedotmack/claude-mem/design-is": [
+    "界面设计评审",
+    "Review a screen against ten design principles and pick a revision scope.",
+    "按十项设计原则检查界面，指出哪些地方值得重做。",
+    "页面截图和主要操作",
+    "Screen and primary action",
+    "Which details make the main action hard to find? Cite visible evidence, then choose a small revision or a redesign and explain why.",
+    "用户在哪一步容易找不到主操作？请对照画面说明原因，再建议局部修改还是重新设计。",
+    4
+  ],
+  "genspark-ai/genoffice/course-slides": [
+    "讲义转课件",
+    "Plan a lesson deck and separate slide text from speaker notes.",
+    "先把讲义排成课件提纲，确认后再把讲解写进演讲者备注。",
+    "讲义、听众和课时",
+    "Handout, audience and lesson length",
+    "Outline the slides with timing and one practice question. Pause for approval before drafting slide text and teaching notes.",
+    "请按课时排一份逐页提纲，标出每页用时，加一道练习。先等我确认，再写投影片和讲课备注。",
+    1
+  ],
+  "genspark-ai/genoffice/okr-planner": [
+    "季度目标拆解",
+    "Turn team goals into measurable key results and a review schedule for Excel.",
+    "把团队目标拆成可衡量的结果，列出季度表格和复盘时间。",
+    "目标、当前数据、负责人和截止日",
+    "Goals, baselines, owners and deadlines",
+    "Draft the OKR sheet first. For each result include a baseline, target, unit, owner and check-in date. Flag missing values.",
+    "先列季度目标表草稿，逐项写清现状、目标值、单位、负责人和复盘时间。缺数据的地方请标出来。",
+    12
+  ],
+  "kaankiziltug/logo-design-skill/logo-design": [
+    "小尺寸标志设计",
+    "Compare logo concepts and check which details survive at icon size.",
+    "比较几种标志方案，检查缩成小图标后还能认出什么。",
+    "品牌名、使用场合和图标尺寸",
+    "Brand name, context and icon size",
+    "Suggest two distinct marks. Describe the silhouette at the smallest size and what to remove for a one-color version.",
+    "给两个轮廓明显不同的标志方案。缩到最小尺寸还能看清什么？印成单色时该去掉什么？",
+    4
+  ],
+  "jezweb/claude-skills/react-patterns": [
+    "React 请求与渲染检查",
+    "Find sequential requests and redundant state in React 19 components.",
+    "找出 React 19 组件里可以并行的请求和重复保存的状态。",
+    "组件代码、请求依赖和预期交互",
+    "Component, request dependencies and expected behavior",
+    "Trace the request dependencies before suggesting parallel calls. Identify one derived value that can be computed at render time and a regression test.",
+    "先画出请求依赖，再说哪些能并行。找一个可以在渲染时直接计算的值，写出改完要测的场景。",
+    15
+  ],
+  "jezweb/claude-skills/seo-local-business": [
+    "门店搜索信息整理",
+    "Draft a page title and LocalBusiness data from verified shop details.",
+    "根据已核实的门店资料拟网页标题和本地商家结构化数据，示例偏向澳洲门店。",
+    "店名、地区和已确认的营业信息",
+    "Shop name, area and confirmed business details",
+    "Draft a title and a LocalBusiness JSON-LD snippet. List missing details separately and never infer an address or opening hours.",
+    "写一个门店网页标题和一段 LocalBusiness 结构化数据。地址、营业时间等缺失信息另列出来，别猜。",
+    3
+  ],
+  "genspark-ai/genoffice/executive-deck": [
+    "汇报页标题改写",
+    "Lead with the decision and turn reporting topics into evidence-backed slide titles.",
+    "把需要拍板的事项放在开头，各页标题直接交代数据说明了什么。",
+    "汇报对象、待定事项和数据",
+    "Audience, pending decision and evidence",
+    "Open with the decision needed. For each slide write a conclusion as the title and pair it with a supporting figure. Flag uncertain causes.",
+    "先说需要谁拍板、拍什么板。每页标题写一句结论，下面配上依据。原因还不确定就标出来。",
+    1
   ]
 }

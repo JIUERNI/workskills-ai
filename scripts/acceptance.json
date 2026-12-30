@@ -880,5 +880,47 @@
     "The period first changes on navigation. The seat count first changes on reload. Team remains intact. Verify all three fields at both checkpoints without making a purchase.",
     "访客选择团队版、年付、8 席。注册页显示团队版、月付、8 席。刷新后变成团队版、月付、1 席。请定位丢失的选择。",
     "跳转时丢失年付选项，刷新时丢失席位数。套餐始终是团队版。复查跳转和刷新两个节点的全部字段，无需实际下单。"
+  ],
+  "thedotmack/claude-mem/design-is": [
+    "On a booking page Cancel is bright red and Confirm is pale grey. Both work. Suggest a focused edit and a check.",
+    "Make Confirm prominent and Cancel secondary, keep both labels and test which button first-time visitors pick to book.",
+    "预订页的取消按钮是亮红色，确认按钮是浅灰色，两者都能点。请给出局部改法和验证办法。",
+    "突出确认，弱化取消，保留两处文字。请首次访问者完成预订，记录第一下点了哪里。"
+  ],
+  "genspark-ai/genoffice/course-slides": [
+    "Plan a 12-minute lesson on mean and median using 2, 3 and 10. Reserve 3 minutes for practice. Outline only.",
+    "The outline totals 12 minutes with 3 for practice. The answer key gives mean 5 and median 3. Stop before making the deck.",
+    "用 2、3、10 讲平均数和中位数，共 12 分钟，留 3 分钟练习。先给提纲和答案。",
+    "总时长 12 分钟，其中练习 3 分钟。答案为平均数 5、中位数 3，未确认前不制作课件。"
+  ],
+  "genspark-ai/genoffice/okr-planner": [
+    "Lin owns a Q2 response-time target of 6 hours, down from 8. Review monthly. Draft one row and compute the reduction.",
+    "Use 8 and 6 hours, Lin, end of Q2 and monthly reviews. The reduction is 2 hours or 25 percent.",
+    "小林负责在二季度末把回复时间从 8 小时降到 6 小时，每月复盘。列一行关键结果，算出降幅。",
+    "写清基线 8 小时、目标 6 小时、负责人小林、二季度末到期、每月复盘。缩短 2 小时，降幅 25%。"
+  ],
+  "kaankiziltug/logo-design-skill/logo-design": [
+    "A bike shop uses two wheels, twelve spokes and a tagline. Plan a one-color 16 px icon and a shop sign.",
+    "Keep a recognizable wheel outline, drop the tagline and fine spokes at 16 px, and reserve readable text for the sign.",
+    "车店标志有两个车轮、十二根辐条和一句标语。请分别设计单色 16 像素图标和门头。",
+    "小图标保留车轮轮廓，去掉标语和细密辐条。门头可保留清晰可读的文字。"
+  ],
+  "jezweb/claude-skills/react-patterns": [
+    "Products and categories load independently. Prices need product IDs. The selected count is stored alongside selected IDs. Plan the refactor.",
+    "Start products and categories together. Fetch prices only after IDs arrive. Derive the count from the selection and test deselection.",
+    "商品和分类可以各自加载，查价需要商品编号。组件同时保存已选编号和已选数量。请给出调整顺序。",
+    "商品和分类并行，拿到商品编号后再查价。数量直接从选中列表计算，取消选择时验证数量跟着变化。"
+  ],
+  "jezweb/claude-skills/seo-local-business": [
+    "Oak Bikes repairs bikes in Carlton, Melbourne. No street, phone or hours are confirmed. Draft a title and list safe fields.",
+    "The title names Oak Bikes, bike repairs and Carlton. Leave street, phone and hours out of the markup and flag all three.",
+    "Oak Bikes 在墨尔本 Carlton 区修自行车，街道、电话和营业时间都没确认。拟个标题，列出可以填写的字段。",
+    "标题包含 Oak Bikes、自行车维修和 Carlton。结构化数据不填街道、电话、营业时间，三项均列为待确认。"
+  ],
+  "genspark-ai/genoffice/executive-deck": [
+    "Orders rose from 400 to 500 but returns rose from 20 to 40. Managers must decide on a review. Draft two slide titles.",
+    "Lead with the review decision. Show orders up 25 percent and the return rate up from 5 to 8 percent. Do not claim a cause.",
+    "订单从 400 单增到 500 单，退货从 20 单增到 40 单。管理层要决定是否复盘。请拟两页标题。",
+    "先提出是否复盘，再说明订单增长 25%，退货率从 5% 升至 8%。没有证据不归因。"
   ]
 }
