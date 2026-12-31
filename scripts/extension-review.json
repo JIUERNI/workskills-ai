@@ -47,20 +47,20 @@
  {
   "source": "copilot",
   "path": "plugins/convert-to-md/plugin.json",
-  "fingerprint": "28a2c0e5ca0046156bef40a8",
+  "fingerprint": "a6b208e39b10c6d82292dcbe",
   "headline": "Convert documents to Markdown|把文档转成 Markdown",
   "groups": "1 15",
   "terms": "格式 转换 文档",
-  "access": "Check file access and conversion dependencies.|检查文件权限和转换工具依赖。"
+  "access": "Reads source files and writes Markdown. Check converters and Copilot fees before using sample files.|读取源文件并写入 Markdown，先用样例核对转换依赖和 Copilot 费用。"
  },
  {
   "source": "copilot",
   "path": "plugins/database-data-management/plugin.json",
-  "fingerprint": "556c102b356cf5cfe207f2e8",
+  "fingerprint": "27e8b7073dc9abaeb248329c",
   "headline": "Review SQL and database performance|排查慢 SQL",
   "groups": "15 1",
   "terms": "数据库 性能 PostgreSQL",
-  "access": "Use a read-only test database. Check database service fees.|先用只读测试库，核对数据库服务费用。"
+  "access": "Use sample SQL and read-only test data. Check database and Copilot charges.|使用示例 SQL 和只读测试数据，先核对数据库和 Copilot 费用。"
  },
  {
   "source": "claude",
@@ -245,7 +245,7 @@
  {
   "source": "kimi",
   "path": "contributing/skills/translate-docs/SKILL.md",
-  "fingerprint": "4c747c7e324cf53671c915b0",
+  "fingerprint": "54458dded084d4d417100c87",
   "headline": "Sync Chinese and English Kimi Code guides|同步 Kimi Code 中英文使用指南",
   "groups": "14 1 15",
   "terms": "Kimi Code 文档翻译 参数校对 双语 documentation translation",
@@ -254,7 +254,7 @@
  {
   "source": "kimi",
   "path": "contributing/skills/gen-docs/SKILL.md",
-  "fingerprint": "69943210a49f2a04df891c00",
+  "fingerprint": "bf2795f1537e2407628214be",
   "headline": "Decide which Kimi Code changes need a guide update|核对哪些 Kimi Code 改动需要更新指南",
   "groups": "15 1",
   "terms": "Kimi Code 变更说明 用户指南 迁移 文档更新 CLI docs migration",

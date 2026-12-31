@@ -1,5 +1,95 @@
 [
   {
+    "topic": "pets",
+    "url": "https://support.apple.com/zh-cn/102460",
+    "date": "2026-12-31",
+    "label": "Turn a pet portrait into a sticker on iPhone|把宠物照片做成手机贴纸"
+  },
+  {
+    "topic": "gift",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph1a5832438/27/ios/27",
+    "date": "2026-12-31",
+    "label": "Personalize a memory movie for a birthday|给生日回忆短片换标题和封面"
+  },
+  {
+    "topic": "economics",
+    "url": "https://support.microsoft.com/zh-cn/excel/format-numbers-as-percentages-in-excel",
+    "date": "2026-12-31",
+    "label": "Calculate monthly revenue growth in Excel|用 Excel 算收入环比增幅"
+  },
+  {
+    "topic": "coding",
+    "url": "https://support.microsoft.com/zh-cn/excel/functions/lambda-function",
+    "date": "2026-12-31",
+    "label": "Save a reusable Excel function with LAMBDA|把常用公式存成可复用的 LAMBDA 函数"
+  },
+  {
+    "topic": "moving",
+    "url": "https://support.microsoft.com/zh-cn/word/training/create-and-print-labels",
+    "date": "2026-12-31",
+    "label": "Print a sheet of matching moving labels|为同一房间的搬家纸箱批量打印标签"
+  },
+  {
+    "topic": "photography",
+    "url": "https://support.apple.com/zh-cn/102519",
+    "date": "2026-12-31",
+    "label": "Steady an iPhone for a night shot|拍夜景时稳住手机减少模糊"
+  },
+  {
+    "topic": "speaking",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph00953a982/27/ios/27",
+    "date": "2026-12-31",
+    "label": "Follow a live transcript during speaking practice|练口语时对照实时转写"
+  },
+  {
+    "topic": "sports",
+    "url": "https://support.apple.com/zh-cn/guide/watch/apdd16e8761a/27/watchos/27",
+    "date": "2026-12-31",
+    "label": "Turn on spoken workout updates on Apple Watch|跑步时让手表播报训练进度"
+  },
+  {
+    "topic": "languages",
+    "url": "https://support.microsoft.com/zh-cn/word/listen-to-your-word-documents",
+    "date": "2026-12-31",
+    "label": "Listen to a passage in Word for language practice|让 Word 读一段英文再跟读"
+  },
+  {
+    "topic": "meeting",
+    "url": "https://support.microsoft.com/zh-cn/outlook/officeweb/schedule-an-appointment-or-meeting",
+    "date": "2026-12-31",
+    "label": "Find a free meeting slot in Outlook|在 Outlook 查找共同空档"
+  },
+  {
+    "topic": "resume",
+    "url": "https://support.microsoft.com/zh-cn/office/collab-files/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks",
+    "date": "2026-12-31",
+    "label": "Check a resume copy for hidden document details|检查简历副本里的隐藏信息"
+  },
+  {
+    "topic": "coding",
+    "url": "https://support.microsoft.com/zh-cn/excel/functions/let-function",
+    "date": "2026-12-31",
+    "label": "Name intermediate values with LET in Excel|用 LET 给公式里的中间结果起名"
+  },
+  {
+    "topic": "speaking",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iphc9bdaee83/ios",
+    "date": "2026-12-31",
+    "label": "Trim pauses from a speaking practice recording|剪掉口语练习录音两端的空白"
+  },
+  {
+    "topic": "photography",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iphfaacf2eb0/ios",
+    "date": "2026-12-31",
+    "label": "Record a macro time-lapse on iPhone|用手机拍微距延时视频"
+  },
+  {
+    "topic": "resume",
+    "url": "https://support.microsoft.com/zh-cn/word/export-word-document-as-pdf",
+    "date": "2026-12-31",
+    "label": "Export a resume without comments in Word online|用网页版 Word 导出无批注的简历"
+  },
+  {
     "topic": "retro",
     "url": "https://support.microsoft.com/zh-cn/teams/meetings/meeting-recap-app-teams",
     "date": "2026-12-30",

@@ -1284,5 +1284,15 @@
     "Open with the decision needed. For each slide write a conclusion as the title and pair it with a supporting figure. Flag uncertain causes.",
     "先说需要谁拍板、拍什么板。每页标题写一句结论，下面配上依据。原因还不确定就标出来。",
     1
+  ],
+  "nexu-io/open-design/social-media-matrix-tracker-template": [
+    "社媒数据分段对比",
+    "Compare two date ranges across four social channels and flag gaps before drawing the charts.",
+    "把四个平台的走势放到一张图里，框选两个时段做对比，标出缺数据的日期。",
+    "四个平台的每日数据、对比日期和页面样式",
+    "Daily figures for four channels, comparison dates and page style",
+    "Check that all four series use the same dates. Mark gaps, then sketch a dashboard where I can select two ranges. Show how to verify each change against the daily figures.",
+    "先对齐四个平台的日期，标出缺数的地方。画一张可以框选两个时段的看板，告诉我怎么用每天的数据核对变化。",
+    3
   ]
 }
