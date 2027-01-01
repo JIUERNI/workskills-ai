@@ -928,5 +928,11 @@
     "A goes from 50 to 70, up 40 percent. B stays at 10. C drops from 10 to 5, down 50 percent. Keep all four dates for D and flag day 3. Do not calculate a change for D.",
     "比较前两天和后两天的浏览量。甲为 20、30、30、40，乙每天 5，丙为 6、4、3、2，丁为 2、4、缺失、6。列出各平台两段合计和变化率。",
     "甲从 50 增至 70，增长 40%。乙两段均为 10，丙从 10 降至 5，下降 50%。丁保留四天的日期，标出第三天缺数，暂不算变化率。"
+  ],
+  "nexu-io/openmotion/motion-design": [
+    "Plan a silent six-second status animation at 320 by 180 pixels. Show progress for four seconds, then hold Saved still. The draft adds a spinning icon at second five. What should change?",
+    "Use 0 to 4 seconds for progress and 4 to 6 for Saved. Remove the spin and check that the message stays legible at 320 by 180 for two uninterrupted seconds.",
+    "为 320 × 180 像素的小窗安排一段 6 秒静音动效。前 4 秒显示进度，随后静止显示“已保存”。草稿在第 5 秒又加了旋转图标，该怎么改？",
+    "第 0 到 4 秒显示进度，第 4 到 6 秒静止显示“已保存”。去掉旋转图标，按实际尺寸确认文字能连续看清 2 秒。"
   ]
 }

@@ -2,6 +2,88 @@
   "checked": "2026-12-23",
   "items": [
     {
+      "name": "pixel",
+      "agents": [
+        "claudeCode",
+        "codex"
+      ],
+      "groups": [
+        5,
+        16
+      ],
+      "headline": "Check sprite timing and export pixel art sheets|检查像素动画节奏并导出精灵图集",
+      "needs": "Reads and writes art files. Use your own assets. Check scripts, Python 3.10+, Pillow 10+ and model fees. Godot is needed for lit captures.|读写本地素材，请用已获授权的图片。先检查脚本和模型费用。需要 Python 3.10 及 Pillow 10 以上版本，带光照的截图另需 Godot。",
+      "terms": "像素画 图集 动画 帧序 Godot pixel art PNG DeadInternetStudios wet-pixels 社区选录 GitHub",
+      "url": "https://github.com/DeadInternetStudios/wet-pixels/blob/68471a99ae86a81ebef5d671bae8ee5d6cd2933c/skills/pixel/SKILL.md",
+      "id": "social-pixel",
+      "type": "skill",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/DeadInternetStudios/wet-pixels/blob/68471a99ae86a81ebef5d671bae8ee5d6cd2933c/LICENSE",
+      "social": {
+        "url": "https://github.com/DeadInternetStudios/wet-pixels/stargazers",
+        "date": "2027-01-01",
+        "platform": "GitHub",
+        "kind": "growth",
+        "stars": 3887,
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "name": "not-just-x",
+      "agents": [
+        "claudeCode"
+      ],
+      "groups": [
+        13,
+        14,
+        1
+      ],
+      "headline": "Edit Chinese and English drafts and check for changes to facts|润色中英文草稿，回查数字和引文",
+      "needs": "Local Node 20+ checks keep a draft copy. Optional DOI searches and updates go online. Check scripts and model fees.|本地核对需 Node 20 以上版本，会保存原稿副本。查 DOI 和检查更新会联网，使用前核对脚本和模型费用。",
+      "terms": "中文润色 英文 改稿 写作 去AI味 humanizer editing farrashaykar not-just-x 社区选录 GitHub",
+      "url": "https://github.com/farrashaykar/not-just-x/blob/333863a7ee7a3b694c4cde6eadb2f2793da8072c/skills/not-just-x/SKILL.md",
+      "id": "social-not-just-x",
+      "type": "skill",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/farrashaykar/not-just-x/blob/333863a7ee7a3b694c4cde6eadb2f2793da8072c/LICENSE",
+      "social": {
+        "url": "https://github.com/farrashaykar/not-just-x/stargazers",
+        "date": "2027-01-01",
+        "platform": "GitHub",
+        "kind": "growth",
+        "stars": 1170,
+        "checked": "2027-01-01"
+      }
+    },
+    {
+      "name": "illustrate",
+      "agents": [
+        "claudeCode",
+        "codex"
+      ],
+      "groups": [
+        6,
+        16,
+        4
+      ],
+      "headline": "Show how a device works with an interactive cutaway|用可拆解的三维剖面图讲解设备原理",
+      "needs": "Python 3 scripts write local HTML. Preview uses Chrome or Edge. Source checks may go online. Check model fees.|Python 3 脚本在本地生成网页，预览用 Chrome 或 Edge。核对出处可能联网，模型调用可能收费。",
+      "terms": "交互式插图 科普 结构图 剖面图 3D cutaway HTML boraiks illustrate 社区选录 GitHub",
+      "url": "https://github.com/boraiks/illustrate/blob/62929b7c74119796434235e9c6c850e761c99bcc/SKILL.md",
+      "id": "social-illustrate",
+      "type": "skill",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/boraiks/illustrate/blob/62929b7c74119796434235e9c6c850e761c99bcc/LICENSE",
+      "social": {
+        "url": "https://github.com/boraiks/illustrate/stargazers",
+        "date": "2027-01-01",
+        "platform": "GitHub",
+        "kind": "growth",
+        "stars": 386,
+        "checked": "2027-01-01"
+      }
+    },
+    {
       "name": "claymation",
       "agents": [
         "claudeCode",

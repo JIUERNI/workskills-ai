@@ -1294,5 +1294,15 @@
     "Check that all four series use the same dates. Mark gaps, then sketch a dashboard where I can select two ranges. Show how to verify each change against the daily figures.",
     "先对齐四个平台的日期，标出缺数的地方。画一张可以框选两个时段的看板，告诉我怎么用每天的数据核对变化。",
     3
+  ],
+  "nexu-io/openmotion/motion-design": [
+    "动效节奏与停留时间",
+    "Plan an animation beat by beat so viewers can follow the action and read each caption. Export depends on the host editor.",
+    "逐段安排画面变化和文字停留时间，检查观众能否跟上。导出由所用编辑器完成。",
+    "画面尺寸、总时长、文案和动作顺序",
+    "Frame size, duration, captions and action sequence",
+    "Sketch a timeline with start and end times. Give each shot a single focus, reserve time to read each caption and flag competing movements. Keep this to a written plan.",
+    "请写一份带起止时间的动效表。每段只突出一个动作，给文字留出读完的时间，标出哪些动作会抢视线。只写方案。",
+    4
   ]
 }

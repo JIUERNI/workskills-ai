@@ -1,5 +1,77 @@
 [
   {
+    "topic": "dinner",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph2a8f9121e/27/ios/27",
+    "date": "2027-01-01",
+    "label": "Share a dinner shopping list on iPhone|和家人共用一份晚餐采购单"
+  },
+  {
+    "topic": "pack",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph5fe280d90/27/ios/27",
+    "date": "2027-01-01",
+    "label": "Set a left-behind alert for tagged luggage|为装了定位标签的行李设置遗落提醒"
+  },
+  {
+    "topic": "trade",
+    "url": "https://support.microsoft.com/zh-cn/excel/functions/countifs-function",
+    "date": "2027-01-01",
+    "label": "Count orders that meet several conditions|用 COUNTIFS 数出满足多项条件的订单"
+  },
+  {
+    "topic": "law",
+    "url": "https://support.microsoft.com/zh-cn/office/collab-files/view-previous-versions-of-office-files",
+    "date": "2027-01-01",
+    "label": "Open a previous contract version in Office|调出合同旧版核对条款"
+  },
+  {
+    "topic": "support",
+    "url": "https://support.microsoft.com/zh-cn/outlook/flag-email-messages-for-follow-up",
+    "date": "2027-01-01",
+    "label": "Flag a customer email for follow-up|给客户邮件标上回访日期"
+  },
+  {
+    "topic": "comic",
+    "url": "https://support.apple.com/zh-cn/guide/ipad/ipad0b4f22b0/27/ipados/27",
+    "date": "2027-01-01",
+    "label": "Lock storyboard frames on an iPad board|锁定分镜框，避免画画时误挪"
+  },
+  {
+    "topic": "reading",
+    "url": "https://support.apple.com/zh-cn/guide/iphone/iph6013e96f4/27/ios/27",
+    "date": "2027-01-01",
+    "label": "Set a daily reading goal in Books|在图书里设定每天的阅读时长"
+  },
+  {
+    "topic": "dinner",
+    "url": "https://support.microsoft.com/zh-cn/onenote/create-a-to-do-checklist-in-onenote",
+    "date": "2027-01-01",
+    "label": "Make a dinner prep checklist in OneNote|把晚餐备菜步骤变成可勾选的清单"
+  },
+  {
+    "topic": "trade",
+    "url": "https://support.microsoft.com/zh-cn/excel/sum-values-based-on-multiple-conditions",
+    "date": "2027-01-01",
+    "label": "Sum order values by supplier and item with SUMIFS|按供应商和品名汇总订单金额"
+  },
+  {
+    "topic": "support",
+    "url": "https://support.microsoft.com/zh-cn/outlook/sharing/open-and-use-a-shared-mailbox-in-outlook",
+    "date": "2027-01-01",
+    "label": "Check the sender before replying from a shared inbox|用客服公邮回复前核对发件地址"
+  },
+  {
+    "topic": "law",
+    "url": "https://support.microsoft.com/zh-cn/word/accept-or-reject-tracked-changes-in-word",
+    "date": "2027-01-01",
+    "label": "Resolve tracked edits before sharing a contract|发合同前处理仍未确认的修订"
+  },
+  {
+    "topic": "comic",
+    "url": "https://support.apple.com/zh-cn/guide/ipad/ipadb96d65cb/27/ipados/27",
+    "date": "2027-01-01",
+    "label": "Combine shapes to draw comic props|拼合或剪除形状来画漫画道具"
+  },
+  {
     "topic": "pets",
     "url": "https://support.apple.com/zh-cn/102460",
     "date": "2026-12-31",
